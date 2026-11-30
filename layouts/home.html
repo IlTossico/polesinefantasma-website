@@ -7,9 +7,13 @@
     <p class="archive-link"><a href="{{ (.Site.GetPage "/articoli").RelPermalink }}">Tutti gli articoli</a></p>
   </div>
   {{ $map := resources.Get "images/mappa-polesine.svg" | fingerprint }}
+  {{ $centers := resources.Get "images/mappa-centri.svg" | fingerprint }}
   <section class="map-band" aria-label="Mappa del Polesine">
     <div class="map-scroll" tabindex="0" role="region" aria-label="Mappa illustrativa del Polesine; sugli schermi piccoli puoi scorrere orizzontalmente">
-      <img class="map-image" src="{{ $map.RelPermalink }}" width="2400" height="921" alt="Mappa del Polesine con Po, Adige, Canalbianco, i principali rami del Delta e tredici centri abitati, tra cui Rovigo e Adria." loading="lazy" decoding="async">
+      <div class="map-layers">
+        <img class="map-image" src="{{ $map.RelPermalink }}" width="2400" height="967" alt="Mappa del Polesine comprendente l'intero comune di Cavarzere, con Po, Adige, Canalbianco, i principali rami del Delta e ventuno centri abitati, tra cui Rovigo e Adria." loading="lazy" decoding="async">
+        <img class="map-centers" src="{{ $centers.RelPermalink }}" width="2400" height="967" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
     </div>
   </section>
   <div class="home-band">

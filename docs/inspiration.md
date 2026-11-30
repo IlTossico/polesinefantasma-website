@@ -43,7 +43,7 @@ Colori Sfondo Chi sono - Alternativi
 ## Nicoleone asking
 
 - cambia CMS con sveltia
-- integrare Cavarzere nella mappa polesine della home.
+- ~~integrare Cavarzere nella mappa polesine della home.~~ scritte testate in giallo elettrico, illeggibili
 - nella mappa, renderla dinamica con pin per ogni articolo, e con piu articoli unire in un unico pin. I pin sono svg singoli cosi non serve rifare la mappa.
 
 - sia mobile che desktop, aggiungere freccia scroll up su tutte pagine, freccia stessa posizione di ora ma totalmente in basso. che compare solo dopo che sparisce la hero e scrolli verso l' alto, se scorro verso giu sparisce. estetica icona: cerchio color ocra con freccia bianca, tieni dimensioni interne freccia e spessore, o leggermente piu spessa.

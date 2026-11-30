@@ -1,0 +1,170 @@
+[
+  {
+    "label": "Castelmassa",
+    "geonameid": 3179557,
+    "latitude": 45.01826,
+    "longitude": 11.31505,
+    "dx": -8,
+    "dy": -11
+  },
+  {
+    "label": "Badia Polesine",
+    "geonameid": 3182576,
+    "latitude": 45.09508,
+    "longitude": 11.49443,
+    "dx": -7,
+    "dy": -11
+  },
+  {
+    "label": "Lendinara",
+    "geonameid": 3174896,
+    "latitude": 45.08301,
+    "longitude": 11.60318,
+    "dx": 7,
+    "dy": -11
+  },
+  {
+    "label": "Fratta Polesine",
+    "geonameid": 3176559,
+    "latitude": 45.02819,
+    "longitude": 11.64265,
+    "dx": -8,
+    "dy": 19
+  },
+  {
+    "label": "Occhiobello",
+    "geonameid": 3172128,
+    "latitude": 44.9224,
+    "longitude": 11.58139,
+    "dx": -8,
+    "dy": 20
+  },
+  {
+    "label": "Rovigo",
+    "geonameid": 3168843,
+    "latitude": 45.06982,
+    "longitude": 11.79022,
+    "dx": 24,
+    "dy": -11
+  },
+  {
+    "label": "Polesella",
+    "geonameid": 3170397,
+    "latitude": 44.96457,
+    "longitude": 11.74887,
+    "dx": -8,
+    "dy": 19.99999999999997
+  },
+  {
+    "label": "Adria",
+    "geonameid": 3183466,
+    "latitude": 45.05445,
+    "longitude": 12.05599,
+    "dx": 24,
+    "dy": -11
+  },
+  {
+    "label": "Ariano nel Polesine",
+    "geonameid": 3182852,
+    "latitude": 44.94604,
+    "longitude": 12.12448,
+    "dx": -8,
+    "dy": 20
+  },
+  {
+    "label": "Rosolina",
+    "geonameid": 3168927,
+    "latitude": 45.07674,
+    "longitude": 12.22977,
+    "dx": 8,
+    "dy": -11
+  },
+  {
+    "label": "Porto Viro",
+    "geonameid": 6534283,
+    "latitude": 45.02678,
+    "longitude": 12.21754,
+    "dx": -9,
+    "dy": -11
+  },
+  {
+    "label": "Taglio di Po",
+    "geonameid": 3165981,
+    "latitude": 45.00189,
+    "longitude": 12.21386,
+    "dx": -9,
+    "dy": 20
+  },
+  {
+    "label": "Porto Tolle",
+    "geonameid": 3170070,
+    "latitude": 44.94969,
+    "longitude": 12.32453,
+    "dx": 8,
+    "dy": 21
+  },
+  {
+    "label": "Santa Maria Maddalena",
+    "geonameid": 3167529,
+    "latitude": 44.90231,
+    "longitude": 11.60663,
+    "dx": 8,
+    "dy": -11
+  },
+  {
+    "label": "Polesine Camerini",
+    "geonameid": 3170391,
+    "latitude": 44.93743,
+    "longitude": 12.44035,
+    "dx": 8,
+    "dy": -11
+  },
+  {
+    "label": "Loreo",
+    "geonameid": 3174570,
+    "latitude": 45.06213,
+    "longitude": 12.18812,
+    "dx": 24,
+    "dy": 20
+  },
+  {
+    "label": "Cavarzere",
+    "geonameid": 3179294,
+    "latitude": 45.13518,
+    "longitude": 12.08453,
+    "dx": 8,
+    "dy": -11
+  },
+  {
+    "label": "Rosolina Mare",
+    "geonameid": 3219328,
+    "latitude": 45.13193,
+    "longitude": 12.32324,
+    "dx": 8,
+    "dy": -11
+  },
+  {
+    "label": "Arquà Polesine",
+    "geonameid": 6535022,
+    "latitude": 45.01008,
+    "longitude": 11.73981,
+    "dx": 8,
+    "dy": -11
+  },
+  {
+    "label": "Baruchella",
+    "geonameid": 9036134,
+    "latitude": 45.06601,
+    "longitude": 11.45208,
+    "dx": 8,
+    "dy": -11
+  },
+  {
+    "label": "Boara Polesine",
+    "osm_node": 1241255220,
+    "latitude": 45.1062163,
+    "longitude": 11.7951425,
+    "dx": 8,
+    "dy": -11
+  }
+]

@@ -8,8 +8,8 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | --- | --- |
 | Versione | **v0.4.1** <br> Homepage, archivio Articoli e pagine articolo disponibili in locale. |
 | Ultimo aggiornamento di questa panoramica | **30 novembre 2026**. |
-| Sito | **In sviluppo.** <br>Sei articoli demo in Articoli, filtrabili per luogo e periodo; i tre più recenti compaiono in Home. Esplora in Coming Soon, informative da rivedere e 404 personalizzata. Da finalizzare i contenuti e sviluppare Esplora, CMS e ricerca. |
-| Ultimi interventi completati | Anteprime condivise tra Home e Articoli, impaginazione centrata e filtri mobile richiudibili. Articoli con crediti dal front matter, titoli bilanciati e barre ocra, escluse nelle fonti. H1 ridotti e titoli hero adattivi su mobile. |
+| Sito | **In sviluppo.** <br>Archivio `/articoli/` con sei demo e una scheda di prova CMS, filtrabili per luogo e periodo; i tre articoli più recenti compaiono in Home. `/esplora/` è una pagina indipendente in Coming Soon. Informative da rivedere e 404 personalizzata. Da finalizzare i contenuti e sviluppare Esplora, CMS e ricerca. |
+| Ultimi interventi completati | Sezioni Articoli ed Esplora aggiornate. Feed condiviso con date sotto il sottotitolo su desktop e mobile. Palette PF, footer con anno automatico e contatti social. Mappa con Cavarzere e 21 centri in due livelli SVG rigenerabili separatamente. |
 | Lingue | IT, **EN da valutare** |
 | Pubblicazione definitiva | **Incompleta.** <br>Versione Hugo su test.polesinefantasma.it e dominio definitivo con coming-soon. |
 
@@ -18,9 +18,9 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | Ambito | Implementazione attuale |
 | --- | --- |
 | Pagina | HTML statico generato da Hugo, con articoli Markdown e front matter TOML. |
-| Presentazione | CSS responsive e palette chiara. Hero completa per Home, Coming Soon e informative; compatta per archivio Articoli e singoli articoli. Sidebar affiancata da 768 px, filtri richiudibili su mobile e contenuti centrati. |
-| Interazioni | JavaScript vanilla per foto casuali, titolo animato, menu mobile, filtri con conteggi e stato nell’URL, copia email e ritorno in alto. Adattamento dei titoli hero mobile e delle barre H1 negli articoli. |
-| Risorse | Foto WebP responsive con fallback locale; mappa e icone SVG, logo PNG. Font locali: Oswald, Inter, Source Sans 3 e Special Elite. Nessuna libreria frontend esterna. |
+| Presentazione | CSS responsive e palette chiara. Hero completa per Home, Coming Soon e informative; compatta per archivio Articoli e singoli articoli. Sidebar affiancata da 768 px e filtri richiudibili su mobile. Accenti marrone PF; giallo elettrico per hover/focus sui fondi scuri e barra H1 degli articoli. La mappa mantiene l’ocra originale dei centri. |
+| Interazioni | JavaScript vanilla per foto casuali, titolo animato, menu mobile, filtri con conteggi e stato nell’URL, copia email in Home e ritorno in alto. Adattamento dei titoli hero mobile e delle barre H1 negli articoli. Mappa statica, senza nuove interazioni. |
+| Risorse | Foto WebP responsive con fallback locale; mappa di Rovigo e Cavarzere in due SVG sovrapposti, con 21 centri abitati separati; icone SVG e logo PNG. Font locali: Oswald, Inter, Source Sans 3 e Special Elite. Nessuna libreria frontend esterna. |
 | Architettura | Hugo 0.169.0 Extended come generatore statico; nessun backend, database, framework frontend o pacchetto npm. Build in `public/`, predisposta per Cloudflare Pages. |
 
 ```text
@@ -39,8 +39,8 @@ polesinefantasma-website/
 │   ├── informational.html  # Template condiviso di Privacy Policy e Disclaimer
 │   ├── 404.html            # Errore nativo Hugo, senza hero fotografica
 │   └── partials/           # Header, foto hero, footer, feed, icone, history-corner.html e use-home-hero.html
-├── content/articoli/        # _index.md e sei schede dimostrative demo-01.md–demo-06.md
-├── content/esplora.md     # Pagina /esplora/ con layout coming-soon
+├── content/articoli/        # Archivio, sei demo e test_pages_cms.md
+├── content/esplora.md       # Pagina /esplora/ con layout coming-soon
 ├── content/privacy.md      # Testo provvisorio di /privacy/
 ├── content/disclaimer.md   # Testo provvisorio di /disclaimer/
 ├── archetypes/articoli.md   # Modello in bozza con titolo, sottotitolo, fonti e campi dei crediti
@@ -50,16 +50,20 @@ polesinefantasma-website/
 │   ├── js/main.js          # Interazioni condivise tra le pagine
 │   └── images/
 │       ├── hero/          # Sette foto WebP, inclusa background.webp
-│       ├── mappa-polesine.svg # Mappa illustrativa della home
+│       ├── mappa-polesine.svg # Sagoma con Cavarzere e idrografia
+│       ├── mappa-centri.svg # Pallini ed etichette dei centri abitati
 │       ├── il-polesine.jpg # Foto originale della piega «La Storia»
 │       └── logo.png       # Logo PNG originale
 ├── static/
 │   ├── _headers           # Noindex HTTP limitato a test.polesinefantasma.it
+│   ├── _redirects         # Redirect 301 delle sezioni e dei vecchi articoli
 │   ├── favicon.svg        # Favicon originale, pubblicata in /favicon.svg
 │   ├── icons.svg          # Sprite SVG locale
 │   ├── images/hero-fallback.webp # Foto di sicurezza se la cartella hero è vuota
 │   ├── images/articoli/    # Fotografie degli articoli, inclusa la scheda Fabbris
 │   └── fonts/             # Font WOFF2 locali con licenze
+├── data/mappa/            # Dati geografici, centri.json e copia della mappa originale
+├── scripts/genera-mappa-polesine.py # Generazione dei due SVG; --solo-centri aggiorna solo i centri
 ├── public/                # Sito generato, ignorato da Git
 ├── resources/             # Cache delle risorse Hugo, ignorata da Git
 └── docs/
@@ -111,7 +115,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| Home | **Implementati** | Migliorare la mappa e rendila dinamica. Aggiungi didascalia sulla hero, vedi [Ispirazioni](docs/inspiration.md). |
+| Home | **Implementati** | Interattività della mappa e didascalia hero da sviluppare, vedi [Ispirazioni](docs/inspiration.md). |
 | Feed e pagina Articoli | **Implementati** | Completare la revisione editoriale e la verifica nei principali browser di archivio, filtri e articoli. |
 | CMS | **Work in Progress**  | Implementato Pages CMS, risultato non soddisfacence, alla ricerca di alternativa. Inizialmente le immagini saranno tutte locali al sito. Caricare solo immagini necessarie all'articolo in WebP, Hugo gestisce le anteprime e resto. |
 | Articoli di prova | **Implementati** | Sei demo, inclusa Fabbris con fonti e crediti. Verificare o sostituire i dati di prova prima della pubblicazione; tag conservati per usi futuri. |
@@ -195,6 +199,6 @@ Le fotografie, le immagini, i testi originali, i loghi e gli elementi dell'ident
 ## Documentazione e manutenzione
 
 - [README principale](README.md): panoramica corrente, stato, attività e idee.
-- [Risorse e manutenzione tecnica](docs/risorse.md): responsabilità dei file, modifica delle risorse e workflow di manutenzione.
+- [Risorse e manutenzione tecnica](docs/risorse.md): responsabilità dei file, modifica delle risorse e workflow di manutenzione; [generazione della mappa e aggiornamento dei centri](docs/risorse.md#rigenerare-la-mappa-del-polesine).
 - [Inspiration](docs/inspiration.md): raccolta di riferimenti per grafica, contenuti e navigazione del futuro sito.
 - [AGENTS.md](AGENTS.md): regole per gli interventi sul repository.

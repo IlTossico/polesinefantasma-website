@@ -143,11 +143,13 @@ summary, .social-circle, .icon-button { cursor: pointer; }
 .map-scroll { width: min(1600px, calc(100% - 64px)); margin: 0 auto; overflow-x: auto; }
 .map-scroll:focus-visible { outline-color: #44655c; outline-offset: 4px; }
 .map-image { display: block; width: 100%; height: auto; }
+.map-layers { position: relative; width: 100%; }
+.map-centers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @media (max-width: 959px) {
   .map-band { padding: 24px 0 12px; }
   .map-band + .home-band { padding-top: 24px; }
   .map-scroll { width: calc(100% - 40px); }
-  .map-image { min-width: 1128px; }
+  .map-layers { min-width: 1128px; }
 }
 .home-band .content-layout { padding-top: 0; }
 .home-section { scroll-margin-top: 24px; }
