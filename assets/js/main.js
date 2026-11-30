@@ -33,21 +33,65 @@
 
 (() => {
   const button = document.querySelector('.back-to-top');
+  if (!button) return;
   const hero = document.querySelector('.hero');
-  if (!button || !hero) return;
-
+  const footer = document.querySelector('.site-footer');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const observer = new IntersectionObserver(([entry]) => {
-    const visible = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
-    button.inert = !visible;
-    button.classList.toggle('is-visible', visible);
-  });
-  observer.observe(hero);
+  let previousY = window.scrollY;
+  let direction = 0;
+  let distance = 0;
+  let returningToTop = false;
+  let frame;
 
+  const show = (value) => {
+    button.inert = !value;
+    button.classList.toggle('is-visible', value);
+  };
+  const update = () => {
+    frame = null;
+    // Limita il rimbalzo dello scroll su touch ai confini del documento.
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const y = Math.max(0, Math.min(window.scrollY, maxY));
+    const delta = y - previousY;
+    previousY = y;
+    const pastHero = hero ? hero.getBoundingClientRect().bottom <= 0 : y > Math.min(450, window.innerHeight / 2);
+    if (y <= 1) returningToTop = false;
+    if (!pastHero || returningToTop) {
+      direction = 0;
+      distance = 0;
+      show(false);
+    } else if (delta) {
+      const nextDirection = Math.sign(delta);
+      distance = nextDirection === direction ? distance + Math.abs(delta) : Math.abs(delta);
+      direction = nextDirection;
+      // I piccoli assestamenti non invertono la visibilita del controllo.
+      if (distance >= (direction < 0 ? 12 : 8)) show(direction < 0);
+    }
+    const overlap = footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0;
+    button.style.setProperty('--footer-overlap', `${overlap}px`);
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pageshow', schedule);
+  const observer = new ResizeObserver(schedule);
+  if (hero) observer.observe(hero);
+  if (footer) observer.observe(footer);
+  const interruptReturn = () => { returningToTop = false; };
+  window.addEventListener('wheel', interruptReturn, { passive: true });
+  window.addEventListener('touchstart', interruptReturn, { passive: true });
+  window.addEventListener('keydown', (event) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) interruptReturn();
+  });
   button.addEventListener('click', () => {
-    hero.querySelector('.brand').focus({ preventScroll: true });
+    returningToTop = true;
+    show(false);
+    document.querySelector('.brand')?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' });
   });
+  update();
 })();
 
 (() => {

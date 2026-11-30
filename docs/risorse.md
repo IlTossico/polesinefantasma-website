@@ -138,7 +138,7 @@ L’animazione del titolo usa `data-typewriter="pending"` e `.title-ink`: non es
 
 ### Ritorno in alto e navigazione
 
-Il pulsante `.back-to-top` esiste solo nell’archivio Articoli e nei singoli articoli. `IntersectionObserver` lo mostra dopo la hero; il clic riporta in alto e sposta il focus al logo. Quando nascosto è `inert`. La posizione desktop dipende dalle misure di colonna e sidebar: aggiornarla se cambia il layout.
+Il partial condiviso `layouts/partials/back-to-top.html`, incluso da `baseof.html`, espone il pulsante su tutte le pagine. CSS e JavaScript sono centralizzati in `assets/css/main.css` e `assets/js/main.js`. Il pulsante resta nascosto finché la hero è visibile; oltre la hero compare dopo 12 px verso l’alto e scompare dopo 8 px verso il basso. Senza hero la soglia è metà finestra, al massimo 450 px. Quando nascosto è `inert`; il clic sposta il focus al logo e torna in alto senza riapparire durante il ritorno automatico.
 
 | Finestra | Dimensione SVG | Posizione orizzontale | Spessore SVG |
 | --- | --- | --- | --- |
@@ -146,7 +146,7 @@ Il pulsante `.back-to-top` esiste solo nell’archivio Articoli e nei singoli ar
 | 768–1199 px | 30 × 30 px | 24 px dal bordo destro | `1.6` |
 | Sotto 768 px | 35 × 35 px | 10 px dal bordo destro | `2` |
 
-Il controllo è fisso al 65% dell’altezza della finestra, senza sfondo né bordo, con area cliccabile minima di 44 × 44 px. La dissolvenza dura 200 ms; alla comparsa lo chevron sale di 5 px due volte e poi resta fermo. Con movimento ridotto compaiono subito icona e posizione finale e il ritorno in alto è immediato.
+Il cerchio ha diametro 64 px da 1200 px, 44 px sotto; lo chevron mantiene dimensioni e spessori indicati sopra. La distanza inferiore è 24 px (20 px sotto 768 px), rispettando la safe area; JavaScript aggiunge lo spazio occupato dal footer visibile e ricalcola al resize. Dissolvenza di 250 ms; design condiviso con le icone dei Contatti tramite la classe `social-circle`, senza modificare le icone esistenti. Hover attivo solo con puntatore preciso; focus da tastiera visibile. Con movimento ridotto non ci sono transizioni e il ritorno in alto è immediato. Le icone social restano indipendenti.
 
 Il menu usa `details/summary`; JavaScript gestisce Escape, clic esterno, selezione dei link e cambio di breakpoint. La busta nei Contatti copia l’email con Clipboard API su HTTPS/localhost; senza supporto resta il link `mailto:`.
 
