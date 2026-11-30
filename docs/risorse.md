@@ -255,7 +255,7 @@ Le prime due risposte devono includere `X-Robots-Tag: noindex, nofollow`; i domi
 
 ### Rigenerare la mappa del Polesine
 
-`scripts/genera-mappa-polesine.py` usa senza rete gli snapshot in `data/mappa/`: confini ISTAT/OnData 2026 di Rovigo e Cavarzere, idrografia ARPAV e `centri.json`. Conservare dati e `mappa-polesine-originale.svg`. Le coordinate provengono da GeoNames (CC BY 4.0), salvo Boara Polesine da OpenStreetMap, nodo 1241255220 (ODbL); Baruchella usa GeoNames 9036134.
+`scripts/genera-mappa-polesine.py` usa senza rete gli snapshot in `data/mappa/`: confini ISTAT/OnData 2026 di Rovigo e Cavarzere, idrografia ARPAV e `centri.json`. Conservare dati e `mappa-polesine-originale.svg`. Le coordinate provengono da GeoNames (CC BY 4.0), salvo Boara Polesine da OpenStreetMap, nodo 1241255220 (ODbL).
 
 ```powershell
 python scripts/genera-mappa-polesine.py                # Entrambi i livelli
@@ -264,7 +264,7 @@ python scripts/genera-mappa-polesine.py --solo-centri  # Solo pallini ed etichet
 
 Serve Python con pyproj; la generazione completa richiede anche Shapely >= 2.1. Sono strumenti di manutenzione, non dipendenze di Hugo. Per la copia esterna dello script passare `--root` con il percorso del repository.
 
-Gli SVG in `assets/images/` sono trasparenti e condividono dimensioni 2400 × 967, viewBox, scala e proiezione UTM 32N (EPSG:32632): **non ritagliarli separatamente**. `mappa-polesine.svg` contiene sagoma e idrografia; `mappa-centri.svg` contiene i 21 centri, con ocra originale `#A1741D`. `layouts/home.html` li sovrappone tramite `.map-layers`, mantenendo proporzioni e scorrimento mobile. `--solo-centri` legge il viewBox dalla mappa esistente senza riscriverla.
+Gli SVG in `assets/images/` sono trasparenti e condividono dimensioni 2400 × 967, viewBox, scala e proiezione UTM 32N (EPSG:32632): **non ritagliarli separatamente**. `mappa-polesine.svg` contiene sagoma e idrografia; `mappa-centri.svg` contiene i 18 centri, con ocra originale `#A1741D`. `layouts/home.html` li sovrappone tramite `.map-layers`, mantenendo proporzioni e scorrimento mobile. `--solo-centri` legge il viewBox dalla mappa esistente senza riscriverla.
 
 Per aggiungere, rimuovere o modificare un centro, intervenire sul relativo oggetto in `data/mappa/centri.json`:
 

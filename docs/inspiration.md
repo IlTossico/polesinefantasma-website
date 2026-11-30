@@ -45,6 +45,7 @@ Colori Sfondo Chi sono - Alternativi
 - cambia CMS con sveltia
 - ~~integrare Cavarzere nella mappa polesine della home.~~ scritte testate in giallo elettrico, illeggibili
 - nella mappa, renderla dinamica con pin per ogni articolo, e con piu articoli unire in un unico pin. I pin sono svg singoli cosi non serve rifare la mappa.
+- metti che il testo non sia copiabile
 
 - sia mobile che desktop, aggiungere freccia scroll up su tutte pagine, freccia stessa posizione di ora ma totalmente in basso. che compare solo dopo che sparisce la hero e scrolli verso l' alto, se scorro verso giu sparisce. estetica icona: cerchio color ocra con freccia bianca, tieni dimensioni interne freccia e spessore, o leggermente piu spessa.
 - ~~nel footer, rendilo il doppio dell' altezza, togli ritorna a casa in mezzo e metti icone social, tutte, grande come testo attuale. e testi, tielli grandi cosi ma centrali nel footer. metti solo icone senza tondini.~~ footer da 58,78 a 88,17, su mobile non toccato, 1/2 di piu, il doppio faceva schifo. 

@@ -104,28 +104,12 @@
     "dy": 21
   },
   {
-    "label": "Santa Maria Maddalena",
-    "geonameid": 3167529,
-    "latitude": 44.90231,
-    "longitude": 11.60663,
-    "dx": 8,
-    "dy": -11
-  },
-  {
     "label": "Polesine Camerini",
     "geonameid": 3170391,
     "latitude": 44.93743,
     "longitude": 12.44035,
     "dx": 8,
     "dy": -11
-  },
-  {
-    "label": "Loreo",
-    "geonameid": 3174570,
-    "latitude": 45.06213,
-    "longitude": 12.18812,
-    "dx": 24,
-    "dy": 20
   },
   {
     "label": "Cavarzere",
@@ -148,14 +132,6 @@
     "geonameid": 6535022,
     "latitude": 45.01008,
     "longitude": 11.73981,
-    "dx": 8,
-    "dy": -11
-  },
-  {
-    "label": "Baruchella",
-    "geonameid": 9036134,
-    "latitude": 45.06601,
-    "longitude": 11.45208,
     "dx": 8,
     "dy": -11
   },
