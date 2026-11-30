@@ -53,8 +53,8 @@ Colori Sfondo Chi sono - Alternativi
 - su mobile e su feed, sposta data sotto il sottotitolo
 - moifica il logo sito, togliendo nome PF e solo logo delle stesse diensioni
 - ~~cambia colori palette, menu color giallo elettrico e linee varie con marrone di logo pf~~
-- converti pagina esplora in articoli e aggiorna tutti i link
-- cancella menu galleria, e rendi esplora il nuovo "galleria", dove esplora avra a pagina piena (niente sidebar), riquadri con simboli di comuni di cui abbiamo foto o documenti, e aprendo il comune apre una pagina con i contenuti suoi, sempre divisi a riquadri, tra foto, articoli nostri o vedi e altro, crea una demo. diventa hub delle info del polesine, una raccolta. nel comune poi riquadro per singolo progetto e apri progetto e quadrati per oggetto, uno articolo, uno foto nostre, uno video nostro. il riquadro del comune esce in automatico all'aggiunta di foto o link o articoli o trova modo per aggiungerlo da CMS. Vedi se puoi mettere che quando carichi foto su svelti cms, crea o aggiorna il riquadro su quel luogo di quel comune sulla voce esplora in automatico.
+- ~~Sezione Articoli e relativi collegamenti aggiornati~~
+- ~~cancella menu galleria, e crea un nuovo hub al posto di "galleria", che avra a pagina piena (niente sidebar), riquadri con simboli di comuni di cui abbiamo foto o documenti, e aprendo il comune apre una pagina con i contenuti suoi, sempre divisi a riquadri, tra foto, articoli nostri o vedi e altro, crea una demo. diventa hub delle info del polesine, una raccolta. nel comune poi riquadro per singolo progetto e apri progetto e quadrati per oggetto, uno articolo, uno foto nostre, uno video nostro. il riquadro del comune esce in automatico all'aggiunta di foto o link o articoli o trova modo per aggiungerlo da CMS. Vedi se puoi mettere che quando carichi foto su svelti cms, crea o aggiorna il riquadro su quel luogo di quel comune sulla voce del nuovo hub in automatico.
 
 
 

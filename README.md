@@ -6,10 +6,10 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 
 | Voce | Stato attuale |
 | --- | --- |
-| Versione | **v0.4.1** <br> Homepage, archivio Esplora e pagine articolo disponibili in locale. |
+| Versione | **v0.4.1** <br> Homepage, archivio Articoli e pagine articolo disponibili in locale. |
 | Ultimo aggiornamento di questa panoramica | **30 novembre 2026**. |
-| Sito | **In sviluppo.** <br>Sei articoli demo in Esplora, filtrabili per luogo e periodo; i tre più recenti compaiono in Home. Galleria in Coming Soon, informative da rivedere e 404 personalizzata. Da finalizzare i contenuti e sviluppare galleria, CMS e ricerca. |
-| Ultimi interventi completati | Anteprime condivise tra Home ed Esplora, impaginazione centrata e filtri mobile richiudibili. Articoli con crediti dal front matter, titoli bilanciati e barre ocra, escluse nelle fonti. H1 ridotti e titoli hero adattivi su mobile. |
+| Sito | **In sviluppo.** <br>Sei articoli demo in Articoli, filtrabili per luogo e periodo; i tre più recenti compaiono in Home. Galleria in Coming Soon, informative da rivedere e 404 personalizzata. Da finalizzare i contenuti e sviluppare galleria, CMS e ricerca. |
+| Ultimi interventi completati | Anteprime condivise tra Home e Articoli, impaginazione centrata e filtri mobile richiudibili. Articoli con crediti dal front matter, titoli bilanciati e barre ocra, escluse nelle fonti. H1 ridotti e titoli hero adattivi su mobile. |
 | Lingue | IT, **EN da valutare** |
 | Pubblicazione definitiva | **Incompleta.** <br>Versione Hugo su test.polesinefantasma.it e dominio definitivo con coming-soon. |
 
@@ -18,7 +18,7 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | Ambito | Implementazione attuale |
 | --- | --- |
 | Pagina | HTML statico generato da Hugo, con articoli Markdown e front matter TOML. |
-| Presentazione | CSS responsive e palette chiara. Hero completa per Home, Coming Soon e informative; compatta per Esplora e articoli. Sidebar affiancata da 768 px, filtri richiudibili su mobile e contenuti centrati. |
+| Presentazione | CSS responsive e palette chiara. Hero completa per Home, Coming Soon e informative; compatta per archivio Articoli e singoli articoli. Sidebar affiancata da 768 px, filtri richiudibili su mobile e contenuti centrati. |
 | Interazioni | JavaScript vanilla per foto casuali, titolo animato, menu mobile, filtri con conteggi e stato nell’URL, copia email e ritorno in alto. Adattamento dei titoli hero mobile e delle barre H1 negli articoli. |
 | Risorse | Foto WebP responsive con fallback locale; mappa e icone SVG, logo PNG. Font locali: Oswald, Inter, Source Sans 3 e Special Elite. Nessuna libreria frontend esterna. |
 | Architettura | Hugo 0.169.0 Extended come generatore statico; nessun backend, database, framework frontend o pacchetto npm. Build in `public/`, predisposta per Cloudflare Pages. |
@@ -34,19 +34,19 @@ polesinefantasma-website/
 │   ├── baseof.html         # Struttura HTML condivisa
 │   ├── home.html           # Homepage
 │   ├── coming-soon.html    # Pagina provvisoria di Galleria
-│   ├── esplora/           # Archivio e articoli con struttura condivisa
+│   ├── articoli/           # Archivio e articoli con struttura condivisa
 │   ├── _markup/           # Immagini Markdown responsive
 │   ├── informational.html  # Template condiviso di Privacy Policy e Disclaimer
 │   ├── 404.html            # Errore nativo Hugo, senza hero fotografica
 │   └── partials/           # Header, foto hero, footer, feed, icone, history-corner.html e use-home-hero.html
-├── content/esplora/        # _index.md e sei schede dimostrative demo-01.md–demo-06.md
+├── content/articoli/        # _index.md e sei schede dimostrative demo-01.md–demo-06.md
 ├── content/galleria.md     # Pagina /galleria/ con layout coming-soon
 ├── content/privacy.md      # Testo provvisorio di /privacy/
 ├── content/disclaimer.md   # Testo provvisorio di /disclaimer/
-├── archetypes/esplora.md   # Modello in bozza con titolo, sottotitolo, fonti e campi dei crediti
+├── archetypes/articoli.md   # Modello in bozza con titolo, sottotitolo, fonti e campi dei crediti
 ├── assets/
 │   ├── css/main.css        # Stili responsive
-│   ├── js/archive.js       # Filtri, conteggi e URL di Esplora
+│   ├── js/archive.js       # Filtri, conteggi e URL di Articoli
 │   ├── js/main.js          # Interazioni condivise tra le pagine
 │   └── images/
 │       ├── hero/          # Sette foto WebP, inclusa background.webp
@@ -101,7 +101,7 @@ Proposte per le funzionalità definitive
 | Framework | Hugo già adottato; mantenere generazione statica, template originali e dipendenze limitate. |
 | CMS | Pages CMS, meno complicato di Decap CMS da usare e installare, sistema di autenticazione con GitHub integrato. Perfetto per la gestione di articoli e galleria fotografica. |
 | Contatti | Aggiungere modulo email a pagina dedicata? |
-| Ricerca | Implementare futuro motore di ricerca, con icona (che apre barra bianca) (vedi screenshot) su header e sezione ricerca sulla sidebar di esplora? |
+| Ricerca | Implementare futuro motore di ricerca, con icona (che apre barra bianca) (vedi screenshot) su header e sezione ricerca sulla sidebar di articoli? |
 
 ## Checklist — Sviluppo e pubblicazione di Polesine Fantasma
 
@@ -112,13 +112,13 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
 | Home | **Implementati** | Migliorare la mappa e rendila dinamica. Aggiungi didascalia sulla hero, vedi [Ispirazioni](docs/inspiration.md). |
-| Feed e pagina Esplora | **Implementati** | Completare la revisione editoriale e la verifica nei principali browser di archivio, filtri e articoli. |
+| Feed e pagina Articoli | **Implementati** | Completare la revisione editoriale e la verifica nei principali browser di archivio, filtri e articoli. |
 | CMS | **Work in Progress**  | Implementato Pages CMS, risultato non soddisfacence, alla ricerca di alternativa. Inizialmente le immagini saranno tutte locali al sito. Caricare solo immagini necessarie all'articolo in WebP, Hugo gestisce le anteprime e resto. |
 | Articoli di prova | **Implementati** | Sei demo, inclusa Fabbris con fonti e crediti. Verificare o sostituire i dati di prova prima della pubblicazione; tag conservati per usi futuri. |
 | Galleria e NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla galleria. |
 | Preparare contenuti e risorse | **Work in Progress** | Selezionare testi, fotografie e materiali, verificandone provenienza e diritti d'uso. |
 | ~~Email~~ | Completo | ~~Collegare Gmail a Alias Cloudflare per miglior sicurezza, abilita "Email Address Obfuscation" di Cloudflare.~~ |
-| RSS | **Da finalizzare** | Feed generale in `/index.xml`, comprendente anche le informative, e feed degli articoli in `/esplora/index.xml`. Definire il collegamento definitivo e verificare gli URL sul dominio di produzione. |
+| RSS | **Da finalizzare** | Feed generale in `/index.xml`, comprendente anche le informative, e feed degli articoli in `/articoli/index.xml`. Definire il collegamento definitivo e verificare gli URL sul dominio di produzione. |
 
 ### 2. SEO e indicizzazione
 

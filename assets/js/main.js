@@ -1,5 +1,5 @@
 (() => {
-  const headings = document.querySelectorAll('.exploration-story h1:not(.sr-only)');
+  const headings = document.querySelectorAll('.articles-story h1:not(.sr-only)');
   if (!headings.length) return;
   const measure = () => headings.forEach((heading) => {
     const lines = [];

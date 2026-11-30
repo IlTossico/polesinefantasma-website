@@ -4,7 +4,7 @@
 {{ with resources.Get "images/hero/background.webp" }}
   {{ $fallback = partial "hero-image-data.html" . }}
 {{ end }}
-{{ $article := and .IsPage (eq .Section "esplora") }}
+{{ $article := and .IsPage (eq .Section "articoli") }}
 {{ if $article }}
   {{ with or .Params.hero_image .Params.thumbnail }}
     {{ $image := or ($.Resources.GetMatch .) (resources.Get .) }}

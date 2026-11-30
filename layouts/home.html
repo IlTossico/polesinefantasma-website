@@ -4,7 +4,7 @@
     <section class="recent-posts" aria-label="Articoli recenti">
       {{ partial "recent-posts.html" . }}
     </section>
-    <p class="archive-link"><a href="{{ (.Site.GetPage "/esplora").RelPermalink }}">Tutte le esplorazioni</a></p>
+    <p class="archive-link"><a href="{{ (.Site.GetPage "/articoli").RelPermalink }}">Tutti gli articoli</a></p>
   </div>
   {{ $map := resources.Get "images/mappa-polesine.svg" | fingerprint }}
   <section class="map-band" aria-label="Mappa del Polesine">

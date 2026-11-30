@@ -9,14 +9,14 @@ Il [README](../README.md) contiene panoramica e attività aperte. Qui sono racco
 | `hugo.toml` | Configurazione, lingua, funzionalità opzionali e output. |
 | `layouts/baseof.html` | Head, metadati, CSS/JS minificati con fingerprint e struttura condivisa. |
 | `layouts/home.html` | Home, mappa, Chi sono e Contatti. |
-| `layouts/esplora/`, `layouts/partials/exploration.html` | Archivio, articoli, crediti e pulsante per tornare in alto. |
-| `layouts/partials/exploration-pages.html`, `recent-posts.html`, `post-preview.html` | Selezione degli articoli, feed Home e anteprime condivise. |
+| `layouts/articoli/`, `layouts/partials/articles.html` | Archivio, articoli, crediti e pulsante per tornare in alto. |
+| `layouts/partials/articles-pages.html`, `recent-posts.html`, `post-preview.html` | Selezione degli articoli, feed Home e anteprime condivise. |
 | `layouts/partials/archive-sidebar.html`, `archive-option.html` | Filtri generati dai metadati. |
 | `layouts/partials/header.html`, `footer.html`, `header-socials.html` | Navigazione, social e footer condivisi. |
 | `layouts/partials/hero-image.html`, `hero-image-data.html`, `use-home-hero.html` | Foto, varianti responsive e selezione delle pagine con hero animata. |
 | `layouts/_markup/render-image.html` | Immagini Markdown e didascalie. |
 | `layouts/informational.html`, `coming-soon.html`, `404.html` | Informative, Galleria provvisoria ed errore 404. |
-| `content/esplora/`, `archetypes/esplora.md` | Articoli Markdown e modello per nuove bozze. |
+| `content/articoli/`, `archetypes/articoli.md` | Articoli Markdown e modello per nuove bozze. |
 | `content/privacy.md`, `disclaimer.md`, `galleria.md` | Contenuti delle altre pagine. |
 | `assets/css/main.css` | Stili responsive e animazioni. |
 | `assets/js/main.js`, `archive.js` | Interazioni condivise e filtri dell’archivio. |
@@ -47,7 +47,7 @@ Se l’avvio automatico è disabilitato, usare **Tasks: Manage Automatic Tasks i
 
 ### Pagine condivise
 
-- **Home:** testi, mappa e Contatti in `layouts/home.html`; anteprime condivise con Esplora.
+- **Home:** testi, mappa e Contatti in `layouts/home.html`; anteprime condivise con Articoli.
 - **Informative:** modificare i rispettivi Markdown mantenendo `layout = 'informational'`. Il campo `title` genera l’H1: non duplicarlo nel corpo.
 - **Galleria:** `content/galleria.md` usa `layout = 'coming-soon'`.
 - **Header e footer:** intervenire nei partial condivisi, senza duplicarne il markup nelle pagine.
@@ -55,7 +55,7 @@ Se l’avvio automatico è disabilitato, usare **Tasks: Manage Automatic Tasks i
 ### Creare un articolo
 
 ```powershell
-hugo new content esplora/nome/index.md
+hugo new content articoli/nome/index.md
 ```
 
 Compilare l’archetipo, scrivere il contenuto e rimuovere `draft = true` per pubblicare. Mantenere il front matter **TOML delimitato da `+++`**, anche nel futuro CMS.
@@ -92,7 +92,7 @@ H1/H2/H3 mantengono parole intere e usano `text-wrap: balance`. L’H1 misura 30
 
 La barra H1 è fissa, spessa 5 px e larga quanto la riga più lunga. `main.js` misura il testo con `Range` e aggiorna `--heading-line-width` tramite `ResizeObserver`, resize e caricamento dei font. Senza JavaScript usa la larghezza del contenitore del titolo. H2/H3 condividono le barre del feed: 112 px a riposo, 224 px in hover/focus e spessore 3 px.
 
-Le barre usano `#b58b20`, con il bordo inferiore posizionato a `bottom: -8px` rispetto al titolo. H2/H3 si estendono con `scaleX(.5)` → `scaleX(1)` in 220 ms, senza spostare il testo; H1 non ha animazioni. Le regole interessano il corpo `.exploration-story`, escludendo il titolo nascosto e la hero.
+Le barre usano `#b58b20`, con il bordo inferiore posizionato a `bottom: -8px` rispetto al titolo. H2/H3 si estendono con `scaleX(.5)` → `scaleX(1)` in 220 ms, senza spostare il testo; H1 non ha animazioni. Le regole interessano il corpo `.articles-story`, escludendo il titolo nascosto e la hero.
 
 Aprire la sezione **finale** delle fonti con:
 
@@ -116,11 +116,11 @@ Le didascalie riprendono la tipografia della data iniziale: 16 px, interlinea 1,
 
 ### Archivio e filtri
 
-`exploration-pages.html` esclude bozze, articoli futuri e scaduti, ordinando per data decrescente. La Home mostra i primi tre; il feed RSS degli articoli è `/esplora/index.xml`. Per eliminare le demo rimuovere i relativi Markdown e rigenerare il sito.
+`articles-pages.html` esclude bozze, articoli futuri e scaduti, ordinando per data decrescente. La Home mostra i primi tre; il feed RSS degli articoli è `/articoli/index.xml`. Per eliminare le demo rimuovere i relativi Markdown e rigenerare il sito.
 
-`archive.js` combina luogo e periodo, aggiorna conteggi e URL, ad esempio `/esplora/?luogo=Adria&periodo=2025-11`. Negli articoli i filtri rimandano all’archivio; senza JavaScript resta l’elenco completo. Sotto 768 px il pannello è inizialmente chiuso; senza JavaScript i filtri restano espansi.
+`archive.js` combina luogo e periodo, aggiorna conteggi e URL, ad esempio `/articoli/?luogo=Adria&periodo=2025-11`. Negli articoli i filtri rimandano all’archivio; senza JavaScript resta l’elenco completo. Sotto 768 px il pannello è inizialmente chiuso; senza JavaScript i filtri restano espansi.
 
-Nell’archivio mobile la selezione aggiorna i risultati senza chiudere il pannello, che si richiude dalla barra dei filtri. I vecchi parametri URL `tag` vengono rimossi. Archivio e articoli condividono la griglia di `exploration.html`: da 1200 px lo spazio a destra compensa la sidebar per centrare la colonna del testo.
+Nell’archivio mobile la selezione aggiorna i risultati senza chiudere il pannello, che si richiude dalla barra dei filtri. I vecchi parametri URL `tag` vengono rimossi. Archivio e articoli condividono la griglia di `articles.html`: da 1200 px lo spazio a destra compensa la sidebar per centrare la colonna del testo.
 
 ## Hero e interazioni
 
@@ -130,7 +130,7 @@ Aggiungere le foto WebP in `assets/images/hero/` e ricompilare. Hugo genera vari
 
 Le varianti della hero sono larghe 768, 1440 e 2560 px, con qualità WebP 84; `width`, `height` e `srcset` sono ricavati dalle immagini. Un `<template>` evita il download della foto non scelta. Senza JavaScript si usa il fallback; senza storage la scelta resta casuale ma può ripetersi.
 
-Home, Coming Soon e informative usano la hero completa; Esplora e articoli quella compatta. Negli articoli `data-fit-title` abilita sotto 768 px parole intere, righe bilanciate e riduzione del font solo se necessaria. Il calcolo richiede JavaScript, si aggiorna dopo i font e al resize e non modifica il sottotitolo o il desktop.
+Home, Coming Soon e informative usano la hero completa; archivio Articoli e singoli articoli quella compatta. Negli articoli `data-fit-title` abilita sotto 768 px parole intere, righe bilanciate e riduzione del font solo se necessaria. Il calcolo richiede JavaScript, si aggiorna dopo i font e al resize e non modifica il sottotitolo o il desktop.
 
 Da 960 px `.hero--home` usa `calc(clamp(480px, calc(100vh - 440px), 1000px) * .94)`; sotto 960 px l’altezza è 390 px, sotto 640 px è 340 px. La hero compatta desktop usa `clamp(310px, 40vh, 510px)`; su mobile l’altezza si adatta al contenuto. Titolo e sottotitolo desktop condividono `--hero-text-scale`, con fallback per browser che non supportano il relativo calcolo CSS.
 
@@ -138,7 +138,7 @@ L’animazione del titolo usa `data-typewriter="pending"` e `.title-ink`: non es
 
 ### Ritorno in alto e navigazione
 
-Il pulsante `.back-to-top` esiste solo in Esplora e articoli. `IntersectionObserver` lo mostra dopo la hero; il clic riporta in alto e sposta il focus al logo. Quando nascosto è `inert`. La posizione desktop dipende dalle misure di colonna e sidebar: aggiornarla se cambia il layout.
+Il pulsante `.back-to-top` esiste solo nell’archivio Articoli e nei singoli articoli. `IntersectionObserver` lo mostra dopo la hero; il clic riporta in alto e sposta il focus al logo. Quando nascosto è `inert`. La posizione desktop dipende dalle misure di colonna e sidebar: aggiornarla se cambia il layout.
 
 | Finestra | Dimensione SVG | Posizione orizzontale | Spessore SVG |
 | --- | --- | --- | --- |
@@ -210,7 +210,11 @@ Configurazione di riferimento, da confermare nel pannello Pages:
 | Output | `public` |
 | Ambiente | `HUGO_VERSION=0.169.0` |
 
-Per la produzione usare il dominio assoluto corretto con `--baseURL` o in `hugo.toml`: anche i link RSS dipendono da questo valore. Il feed generale `/index.xml` include le informative; per i soli articoli usare quello di Esplora. Il push sul branch collegato pubblica solo se i deploy automatici sono attivi.
+Per la produzione usare il dominio assoluto corretto con `--baseURL` o in `hugo.toml`: anche i link RSS dipendono da questo valore. Il feed generale `/index.xml` include le informative; per i soli articoli usare quello di Articoli. Il push sul branch collegato pubblica solo se i deploy automatici sono attivi.
+
+### Redirect della sezione Articoli
+
+`static/_redirects` viene copiato nella build e applicato da Cloudflare Pages: `/esplora` e `/esplora/` rimandano a `/articoli/` con stato 301; `/esplora/*` rimanda a `/articoli/:splat`, includendo singoli articoli e feed RSS. Hugo in locale non applica queste regole HTTP.
 
 ### Pagina 404
 

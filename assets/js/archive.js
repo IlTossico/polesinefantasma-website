@@ -101,7 +101,7 @@
     }
   }
 
-  document.querySelector('.exploration').addEventListener('click', event => {
+  document.querySelector('.articles').addEventListener('click', event => {
     const link = event.target.closest('[data-filter], [data-reset]');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();

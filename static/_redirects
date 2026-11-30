@@ -1,0 +1,3 @@
+/esplora /articoli/ 301
+/esplora/ /articoli/ 301
+/esplora/* /articoli/:splat 301

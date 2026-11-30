@@ -2,7 +2,7 @@
 <nav class="archive-sidebar" aria-label="Filtri dell’archivio">
   {{ if .collapsible }}
   <button type="button" class="archive-filter-toggle" aria-expanded="false" aria-controls="archive-filter-panel">
-    <span>Filtra le esplorazioni<span id="archive-active-filters" hidden></span></span>
+    <span>Filtra gli articoli<span id="archive-active-filters" hidden></span></span>
   </button>
   <div id="archive-filter-panel">
   {{ end }}
@@ -22,7 +22,7 @@
     </details>
     {{ end }}
   </section>
-  <a href="{{ (site.GetPage "/esplora").RelPermalink }}#archivio" data-reset>Tutte le esplorazioni</a>
+  <a href="{{ (site.GetPage "/articoli").RelPermalink }}#archivio" data-reset>Tutti gli articoli</a>
   {{ if .collapsible }}
     <button type="button" class="archive-show-results">Mostra {{ len $pages }} {{ if eq (len $pages) 1 }}articolo{{ else }}articoli{{ end }}</button>
   </div>

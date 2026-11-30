@@ -1,18 +1,18 @@
-{{ $pages := partial "exploration-pages.html" . }}
-<main id="contenuto" tabindex="-1" class="exploration">
+{{ $pages := partial "articles-pages.html" . }}
+<main id="contenuto" tabindex="-1" class="articles">
   {{ partial "archive-sidebar.html" (dict "pages" $pages "collapsible" true) }}
-  <div class="exploration-content">
+  <div class="articles-content">
   {{ if .IsSection }}
   <section id="archivio" aria-labelledby="archive-title">
-    <h2 id="archive-title">Archivio delle esplorazioni</h2>
+    <h2 id="archive-title">Archivio degli articoli</h2>
     <p id="archive-results" role="status" aria-live="polite">{{ len $pages }} {{ if eq (len $pages) 1 }}articolo{{ else }}articoli{{ end }}</p>
     <div class="archive-posts">
       {{ range $pages }}{{ partial "post-preview.html" (dict "page" .) }}{{ end }}
     </div>
-    <p id="archive-empty" {{ if $pages }}hidden{{ end }}>Nessun articolo trovato. <a href="{{ .RelPermalink }}#archivio" data-reset>Tutte le esplorazioni</a></p>
+    <p id="archive-empty" {{ if $pages }}hidden{{ end }}>Nessun articolo trovato. <a href="{{ .RelPermalink }}#archivio" data-reset>Tutti gli articoli</a></p>
   </section>
   {{ else }}
-  <article class="exploration-story" aria-labelledby="article-title">
+  <article class="articles-story" aria-labelledby="article-title">
     <h1 id="article-title" class="sr-only">{{ .Title }}</h1>
     <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ with .Params.comune }} · {{ . }}{{ end }}</p>
     {{ .Content }}
