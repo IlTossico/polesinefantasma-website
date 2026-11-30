@@ -13,6 +13,7 @@
       <div class="map-layers">
         <img class="map-image" src="{{ $map.RelPermalink }}" width="2400" height="967" alt="Mappa del Polesine comprendente l'intero comune di Cavarzere, con Po, Adige, Canalbianco, i principali rami del Delta e diciotto centri abitati, tra cui Rovigo e Adria." loading="lazy" decoding="async">
         <img class="map-centers" src="{{ $centers.RelPermalink }}" width="2400" height="967" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        {{ partial "mappa/pin.html" . }}
       </div>
     </div>
   </section>

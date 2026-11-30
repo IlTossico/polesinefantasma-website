@@ -145,6 +145,10 @@ summary, .social-circle, .icon-button { cursor: pointer; }
 .map-image { display: block; width: 100%; height: auto; }
 .map-layers { position: relative; width: 100%; }
 .map-centers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map-pins { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map-pin { pointer-events: auto; cursor: pointer; }
+.map-pin:focus-visible { outline: none; }
+.map-pin:focus-visible .map-pin-target { stroke: var(--anthracite); stroke-width: 1.5; stroke-dasharray: 3 2; }
 @media (max-width: 959px) {
   .map-band { padding: 24px 0 12px; }
   .map-band + .home-band { padding-top: 24px; }

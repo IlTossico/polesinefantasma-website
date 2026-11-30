@@ -1,0 +1,5368 @@
+/*
+ARCHIVIO DELLE LOCALITÀ PER I PIN DEGLI ARTICOLI
+
+Questo archivio riconosce il campo "comune" degli articoli e posiziona i pin.
+Comprende i 50 comuni di Rovigo, Cavarzere e le località OSM interne ai confini
+ISTAT: non è un censimento esaustivo di ogni toponimo o edificio esistente.
+Non decide quali nomi o pallini sono disegnati sulla mappa: questi appartengono
+esclusivamente a data/mappa/centri-layer-mappa.json.
+
+COME AGGIUNGERE UNA FRAZIONE O LOCALITÀ SECONDARIA
+1. Cercare prima nome e alias: se il luogo esiste, aggiungere solo un alias.
+2. Per un luogo nuovo aggiungere un oggetto in "localita", nella sezione del suo
+   comune. Usare un id univoco stabile, name, comune, aliases e coordinate reali.
+3. Ricavare latitudine e longitudine del CENTRO ABITATO, non dell'edificio,
+   da un nodo place di OpenStreetMap (https://www.openstreetmap.org), oppure
+   da dati ufficiali ISTAT/Regione Veneto georeferenziati. Registrare source con
+   il collegamento al dato puntuale. Non usare il centro del poligono comunale,
+   coordinate approssimative o risultati senza provenienza verificabile.
+4. Coordinate WGS84/EPSG:4326 in gradi decimali numerici: latitude prima,
+   longitude dopo; punto decimale. Nessuna coordinata UTM nel file sorgente.
+   Per una località già disegnata usare invece "centro_layer": "Nome esatto"
+   senza latitude/longitude: le coordinate vengono lette dal layer dei centri.
+5. In aliases inserire varianti realmente equivalenti, non località vicine.
+   Maiuscole, accenti, spazi, apostrofi e punteggiatura sono normalizzati.
+   I nomi omonimi rimangono distinti: nel campo comune dell'articolo scrivere
+   "Nome località (Comune di appartenenza)". Questa forma è riconosciuta
+   automaticamente; se anche così esistono omonimi aggiungere alias univoci
+   documentati. Un nome ambiguo NON viene assegnato al primo risultato.
+
+ESEMPIO COMPLETO DI FORMATO (Bottrighe esiste già: NON duplicare questo oggetto):
+{
+  "id": "osm-node-1067568525",
+  "name": "Bottrighe",
+  "comune": "Adria",
+  "place": "village",
+  "aliases": [],
+  "latitude": 45.0264355,
+  "longitude": 12.0856927,
+  "source": "https://www.openstreetmap.org/node/1067568525"
+}
+Per una NUOVA località usare un nuovo id e le coordinate lette dalla sua fonte.
+comune_capoluogo è riservato alla sede del comune, non a una frazione.
+
+VERIFICA
+Eseguire python scripts/genera-dati-pin.py e poi hugo --minify. L'archivio deve
+superare i controlli di unicità, coordinate, confini, riferimenti e proiezione.
+Per provare il riconoscimento usare il nome nel solo campo comune di un articolo
+pubblicato: la build segnala nome e articolo per località sconosciute o ambigue.
+Verificare il pin sulla mappa; non serve rigenerare i due SVG geografici.
+python scripts/genera-dati-pin.py --check controlla anche il JSON derivato.
+Hugo verifica gli hash delle sorgenti e interrompe la build se la conversione
+non è stata aggiornata. La pubblicazione dei soli articoli richiede solo Hugo.
+
+FONTI E MANUTENZIONE
+sources riporta data, licenza e criterio di estrazione. Ogni nodo non collegato
+al layer ha un URL OSM puntuale. L'appartenenza comunale deriva dai confini
+ISTAT 2026. L'estrazione OSM iniziale è uno snapshot: modificare questo JSONC
+manualmente per integrare nuovi luoghi, senza sostituirlo con una geocodifica
+durante la navigazione. Sono supportati // commenti, commenti a blocchi e
+virgole finali. Non modificare a mano data/mappa/localita-pin.json, generato.
+*/
+{
+  "sources": {
+    "osm": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0 - OpenStreetMap contributors",
+      "snapshot": "2026-11-30T17:34:36Z",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "selection": "Nodi place city/town/village/hamlet/suburb/neighbourhood/locality/isolated_dwelling; bbox 44.77,11.14,45.30,12.60; ritaglio sui confini ISTAT di Rovigo e Cavarzere. Relazioni admin_level=8 e nodi admin_centre per i nomi comunali.",
+      "excluded_nodes": [
+        {
+          "id": 13481491054,
+          "name": "Papozze",
+          "reason": "Coordinate arrotondate a minuti interi e posizione distinta dal capoluogo; non verificato come centro abitato. Escluso per non assegnare pin a coordinate approssimative."
+        }
+      ]
+    },
+    "istat": {
+      "url": "https://www.confini-amministrativi.it/api/v2/it/20260101/unita-territoriali-sovracomunali/29/comuni.geo.json",
+      "snapshot": "2026-01-01",
+      "license": "CC BY 4.0 - ISTAT, distribuzione OnData/confini-amministrativi.it"
+    },
+    "layer": {
+      "file": "data/mappa/centri-layer-mappa.json",
+      "source": "Coordinate GeoNames CC BY 4.0; Boara Polesine OSM. I riferimenti centro_layer evitano duplicazioni delle coordinate."
+    },
+    "comune_frassinelle": {
+      "url": "https://www.comune.frassinelle-polesine.ro.it/vivere-il-comune/luoghi/sede-comunale/",
+      "coordinates": "mapLat/mapLng della piazza del paese, letti dalla pagina istituzionale il 2026-11-30"
+    }
+  },
+  "localita": [
+    {
+      "id": "osm-node-64778513",
+      "name": "Adria",
+      "comune": "Adria",
+      "place": "town",
+      "aliases": [],
+      "comune_capoluogo": "Adria",
+      "centro_layer": "Adria"
+    },
+    {
+      "id": "osm-node-2272388316",
+      "name": "Adriatica",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0521038,
+      "longitude": 12.0207527,
+      "source": "https://www.openstreetmap.org/node/2272388316"
+    },
+    {
+      "id": "osm-node-2272388317",
+      "name": "Baricetta",
+      "comune": "Adria",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0564408,
+      "longitude": 11.998679,
+      "source": "https://www.openstreetmap.org/node/2272388317"
+    },
+    {
+      "id": "osm-node-1165050788",
+      "name": "Bellombra",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0118082,
+      "longitude": 12.0345575,
+      "source": "https://www.openstreetmap.org/node/1165050788"
+    },
+    {
+      "id": "osm-node-2425281185",
+      "name": "Borgo Dolomiti",
+      "comune": "Adria",
+      "place": "suburb",
+      "aliases": [],
+      "latitude": 45.0625566,
+      "longitude": 12.0492325,
+      "source": "https://www.openstreetmap.org/node/2425281185"
+    },
+    {
+      "id": "osm-node-1067568525",
+      "name": "Bottrighe",
+      "comune": "Adria",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0264355,
+      "longitude": 12.0856927,
+      "source": "https://www.openstreetmap.org/node/1067568525"
+    },
+    {
+      "id": "osm-node-2684787857",
+      "name": "Bovina",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0858908,
+      "longitude": 11.9664841,
+      "source": "https://www.openstreetmap.org/node/2684787857"
+    },
+    {
+      "id": "osm-node-2684787864",
+      "name": "Cà Emo",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0850296,
+      "longitude": 11.969962,
+      "source": "https://www.openstreetmap.org/node/2684787864"
+    },
+    {
+      "id": "osm-node-13482454156",
+      "name": "Campelli",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08162,
+      "longitude": 12.05869,
+      "source": "https://www.openstreetmap.org/node/13482454156"
+    },
+    {
+      "id": "osm-node-13483357854",
+      "name": "Canton Basso",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.053104,
+      "longitude": 12.0193832,
+      "source": "https://www.openstreetmap.org/node/13483357854"
+    },
+    {
+      "id": "osm-node-1165050883",
+      "name": "Capitello",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0043326,
+      "longitude": 12.043873,
+      "source": "https://www.openstreetmap.org/node/1165050883"
+    },
+    {
+      "id": "osm-node-13481491025",
+      "name": "Case Beviacqua",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0508,
+      "longitude": 11.98702,
+      "source": "https://www.openstreetmap.org/node/13481491025"
+    },
+    {
+      "id": "osm-node-13481491036",
+      "name": "Case Matte",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.07591,
+      "longitude": 11.99853,
+      "source": "https://www.openstreetmap.org/node/13481491036"
+    },
+    {
+      "id": "osm-node-2273523537",
+      "name": "Cavanella Po",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0305837,
+      "longitude": 12.153845,
+      "source": "https://www.openstreetmap.org/node/2273523537"
+    },
+    {
+      "id": "osm-node-2684823922",
+      "name": "Cavedon",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0678307,
+      "longitude": 12.0229848,
+      "source": "https://www.openstreetmap.org/node/2684823922"
+    },
+    {
+      "id": "osm-node-1165051076",
+      "name": "Corcrevà",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0212238,
+      "longitude": 12.0328191,
+      "source": "https://www.openstreetmap.org/node/1165051076"
+    },
+    {
+      "id": "osm-node-1165050907",
+      "name": "Curicchi",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0206252,
+      "longitude": 12.0714133,
+      "source": "https://www.openstreetmap.org/node/1165050907"
+    },
+    {
+      "id": "osm-node-1547534793",
+      "name": "Fasana Polesine",
+      "comune": "Adria",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.100147,
+      "longitude": 12.0206649,
+      "source": "https://www.openstreetmap.org/node/1547534793"
+    },
+    {
+      "id": "osm-node-1165050944",
+      "name": "Fienile Santissimo",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0125899,
+      "longitude": 12.0057426,
+      "source": "https://www.openstreetmap.org/node/1165050944"
+    },
+    {
+      "id": "osm-node-2422192878",
+      "name": "Forcarigoli",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0576976,
+      "longitude": 12.1260262,
+      "source": "https://www.openstreetmap.org/node/2422192878"
+    },
+    {
+      "id": "osm-node-1165051047",
+      "name": "Isolella",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0061576,
+      "longitude": 12.0033653,
+      "source": "https://www.openstreetmap.org/node/1165051047"
+    },
+    {
+      "id": "osm-node-1165050900",
+      "name": "Marcanta",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0122392,
+      "longitude": 12.0454486,
+      "source": "https://www.openstreetmap.org/node/1165050900"
+    },
+    {
+      "id": "osm-node-1165050969",
+      "name": "Mazzorno Sinistro",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0219393,
+      "longitude": 12.1276142,
+      "source": "https://www.openstreetmap.org/node/1165050969"
+    },
+    {
+      "id": "osm-node-2684823923",
+      "name": "Orticelli",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0714122,
+      "longitude": 12.0313058,
+      "source": "https://www.openstreetmap.org/node/2684823923"
+    },
+    {
+      "id": "osm-node-2272388318",
+      "name": "Palazzon",
+      "comune": "Adria",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0587434,
+      "longitude": 12.0369688,
+      "source": "https://www.openstreetmap.org/node/2272388318"
+    },
+    {
+      "id": "osm-node-2422731163",
+      "name": "Passetto",
+      "comune": "Adria",
+      "place": "village",
+      "aliases": [
+        "Casale Passetto"
+      ],
+      "latitude": 45.0986726,
+      "longitude": 12.0563748,
+      "source": "https://www.openstreetmap.org/node/2422731163"
+    },
+    {
+      "id": "osm-node-1176901459",
+      "name": "Piantamelon",
+      "comune": "Adria",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0483587,
+      "longitude": 12.0875162,
+      "source": "https://www.openstreetmap.org/node/1176901459"
+    },
+    {
+      "id": "osm-node-3541432076",
+      "name": "Smergoncino",
+      "comune": "Adria",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0445514,
+      "longitude": 12.1518033,
+      "source": "https://www.openstreetmap.org/node/3541432076"
+    },
+    {
+      "id": "osm-node-2272388319",
+      "name": "Valliera",
+      "comune": "Adria",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0623191,
+      "longitude": 12.0162733,
+      "source": "https://www.openstreetmap.org/node/2272388319"
+    },
+    {
+      "id": "osm-node-5227930190",
+      "name": "Voltascirocco",
+      "comune": "Adria",
+      "place": "isolated_dwelling",
+      "aliases": [],
+      "latitude": 45.0478455,
+      "longitude": 12.1076295,
+      "source": "https://www.openstreetmap.org/node/5227930190"
+    },
+    {
+      "id": "osm-node-1165050935",
+      "name": "Ariano",
+      "comune": "Ariano nel Polesine",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.9462446,
+      "longitude": 12.1227761,
+      "source": "https://www.openstreetmap.org/node/1165050935"
+    },
+    {
+      "id": "osm-node-64778492",
+      "name": "Ariano nel Polesine",
+      "comune": "Ariano nel Polesine",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Ariano nel Polesine",
+      "centro_layer": "Ariano nel Polesine"
+    },
+    {
+      "id": "osm-node-1165058325",
+      "name": "Bacucco",
+      "comune": "Ariano nel Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.814685,
+      "longitude": 12.3945968,
+      "source": "https://www.openstreetmap.org/node/1165058325"
+    },
+    {
+      "id": "osm-node-1165048887",
+      "name": "Crociara",
+      "comune": "Ariano nel Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9781656,
+      "longitude": 12.0970053,
+      "source": "https://www.openstreetmap.org/node/1165048887"
+    },
+    {
+      "id": "osm-node-3528833633",
+      "name": "Gorino Veneto",
+      "comune": "Ariano nel Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.8367965,
+      "longitude": 12.3456968,
+      "source": "https://www.openstreetmap.org/node/3528833633"
+    },
+    {
+      "id": "osm-node-1165050776",
+      "name": "Grillara",
+      "comune": "Ariano nel Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9822419,
+      "longitude": 12.192426,
+      "source": "https://www.openstreetmap.org/node/1165050776"
+    },
+    {
+      "id": "osm-node-13481490970",
+      "name": "Località Agroindustriale Rivà",
+      "comune": "Ariano nel Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.94453,
+      "longitude": 12.22595,
+      "source": "https://www.openstreetmap.org/node/13481490970"
+    },
+    {
+      "id": "osm-node-1165050916",
+      "name": "Piano",
+      "comune": "Ariano nel Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9773658,
+      "longitude": 12.2117263,
+      "source": "https://www.openstreetmap.org/node/1165050916"
+    },
+    {
+      "id": "osm-node-1165050870",
+      "name": "Rivà",
+      "comune": "Ariano nel Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9357113,
+      "longitude": 12.2247304,
+      "source": "https://www.openstreetmap.org/node/1165050870"
+    },
+    {
+      "id": "osm-node-1165050815",
+      "name": "San Basilio",
+      "comune": "Ariano nel Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9463899,
+      "longitude": 12.176693,
+      "source": "https://www.openstreetmap.org/node/1165050815"
+    },
+    {
+      "id": "osm-node-1165036583",
+      "name": "Santamaria in Punta",
+      "comune": "Ariano nel Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9740472,
+      "longitude": 12.0730372,
+      "source": "https://www.openstreetmap.org/node/1165036583"
+    },
+    {
+      "id": "osm-node-64778502",
+      "name": "Arquà Polesine",
+      "comune": "Arquà Polesine",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Arquà Polesine",
+      "centro_layer": "Arquà Polesine"
+    },
+    {
+      "id": "osm-node-13481491022",
+      "name": "Ca' Brancalion",
+      "comune": "Arquà Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.01826,
+      "longitude": 11.72487,
+      "source": "https://www.openstreetmap.org/node/13481491022"
+    },
+    {
+      "id": "osm-node-1904035887",
+      "name": "Cornè",
+      "comune": "Arquà Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0277578,
+      "longitude": 11.7463199,
+      "source": "https://www.openstreetmap.org/node/1904035887"
+    },
+    {
+      "id": "osm-node-1904035888",
+      "name": "Granze",
+      "comune": "Arquà Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0282549,
+      "longitude": 11.7266319,
+      "source": "https://www.openstreetmap.org/node/1904035888"
+    },
+    {
+      "id": "osm-node-13481490975",
+      "name": "La Berlina",
+      "comune": "Arquà Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00183,
+      "longitude": 11.73852,
+      "source": "https://www.openstreetmap.org/node/13481490975"
+    },
+    {
+      "id": "osm-node-13481490808",
+      "name": "Valmolin Quadri",
+      "comune": "Arquà Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.99898,
+      "longitude": 11.74012,
+      "source": "https://www.openstreetmap.org/node/13481490808"
+    },
+    {
+      "id": "osm-node-2322888747",
+      "name": "Badia Polesine",
+      "comune": "Badia Polesine",
+      "place": "town",
+      "aliases": [],
+      "comune_capoluogo": "Badia Polesine",
+      "centro_layer": "Badia Polesine"
+    },
+    {
+      "id": "osm-node-4938887915",
+      "name": "Bovazecchino",
+      "comune": "Badia Polesine",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.1061971,
+      "longitude": 11.4626026,
+      "source": "https://www.openstreetmap.org/node/4938887915"
+    },
+    {
+      "id": "osm-node-13481491195",
+      "name": "Bovazecchino-Serraglio",
+      "comune": "Badia Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.10566,
+      "longitude": 11.46458,
+      "source": "https://www.openstreetmap.org/node/13481491195"
+    },
+    {
+      "id": "osm-node-3608605473",
+      "name": "Cà Bulgaron",
+      "comune": "Badia Polesine",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.1122037,
+      "longitude": 11.5549843,
+      "source": "https://www.openstreetmap.org/node/3608605473"
+    },
+    {
+      "id": "osm-node-1839611093",
+      "name": "Colombano",
+      "comune": "Badia Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1064546,
+      "longitude": 11.5229736,
+      "source": "https://www.openstreetmap.org/node/1839611093"
+    },
+    {
+      "id": "osm-node-4058665776",
+      "name": "Crocetta",
+      "comune": "Badia Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0701075,
+      "longitude": 11.4848641,
+      "source": "https://www.openstreetmap.org/node/4058665776"
+    },
+    {
+      "id": "osm-node-13481490966",
+      "name": "Fornaci",
+      "comune": "Badia Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.12384,
+      "longitude": 11.42436,
+      "source": "https://www.openstreetmap.org/node/13481490966"
+    },
+    {
+      "id": "osm-node-13481490934",
+      "name": "Nezzo",
+      "comune": "Badia Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08452,
+      "longitude": 11.50705,
+      "source": "https://www.openstreetmap.org/node/13481490934"
+    },
+    {
+      "id": "osm-node-607979717",
+      "name": "Salvaterra",
+      "comune": "Badia Polesine",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0813379,
+      "longitude": 11.5100257,
+      "source": "https://www.openstreetmap.org/node/607979717"
+    },
+    {
+      "id": "osm-node-1261302058",
+      "name": "Villa d'Adige",
+      "comune": "Badia Polesine",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1096513,
+      "longitude": 11.4416417,
+      "source": "https://www.openstreetmap.org/node/1261302058"
+    },
+    {
+      "id": "osm-node-13481490810",
+      "name": "Villa Fora",
+      "comune": "Badia Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.10392,
+      "longitude": 11.55139,
+      "source": "https://www.openstreetmap.org/node/13481490810"
+    },
+    {
+      "id": "osm-node-1839611094",
+      "name": "Villafora",
+      "comune": "Badia Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1036111,
+      "longitude": 11.553581,
+      "source": "https://www.openstreetmap.org/node/1839611094"
+    },
+    {
+      "id": "osm-node-64778511",
+      "name": "Bagnolo di Po",
+      "comune": "Bagnolo di Po",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Bagnolo di Po",
+      "latitude": 45.0160084,
+      "longitude": 11.5011924,
+      "source": "https://www.openstreetmap.org/node/64778511"
+    },
+    {
+      "id": "osm-node-13481491207",
+      "name": "Botteghino",
+      "comune": "Bagnolo di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00946,
+      "longitude": 11.50936,
+      "source": "https://www.openstreetmap.org/node/13481491207"
+    },
+    {
+      "id": "osm-node-5570744137",
+      "name": "Corà",
+      "comune": "Bagnolo di Po",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 44.9824671,
+      "longitude": 11.4704039,
+      "source": "https://www.openstreetmap.org/node/5570744137"
+    },
+    {
+      "id": "osm-node-13482370892",
+      "name": "Curà",
+      "comune": "Bagnolo di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9816,
+      "longitude": 11.47126,
+      "source": "https://www.openstreetmap.org/node/13482370892"
+    },
+    {
+      "id": "osm-node-13481490965",
+      "name": "Fornace Maule",
+      "comune": "Bagnolo di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02322,
+      "longitude": 11.50412,
+      "source": "https://www.openstreetmap.org/node/13481490965"
+    },
+    {
+      "id": "osm-node-13481490938",
+      "name": "Pelizzare",
+      "comune": "Bagnolo di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9901,
+      "longitude": 11.53166,
+      "source": "https://www.openstreetmap.org/node/13481490938"
+    },
+    {
+      "id": "osm-node-2254510804",
+      "name": "Pellizzare",
+      "comune": "Bagnolo di Po",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 44.986543,
+      "longitude": 11.5212954,
+      "source": "https://www.openstreetmap.org/node/2254510804"
+    },
+    {
+      "id": "osm-node-2254510814",
+      "name": "Runzi",
+      "comune": "Bagnolo di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9879032,
+      "longitude": 11.5073619,
+      "source": "https://www.openstreetmap.org/node/2254510814"
+    },
+    {
+      "id": "osm-node-3088805808",
+      "name": "Bariano",
+      "comune": "Bergantino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0495867,
+      "longitude": 11.2740656,
+      "source": "https://www.openstreetmap.org/node/3088805808"
+    },
+    {
+      "id": "osm-node-64778480",
+      "name": "Bergantino",
+      "comune": "Bergantino",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Bergantino",
+      "latitude": 45.0601694,
+      "longitude": 11.2529005,
+      "source": "https://www.openstreetmap.org/node/64778480"
+    },
+    {
+      "id": "osm-node-3088801897",
+      "name": "Bugno",
+      "comune": "Bergantino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0772543,
+      "longitude": 11.2759417,
+      "source": "https://www.openstreetmap.org/node/3088801897"
+    },
+    {
+      "id": "osm-node-3088801898",
+      "name": "Ca'Poltronieri",
+      "comune": "Bergantino",
+      "place": "neighbourhood",
+      "aliases": [],
+      "latitude": 45.0646001,
+      "longitude": 11.2660274,
+      "source": "https://www.openstreetmap.org/node/3088801898"
+    },
+    {
+      "id": "osm-node-3088801900",
+      "name": "Le Fornaci",
+      "comune": "Bergantino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0711637,
+      "longitude": 11.2605236,
+      "source": "https://www.openstreetmap.org/node/3088801900"
+    },
+    {
+      "id": "osm-node-3088801901",
+      "name": "Malpassiaggio",
+      "comune": "Bergantino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0691709,
+      "longitude": 11.265923,
+      "source": "https://www.openstreetmap.org/node/3088801901"
+    },
+    {
+      "id": "osm-node-3088801902",
+      "name": "Marchese",
+      "comune": "Bergantino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0649637,
+      "longitude": 11.2411052,
+      "source": "https://www.openstreetmap.org/node/3088801902"
+    },
+    {
+      "id": "osm-node-3088801903",
+      "name": "Prateria",
+      "comune": "Bergantino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0592323,
+      "longitude": 11.2706614,
+      "source": "https://www.openstreetmap.org/node/3088801903"
+    },
+    {
+      "id": "osm-node-3088810810",
+      "name": "San Giovanni",
+      "comune": "Bergantino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0586333,
+      "longitude": 11.2734238,
+      "source": "https://www.openstreetmap.org/node/3088810810"
+    },
+    {
+      "id": "osm-node-13481491182",
+      "name": "Balladore",
+      "comune": "Bosaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02617,
+      "longitude": 11.79661,
+      "source": "https://www.openstreetmap.org/node/13481491182"
+    },
+    {
+      "id": "osm-node-64778473",
+      "name": "Bosaro",
+      "comune": "Bosaro",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Bosaro",
+      "latitude": 45.0007997,
+      "longitude": 11.7665362,
+      "source": "https://www.openstreetmap.org/node/64778473"
+    },
+    {
+      "id": "osm-node-2315071075",
+      "name": "Bresparola",
+      "comune": "Bosaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9915856,
+      "longitude": 11.7506964,
+      "source": "https://www.openstreetmap.org/node/2315071075"
+    },
+    {
+      "id": "osm-node-2314976667",
+      "name": "Chiavice Roncagalle",
+      "comune": "Bosaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.011827,
+      "longitude": 11.7875727,
+      "source": "https://www.openstreetmap.org/node/2314976667"
+    },
+    {
+      "id": "osm-node-2425625423",
+      "name": "Gagliani",
+      "comune": "Bosaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9934475,
+      "longitude": 11.7528283,
+      "source": "https://www.openstreetmap.org/node/2425625423"
+    },
+    {
+      "id": "osm-node-2425626533",
+      "name": "Golene",
+      "comune": "Bosaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.007493,
+      "longitude": 11.7759803,
+      "source": "https://www.openstreetmap.org/node/2425626533"
+    },
+    {
+      "id": "osm-node-2425626814",
+      "name": "Gorghetto",
+      "comune": "Bosaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0136278,
+      "longitude": 11.7832552,
+      "source": "https://www.openstreetmap.org/node/2425626814"
+    },
+    {
+      "id": "osm-node-13481491217",
+      "name": "Area Artigianale Industriale",
+      "comune": "Calto",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.99492,
+      "longitude": 11.36729,
+      "source": "https://www.openstreetmap.org/node/13481491217"
+    },
+    {
+      "id": "osm-node-64778475",
+      "name": "Calto",
+      "comune": "Calto",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Calto",
+      "latitude": 44.9914983,
+      "longitude": 11.3564707,
+      "source": "https://www.openstreetmap.org/node/64778475"
+    },
+    {
+      "id": "osm-node-2315077687",
+      "name": "Baruchella",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9304337,
+      "longitude": 11.7167242,
+      "source": "https://www.openstreetmap.org/node/2315077687"
+    },
+    {
+      "id": "osm-node-13481491202",
+      "name": "Boaria Vanzelli",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.92948,
+      "longitude": 11.713,
+      "source": "https://www.openstreetmap.org/node/13481491202"
+    },
+    {
+      "id": "osm-node-2349805720",
+      "name": "Boccalara",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9453344,
+      "longitude": 11.6812742,
+      "source": "https://www.openstreetmap.org/node/2349805720"
+    },
+    {
+      "id": "osm-node-3191786608",
+      "name": "Boccalara",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9481992,
+      "longitude": 11.6816634,
+      "source": "https://www.openstreetmap.org/node/3191786608"
+    },
+    {
+      "id": "osm-node-3195663445",
+      "name": "Ca' Benvenuto Tisi",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9340489,
+      "longitude": 11.7203154,
+      "source": "https://www.openstreetmap.org/node/3195663445"
+    },
+    {
+      "id": "osm-node-3195663446",
+      "name": "Ca' Matta",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9281323,
+      "longitude": 11.7046325,
+      "source": "https://www.openstreetmap.org/node/3195663446"
+    },
+    {
+      "id": "osm-node-3195663447",
+      "name": "Ca' Mella",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9423165,
+      "longitude": 11.7219151,
+      "source": "https://www.openstreetmap.org/node/3195663447"
+    },
+    {
+      "id": "osm-node-64778487",
+      "name": "Canaro",
+      "comune": "Canaro",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Canaro",
+      "latitude": 44.9352579,
+      "longitude": 11.676934,
+      "source": "https://www.openstreetmap.org/node/64778487"
+    },
+    {
+      "id": "osm-node-3193989400",
+      "name": "Ca' Ruggieri",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9340798,
+      "longitude": 11.656639,
+      "source": "https://www.openstreetmap.org/node/3193989400"
+    },
+    {
+      "id": "osm-node-1164754594",
+      "name": "Croce del Sud",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9182675,
+      "longitude": 11.6663915,
+      "source": "https://www.openstreetmap.org/node/1164754594"
+    },
+    {
+      "id": "osm-node-2315077395",
+      "name": "Garofolo",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9302989,
+      "longitude": 11.7228883,
+      "source": "https://www.openstreetmap.org/node/2315077395"
+    },
+    {
+      "id": "osm-node-1164754289",
+      "name": "Giaretta",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9221262,
+      "longitude": 11.6937399,
+      "source": "https://www.openstreetmap.org/node/1164754289"
+    },
+    {
+      "id": "osm-node-281487181",
+      "name": "La Crosara",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9562452,
+      "longitude": 11.679219,
+      "source": "https://www.openstreetmap.org/node/281487181"
+    },
+    {
+      "id": "osm-node-3195663448",
+      "name": "La Frattina",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.937091,
+      "longitude": 11.7206605,
+      "source": "https://www.openstreetmap.org/node/3195663448"
+    },
+    {
+      "id": "osm-node-1164754024",
+      "name": "Mezzavia",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9207202,
+      "longitude": 11.6722574,
+      "source": "https://www.openstreetmap.org/node/1164754024"
+    },
+    {
+      "id": "osm-node-13481490931",
+      "name": "Paparinetto",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.93835,
+      "longitude": 11.6969,
+      "source": "https://www.openstreetmap.org/node/13481490931"
+    },
+    {
+      "id": "osm-node-1164754182",
+      "name": "Paviole",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9151246,
+      "longitude": 11.664132,
+      "source": "https://www.openstreetmap.org/node/1164754182"
+    },
+    {
+      "id": "osm-node-1164753912",
+      "name": "Tenasi",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9226138,
+      "longitude": 11.6896692,
+      "source": "https://www.openstreetmap.org/node/1164753912"
+    },
+    {
+      "id": "osm-node-3186353388",
+      "name": "Valeria",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9375364,
+      "longitude": 11.6487738,
+      "source": "https://www.openstreetmap.org/node/3186353388"
+    },
+    {
+      "id": "osm-node-1164754244",
+      "name": "Vallone",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9213154,
+      "longitude": 11.682491,
+      "source": "https://www.openstreetmap.org/node/1164754244"
+    },
+    {
+      "id": "osm-node-3191787188",
+      "name": "Viezze",
+      "comune": "Canaro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9603541,
+      "longitude": 11.69253,
+      "source": "https://www.openstreetmap.org/node/3191787188"
+    },
+    {
+      "id": "osm-node-64778517",
+      "name": "Canda",
+      "comune": "Canda",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Canda",
+      "latitude": 45.0343555,
+      "longitude": 11.5056475,
+      "source": "https://www.openstreetmap.org/node/64778517"
+    },
+    {
+      "id": "osm-node-13481490980",
+      "name": "Le Campagnole",
+      "comune": "Canda",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.04553,
+      "longitude": 11.49785,
+      "source": "https://www.openstreetmap.org/node/13481490980"
+    },
+    {
+      "id": "osm-node-13481490971",
+      "name": "Località Madonna dei Cuori",
+      "comune": "Canda",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.05219,
+      "longitude": 11.53111,
+      "source": "https://www.openstreetmap.org/node/13481490971"
+    },
+    {
+      "id": "osm-node-13481491018",
+      "name": "Bressane Nord",
+      "comune": "Castelguglielmo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00576,
+      "longitude": 11.56421,
+      "source": "https://www.openstreetmap.org/node/13481491018"
+    },
+    {
+      "id": "osm-node-13481491034",
+      "name": "Bressane Sud",
+      "comune": "Castelguglielmo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0024,
+      "longitude": 11.56994,
+      "source": "https://www.openstreetmap.org/node/13481491034"
+    },
+    {
+      "id": "osm-node-64778514",
+      "name": "Castelguglielmo",
+      "comune": "Castelguglielmo",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Castelguglielmo",
+      "latitude": 45.0251808,
+      "longitude": 11.5373341,
+      "source": "https://www.openstreetmap.org/node/64778514"
+    },
+    {
+      "id": "osm-node-13481490960",
+      "name": "Franceschetta",
+      "comune": "Castelguglielmo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02132,
+      "longitude": 11.50586,
+      "source": "https://www.openstreetmap.org/node/13481490960"
+    },
+    {
+      "id": "osm-node-13481490973",
+      "name": "Le Basse",
+      "comune": "Castelguglielmo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00894,
+      "longitude": 11.52686,
+      "source": "https://www.openstreetmap.org/node/13481490973"
+    },
+    {
+      "id": "osm-node-3096123602",
+      "name": "CA' Rossa",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0276368,
+      "longitude": 11.3013618,
+      "source": "https://www.openstreetmap.org/node/3096123602"
+    },
+    {
+      "id": "osm-node-3112787710",
+      "name": "Case Gennari",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0291079,
+      "longitude": 11.3316897,
+      "source": "https://www.openstreetmap.org/node/3112787710"
+    },
+    {
+      "id": "osm-node-3112787711",
+      "name": "Case Negri",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0293416,
+      "longitude": 11.3209952,
+      "source": "https://www.openstreetmap.org/node/3112787711"
+    },
+    {
+      "id": "osm-node-3112787712",
+      "name": "Case Zaghi",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0171303,
+      "longitude": 11.3341797,
+      "source": "https://www.openstreetmap.org/node/3112787712"
+    },
+    {
+      "id": "osm-node-64778490",
+      "name": "Castelmassa",
+      "comune": "Castelmassa",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Castelmassa",
+      "centro_layer": "Castelmassa"
+    },
+    {
+      "id": "osm-node-3112787713",
+      "name": "Corregio",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0079059,
+      "longitude": 11.3230487,
+      "source": "https://www.openstreetmap.org/node/3112787713"
+    },
+    {
+      "id": "osm-node-3112787714",
+      "name": "Cortina",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0177025,
+      "longitude": 11.3303821,
+      "source": "https://www.openstreetmap.org/node/3112787714"
+    },
+    {
+      "id": "osm-node-3112787715",
+      "name": "Fantini",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0271731,
+      "longitude": 11.3408212,
+      "source": "https://www.openstreetmap.org/node/3112787715"
+    },
+    {
+      "id": "osm-node-3112787716",
+      "name": "Gravallone",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0108126,
+      "longitude": 11.3273962,
+      "source": "https://www.openstreetmap.org/node/3112787716"
+    },
+    {
+      "id": "osm-node-3112787717",
+      "name": "Guerrini",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0332984,
+      "longitude": 11.3167891,
+      "source": "https://www.openstreetmap.org/node/3112787717"
+    },
+    {
+      "id": "osm-node-3112787718",
+      "name": "Macero Frati",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0275588,
+      "longitude": 11.3195011,
+      "source": "https://www.openstreetmap.org/node/3112787718"
+    },
+    {
+      "id": "osm-node-3112787719",
+      "name": "Masina",
+      "comune": "Castelmassa",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0262168,
+      "longitude": 11.308792,
+      "source": "https://www.openstreetmap.org/node/3112787719"
+    },
+    {
+      "id": "osm-node-3112787720",
+      "name": "Olma",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0287688,
+      "longitude": 11.313852,
+      "source": "https://www.openstreetmap.org/node/3112787720"
+    },
+    {
+      "id": "osm-node-3112787721",
+      "name": "Piazza Nova",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0367114,
+      "longitude": 11.3313917,
+      "source": "https://www.openstreetmap.org/node/3112787721"
+    },
+    {
+      "id": "osm-node-3112787722",
+      "name": "Pio",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.033299,
+      "longitude": 11.3431869,
+      "source": "https://www.openstreetmap.org/node/3112787722"
+    },
+    {
+      "id": "osm-node-3112796087",
+      "name": "Saravalli",
+      "comune": "Castelmassa",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0244842,
+      "longitude": 11.3254529,
+      "source": "https://www.openstreetmap.org/node/3112796087"
+    },
+    {
+      "id": "osm-node-13483357874",
+      "name": "Bariano",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0356605,
+      "longitude": 11.268881,
+      "source": "https://www.openstreetmap.org/node/13483357874"
+    },
+    {
+      "id": "osm-node-13481491199",
+      "name": "Bosco",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.05729,
+      "longitude": 11.3357,
+      "source": "https://www.openstreetmap.org/node/13481491199"
+    },
+    {
+      "id": "osm-node-5570832848",
+      "name": "Cagnona",
+      "comune": "Castelnovo Bariano",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0366978,
+      "longitude": 11.3133809,
+      "source": "https://www.openstreetmap.org/node/5570832848"
+    },
+    {
+      "id": "osm-node-3096122429",
+      "name": "Canaletta",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0228892,
+      "longitude": 11.2975927,
+      "source": "https://www.openstreetmap.org/node/3096122429"
+    },
+    {
+      "id": "osm-node-3088801899",
+      "name": "Case Arella",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0757673,
+      "longitude": 11.2782208,
+      "source": "https://www.openstreetmap.org/node/3088801899"
+    },
+    {
+      "id": "osm-node-3096122430",
+      "name": "Case Baldelli",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0365078,
+      "longitude": 11.2991336,
+      "source": "https://www.openstreetmap.org/node/3096122430"
+    },
+    {
+      "id": "osm-node-3088805919",
+      "name": "Case Chiavichino",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0519411,
+      "longitude": 11.2769905,
+      "source": "https://www.openstreetmap.org/node/3088805919"
+    },
+    {
+      "id": "osm-node-3096122431",
+      "name": "Case Gobbi",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0388925,
+      "longitude": 11.3002836,
+      "source": "https://www.openstreetmap.org/node/3096122431"
+    },
+    {
+      "id": "osm-node-64778481",
+      "name": "Castelnovo Bariano",
+      "comune": "Castelnovo Bariano",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Castelnovo Bariano",
+      "latitude": 45.0278273,
+      "longitude": 11.2874453,
+      "source": "https://www.openstreetmap.org/node/64778481"
+    },
+    {
+      "id": "osm-node-3096122433",
+      "name": "Palazzi Vallicelli",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0437369,
+      "longitude": 11.2840913,
+      "source": "https://www.openstreetmap.org/node/3096122433"
+    },
+    {
+      "id": "osm-node-1638434365",
+      "name": "San Pietro Polesine",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0598066,
+      "longitude": 11.3302567,
+      "source": "https://www.openstreetmap.org/node/1638434365"
+    },
+    {
+      "id": "osm-node-13481490814",
+      "name": "Sardagnola",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.07379,
+      "longitude": 11.33768,
+      "source": "https://www.openstreetmap.org/node/13481490814"
+    },
+    {
+      "id": "osm-node-3093702245",
+      "name": "Torretta (RO)",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0892957,
+      "longitude": 11.3083891,
+      "source": "https://www.openstreetmap.org/node/3093702245"
+    },
+    {
+      "id": "osm-node-3096126183",
+      "name": "Torricella",
+      "comune": "Castelnovo Bariano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0419284,
+      "longitude": 11.3011359,
+      "source": "https://www.openstreetmap.org/node/3096126183"
+    },
+    {
+      "id": "osm-node-2422704203",
+      "name": "Acquamarza Alta",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1028086,
+      "longitude": 12.1180496,
+      "source": "https://www.openstreetmap.org/node/2422704203"
+    },
+    {
+      "id": "osm-node-2425256568",
+      "name": "Baggiolina",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1107877,
+      "longitude": 12.0846044,
+      "source": "https://www.openstreetmap.org/node/2425256568"
+    },
+    {
+      "id": "osm-node-13481424298",
+      "name": "Bebbe",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.11295,
+      "longitude": 12.19568,
+      "source": "https://www.openstreetmap.org/node/13481424298"
+    },
+    {
+      "id": "osm-node-2422190387",
+      "name": "Bellina",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1345513,
+      "longitude": 12.0692993,
+      "source": "https://www.openstreetmap.org/node/2422190387"
+    },
+    {
+      "id": "osm-node-2422728776",
+      "name": "Borgo Santa Maria Maddalena",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1019745,
+      "longitude": 12.0598777,
+      "source": "https://www.openstreetmap.org/node/2422728776"
+    },
+    {
+      "id": "osm-node-541123137",
+      "name": "Boscochiaro",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1373245,
+      "longitude": 12.1177266,
+      "source": "https://www.openstreetmap.org/node/541123137"
+    },
+    {
+      "id": "osm-node-1547535101",
+      "name": "Botti Barbarighe",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1198641,
+      "longitude": 12.0273168,
+      "source": "https://www.openstreetmap.org/node/1547535101"
+    },
+    {
+      "id": "osm-node-3523613910",
+      "name": "Cà Albrizzi",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1128576,
+      "longitude": 12.0693002,
+      "source": "https://www.openstreetmap.org/node/3523613910"
+    },
+    {
+      "id": "osm-node-2421869621",
+      "name": "Cà Briani",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1166339,
+      "longitude": 12.1395531,
+      "source": "https://www.openstreetmap.org/node/2421869621"
+    },
+    {
+      "id": "osm-node-13483357896",
+      "name": "ca' Labia",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.128982,
+      "longitude": 12.0727324,
+      "source": "https://www.openstreetmap.org/node/13483357896"
+    },
+    {
+      "id": "osm-node-8220859096",
+      "name": "Ca' Labia",
+      "comune": "Cavarzere",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.1262149,
+      "longitude": 12.073862,
+      "source": "https://www.openstreetmap.org/node/8220859096"
+    },
+    {
+      "id": "osm-node-3523540118",
+      "name": "Cà Matte",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1223137,
+      "longitude": 12.1173423,
+      "source": "https://www.openstreetmap.org/node/3523540118"
+    },
+    {
+      "id": "osm-node-3523540117",
+      "name": "Canaldose",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.11663,
+      "longitude": 12.1273298,
+      "source": "https://www.openstreetmap.org/node/3523540117"
+    },
+    {
+      "id": "osm-node-64778757",
+      "name": "Cavarzere",
+      "comune": "Cavarzere",
+      "place": "town",
+      "aliases": [],
+      "comune_capoluogo": "Cavarzere",
+      "centro_layer": "Cavarzere"
+    },
+    {
+      "id": "osm-node-812339053",
+      "name": "Corte Dolfina",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1538948,
+      "longitude": 12.2087127,
+      "source": "https://www.openstreetmap.org/node/812339053"
+    },
+    {
+      "id": "osm-node-3961107874",
+      "name": "Crocefisso",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1377903,
+      "longitude": 11.9708165,
+      "source": "https://www.openstreetmap.org/node/3961107874"
+    },
+    {
+      "id": "osm-node-2422623821",
+      "name": "Fabbriche",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1163938,
+      "longitude": 12.0761029,
+      "source": "https://www.openstreetmap.org/node/2422623821"
+    },
+    {
+      "id": "osm-node-1499704989",
+      "name": "Gallianta",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1340989,
+      "longitude": 12.11668,
+      "source": "https://www.openstreetmap.org/node/1499704989"
+    },
+    {
+      "id": "osm-node-1545930306",
+      "name": "Giare Inferiori",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1397251,
+      "longitude": 12.0195922,
+      "source": "https://www.openstreetmap.org/node/1545930306"
+    },
+    {
+      "id": "osm-node-2422565063",
+      "name": "Grignella",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0722975,
+      "longitude": 12.0995114,
+      "source": "https://www.openstreetmap.org/node/2422565063"
+    },
+    {
+      "id": "osm-node-1547590942",
+      "name": "Lezze",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1315133,
+      "longitude": 12.049106,
+      "source": "https://www.openstreetmap.org/node/1547590942"
+    },
+    {
+      "id": "osm-node-8220982551",
+      "name": "Marcanta",
+      "comune": "Cavarzere",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.151965,
+      "longitude": 12.0522755,
+      "source": "https://www.openstreetmap.org/node/8220982551"
+    },
+    {
+      "id": "osm-node-2422213988",
+      "name": "Marice",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1388165,
+      "longitude": 12.0543705,
+      "source": "https://www.openstreetmap.org/node/2422213988"
+    },
+    {
+      "id": "osm-node-2422619043",
+      "name": "Martinelle",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1400759,
+      "longitude": 12.1178988,
+      "source": "https://www.openstreetmap.org/node/2422619043"
+    },
+    {
+      "id": "osm-node-2422624171",
+      "name": "Pareole",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1208264,
+      "longitude": 12.1088258,
+      "source": "https://www.openstreetmap.org/node/2422624171"
+    },
+    {
+      "id": "osm-node-2422217963",
+      "name": "Piantazza",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1383472,
+      "longitude": 12.0961701,
+      "source": "https://www.openstreetmap.org/node/2422217963"
+    },
+    {
+      "id": "osm-node-2421926018",
+      "name": "Punta Pali",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1030841,
+      "longitude": 12.1471988,
+      "source": "https://www.openstreetmap.org/node/2421926018"
+    },
+    {
+      "id": "osm-node-2422626427",
+      "name": "Punta Pettorina",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1309175,
+      "longitude": 12.2006704,
+      "source": "https://www.openstreetmap.org/node/2422626427"
+    },
+    {
+      "id": "osm-node-2421866721",
+      "name": "Quartiere Bisognero",
+      "comune": "Cavarzere",
+      "place": "neighbourhood",
+      "aliases": [],
+      "latitude": 45.1312289,
+      "longitude": 12.0875007,
+      "source": "https://www.openstreetmap.org/node/2421866721"
+    },
+    {
+      "id": "osm-node-1547591013",
+      "name": "Rottanova",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1417237,
+      "longitude": 12.0137502,
+      "source": "https://www.openstreetmap.org/node/1547591013"
+    },
+    {
+      "id": "osm-node-2422191014",
+      "name": "San Gaetano",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1484103,
+      "longitude": 12.189137,
+      "source": "https://www.openstreetmap.org/node/2422191014"
+    },
+    {
+      "id": "osm-node-2421860556",
+      "name": "San Giuseppe",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1383005,
+      "longitude": 12.0846479,
+      "source": "https://www.openstreetmap.org/node/2421860556"
+    },
+    {
+      "id": "osm-node-2421867658",
+      "name": "San Pietro",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1161908,
+      "longitude": 12.1849034,
+      "source": "https://www.openstreetmap.org/node/2421867658"
+    },
+    {
+      "id": "osm-node-2422628051",
+      "name": "Sant'Antonio",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1386799,
+      "longitude": 12.1115184,
+      "source": "https://www.openstreetmap.org/node/2422628051"
+    },
+    {
+      "id": "osm-node-2422625538",
+      "name": "Valcerere Dolfina",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1526744,
+      "longitude": 12.2089316,
+      "source": "https://www.openstreetmap.org/node/2422625538"
+    },
+    {
+      "id": "osm-node-2421867067",
+      "name": "Villaggio Flavio Busonera",
+      "comune": "Cavarzere",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1462826,
+      "longitude": 12.0956166,
+      "source": "https://www.openstreetmap.org/node/2421867067"
+    },
+    {
+      "id": "osm-node-2422684099",
+      "name": "Viola",
+      "comune": "Cavarzere",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.133269,
+      "longitude": 12.1337252,
+      "source": "https://www.openstreetmap.org/node/2422684099"
+    },
+    {
+      "id": "osm-node-8599699174",
+      "name": "Viola",
+      "comune": "Cavarzere",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.123978,
+      "longitude": 12.139973,
+      "source": "https://www.openstreetmap.org/node/8599699174"
+    },
+    {
+      "id": "osm-node-3122695786",
+      "name": "Albera",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0432985,
+      "longitude": 11.4027083,
+      "source": "https://www.openstreetmap.org/node/3122695786"
+    },
+    {
+      "id": "osm-node-3112792861",
+      "name": "Ca' Bernini",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0207409,
+      "longitude": 11.3568708,
+      "source": "https://www.openstreetmap.org/node/3112792861"
+    },
+    {
+      "id": "osm-node-3122695787",
+      "name": "Ca' Bonafini",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.006506,
+      "longitude": 11.3739591,
+      "source": "https://www.openstreetmap.org/node/3122695787"
+    },
+    {
+      "id": "osm-node-3112793994",
+      "name": "Ca' Pasqualini",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0258626,
+      "longitude": 11.3460607,
+      "source": "https://www.openstreetmap.org/node/3112793994"
+    },
+    {
+      "id": "osm-node-3122695788",
+      "name": "Case Chilanti",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.014463,
+      "longitude": 11.378038,
+      "source": "https://www.openstreetmap.org/node/3122695788"
+    },
+    {
+      "id": "osm-node-3112794133",
+      "name": "Cavaliera",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0264733,
+      "longitude": 11.3587938,
+      "source": "https://www.openstreetmap.org/node/3112794133"
+    },
+    {
+      "id": "osm-node-64778562",
+      "name": "Ceneselli",
+      "comune": "Ceneselli",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Ceneselli",
+      "latitude": 45.0136954,
+      "longitude": 11.3691561,
+      "source": "https://www.openstreetmap.org/node/64778562"
+    },
+    {
+      "id": "osm-node-3122695789",
+      "name": "Facchina",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0227742,
+      "longitude": 11.3826075,
+      "source": "https://www.openstreetmap.org/node/3122695789"
+    },
+    {
+      "id": "osm-node-3122695790",
+      "name": "Granarone",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0298002,
+      "longitude": 11.3865187,
+      "source": "https://www.openstreetmap.org/node/3122695790"
+    },
+    {
+      "id": "osm-node-3122695791",
+      "name": "La Campagnina",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0446767,
+      "longitude": 11.397953,
+      "source": "https://www.openstreetmap.org/node/3122695791"
+    },
+    {
+      "id": "osm-node-3122695792",
+      "name": "La Chiesolina",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0035877,
+      "longitude": 11.4010344,
+      "source": "https://www.openstreetmap.org/node/3122695792"
+    },
+    {
+      "id": "osm-node-3122695793",
+      "name": "La Gatta",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0246351,
+      "longitude": 11.3636576,
+      "source": "https://www.openstreetmap.org/node/3122695793"
+    },
+    {
+      "id": "osm-node-3122708446",
+      "name": "Vaccara",
+      "comune": "Ceneselli",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.037861,
+      "longitude": 11.3915956,
+      "source": "https://www.openstreetmap.org/node/3122708446"
+    },
+    {
+      "id": "osm-node-13481491187",
+      "name": "Aserile",
+      "comune": "Ceregnano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.03963,
+      "longitude": 11.96527,
+      "source": "https://www.openstreetmap.org/node/13481491187"
+    },
+    {
+      "id": "osm-node-13481491184",
+      "name": "Borgo Costato",
+      "comune": "Ceregnano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.06349,
+      "longitude": 11.95904,
+      "source": "https://www.openstreetmap.org/node/13481491184"
+    },
+    {
+      "id": "osm-node-13481491026",
+      "name": "Canale II",
+      "comune": "Ceregnano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.05876,
+      "longitude": 11.86749,
+      "source": "https://www.openstreetmap.org/node/13481491026"
+    },
+    {
+      "id": "osm-node-64778565",
+      "name": "Ceregnano",
+      "comune": "Ceregnano",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Ceregnano",
+      "latitude": 45.0494707,
+      "longitude": 11.8708536,
+      "source": "https://www.openstreetmap.org/node/64778565"
+    },
+    {
+      "id": "osm-node-1613666336",
+      "name": "Lama Polesine",
+      "comune": "Ceregnano",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.043265,
+      "longitude": 11.9108661,
+      "source": "https://www.openstreetmap.org/node/1613666336"
+    },
+    {
+      "id": "osm-node-13481490930",
+      "name": "Palà",
+      "comune": "Ceregnano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.04069,
+      "longitude": 11.88306,
+      "source": "https://www.openstreetmap.org/node/13481490930"
+    },
+    {
+      "id": "osm-node-1613666345",
+      "name": "Pezzoli",
+      "comune": "Ceregnano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0434487,
+      "longitude": 11.9306493,
+      "source": "https://www.openstreetmap.org/node/1613666345"
+    },
+    {
+      "id": "osm-node-13481491015",
+      "name": "Ca' Lazzara",
+      "comune": "Corbola",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.01,
+      "longitude": 12.09414,
+      "source": "https://www.openstreetmap.org/node/13481491015"
+    },
+    {
+      "id": "osm-node-64778566",
+      "name": "Corbola",
+      "comune": "Corbola",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Corbola",
+      "latitude": 45.005685,
+      "longitude": 12.07852,
+      "source": "https://www.openstreetmap.org/node/64778566"
+    },
+    {
+      "id": "osm-node-13481490957",
+      "name": "Livelli",
+      "comune": "Corbola",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.99792,
+      "longitude": 12.10358,
+      "source": "https://www.openstreetmap.org/node/13481490957"
+    },
+    {
+      "id": "osm-node-1165050855",
+      "name": "Sagrati",
+      "comune": "Corbola",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0034393,
+      "longitude": 12.0987948,
+      "source": "https://www.openstreetmap.org/node/1165050855"
+    },
+    {
+      "id": "osm-node-13481491011",
+      "name": "Case Bertante",
+      "comune": "Costa di Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.05113,
+      "longitude": 11.68426,
+      "source": "https://www.openstreetmap.org/node/13481491011"
+    },
+    {
+      "id": "osm-node-13481491009",
+      "name": "Colomban",
+      "comune": "Costa di Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.06038,
+      "longitude": 11.70675,
+      "source": "https://www.openstreetmap.org/node/13481491009"
+    },
+    {
+      "id": "osm-node-64778483",
+      "name": "Costa di Rovigo",
+      "comune": "Costa di Rovigo",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Costa di Rovigo",
+      "latitude": 45.0486883,
+      "longitude": 11.6945311,
+      "source": "https://www.openstreetmap.org/node/64778483"
+    },
+    {
+      "id": "osm-node-64778535",
+      "name": "Crespino",
+      "comune": "Crespino",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Crespino",
+      "latitude": 44.9825584,
+      "longitude": 11.8861875,
+      "source": "https://www.openstreetmap.org/node/64778535"
+    },
+    {
+      "id": "osm-node-13481490981",
+      "name": "Il Gorgo",
+      "comune": "Crespino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.98737,
+      "longitude": 11.87184,
+      "source": "https://www.openstreetmap.org/node/13481490981"
+    },
+    {
+      "id": "osm-node-13481490954",
+      "name": "La Banchina di Sopra",
+      "comune": "Crespino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0073,
+      "longitude": 11.87092,
+      "source": "https://www.openstreetmap.org/node/13481490954"
+    },
+    {
+      "id": "osm-node-1164754052",
+      "name": "La Ruota",
+      "comune": "Crespino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9797719,
+      "longitude": 11.9053758,
+      "source": "https://www.openstreetmap.org/node/1164754052"
+    },
+    {
+      "id": "osm-node-13481490972",
+      "name": "La Zagatta",
+      "comune": "Crespino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.98708,
+      "longitude": 11.87688,
+      "source": "https://www.openstreetmap.org/node/13481490972"
+    },
+    {
+      "id": "osm-node-1164754032",
+      "name": "Passodoppio",
+      "comune": "Crespino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9789197,
+      "longitude": 11.8687895,
+      "source": "https://www.openstreetmap.org/node/1164754032"
+    },
+    {
+      "id": "osm-node-1164754060",
+      "name": "Pomaro",
+      "comune": "Crespino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9779862,
+      "longitude": 11.855402,
+      "source": "https://www.openstreetmap.org/node/1164754060"
+    },
+    {
+      "id": "osm-node-13481490918",
+      "name": "Roccata",
+      "comune": "Crespino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00208,
+      "longitude": 11.90685,
+      "source": "https://www.openstreetmap.org/node/13481490918"
+    },
+    {
+      "id": "osm-node-2278155984",
+      "name": "San Cassiano",
+      "comune": "Crespino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0222651,
+      "longitude": 11.869604,
+      "source": "https://www.openstreetmap.org/node/2278155984"
+    },
+    {
+      "id": "osm-node-3129706906",
+      "name": "Brazioli",
+      "comune": "Ficarolo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9635211,
+      "longitude": 11.4582509,
+      "source": "https://www.openstreetmap.org/node/3129706906"
+    },
+    {
+      "id": "osm-node-3093830880",
+      "name": "Chiesazza",
+      "comune": "Ficarolo",
+      "place": "isolated_dwelling",
+      "aliases": [],
+      "latitude": 44.9564662,
+      "longitude": 11.4611094,
+      "source": "https://www.openstreetmap.org/node/3093830880"
+    },
+    {
+      "id": "osm-node-3129707318",
+      "name": "Colombara",
+      "comune": "Ficarolo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9754655,
+      "longitude": 11.4344932,
+      "source": "https://www.openstreetmap.org/node/3129707318"
+    },
+    {
+      "id": "osm-node-13481490955",
+      "name": "Coronella",
+      "comune": "Ficarolo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.96257,
+      "longitude": 11.43304,
+      "source": "https://www.openstreetmap.org/node/13481490955"
+    },
+    {
+      "id": "osm-node-64778568",
+      "name": "Ficarolo",
+      "comune": "Ficarolo",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Ficarolo",
+      "latitude": 44.9537986,
+      "longitude": 11.4357293,
+      "source": "https://www.openstreetmap.org/node/64778568"
+    },
+    {
+      "id": "osm-node-3129705625",
+      "name": "Margutti",
+      "comune": "Ficarolo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9407998,
+      "longitude": 11.4317249,
+      "source": "https://www.openstreetmap.org/node/3129705625"
+    },
+    {
+      "id": "osm-node-3134911289",
+      "name": "Trento",
+      "comune": "Ficarolo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9656976,
+      "longitude": 11.4673224,
+      "source": "https://www.openstreetmap.org/node/3134911289"
+    },
+    {
+      "id": "osm-node-3129706988",
+      "name": "Vallicella Alta",
+      "comune": "Ficarolo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9662298,
+      "longitude": 11.4374261,
+      "source": "https://www.openstreetmap.org/node/3129706988"
+    },
+    {
+      "id": "osm-node-3129707179",
+      "name": "Vallicella Bassa",
+      "comune": "Ficarolo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9720066,
+      "longitude": 11.4390804,
+      "source": "https://www.openstreetmap.org/node/3129707179"
+    },
+    {
+      "id": "osm-node-3134911290",
+      "name": "Vegri",
+      "comune": "Ficarolo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9406623,
+      "longitude": 11.4519285,
+      "source": "https://www.openstreetmap.org/node/3134911290"
+    },
+    {
+      "id": "osm-node-13481491007",
+      "name": "Ca' Delfina",
+      "comune": "Fiesso Umbertiano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.94745,
+      "longitude": 11.58101,
+      "source": "https://www.openstreetmap.org/node/13481491007"
+    },
+    {
+      "id": "osm-node-3181368268",
+      "name": "Capitello",
+      "comune": "Fiesso Umbertiano",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.9655095,
+      "longitude": 11.6302669,
+      "source": "https://www.openstreetmap.org/node/3181368268"
+    },
+    {
+      "id": "osm-node-2567167959",
+      "name": "Case Via Bassa",
+      "comune": "Fiesso Umbertiano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.960818,
+      "longitude": 11.6268378,
+      "source": "https://www.openstreetmap.org/node/2567167959"
+    },
+    {
+      "id": "osm-node-13481490974",
+      "name": "Fienil Nuovo",
+      "comune": "Fiesso Umbertiano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.94682,
+      "longitude": 11.60429,
+      "source": "https://www.openstreetmap.org/node/13481490974"
+    },
+    {
+      "id": "osm-node-64778533",
+      "name": "Fiesso Umbertiano",
+      "comune": "Fiesso Umbertiano",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Fiesso Umbertiano",
+      "latitude": 44.9611843,
+      "longitude": 11.6046419,
+      "source": "https://www.openstreetmap.org/node/64778533"
+    },
+    {
+      "id": "osm-node-3181368270",
+      "name": "Fornace Carotta",
+      "comune": "Fiesso Umbertiano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9738994,
+      "longitude": 11.6333433,
+      "source": "https://www.openstreetmap.org/node/3181368270"
+    },
+    {
+      "id": "osm-node-3181368271",
+      "name": "La Foscarina",
+      "comune": "Fiesso Umbertiano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9463823,
+      "longitude": 11.6242898,
+      "source": "https://www.openstreetmap.org/node/3181368271"
+    },
+    {
+      "id": "osm-node-3181368272",
+      "name": "Ospitaletto",
+      "comune": "Fiesso Umbertiano",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.9612417,
+      "longitude": 11.5838137,
+      "source": "https://www.openstreetmap.org/node/3181368272"
+    },
+    {
+      "id": "osm-node-728599616",
+      "name": "Piacentina",
+      "comune": "Fiesso Umbertiano",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.9449571,
+      "longitude": 11.6205763,
+      "source": "https://www.openstreetmap.org/node/728599616"
+    },
+    {
+      "id": "osm-node-3181373620",
+      "name": "Rezzo",
+      "comune": "Fiesso Umbertiano",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9595266,
+      "longitude": 11.6471216,
+      "source": "https://www.openstreetmap.org/node/3181373620"
+    },
+    {
+      "id": "osm-node-2567163289",
+      "name": "Capurumiatti",
+      "comune": "Frassinelle Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9888845,
+      "longitude": 11.6624055,
+      "source": "https://www.openstreetmap.org/node/2567163289"
+    },
+    {
+      "id": "osm-node-2197449853",
+      "name": "Casotti",
+      "comune": "Frassinelle Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9977991,
+      "longitude": 11.6851709,
+      "source": "https://www.openstreetmap.org/node/2197449853"
+    },
+    {
+      "id": "osm-node-2197440265",
+      "name": "Chiesa",
+      "comune": "Frassinelle Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9780289,
+      "longitude": 11.691818,
+      "source": "https://www.openstreetmap.org/node/2197440265"
+    },
+    {
+      "id": "osm-node-2197449854",
+      "name": "Le Conere",
+      "comune": "Frassinelle Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9964722,
+      "longitude": 11.6687823,
+      "source": "https://www.openstreetmap.org/node/2197449854"
+    },
+    {
+      "id": "osm-node-3253891506",
+      "name": "Palazzi",
+      "comune": "Frassinelle Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9819304,
+      "longitude": 11.694648,
+      "source": "https://www.openstreetmap.org/node/3253891506"
+    },
+    {
+      "id": "osm-node-4187682189",
+      "name": "Passo di Frassinelle Polesine",
+      "comune": "Frassinelle Polesine",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0051982,
+      "longitude": 11.6827182,
+      "source": "https://www.openstreetmap.org/node/4187682189"
+    },
+    {
+      "id": "osm-node-13481490806",
+      "name": "Zanforlinetta",
+      "comune": "Frassinelle Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.97213,
+      "longitude": 11.70794,
+      "source": "https://www.openstreetmap.org/node/13481490806"
+    },
+    {
+      "id": "osm-node-13481491174",
+      "name": "Borgo Vespara",
+      "comune": "Fratta Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02092,
+      "longitude": 11.59489,
+      "source": "https://www.openstreetmap.org/node/13481491174"
+    },
+    {
+      "id": "osm-node-13481491040",
+      "name": "Coderotte",
+      "comune": "Fratta Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0517,
+      "longitude": 11.65847,
+      "source": "https://www.openstreetmap.org/node/13481491040"
+    },
+    {
+      "id": "osm-node-64778538",
+      "name": "Fratta Polesine",
+      "comune": "Fratta Polesine",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Fratta Polesine",
+      "centro_layer": "Fratta Polesine"
+    },
+    {
+      "id": "osm-node-13481490935",
+      "name": "Ramedello Basso",
+      "comune": "Fratta Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.04279,
+      "longitude": 11.65272,
+      "source": "https://www.openstreetmap.org/node/13481490935"
+    },
+    {
+      "id": "osm-node-13481490932",
+      "name": "Ramedello di Mezzo",
+      "comune": "Fratta Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.04497,
+      "longitude": 11.65781,
+      "source": "https://www.openstreetmap.org/node/13481490932"
+    },
+    {
+      "id": "osm-node-4035558621",
+      "name": "Borgata Canova",
+      "comune": "Gaiba",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9590062,
+      "longitude": 11.4855602,
+      "source": "https://www.openstreetmap.org/node/4035558621"
+    },
+    {
+      "id": "osm-node-3093830881",
+      "name": "Chiunsano",
+      "comune": "Gaiba",
+      "place": "isolated_dwelling",
+      "aliases": [],
+      "latitude": 44.9587254,
+      "longitude": 11.4697066,
+      "source": "https://www.openstreetmap.org/node/3093830881"
+    },
+    {
+      "id": "osm-node-3134893277",
+      "name": "Fortini",
+      "comune": "Gaiba",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9525803,
+      "longitude": 11.4734481,
+      "source": "https://www.openstreetmap.org/node/3134893277"
+    },
+    {
+      "id": "osm-node-64778555",
+      "name": "Gaiba",
+      "comune": "Gaiba",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Gaiba",
+      "latitude": 44.946179,
+      "longitude": 11.480207,
+      "source": "https://www.openstreetmap.org/node/64778555"
+    },
+    {
+      "id": "osm-node-3093959534",
+      "name": "Le Caselle",
+      "comune": "Gaiba",
+      "place": "isolated_dwelling",
+      "aliases": [],
+      "latitude": 44.940375,
+      "longitude": 11.4849741,
+      "source": "https://www.openstreetmap.org/node/3093959534"
+    },
+    {
+      "id": "osm-node-3134893278",
+      "name": "Nuova",
+      "comune": "Gaiba",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9532597,
+      "longitude": 11.4820175,
+      "source": "https://www.openstreetmap.org/node/3134893278"
+    },
+    {
+      "id": "osm-node-3134908784",
+      "name": "Surchio",
+      "comune": "Gaiba",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9471934,
+      "longitude": 11.5027274,
+      "source": "https://www.openstreetmap.org/node/3134908784"
+    },
+    {
+      "id": "osm-node-3134911288",
+      "name": "Tommaselle",
+      "comune": "Gaiba",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9504622,
+      "longitude": 11.4985083,
+      "source": "https://www.openstreetmap.org/node/3134911288"
+    },
+    {
+      "id": "osm-node-64778529",
+      "name": "Gavello",
+      "comune": "Gavello",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Gavello",
+      "latitude": 45.0219153,
+      "longitude": 11.9144133,
+      "source": "https://www.openstreetmap.org/node/64778529"
+    },
+    {
+      "id": "osm-node-2272389655",
+      "name": "Veneziano",
+      "comune": "Gavello",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0308397,
+      "longitude": 11.920432,
+      "source": "https://www.openstreetmap.org/node/2272389655"
+    },
+    {
+      "id": "osm-node-2321700505",
+      "name": "Baruchella",
+      "comune": "Giacciano con Baruchella",
+      "place": "village",
+      "aliases": [
+        "Giacciano con Baruchella"
+      ],
+      "comune_capoluogo": "Giacciano con Baruchella",
+      "latitude": 45.0665244,
+      "longitude": 11.4509909,
+      "source": "https://www.openstreetmap.org/node/2321700505"
+    },
+    {
+      "id": "osm-node-2321700508",
+      "name": "Giacciano",
+      "comune": "Giacciano con Baruchella",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0573911,
+      "longitude": 11.4541721,
+      "source": "https://www.openstreetmap.org/node/2321700508"
+    },
+    {
+      "id": "osm-node-13482454112",
+      "name": "Magona",
+      "comune": "Giacciano con Baruchella",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08964,
+      "longitude": 11.47101,
+      "source": "https://www.openstreetmap.org/node/13482454112"
+    },
+    {
+      "id": "osm-node-1515106775",
+      "name": "Peagnon",
+      "comune": "Giacciano con Baruchella",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0738785,
+      "longitude": 11.4436886,
+      "source": "https://www.openstreetmap.org/node/1515106775"
+    },
+    {
+      "id": "osm-node-1839633178",
+      "name": "Zelo",
+      "comune": "Giacciano con Baruchella",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0483768,
+      "longitude": 11.4113846,
+      "source": "https://www.openstreetmap.org/node/1839633178"
+    },
+    {
+      "id": "osm-node-1165066633",
+      "name": "Borgo Moia",
+      "comune": "Guarda Veneta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9802714,
+      "longitude": 11.8168819,
+      "source": "https://www.openstreetmap.org/node/1165066633"
+    },
+    {
+      "id": "osm-node-64778558",
+      "name": "Guarda Veneta",
+      "comune": "Guarda Veneta",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Guarda Veneta",
+      "latitude": 44.9803991,
+      "longitude": 11.8028519,
+      "source": "https://www.openstreetmap.org/node/64778558"
+    },
+    {
+      "id": "osm-node-1165066649",
+      "name": "Quarti",
+      "comune": "Guarda Veneta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.975443,
+      "longitude": 11.7908233,
+      "source": "https://www.openstreetmap.org/node/1165066649"
+    },
+    {
+      "id": "osm-node-13481491225",
+      "name": "Arzarello III",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.07042,
+      "longitude": 11.61587,
+      "source": "https://www.openstreetmap.org/node/13481491225"
+    },
+    {
+      "id": "osm-node-2505210829",
+      "name": "Barbuglio",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1132197,
+      "longitude": 11.6001688,
+      "source": "https://www.openstreetmap.org/node/2505210829"
+    },
+    {
+      "id": "osm-node-13481491200",
+      "name": "Boaria Rosine",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.05121,
+      "longitude": 11.61533,
+      "source": "https://www.openstreetmap.org/node/13481491200"
+    },
+    {
+      "id": "osm-node-1896480809",
+      "name": "Canton",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0676284,
+      "longitude": 11.5558199,
+      "source": "https://www.openstreetmap.org/node/1896480809"
+    },
+    {
+      "id": "osm-node-3608605472",
+      "name": "Capitello Rasa",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0933504,
+      "longitude": 11.5626393,
+      "source": "https://www.openstreetmap.org/node/3608605472"
+    },
+    {
+      "id": "osm-node-13481491030",
+      "name": "Capitello Valdentro",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0555,
+      "longitude": 11.63057,
+      "source": "https://www.openstreetmap.org/node/13481491030"
+    },
+    {
+      "id": "osm-node-13481491031",
+      "name": "Caselle Provinciale",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08897,
+      "longitude": 11.58567,
+      "source": "https://www.openstreetmap.org/node/13481491031"
+    },
+    {
+      "id": "osm-node-13481491033",
+      "name": "Ceresolo-Santa Lucia",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08774,
+      "longitude": 11.63126,
+      "source": "https://www.openstreetmap.org/node/13481491033"
+    },
+    {
+      "id": "osm-node-2505253065",
+      "name": "Fossello",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0828942,
+      "longitude": 11.5561974,
+      "source": "https://www.openstreetmap.org/node/2505253065"
+    },
+    {
+      "id": "osm-node-1896441396",
+      "name": "Lama",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0650755,
+      "longitude": 11.5854538,
+      "source": "https://www.openstreetmap.org/node/1896441396"
+    },
+    {
+      "id": "osm-node-64778559",
+      "name": "Lendinara",
+      "comune": "Lendinara",
+      "place": "town",
+      "aliases": [],
+      "comune_capoluogo": "Lendinara",
+      "centro_layer": "Lendinara"
+    },
+    {
+      "id": "osm-node-1896441406",
+      "name": "Molinella",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0452357,
+      "longitude": 11.6077137,
+      "source": "https://www.openstreetmap.org/node/1896441406"
+    },
+    {
+      "id": "osm-node-13481490937",
+      "name": "Pajarola",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08787,
+      "longitude": 11.57107,
+      "source": "https://www.openstreetmap.org/node/13481490937"
+    },
+    {
+      "id": "osm-node-2505253067",
+      "name": "Ramodipalo",
+      "comune": "Lendinara",
+      "place": "village",
+      "aliases": [
+        "Ramodipalo Centro"
+      ],
+      "latitude": 45.0791237,
+      "longitude": 11.5638211,
+      "source": "https://www.openstreetmap.org/node/2505253067"
+    },
+    {
+      "id": "osm-node-1839633175",
+      "name": "Ramodipalo Rasa",
+      "comune": "Lendinara",
+      "place": "neighbourhood",
+      "aliases": [],
+      "latitude": 45.0791624,
+      "longitude": 11.5586935,
+      "source": "https://www.openstreetmap.org/node/1839633175"
+    },
+    {
+      "id": "osm-node-13481490927",
+      "name": "Rosa-Lendinara",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08477,
+      "longitude": 11.57648,
+      "source": "https://www.openstreetmap.org/node/13481490927"
+    },
+    {
+      "id": "osm-node-3608663595",
+      "name": "Sabbioni",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0775246,
+      "longitude": 11.5385372,
+      "source": "https://www.openstreetmap.org/node/3608663595"
+    },
+    {
+      "id": "osm-node-3623069172",
+      "name": "Saguedo",
+      "comune": "Lendinara",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1014083,
+      "longitude": 11.5917183,
+      "source": "https://www.openstreetmap.org/node/3623069172"
+    },
+    {
+      "id": "osm-node-1896441417",
+      "name": "Treponti",
+      "comune": "Lendinara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0461375,
+      "longitude": 11.5832473,
+      "source": "https://www.openstreetmap.org/node/1896441417"
+    },
+    {
+      "id": "osm-node-13481491214",
+      "name": "Aia",
+      "comune": "Loreo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.03913,
+      "longitude": 12.15505,
+      "source": "https://www.openstreetmap.org/node/13481491214"
+    },
+    {
+      "id": "osm-node-13481491037",
+      "name": "Canalvecchio",
+      "comune": "Loreo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.09771,
+      "longitude": 12.22992,
+      "source": "https://www.openstreetmap.org/node/13481491037"
+    },
+    {
+      "id": "osm-node-2422719267",
+      "name": "Ca' Negra",
+      "comune": "Loreo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0933444,
+      "longitude": 12.1679545,
+      "source": "https://www.openstreetmap.org/node/2422719267"
+    },
+    {
+      "id": "osm-node-64778561",
+      "name": "Loreo",
+      "comune": "Loreo",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Loreo",
+      "latitude": 45.0619946,
+      "longitude": 12.1889247,
+      "source": "https://www.openstreetmap.org/node/64778561"
+    },
+    {
+      "id": "osm-node-14323248995",
+      "name": "Pilastro",
+      "comune": "Loreo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0518247,
+      "longitude": 12.2063341,
+      "source": "https://www.openstreetmap.org/node/14323248995"
+    },
+    {
+      "id": "osm-node-1502788301",
+      "name": "Retinella",
+      "comune": "Loreo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0493074,
+      "longitude": 12.1779818,
+      "source": "https://www.openstreetmap.org/node/1502788301"
+    },
+    {
+      "id": "osm-node-13481490816",
+      "name": "Sostegno",
+      "comune": "Loreo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1028,
+      "longitude": 12.20201,
+      "source": "https://www.openstreetmap.org/node/13481490816"
+    },
+    {
+      "id": "osm-node-2422567250",
+      "name": "Tornova",
+      "comune": "Loreo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0956508,
+      "longitude": 12.1976213,
+      "source": "https://www.openstreetmap.org/node/2422567250"
+    },
+    {
+      "id": "osm-node-2505210827",
+      "name": "Alberone",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1028395,
+      "longitude": 11.6065477,
+      "source": "https://www.openstreetmap.org/node/2505210827"
+    },
+    {
+      "id": "osm-node-13483357843",
+      "name": "Arzaron",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0942,
+      "longitude": 11.61868,
+      "source": "https://www.openstreetmap.org/node/13483357843"
+    },
+    {
+      "id": "osm-node-2505210828",
+      "name": "Arzaron",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.097438,
+      "longitude": 11.6030068,
+      "source": "https://www.openstreetmap.org/node/2505210828"
+    },
+    {
+      "id": "osm-node-1713270875",
+      "name": "Cavazzana",
+      "comune": "Lusia",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0929537,
+      "longitude": 11.6299134,
+      "source": "https://www.openstreetmap.org/node/1713270875"
+    },
+    {
+      "id": "osm-node-13481490959",
+      "name": "Contrà Nova",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.09328,
+      "longitude": 11.65262,
+      "source": "https://www.openstreetmap.org/node/13481490959"
+    },
+    {
+      "id": "osm-node-13481490979",
+      "name": "Giare",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.10221,
+      "longitude": 11.65216,
+      "source": "https://www.openstreetmap.org/node/13481490979"
+    },
+    {
+      "id": "osm-node-13481490958",
+      "name": "Granzetta",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08715,
+      "longitude": 11.64391,
+      "source": "https://www.openstreetmap.org/node/13481490958"
+    },
+    {
+      "id": "osm-node-1896441390",
+      "name": "Grompo",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0958113,
+      "longitude": 11.693754,
+      "source": "https://www.openstreetmap.org/node/1896441390"
+    },
+    {
+      "id": "osm-node-64778548",
+      "name": "Lusia",
+      "comune": "Lusia",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Lusia",
+      "latitude": 45.1005351,
+      "longitude": 11.6627796,
+      "source": "https://www.openstreetmap.org/node/64778548"
+    },
+    {
+      "id": "osm-node-13481490926",
+      "name": "Marasso",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08953,
+      "longitude": 11.65851,
+      "source": "https://www.openstreetmap.org/node/13481490926"
+    },
+    {
+      "id": "osm-node-13481490916",
+      "name": "Pioppello",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08914,
+      "longitude": 11.66505,
+      "source": "https://www.openstreetmap.org/node/13481490916"
+    },
+    {
+      "id": "osm-node-1583171984",
+      "name": "Saline",
+      "comune": "Lusia",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0993898,
+      "longitude": 11.7059087,
+      "source": "https://www.openstreetmap.org/node/1583171984"
+    },
+    {
+      "id": "osm-node-13481491013",
+      "name": "Cappelline",
+      "comune": "Melara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.07041,
+      "longitude": 11.19995,
+      "source": "https://www.openstreetmap.org/node/13481491013"
+    },
+    {
+      "id": "osm-node-3079829957",
+      "name": "Case Bianchini",
+      "comune": "Melara",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0708194,
+      "longitude": 11.2112914,
+      "source": "https://www.openstreetmap.org/node/3079829957"
+    },
+    {
+      "id": "osm-node-605289255",
+      "name": "Fienil Nuovo",
+      "comune": "Melara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.087212,
+      "longitude": 11.1929029,
+      "source": "https://www.openstreetmap.org/node/605289255"
+    },
+    {
+      "id": "osm-node-64778526",
+      "name": "Melara",
+      "comune": "Melara",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Melara",
+      "latitude": 45.0631847,
+      "longitude": 11.1984576,
+      "source": "https://www.openstreetmap.org/node/64778526"
+    },
+    {
+      "id": "osm-node-13483357897",
+      "name": "Santo Stefano",
+      "comune": "Melara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.07878,
+      "longitude": 11.20242,
+      "source": "https://www.openstreetmap.org/node/13483357897"
+    },
+    {
+      "id": "osm-node-3079831275",
+      "name": "Santo Stefano",
+      "comune": "Melara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.084358,
+      "longitude": 11.1968495,
+      "source": "https://www.openstreetmap.org/node/3079831275"
+    },
+    {
+      "id": "osm-node-1213058868",
+      "name": "Baccanazza",
+      "comune": "Occhiobello",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.8966998,
+      "longitude": 11.6276578,
+      "source": "https://www.openstreetmap.org/node/1213058868"
+    },
+    {
+      "id": "osm-node-722493779",
+      "name": "Borgo Chiavica",
+      "comune": "Occhiobello",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.923281,
+      "longitude": 11.5695263,
+      "source": "https://www.openstreetmap.org/node/722493779"
+    },
+    {
+      "id": "osm-node-3183280867",
+      "name": "Casazza",
+      "comune": "Occhiobello",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9414365,
+      "longitude": 11.5748898,
+      "source": "https://www.openstreetmap.org/node/3183280867"
+    },
+    {
+      "id": "osm-node-722493695",
+      "name": "Gurzone",
+      "comune": "Occhiobello",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.9337077,
+      "longitude": 11.578106,
+      "source": "https://www.openstreetmap.org/node/722493695"
+    },
+    {
+      "id": "osm-node-13481490967",
+      "name": "Gurzone Sud",
+      "comune": "Occhiobello",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.92851,
+      "longitude": 11.577,
+      "source": "https://www.openstreetmap.org/node/13481490967"
+    },
+    {
+      "id": "osm-node-3183280868",
+      "name": "Malcantone (Oc)",
+      "comune": "Occhiobello",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.896375,
+      "longitude": 11.5970588,
+      "source": "https://www.openstreetmap.org/node/3183280868"
+    },
+    {
+      "id": "osm-node-64778523",
+      "name": "Occhiobello",
+      "comune": "Occhiobello",
+      "place": "town",
+      "aliases": [],
+      "comune_capoluogo": "Occhiobello",
+      "centro_layer": "Occhiobello"
+    },
+    {
+      "id": "osm-node-1165958994",
+      "name": "Pastureria",
+      "comune": "Occhiobello",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.901162,
+      "longitude": 11.6370311,
+      "source": "https://www.openstreetmap.org/node/1165958994"
+    },
+    {
+      "id": "osm-node-936520068",
+      "name": "Santa Maria Maddalena",
+      "comune": "Occhiobello",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.8957304,
+      "longitude": 11.6083761,
+      "source": "https://www.openstreetmap.org/node/936520068"
+    },
+    {
+      "id": "osm-node-3183282796",
+      "name": "Savonarolo",
+      "comune": "Occhiobello",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.909072,
+      "longitude": 11.6049638,
+      "source": "https://www.openstreetmap.org/node/3183282796"
+    },
+    {
+      "id": "osm-node-3183282797",
+      "name": "Vallice",
+      "comune": "Occhiobello",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9063814,
+      "longitude": 11.6460287,
+      "source": "https://www.openstreetmap.org/node/3183282797"
+    },
+    {
+      "id": "osm-node-1165037173",
+      "name": "Arginone",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9880041,
+      "longitude": 12.0095659,
+      "source": "https://www.openstreetmap.org/node/1165037173"
+    },
+    {
+      "id": "osm-node-1165036719",
+      "name": "Borgata Romani",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9892235,
+      "longitude": 12.0374802,
+      "source": "https://www.openstreetmap.org/node/1165036719"
+    },
+    {
+      "id": "osm-node-1165036969",
+      "name": "Borgo",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9866053,
+      "longitude": 12.0197491,
+      "source": "https://www.openstreetmap.org/node/1165036969"
+    },
+    {
+      "id": "osm-node-1165036077",
+      "name": "Borgo-Santi",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9876081,
+      "longitude": 11.989877,
+      "source": "https://www.openstreetmap.org/node/1165036077"
+    },
+    {
+      "id": "osm-node-1165035689",
+      "name": "Braglia",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9820945,
+      "longitude": 12.034117,
+      "source": "https://www.openstreetmap.org/node/1165035689"
+    },
+    {
+      "id": "osm-node-1610541762",
+      "name": "Caderuschi",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9798868,
+      "longitude": 12.0396727,
+      "source": "https://www.openstreetmap.org/node/1610541762"
+    },
+    {
+      "id": "osm-node-1165036919",
+      "name": "Campagnola",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9898846,
+      "longitude": 11.9981467,
+      "source": "https://www.openstreetmap.org/node/1165036919"
+    },
+    {
+      "id": "osm-node-1165037713",
+      "name": "La Bissara",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9865087,
+      "longitude": 12.0070457,
+      "source": "https://www.openstreetmap.org/node/1165037713"
+    },
+    {
+      "id": "osm-node-1165037560",
+      "name": "Panarella",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9901746,
+      "longitude": 12.0681243,
+      "source": "https://www.openstreetmap.org/node/1165037560"
+    },
+    {
+      "id": "osm-node-64778504",
+      "name": "Papozze",
+      "comune": "Papozze",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Papozze",
+      "latitude": 44.9882484,
+      "longitude": 12.0318124,
+      "source": "https://www.openstreetmap.org/node/64778504"
+    },
+    {
+      "id": "osm-node-1165036200",
+      "name": "Santi",
+      "comune": "Papozze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9882313,
+      "longitude": 12.0139193,
+      "source": "https://www.openstreetmap.org/node/1165036200"
+    },
+    {
+      "id": "osm-node-13481491180",
+      "name": "Boscofasani",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.12768,
+      "longitude": 11.99163,
+      "source": "https://www.openstreetmap.org/node/13481491180"
+    },
+    {
+      "id": "osm-node-1547590980",
+      "name": "Boscofondi",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1314762,
+      "longitude": 12.0329387,
+      "source": "https://www.openstreetmap.org/node/1547590980"
+    },
+    {
+      "id": "osm-node-13481491039",
+      "name": "Bufali",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.12176,
+      "longitude": 11.98092,
+      "source": "https://www.openstreetmap.org/node/13481491039"
+    },
+    {
+      "id": "osm-node-13481490977",
+      "name": "Fattoria Vecchia",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.12557,
+      "longitude": 11.98804,
+      "source": "https://www.openstreetmap.org/node/13481490977"
+    },
+    {
+      "id": "osm-node-1547590974",
+      "name": "Giaron",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.135306,
+      "longitude": 12.0227463,
+      "source": "https://www.openstreetmap.org/node/1547590974"
+    },
+    {
+      "id": "osm-node-13482370893",
+      "name": "Località Bagnara",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.11233,
+      "longitude": 11.98656,
+      "source": "https://www.openstreetmap.org/node/13482370893"
+    },
+    {
+      "id": "osm-node-13481490976",
+      "name": "Madonnina",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.12868,
+      "longitude": 11.98753,
+      "source": "https://www.openstreetmap.org/node/13481490976"
+    },
+    {
+      "id": "osm-node-13481490922",
+      "name": "Munega",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.11716,
+      "longitude": 11.98416,
+      "source": "https://www.openstreetmap.org/node/13481490922"
+    },
+    {
+      "id": "osm-node-13481490936",
+      "name": "Palazzetto",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.13747,
+      "longitude": 12.02521,
+      "source": "https://www.openstreetmap.org/node/13481490936"
+    },
+    {
+      "id": "osm-node-64778549",
+      "name": "Pettorazza Grimani",
+      "comune": "Pettorazza Grimani",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Pettorazza Grimani",
+      "latitude": 45.1350519,
+      "longitude": 11.99051,
+      "source": "https://www.openstreetmap.org/node/64778549"
+    },
+    {
+      "id": "osm-node-1547534767",
+      "name": "Pettorazza Papafava",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1339133,
+      "longitude": 11.9790371,
+      "source": "https://www.openstreetmap.org/node/1547534767"
+    },
+    {
+      "id": "osm-node-1547591072",
+      "name": "Selvadega",
+      "comune": "Pettorazza Grimani",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1367288,
+      "longitude": 12.0102794,
+      "source": "https://www.openstreetmap.org/node/1547591072"
+    },
+    {
+      "id": "osm-node-64778532",
+      "name": "Pincara",
+      "comune": "Pincara",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Pincara",
+      "latitude": 44.991381,
+      "longitude": 11.608809,
+      "source": "https://www.openstreetmap.org/node/64778532"
+    },
+    {
+      "id": "osm-node-13481490924",
+      "name": "Romanato",
+      "comune": "Pincara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00173,
+      "longitude": 11.65225,
+      "source": "https://www.openstreetmap.org/node/13481490924"
+    },
+    {
+      "id": "osm-node-13481490812",
+      "name": "Squaielle",
+      "comune": "Pincara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00129,
+      "longitude": 11.63871,
+      "source": "https://www.openstreetmap.org/node/13481490812"
+    },
+    {
+      "id": "osm-node-13481490809",
+      "name": "Zorza",
+      "comune": "Pincara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00213,
+      "longitude": 11.64507,
+      "source": "https://www.openstreetmap.org/node/13481490809"
+    },
+    {
+      "id": "osm-node-3241245624",
+      "name": "Botta",
+      "comune": "Polesella",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9929042,
+      "longitude": 11.7462079,
+      "source": "https://www.openstreetmap.org/node/3241245624"
+    },
+    {
+      "id": "osm-node-1165958939",
+      "name": "Ca' Peppina",
+      "comune": "Polesella",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9743046,
+      "longitude": 11.7423541,
+      "source": "https://www.openstreetmap.org/node/1165958939"
+    },
+    {
+      "id": "osm-node-64778531",
+      "name": "Polesella",
+      "comune": "Polesella",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Polesella",
+      "centro_layer": "Polesella"
+    },
+    {
+      "id": "osm-node-3241244997",
+      "name": "Ponzilovo",
+      "comune": "Polesella",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9791857,
+      "longitude": 11.7564952,
+      "source": "https://www.openstreetmap.org/node/3241244997"
+    },
+    {
+      "id": "osm-node-2197440266",
+      "name": "Raccano",
+      "comune": "Polesella",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.957813,
+      "longitude": 11.7298638,
+      "source": "https://www.openstreetmap.org/node/2197440266"
+    },
+    {
+      "id": "osm-node-3253895508",
+      "name": "Rocca",
+      "comune": "Polesella",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9951314,
+      "longitude": 11.7307161,
+      "source": "https://www.openstreetmap.org/node/3253895508"
+    },
+    {
+      "id": "osm-node-2314991720",
+      "name": "San Gaetano",
+      "comune": "Polesella",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9698432,
+      "longitude": 11.7519842,
+      "source": "https://www.openstreetmap.org/node/2314991720"
+    },
+    {
+      "id": "osm-node-13481491019",
+      "name": "Busi",
+      "comune": "Pontecchio Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00938,
+      "longitude": 11.80687,
+      "source": "https://www.openstreetmap.org/node/13481491019"
+    },
+    {
+      "id": "osm-node-13481491017",
+      "name": "Ca' Zanforlin",
+      "comune": "Pontecchio Polesine",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.01445,
+      "longitude": 11.80715,
+      "source": "https://www.openstreetmap.org/node/13481491017"
+    },
+    {
+      "id": "osm-node-64778520",
+      "name": "Pontecchio Polesine",
+      "comune": "Pontecchio Polesine",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Pontecchio Polesine",
+      "latitude": 45.0191111,
+      "longitude": 11.8119258,
+      "source": "https://www.openstreetmap.org/node/64778520"
+    },
+    {
+      "id": "osm-node-1177773250",
+      "name": "Boccasette",
+      "comune": "Porto Tolle",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0013999,
+      "longitude": 12.4220179,
+      "source": "https://www.openstreetmap.org/node/1177773250"
+    },
+    {
+      "id": "osm-node-1165055758",
+      "name": "Bonelli",
+      "comune": "Porto Tolle",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.8721012,
+      "longitude": 12.4607546,
+      "source": "https://www.openstreetmap.org/node/1165055758"
+    },
+    {
+      "id": "osm-node-1165053623",
+      "name": "Ca' Dolfin",
+      "comune": "Porto Tolle",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9398169,
+      "longitude": 12.429056,
+      "source": "https://www.openstreetmap.org/node/1165053623"
+    },
+    {
+      "id": "osm-node-1165053628",
+      "name": "Ca' Mello",
+      "comune": "Porto Tolle",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9226212,
+      "longitude": 12.3866383,
+      "source": "https://www.openstreetmap.org/node/1165053628"
+    },
+    {
+      "id": "osm-node-1165053619",
+      "name": "Ca' Mora",
+      "comune": "Porto Tolle",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9071478,
+      "longitude": 12.3158266,
+      "source": "https://www.openstreetmap.org/node/1165053619"
+    },
+    {
+      "id": "osm-node-1165053666",
+      "name": "Case Ocaro",
+      "comune": "Porto Tolle",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9473482,
+      "longitude": 12.4619402,
+      "source": "https://www.openstreetmap.org/node/1165053666"
+    },
+    {
+      "id": "osm-node-1165053609",
+      "name": "Ca' Venier",
+      "comune": "Porto Tolle",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.959124,
+      "longitude": 12.3342557,
+      "source": "https://www.openstreetmap.org/node/1165053609"
+    },
+    {
+      "id": "osm-node-1165053657",
+      "name": "Ca' Zuliani",
+      "comune": "Porto Tolle",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9585013,
+      "longitude": 12.4232574,
+      "source": "https://www.openstreetmap.org/node/1165053657"
+    },
+    {
+      "id": "osm-node-1165053664",
+      "name": "Donzella",
+      "comune": "Porto Tolle",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.9309972,
+      "longitude": 12.3302361,
+      "source": "https://www.openstreetmap.org/node/1165053664"
+    },
+    {
+      "id": "osm-node-11301972770",
+      "name": "ex \"la Batteria\"",
+      "comune": "Porto Tolle",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 44.9667416,
+      "longitude": 12.5061382,
+      "source": "https://www.openstreetmap.org/node/11301972770"
+    },
+    {
+      "id": "osm-node-11290575425",
+      "name": "Garziera",
+      "comune": "Porto Tolle",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 44.994929,
+      "longitude": 12.3482591,
+      "source": "https://www.openstreetmap.org/node/11290575425"
+    },
+    {
+      "id": "osm-node-3688139372",
+      "name": "Gnocca",
+      "comune": "Porto Tolle",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.8884925,
+      "longitude": 12.3290994,
+      "source": "https://www.openstreetmap.org/node/3688139372"
+    },
+    {
+      "id": "osm-node-13481490961",
+      "name": "Maestrazza",
+      "comune": "Porto Tolle",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.99067,
+      "longitude": 12.40176,
+      "source": "https://www.openstreetmap.org/node/13481490961"
+    },
+    {
+      "id": "osm-node-1165053616",
+      "name": "Pila",
+      "comune": "Porto Tolle",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.9667388,
+      "longitude": 12.482369,
+      "source": "https://www.openstreetmap.org/node/1165053616"
+    },
+    {
+      "id": "osm-node-1165053606",
+      "name": "Polesine Camerini",
+      "comune": "Porto Tolle",
+      "place": "village",
+      "aliases": [],
+      "centro_layer": "Polesine Camerini"
+    },
+    {
+      "id": "osm-node-4428325848",
+      "name": "Porto Tolle",
+      "comune": "Porto Tolle",
+      "place": "village",
+      "aliases": [
+        "Ca' Tiepolo"
+      ],
+      "comune_capoluogo": "Porto Tolle",
+      "centro_layer": "Porto Tolle"
+    },
+    {
+      "id": "osm-node-926436646",
+      "name": "Santa Giulia",
+      "comune": "Porto Tolle",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.838555,
+      "longitude": 12.3765338,
+      "source": "https://www.openstreetmap.org/node/926436646"
+    },
+    {
+      "id": "osm-node-1165053636",
+      "name": "Scardovari",
+      "comune": "Porto Tolle",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.8992253,
+      "longitude": 12.4538191,
+      "source": "https://www.openstreetmap.org/node/1165053636"
+    },
+    {
+      "id": "osm-node-1165053648",
+      "name": "Tolle",
+      "comune": "Porto Tolle",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.9543837,
+      "longitude": 12.4108992,
+      "source": "https://www.openstreetmap.org/node/1165053648"
+    },
+    {
+      "id": "osm-node-1165050994",
+      "name": "Ca' Cappellino",
+      "comune": "Porto Viro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9933855,
+      "longitude": 12.2509425,
+      "source": "https://www.openstreetmap.org/node/1165050994"
+    },
+    {
+      "id": "osm-node-1485944979",
+      "name": "Casone San Leonardo",
+      "comune": "Porto Viro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0113888,
+      "longitude": 12.3761191,
+      "source": "https://www.openstreetmap.org/node/1485944979"
+    },
+    {
+      "id": "osm-node-1500415153",
+      "name": "Contarina",
+      "comune": "Porto Viro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0259021,
+      "longitude": 12.2198842,
+      "source": "https://www.openstreetmap.org/node/1500415153"
+    },
+    {
+      "id": "osm-node-4428325853",
+      "name": "Contarina",
+      "comune": "Porto Viro",
+      "place": "suburb",
+      "aliases": [],
+      "latitude": 45.0212213,
+      "longitude": 12.2112715,
+      "source": "https://www.openstreetmap.org/node/4428325853"
+    },
+    {
+      "id": "osm-node-1500415154",
+      "name": "Donada",
+      "comune": "Porto Viro",
+      "place": "suburb",
+      "aliases": [],
+      "latitude": 45.0373008,
+      "longitude": 12.2144516,
+      "source": "https://www.openstreetmap.org/node/1500415154"
+    },
+    {
+      "id": "osm-node-1165050832",
+      "name": "Mea",
+      "comune": "Porto Viro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0161277,
+      "longitude": 12.2673609,
+      "source": "https://www.openstreetmap.org/node/1165050832"
+    },
+    {
+      "id": "osm-node-1486018774",
+      "name": "Porto Levante",
+      "comune": "Porto Viro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0494828,
+      "longitude": 12.3642679,
+      "source": "https://www.openstreetmap.org/node/1486018774"
+    },
+    {
+      "id": "osm-node-64778595",
+      "name": "Porto Viro",
+      "comune": "Porto Viro",
+      "place": "town",
+      "aliases": [],
+      "comune_capoluogo": "Porto Viro",
+      "centro_layer": "Porto Viro"
+    },
+    {
+      "id": "osm-node-12010222451",
+      "name": "Rifugio il Ghebo",
+      "comune": "Porto Viro",
+      "place": "isolated_dwelling",
+      "aliases": [],
+      "latitude": 45.0551565,
+      "longitude": 12.3805107,
+      "source": "https://www.openstreetmap.org/node/12010222451"
+    },
+    {
+      "id": "osm-node-1485942740",
+      "name": "Scanarello",
+      "comune": "Porto Viro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0019899,
+      "longitude": 12.3945298,
+      "source": "https://www.openstreetmap.org/node/1485942740"
+    },
+    {
+      "id": "osm-node-1165050890",
+      "name": "Veniera",
+      "comune": "Porto Viro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9839552,
+      "longitude": 12.2593339,
+      "source": "https://www.openstreetmap.org/node/1165050890"
+    },
+    {
+      "id": "osm-node-1165053602",
+      "name": "Villaregia",
+      "comune": "Porto Viro",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9576568,
+      "longitude": 12.3012643,
+      "source": "https://www.openstreetmap.org/node/1165053602"
+    },
+    {
+      "id": "osm-node-1723058696",
+      "name": "Cà Morosini",
+      "comune": "Rosolina",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1045856,
+      "longitude": 12.2621808,
+      "source": "https://www.openstreetmap.org/node/1723058696"
+    },
+    {
+      "id": "osm-node-1708882526",
+      "name": "Cason Moceniga",
+      "comune": "Rosolina",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0618822,
+      "longitude": 12.2790838,
+      "source": "https://www.openstreetmap.org/node/1708882526"
+    },
+    {
+      "id": "osm-node-13481838853",
+      "name": "Isola Albarella",
+      "comune": "Rosolina",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0692995,
+      "longitude": 12.3446299,
+      "source": "https://www.openstreetmap.org/node/13481838853"
+    },
+    {
+      "id": "osm-node-1723058697",
+      "name": "Rosolina",
+      "comune": "Rosolina",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Rosolina",
+      "centro_layer": "Rosolina"
+    },
+    {
+      "id": "osm-node-3585662893",
+      "name": "Rosolina Mare",
+      "comune": "Rosolina",
+      "place": "village",
+      "aliases": [],
+      "centro_layer": "Rosolina Mare"
+    },
+    {
+      "id": "osm-node-10915694437",
+      "name": "Valle Capitania",
+      "comune": "Rosolina",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.064286,
+      "longitude": 12.3220192,
+      "source": "https://www.openstreetmap.org/node/10915694437"
+    },
+    {
+      "id": "osm-node-10915694495",
+      "name": "Valle Pozzatini",
+      "comune": "Rosolina",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0600335,
+      "longitude": 12.3283746,
+      "source": "https://www.openstreetmap.org/node/10915694495"
+    },
+    {
+      "id": "osm-node-10915694496",
+      "name": "Valle Sagreda",
+      "comune": "Rosolina",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0524296,
+      "longitude": 12.3293176,
+      "source": "https://www.openstreetmap.org/node/10915694496"
+    },
+    {
+      "id": "osm-node-1502780802",
+      "name": "Villaggio Norge Polesine",
+      "comune": "Rosolina",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0657534,
+      "longitude": 12.2264547,
+      "source": "https://www.openstreetmap.org/node/1502780802"
+    },
+    {
+      "id": "osm-node-14325345499",
+      "name": "Volto",
+      "comune": "Rosolina",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0965757,
+      "longitude": 12.2529643,
+      "source": "https://www.openstreetmap.org/node/14325345499"
+    },
+    {
+      "id": "osm-node-654005727",
+      "name": "Area Ex Tosi",
+      "comune": "Rovigo",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0513617,
+      "longitude": 11.7816862,
+      "source": "https://www.openstreetmap.org/node/654005727"
+    },
+    {
+      "id": "osm-node-13482475090",
+      "name": "Barchessa Candiani",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08083,
+      "longitude": 11.73745,
+      "source": "https://www.openstreetmap.org/node/13482475090"
+    },
+    {
+      "id": "osm-node-13481491191",
+      "name": "Basso Cavallo",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.04544,
+      "longitude": 11.76414,
+      "source": "https://www.openstreetmap.org/node/13481491191"
+    },
+    {
+      "id": "osm-node-1241255220",
+      "name": "Boara Polesine",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "centro_layer": "Boara Polesine"
+    },
+    {
+      "id": "osm-node-1956481549",
+      "name": "Borsea",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0388107,
+      "longitude": 11.7930846,
+      "source": "https://www.openstreetmap.org/node/1956481549"
+    },
+    {
+      "id": "osm-node-904482785",
+      "name": "Buso",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0610411,
+      "longitude": 11.8332718,
+      "source": "https://www.openstreetmap.org/node/904482785"
+    },
+    {
+      "id": "osm-node-13481491010",
+      "name": "Buso Borella",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.03869,
+      "longitude": 11.85511,
+      "source": "https://www.openstreetmap.org/node/13481491010"
+    },
+    {
+      "id": "osm-node-871888100",
+      "name": "Cà Bianca",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1167395,
+      "longitude": 11.8282363,
+      "source": "https://www.openstreetmap.org/node/871888100"
+    },
+    {
+      "id": "osm-node-13481491021",
+      "name": "Campagnazza",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.05378,
+      "longitude": 11.81474,
+      "source": "https://www.openstreetmap.org/node/13481491021"
+    },
+    {
+      "id": "osm-node-13481491008",
+      "name": "Ca' Rangon",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.03702,
+      "longitude": 11.82494,
+      "source": "https://www.openstreetmap.org/node/13481491008"
+    },
+    {
+      "id": "osm-node-31452824",
+      "name": "Commenda",
+      "comune": "Rovigo",
+      "place": "suburb",
+      "aliases": [],
+      "latitude": 45.0780695,
+      "longitude": 11.7871357,
+      "source": "https://www.openstreetmap.org/node/31452824"
+    },
+    {
+      "id": "osm-node-31452825",
+      "name": "Commenda Est",
+      "comune": "Rovigo",
+      "place": "suburb",
+      "aliases": [],
+      "latitude": 45.080402,
+      "longitude": 11.8004309,
+      "source": "https://www.openstreetmap.org/node/31452825"
+    },
+    {
+      "id": "osm-node-1896441383",
+      "name": "Concadirame",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0948142,
+      "longitude": 11.7286599,
+      "source": "https://www.openstreetmap.org/node/1896441383"
+    },
+    {
+      "id": "osm-node-13481490963",
+      "name": "Corte Borgato",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.05328,
+      "longitude": 11.80005,
+      "source": "https://www.openstreetmap.org/node/13481490963"
+    },
+    {
+      "id": "osm-node-13481490969",
+      "name": "Corte Cavedon",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0581,
+      "longitude": 11.81286,
+      "source": "https://www.openstreetmap.org/node/13481490969"
+    },
+    {
+      "id": "osm-node-4938811856",
+      "name": "Fenil del Turco",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0354692,
+      "longitude": 11.8565601,
+      "source": "https://www.openstreetmap.org/node/4938811856"
+    },
+    {
+      "id": "osm-node-13482454111",
+      "name": "Fenile Morosina",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.12584,
+      "longitude": 11.84809,
+      "source": "https://www.openstreetmap.org/node/13482454111"
+    },
+    {
+      "id": "osm-node-1233864852",
+      "name": "Granzette",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0934166,
+      "longitude": 11.7732168,
+      "source": "https://www.openstreetmap.org/node/1233864852"
+    },
+    {
+      "id": "osm-node-838945704",
+      "name": "Grignano Polesine",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0436036,
+      "longitude": 11.7494932,
+      "source": "https://www.openstreetmap.org/node/838945704"
+    },
+    {
+      "id": "osm-node-13481490982",
+      "name": "Grumolo",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.04671,
+      "longitude": 11.85445,
+      "source": "https://www.openstreetmap.org/node/13481490982"
+    },
+    {
+      "id": "osm-node-13481490968",
+      "name": "Le Casette",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0338,
+      "longitude": 11.76566,
+      "source": "https://www.openstreetmap.org/node/13481490968"
+    },
+    {
+      "id": "osm-node-13482454110",
+      "name": "Le Giarelle",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08479,
+      "longitude": 11.71127,
+      "source": "https://www.openstreetmap.org/node/13482454110"
+    },
+    {
+      "id": "osm-node-13481490962",
+      "name": "Le Sorbolaro",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0635,
+      "longitude": 11.77434,
+      "source": "https://www.openstreetmap.org/node/13481490962"
+    },
+    {
+      "id": "osm-node-1166912803",
+      "name": "Mardimago",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1117455,
+      "longitude": 11.8432958,
+      "source": "https://www.openstreetmap.org/node/1166912803"
+    },
+    {
+      "id": "osm-node-13481490923",
+      "name": "Punto 13",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.03352,
+      "longitude": 11.7754,
+      "source": "https://www.openstreetmap.org/node/13481490923"
+    },
+    {
+      "id": "osm-node-33148142",
+      "name": "Roverdicrè",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0709765,
+      "longitude": 11.7523077,
+      "source": "https://www.openstreetmap.org/node/33148142"
+    },
+    {
+      "id": "osm-node-64778096",
+      "name": "Rovigo",
+      "comune": "Rovigo",
+      "place": "city",
+      "aliases": [],
+      "comune_capoluogo": "Rovigo",
+      "centro_layer": "Rovigo"
+    },
+    {
+      "id": "osm-node-31452826",
+      "name": "San Bortolo",
+      "comune": "Rovigo",
+      "place": "suburb",
+      "aliases": [],
+      "latitude": 45.0650659,
+      "longitude": 11.79839,
+      "source": "https://www.openstreetmap.org/node/31452826"
+    },
+    {
+      "id": "osm-node-29105049",
+      "name": "San Pio X",
+      "comune": "Rovigo",
+      "place": "suburb",
+      "aliases": [],
+      "latitude": 45.0742162,
+      "longitude": 11.7725444,
+      "source": "https://www.openstreetmap.org/node/29105049"
+    },
+    {
+      "id": "osm-node-1374841325",
+      "name": "San Sisto",
+      "comune": "Rovigo",
+      "place": "suburb",
+      "aliases": [],
+      "latitude": 45.0471163,
+      "longitude": 11.805677,
+      "source": "https://www.openstreetmap.org/node/1374841325"
+    },
+    {
+      "id": "osm-node-13481490921",
+      "name": "Santa Libera",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.03472,
+      "longitude": 11.8045,
+      "source": "https://www.openstreetmap.org/node/13481490921"
+    },
+    {
+      "id": "osm-node-2278124296",
+      "name": "Sant'Apollinare",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0409472,
+      "longitude": 11.8224033,
+      "source": "https://www.openstreetmap.org/node/2278124296"
+    },
+    {
+      "id": "osm-node-266740201",
+      "name": "Santa Rita",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0566083,
+      "longitude": 11.7777471,
+      "source": "https://www.openstreetmap.org/node/266740201"
+    },
+    {
+      "id": "osm-node-1166912582",
+      "name": "Sarzano",
+      "comune": "Rovigo",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.0825815,
+      "longitude": 11.8283112,
+      "source": "https://www.openstreetmap.org/node/1166912582"
+    },
+    {
+      "id": "osm-node-654024267",
+      "name": "Spianata",
+      "comune": "Rovigo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0474712,
+      "longitude": 11.7787674,
+      "source": "https://www.openstreetmap.org/node/654024267"
+    },
+    {
+      "id": "osm-node-31452823",
+      "name": "Tassina",
+      "comune": "Rovigo",
+      "place": "suburb",
+      "aliases": [],
+      "latitude": 45.0624767,
+      "longitude": 11.7835685,
+      "source": "https://www.openstreetmap.org/node/31452823"
+    },
+    {
+      "id": "osm-node-13481491012",
+      "name": "Ca' Priore",
+      "comune": "Salara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.97955,
+      "longitude": 11.39874,
+      "source": "https://www.openstreetmap.org/node/13481491012"
+    },
+    {
+      "id": "osm-node-2331628956",
+      "name": "Le Caselle",
+      "comune": "Salara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9930785,
+      "longitude": 11.4355145,
+      "source": "https://www.openstreetmap.org/node/2331628956"
+    },
+    {
+      "id": "osm-node-64778553",
+      "name": "Salara",
+      "comune": "Salara",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Salara",
+      "latitude": 44.982537,
+      "longitude": 11.4271493,
+      "source": "https://www.openstreetmap.org/node/64778553"
+    },
+    {
+      "id": "osm-node-2311469403",
+      "name": "Santa Croce",
+      "comune": "Salara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9863999,
+      "longitude": 11.4132598,
+      "source": "https://www.openstreetmap.org/node/2311469403"
+    },
+    {
+      "id": "osm-node-2331628957",
+      "name": "Veratica",
+      "comune": "Salara",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9902982,
+      "longitude": 11.4505861,
+      "source": "https://www.openstreetmap.org/node/2331628957"
+    },
+    {
+      "id": "osm-node-13481491219",
+      "name": "Borgo Due Spade",
+      "comune": "San Bellino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.03247,
+      "longitude": 11.62146,
+      "source": "https://www.openstreetmap.org/node/13481491219"
+    },
+    {
+      "id": "osm-node-13481491020",
+      "name": "Ca' Moro-Donà",
+      "comune": "San Bellino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00283,
+      "longitude": 11.5789,
+      "source": "https://www.openstreetmap.org/node/13481491020"
+    },
+    {
+      "id": "osm-node-13481491027",
+      "name": "Ca' Peretto Sud",
+      "comune": "San Bellino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.01876,
+      "longitude": 11.57186,
+      "source": "https://www.openstreetmap.org/node/13481491027"
+    },
+    {
+      "id": "osm-node-13481491035",
+      "name": "Case Nuove",
+      "comune": "San Bellino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02299,
+      "longitude": 11.58701,
+      "source": "https://www.openstreetmap.org/node/13481491035"
+    },
+    {
+      "id": "osm-node-13481490933",
+      "name": "Nane di Sotto",
+      "comune": "San Bellino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02059,
+      "longitude": 11.61482,
+      "source": "https://www.openstreetmap.org/node/13481490933"
+    },
+    {
+      "id": "osm-node-13481490925",
+      "name": "Passarara",
+      "comune": "San Bellino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.03022,
+      "longitude": 11.55855,
+      "source": "https://www.openstreetmap.org/node/13481490925"
+    },
+    {
+      "id": "osm-node-2254510811",
+      "name": "Presciane",
+      "comune": "San Bellino",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0295487,
+      "longitude": 11.5523553,
+      "source": "https://www.openstreetmap.org/node/2254510811"
+    },
+    {
+      "id": "osm-node-64778541",
+      "name": "San Bellino",
+      "comune": "San Bellino",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "San Bellino",
+      "latitude": 45.0295522,
+      "longitude": 11.5898119,
+      "source": "https://www.openstreetmap.org/node/64778541"
+    },
+    {
+      "id": "osm-node-1547535011",
+      "name": "Beverare",
+      "comune": "San Martino di Venezze",
+      "place": "village",
+      "aliases": [],
+      "latitude": 45.1333684,
+      "longitude": 11.9454343,
+      "source": "https://www.openstreetmap.org/node/1547535011"
+    },
+    {
+      "id": "osm-node-13483357847",
+      "name": "Contea",
+      "comune": "San Martino di Venezze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.13222,
+      "longitude": 11.97421,
+      "source": "https://www.openstreetmap.org/node/13483357847"
+    },
+    {
+      "id": "osm-node-1547534967",
+      "name": "Palazzo Corni",
+      "comune": "San Martino di Venezze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1311756,
+      "longitude": 11.9626831,
+      "source": "https://www.openstreetmap.org/node/1547534967"
+    },
+    {
+      "id": "osm-node-1166913335",
+      "name": "Penisola",
+      "comune": "San Martino di Venezze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1331818,
+      "longitude": 11.8843538,
+      "source": "https://www.openstreetmap.org/node/1166913335"
+    },
+    {
+      "id": "osm-node-64778543",
+      "name": "San Martino di Venezze",
+      "comune": "San Martino di Venezze",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "San Martino di Venezze",
+      "latitude": 45.1312032,
+      "longitude": 11.8685228,
+      "source": "https://www.openstreetmap.org/node/64778543"
+    },
+    {
+      "id": "osm-node-1547534947",
+      "name": "Trona di Sopra",
+      "comune": "San Martino di Venezze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1305217,
+      "longitude": 11.8984002,
+      "source": "https://www.openstreetmap.org/node/1547534947"
+    },
+    {
+      "id": "osm-node-1547590994",
+      "name": "Trona di Sotto",
+      "comune": "San Martino di Venezze",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.1319454,
+      "longitude": 11.903785,
+      "source": "https://www.openstreetmap.org/node/1547590994"
+    },
+    {
+      "id": "osm-node-3181368267",
+      "name": "Argine Sabato",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9497983,
+      "longitude": 11.5663053,
+      "source": "https://www.openstreetmap.org/node/3181368267"
+    },
+    {
+      "id": "osm-node-3135702523",
+      "name": "Argine Valle",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9580607,
+      "longitude": 11.5222714,
+      "source": "https://www.openstreetmap.org/node/3135702523"
+    },
+    {
+      "id": "osm-node-3135702521",
+      "name": "Argine Valle Est",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.957968,
+      "longitude": 11.5262813,
+      "source": "https://www.openstreetmap.org/node/3135702521"
+    },
+    {
+      "id": "osm-node-3135702522",
+      "name": "Argine Valle Ovest",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.959436,
+      "longitude": 11.5185066,
+      "source": "https://www.openstreetmap.org/node/3135702522"
+    },
+    {
+      "id": "osm-node-3134908433",
+      "name": "Beccari",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9450554,
+      "longitude": 11.530621,
+      "source": "https://www.openstreetmap.org/node/3134908433"
+    },
+    {
+      "id": "osm-node-3165105853",
+      "name": "Bentivoglio",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9486985,
+      "longitude": 11.5482037,
+      "source": "https://www.openstreetmap.org/node/3165105853"
+    },
+    {
+      "id": "osm-node-2184758877",
+      "name": "Boaria Gilliola",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9415331,
+      "longitude": 11.5299197,
+      "source": "https://www.openstreetmap.org/node/2184758877"
+    },
+    {
+      "id": "osm-node-3135702524",
+      "name": "Boaria Roveta",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9469582,
+      "longitude": 11.54145,
+      "source": "https://www.openstreetmap.org/node/3135702524"
+    },
+    {
+      "id": "osm-node-3165106217",
+      "name": "Boaria Val dell' Oca e Casetta",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9589024,
+      "longitude": 11.5452447,
+      "source": "https://www.openstreetmap.org/node/3165106217"
+    },
+    {
+      "id": "osm-node-3135702526",
+      "name": "Boaria val di Mezzo",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9557109,
+      "longitude": 11.5318893,
+      "source": "https://www.openstreetmap.org/node/3135702526"
+    },
+    {
+      "id": "osm-node-3135702525",
+      "name": "Boaria Varotta",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9507796,
+      "longitude": 11.5412397,
+      "source": "https://www.openstreetmap.org/node/3135702525"
+    },
+    {
+      "id": "osm-node-3165105329",
+      "name": "Brigo",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9459422,
+      "longitude": 11.5579956,
+      "source": "https://www.openstreetmap.org/node/3165105329"
+    },
+    {
+      "id": "osm-node-3134910231",
+      "name": "Chiavicone",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9679211,
+      "longitude": 11.5310529,
+      "source": "https://www.openstreetmap.org/node/3134910231"
+    },
+    {
+      "id": "osm-node-3135712108",
+      "name": "Fazzenda",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9474694,
+      "longitude": 11.5300061,
+      "source": "https://www.openstreetmap.org/node/3135712108"
+    },
+    {
+      "id": "osm-node-3165104111",
+      "name": "Folega",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9360832,
+      "longitude": 11.5665774,
+      "source": "https://www.openstreetmap.org/node/3165104111"
+    },
+    {
+      "id": "osm-node-3165103444",
+      "name": "Guratti",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.931238,
+      "longitude": 11.561841,
+      "source": "https://www.openstreetmap.org/node/3165103444"
+    },
+    {
+      "id": "osm-node-3135702527",
+      "name": "Ponte Favarzano",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9553229,
+      "longitude": 11.5398661,
+      "source": "https://www.openstreetmap.org/node/3135702527"
+    },
+    {
+      "id": "osm-node-3165105609",
+      "name": "Prati Nuovi",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9470351,
+      "longitude": 11.5512343,
+      "source": "https://www.openstreetmap.org/node/3165105609"
+    },
+    {
+      "id": "osm-node-2203856355",
+      "name": "Sabbioni Zampine",
+      "comune": "Stienta",
+      "place": "village",
+      "aliases": [],
+      "latitude": 44.9511285,
+      "longitude": 11.5210581,
+      "source": "https://www.openstreetmap.org/node/2203856355"
+    },
+    {
+      "id": "osm-node-64778545",
+      "name": "Stienta",
+      "comune": "Stienta",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Stienta",
+      "latitude": 44.9378374,
+      "longitude": 11.5444126,
+      "source": "https://www.openstreetmap.org/node/64778545"
+    },
+    {
+      "id": "osm-node-2324934170",
+      "name": "Zampine",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.951068,
+      "longitude": 11.5274119,
+      "source": "https://www.openstreetmap.org/node/2324934170"
+    },
+    {
+      "id": "osm-node-13481490811",
+      "name": "Zona Artigianale",
+      "comune": "Stienta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.93436,
+      "longitude": 11.5603,
+      "source": "https://www.openstreetmap.org/node/13481490811"
+    },
+    {
+      "id": "osm-node-3538995766",
+      "name": "Borgo Polesinino",
+      "comune": "Taglio di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.8741554,
+      "longitude": 12.3371769,
+      "source": "https://www.openstreetmap.org/node/3538995766"
+    },
+    {
+      "id": "osm-node-1165051025",
+      "name": "Mazzorno",
+      "comune": "Taglio di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0169851,
+      "longitude": 12.1107731,
+      "source": "https://www.openstreetmap.org/node/1165051025"
+    },
+    {
+      "id": "osm-node-1165053650",
+      "name": "Oca Marina",
+      "comune": "Taglio di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.8875205,
+      "longitude": 12.324944,
+      "source": "https://www.openstreetmap.org/node/1165053650"
+    },
+    {
+      "id": "osm-node-1165053630",
+      "name": "Polesinello",
+      "comune": "Taglio di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.8988953,
+      "longitude": 12.317914,
+      "source": "https://www.openstreetmap.org/node/1165053630"
+    },
+    {
+      "id": "osm-node-1165053611",
+      "name": "Presa Pisana",
+      "comune": "Taglio di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9366473,
+      "longitude": 12.3085147,
+      "source": "https://www.openstreetmap.org/node/1165053611"
+    },
+    {
+      "id": "osm-node-1165055764",
+      "name": "San Rocco",
+      "comune": "Taglio di Po",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.8339908,
+      "longitude": 12.3741203,
+      "source": "https://www.openstreetmap.org/node/1165055764"
+    },
+    {
+      "id": "osm-node-64778519",
+      "name": "Taglio di Po",
+      "comune": "Taglio di Po",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Taglio di Po",
+      "centro_layer": "Taglio di Po"
+    },
+    {
+      "id": "osm-node-8664255672",
+      "name": "Borgo Bassa",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0466284,
+      "longitude": 11.4679871,
+      "source": "https://www.openstreetmap.org/node/8664255672"
+    },
+    {
+      "id": "osm-node-13481491014",
+      "name": "Case Bon",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02224,
+      "longitude": 11.4463,
+      "source": "https://www.openstreetmap.org/node/13481491014"
+    },
+    {
+      "id": "osm-node-13481491032",
+      "name": "Case Brancaleoni",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02104,
+      "longitude": 11.43044,
+      "source": "https://www.openstreetmap.org/node/13481491032"
+    },
+    {
+      "id": "osm-node-13481491038",
+      "name": "Case Destro Canale",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.04075,
+      "longitude": 11.46078,
+      "source": "https://www.openstreetmap.org/node/13481491038"
+    },
+    {
+      "id": "osm-node-13481491023",
+      "name": "Case Mirandola",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0433,
+      "longitude": 11.46601,
+      "source": "https://www.openstreetmap.org/node/13481491023"
+    },
+    {
+      "id": "osm-node-13481491024",
+      "name": "Case Pavani",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02274,
+      "longitude": 11.43909,
+      "source": "https://www.openstreetmap.org/node/13481491024"
+    },
+    {
+      "id": "osm-node-2254510789",
+      "name": "La Chiavica",
+      "comune": "Trecenta",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0414148,
+      "longitude": 11.4789062,
+      "source": "https://www.openstreetmap.org/node/2254510789"
+    },
+    {
+      "id": "osm-node-13481490928",
+      "name": "Marzanata",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02026,
+      "longitude": 11.42359,
+      "source": "https://www.openstreetmap.org/node/13481490928"
+    },
+    {
+      "id": "osm-node-13481490915",
+      "name": "Pascolon",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.039,
+      "longitude": 11.43826,
+      "source": "https://www.openstreetmap.org/node/13481490915"
+    },
+    {
+      "id": "osm-node-8664255673",
+      "name": "Pissatola",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0488494,
+      "longitude": 11.4720413,
+      "source": "https://www.openstreetmap.org/node/8664255673"
+    },
+    {
+      "id": "osm-node-2254510816",
+      "name": "Sariano",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.008127,
+      "longitude": 11.4211003,
+      "source": "https://www.openstreetmap.org/node/2254510816"
+    },
+    {
+      "id": "osm-node-64778525",
+      "name": "Trecenta",
+      "comune": "Trecenta",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Trecenta",
+      "latitude": 45.0309442,
+      "longitude": 11.4605212,
+      "source": "https://www.openstreetmap.org/node/64778525"
+    },
+    {
+      "id": "osm-node-8664255671",
+      "name": "Vallalta sul Canale",
+      "comune": "Trecenta",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0360909,
+      "longitude": 11.4812064,
+      "source": "https://www.openstreetmap.org/node/8664255671"
+    },
+    {
+      "id": "osm-node-13481490813",
+      "name": "Vallalta sul Tartaro",
+      "comune": "Trecenta",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02836,
+      "longitude": 11.47923,
+      "source": "https://www.openstreetmap.org/node/13481490813"
+    },
+    {
+      "id": "osm-node-2684823920",
+      "name": "Cambio",
+      "comune": "Villadose",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0847522,
+      "longitude": 11.927986,
+      "source": "https://www.openstreetmap.org/node/2684823920"
+    },
+    {
+      "id": "osm-node-64778546",
+      "name": "Villadose",
+      "comune": "Villadose",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Villadose",
+      "latitude": 45.0689156,
+      "longitude": 11.893738,
+      "source": "https://www.openstreetmap.org/node/64778546"
+    },
+    {
+      "id": "osm-node-13481491196",
+      "name": "Bastion",
+      "comune": "Villamarzana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.99768,
+      "longitude": 11.70159,
+      "source": "https://www.openstreetmap.org/node/13481491196"
+    },
+    {
+      "id": "osm-node-13481491204",
+      "name": "Boaria XI",
+      "comune": "Villamarzana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.00954,
+      "longitude": 11.66925,
+      "source": "https://www.openstreetmap.org/node/13481491204"
+    },
+    {
+      "id": "osm-node-13481491016",
+      "name": "Casino",
+      "comune": "Villamarzana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02458,
+      "longitude": 11.66466,
+      "source": "https://www.openstreetmap.org/node/13481491016"
+    },
+    {
+      "id": "osm-node-13481490956",
+      "name": "Fondo Quore",
+      "comune": "Villamarzana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.03393,
+      "longitude": 11.67286,
+      "source": "https://www.openstreetmap.org/node/13481490956"
+    },
+    {
+      "id": "frassinelle-polesine",
+      "name": "Frassinelle Polesine",
+      "comune": "Frassinelle Polesine",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Frassinelle Polesine",
+      "latitude": 44.9959738,
+      "longitude": 11.6967129,
+      "source": "https://www.comune.frassinelle-polesine.ro.it/vivere-il-comune/luoghi/sede-comunale/",
+      "note": "Punto della piazza pubblicato dal Comune (mapLat/mapLng). Il ritaglio comunale ISTAT colloca il punto nel comune adiacente: appartenenza verificata sulla fonte istituzionale. Non usare il centroide amministrativo GeoNames 6543010."
+    },
+    {
+      "id": "osm-node-13481490964",
+      "name": "Gambero",
+      "comune": "Villamarzana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0005476,
+      "longitude": 11.689331,
+      "source": "https://www.openstreetmap.org/node/13481490964"
+    },
+    {
+      "id": "osm-node-13481490978",
+      "name": "Gognano",
+      "comune": "Villamarzana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02257,
+      "longitude": 11.67719,
+      "source": "https://www.openstreetmap.org/node/13481490978"
+    },
+    {
+      "id": "osm-node-4188077000",
+      "name": "Passo di Villamarzana",
+      "comune": "Villamarzana",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0041887,
+      "longitude": 11.6848353,
+      "source": "https://www.openstreetmap.org/node/4188077000"
+    },
+    {
+      "id": "osm-node-13481490919",
+      "name": "Preguerre",
+      "comune": "Villamarzana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02279,
+      "longitude": 11.70699,
+      "source": "https://www.openstreetmap.org/node/13481490919"
+    },
+    {
+      "id": "osm-node-260031044",
+      "name": "Quore",
+      "comune": "Villamarzana",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 45.0317614,
+      "longitude": 11.6772966,
+      "source": "https://www.openstreetmap.org/node/260031044"
+    },
+    {
+      "id": "osm-node-13481490929",
+      "name": "Rovere",
+      "comune": "Villamarzana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.02515,
+      "longitude": 11.70934,
+      "source": "https://www.openstreetmap.org/node/13481490929"
+    },
+    {
+      "id": "osm-node-64778599",
+      "name": "Villamarzana",
+      "comune": "Villamarzana",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Villamarzana",
+      "latitude": 45.0144041,
+      "longitude": 11.6933077,
+      "source": "https://www.openstreetmap.org/node/64778599"
+    },
+    {
+      "id": "osm-node-1896441376",
+      "name": "Bornio",
+      "comune": "Villanova del Ghebbo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.0784191,
+      "longitude": 11.6594508,
+      "source": "https://www.openstreetmap.org/node/1896441376"
+    },
+    {
+      "id": "osm-node-13481491028",
+      "name": "Cassan",
+      "comune": "Villanova del Ghebbo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.08151,
+      "longitude": 11.6748,
+      "source": "https://www.openstreetmap.org/node/13481491028"
+    },
+    {
+      "id": "osm-node-13481490817",
+      "name": "Valle",
+      "comune": "Villanova del Ghebbo",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 45.07803,
+      "longitude": 11.66773,
+      "source": "https://www.openstreetmap.org/node/13481490817"
+    },
+    {
+      "id": "osm-node-64778500",
+      "name": "Villanova del Ghebbo",
+      "comune": "Villanova del Ghebbo",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Villanova del Ghebbo",
+      "latitude": 45.059183,
+      "longitude": 11.639009,
+      "source": "https://www.openstreetmap.org/node/64778500"
+    },
+    {
+      "id": "osm-node-4197725448",
+      "name": "Anconetta",
+      "comune": "Villanova Marchesana",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 44.9973917,
+      "longitude": 11.9515766,
+      "source": "https://www.openstreetmap.org/node/4197725448"
+    },
+    {
+      "id": "osm-node-13481491029",
+      "name": "Ca' de Rusco",
+      "comune": "Villanova Marchesana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9914,
+      "longitude": 11.97774,
+      "source": "https://www.openstreetmap.org/node/13481491029"
+    },
+    {
+      "id": "osm-node-1374858990",
+      "name": "Canalnuovo",
+      "comune": "Villanova Marchesana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9868157,
+      "longitude": 11.9429182,
+      "source": "https://www.openstreetmap.org/node/1374858990"
+    },
+    {
+      "id": "osm-node-1165067294",
+      "name": "Capo di Sopra",
+      "comune": "Villanova Marchesana",
+      "place": "hamlet",
+      "aliases": [],
+      "latitude": 44.9808115,
+      "longitude": 11.9324753,
+      "source": "https://www.openstreetmap.org/node/1165067294"
+    },
+    {
+      "id": "osm-node-4197725439",
+      "name": "Cisimatti",
+      "comune": "Villanova Marchesana",
+      "place": "locality",
+      "aliases": [],
+      "latitude": 44.998278,
+      "longitude": 11.9577767,
+      "source": "https://www.openstreetmap.org/node/4197725439"
+    },
+    {
+      "id": "osm-node-64778597",
+      "name": "Villanova Marchesana",
+      "comune": "Villanova Marchesana",
+      "place": "village",
+      "aliases": [],
+      "comune_capoluogo": "Villanova Marchesana",
+      "latitude": 44.992284,
+      "longitude": 11.964718,
+      "source": "https://www.openstreetmap.org/node/64778597"
+    }
+  ]
+}

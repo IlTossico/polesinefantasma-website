@@ -2,7 +2,7 @@
 title = 'La memoria delle fabbriche'
 date = '2024-09-26'
 description = 'Scheda dimostrativa. Grandi finestre, ferro e mattoni. Gli spazi del lavoro conservano i segni di una storia collettiva: gesti, abitudini e giornate che oggi possiamo soltanto immaginare. Ne cerchiamo le tracce nei particolari.'
-comune = 'Rovigo'
+comune = 'Badia Polesine'
 tags = ['Architettura', 'Memoria']
 hero_image = 'images/hero/_dsc8502.webp'
 hero_title = 'La memoria delle fabbriche'

@@ -2,7 +2,7 @@
 title = 'Paesaggi che restano'
 date = '2024-08-29'
 description = 'Scheda dimostrativa. Tra la nebbia del mattino e le ultime luci della sera, il Polesine cambia volto. Una raccolta di sguardi sul territorio e sui luoghi meno visibili, per conservare qualcosa di ciò che il tempo trasforma.'
-comune = 'Papozze'
+comune = 'Cavarzere'
 tags = ['Paesaggio', 'Fotografia']
 hero_image = 'images/hero/dji_0973-copia.webp'
 hero_title = 'Paesaggi che restano'

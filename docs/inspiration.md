@@ -10,8 +10,8 @@ Raccolta di riferimenti per la grafica, i contenuti e la navigazione del futuro 
 
 ### Idee da effettuare nell'immediato
 
-- **Triangolo agganciato al bordo basso sinistro della finestra** ~~Scorre con la pagina e si appoggia sopra la hero, dentro ha come una parte di mappa del polesine (ritaglio di carta geografica, tracciati del Po e Adige) o qualcosa di simile, e premendolo porta a una pagina con la storia del Polesine. Forse una scritta "Storia del Polesine" con una piccola freccia.~~ Momentaneamente fiunche non abbiamo una nostra pagina descrittiva, possiamo collegare la pagina Wikipedia sul Polesine. ~~(in futuro da usare mappa grande dopo articoli?)~~
-- **Una mappa stilizzata del Polesine nella home.** ~~Dopo i primi due articoli, inserirei una fascia a tutta larghezza con il profilo del territorio, il Po e l’Adige tracciati in grigio e pochi punti gialli.~~ Passando su un punto compare il nome dell’esplorazione, cliccandolo si apre il racconto. SOLO COME BOZZA, DA SISTEMARE (~~mappa statica con riferimenti a citta, po e adige. Fondo antracite? fiumi in grigio chiaro e pallini citta e nomi in giallo ocra~~)
+- ~~Triangolo agganciato al bordo basso sinistro della finestra Scorre con la pagina e si appoggia sopra la hero, dentro ha come una parte di mappa del polesine (ritaglio di carta geografica, tracciati del Po e Adige) o qualcosa di simile, e premendolo porta a una pagina con la storia del Polesine. Forse una scritta "Storia del Polesine" con una piccola freccia. Momentaneamente fiunche non abbiamo una nostra pagina descrittiva, possiamo collegare la pagina Wikipedia sul Polesine. (in futuro da usare mappa grande dopo articoli?)~~
+- **Una mappa stilizzata del Polesine nella home.** ~~Dopo i primi due articoli, inserirei una fascia a tutta larghezza con il profilo del territorio, il Po e l’Adige tracciati in grigio e pochi punti gialli. Passando su un punto compare il nome dell’esplorazione, cliccandolo si apre il racconto. SOLO COME BOZZA, DA SISTEMARE (mappa statica con riferimenti a citta, po e adige. Fondo antracite? fiumi in grigio chiaro e pallini citta e nomi in giallo ocra~~)
 - ~~Un reticolo fotografico sulle anteprime. Al passaggio del mouse, quattro angoli sottili color giallo si stringono attorno alla miniatura e una piccola freccia compare accanto al titolo. È un dettaglio che puoi riprendere anche in Galleria per dare continuità al sito. Striscia gialla che compare sotto al titolo. Giallo Ocra~~. 
 
 
@@ -44,7 +44,7 @@ Colori Sfondo Chi sono - Alternativi
 
 - cambia CMS con sveltia
 - ~~integrare Cavarzere nella mappa polesine della home.~~ scritte testate in giallo elettrico, illeggibili
-- nella mappa, renderla dinamica con pin per ogni articolo, e con piu articoli unire in un unico pin. I pin sono svg singoli cosi non serve rifare la mappa.
+- ~~nella mappa, renderla dinamica con pin per ogni articolo, e con piu articoli unire in un unico pin. I pin sono svg singoli cosi non serve rifare la mappa.~~ Funzionante, popup da applicare, non sono soddisfatto dei pin, sembrano meno eleganti della mappa, valutare forma diversa. 
 - ~~metti che il testo non sia copiabile~~
 
 - ~~sia mobile che desktop, aggiungere freccia scroll up su tutte pagine, freccia stessa posizione di ora ma totalmente in basso. che compare solo dopo che sparisce la hero e scrolli verso l' alto, se scorro verso giu sparisce. estetica icona: cerchio color ocra con freccia bianca, tieni dimensioni interne freccia e spessore, o leggermente piu spessa.~~

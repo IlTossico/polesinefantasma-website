@@ -9,7 +9,7 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | Versione | **v0.4.1** <br> Homepage, archivio Articoli e pagine articolo disponibili in locale. |
 | Ultimo aggiornamento di questa panoramica | **30 novembre 2026**. |
 | Sito | **In sviluppo.** <br>Archivio `/articoli/` con sei demo e una scheda di prova CMS, filtrabili per luogo e periodo; i tre articoli più recenti compaiono in Home. `/esplora/` è una pagina indipendente in Coming Soon. Informative da rivedere e 404 personalizzata. Da finalizzare i contenuti e sviluppare Esplora, CMS e ricerca. |
-| Ultimi interventi completati | Sezioni Articoli ed Esplora aggiornate. Feed condiviso con date sotto il sottotitolo su desktop e mobile. Palette PF, footer con anno automatico e contatti social. Mappa con Cavarzere e 21 centri in due livelli SVG rigenerabili separatamente. |
+| Ultimi interventi completati | Sezioni Articoli ed Esplora aggiornate. Feed condiviso con date sotto il sottotitolo su desktop e mobile. Palette PF, footer con anno automatico e contatti social. Mappa con Cavarzere, 18 centri in due SVG separati e un terzo livello di pin automatici dagli articoli. Archivio di 525 località usato solo in manutenzione/build. |
 | Lingue | IT, **EN da valutare** |
 | Pubblicazione definitiva | **Incompleta.** <br>Versione Hugo su test.polesinefantasma.it e dominio definitivo con coming-soon. |
 
@@ -19,8 +19,8 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | --- | --- |
 | Pagina | HTML statico generato da Hugo, con articoli Markdown e front matter TOML. |
 | Presentazione | CSS responsive e palette chiara. Hero completa per Home, Coming Soon e informative; compatta per archivio Articoli e singoli articoli. Sidebar affiancata da 768 px e filtri richiudibili su mobile. Accenti marrone PF; giallo elettrico per hover/focus sui fondi scuri e barra H1 degli articoli. La mappa mantiene l’ocra originale dei centri. |
-| Interazioni | JavaScript vanilla per foto casuali, titolo animato, menu mobile, filtri con conteggi e stato nell’URL, copia email in Home e ritorno in alto. Adattamento dei titoli hero mobile e delle barre H1 negli articoli. Mappa statica, senza nuove interazioni. |
-| Risorse | Foto WebP responsive con fallback locale; mappa di Rovigo e Cavarzere in due SVG sovrapposti, con 21 centri abitati separati; icone SVG e logo PNG. Font locali: Oswald, Inter, Source Sans 3 e Special Elite. Nessuna libreria frontend esterna. |
+| Interazioni | JavaScript vanilla per foto casuali, titolo animato, menu mobile, filtri con conteggi e stato nell’URL, copia email in Home e ritorno in alto. Adattamento dei titoli hero mobile e delle barre H1 negli articoli. Pin della mappa accessibili anche senza JavaScript: il singolo apre l'articolo, il gruppo l'archivio; anteprime da sviluppare. |
+| Risorse | Foto WebP responsive con fallback locale; mappa di Rovigo e Cavarzere con due SVG geografici, 18 centri abitati e pin raggruppati per località, generati da Hugo dai soli articoli pubblicati; icone SVG e logo PNG. Font locali: Oswald, Inter, Source Sans 3 e Special Elite. Nessuna libreria frontend esterna. |
 | Architettura | Hugo 0.169.0 Extended come generatore statico; nessun backend, database, framework frontend o pacchetto npm. Build in `public/`, predisposta per Cloudflare Pages. |
 
 ```text
@@ -62,8 +62,8 @@ polesinefantasma-website/
 │   ├── images/hero-fallback.webp # Foto di sicurezza se la cartella hero è vuota
 │   ├── images/articoli/    # Fotografie degli articoli, inclusa la scheda Fabbris
 │   └── fonts/             # Font WOFF2 locali con licenze
-├── data/mappa/            # Dati geografici, centri.json e copia della mappa originale
-├── scripts/genera-mappa-polesine.py # Generazione dei due SVG; --solo-centri aggiorna solo i centri
+├── data/mappa/            # centri-layer-mappa.json, archivio-localita-geografiche.jsonc, indice pin, stile e fonti geografiche
+├── scripts/genera-mappa-polesine.py # Due SVG; genera-dati-pin.py converte le località, verifica-pin-mappa.py esegue i controlli
 ├── public/                # Sito generato, ignorato da Git
 ├── resources/             # Cache delle risorse Hugo, ignorata da Git
 └── docs/
@@ -98,12 +98,7 @@ Con `false` il componente non viene generato; i sorgenti restano disponibili. Le
 Proposte per le funzionalità definitive
 
 | Ambito | Proposta |
-| --- | --- |
-| Homepage | Hero fotografica e feed degli ultimi tre articoli già presenti; valutare in futuro eventuali selezioni editoriali. |
-| Esplora | Pagina semplice e statica, a sinistra un menu che mostra e divide le foto su ogni progetto/categoria?/luogo e la pagina che le mostra ha tante miniature, abbastanza grandi, premendo la miniatura la foto diventa fullscreen(lightbox); PhotoSwipe, libreria JavaScript per la gestione di questa funzione. Il caricamento delle foto è gestito tramite CMS che auto adatta la pagina con le nuove miniature e si aggiorna automaticamente. |
-| Articoli | Come nella sezione Esplora, a sinistra elenco con gli articoli publicati e quando premi ti mostra l'articoli; ordinabili per alfabetico o data di publicazione. Magari una pagina base prima di selezionare il singolo articolo, con spiegazione e feed articoli. Per le foto duplicate tra articoli ed Esplora, metetre un sistema che richiama nell'articolo la foto della sezione Esplora, cosi evitiamo doppi caricamenti. |
-| Framework | Hugo già adottato; mantenere generazione statica, template originali e dipendenze limitate. |
-| CMS | Pages CMS, meno complicato di Decap CMS da usare e installare, sistema di autenticazione con GitHub integrato. Perfetto per la gestione di articoli e della sezione Esplora. |
+| --- | --- | |
 | Contatti | Aggiungere modulo email a pagina dedicata? |
 | Ricerca | Implementare futuro motore di ricerca, con icona (che apre barra bianca) (vedi screenshot) su header e sezione ricerca sulla sidebar di articoli? |
 
@@ -115,10 +110,10 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| Home | **Implementati** | Interattività della mappa e didascalia hero da sviluppare, vedi [Ispirazioni](docs/inspiration.md). |
-| Feed e pagina Articoli | **Implementati** | Completare la revisione editoriale e la verifica nei principali browser di archivio, filtri e articoli. |
+| Home | **Implementati** | Didascalia hero da sviluppare, vedi [Ispirazioni](docs/inspiration.md). |
+| Feed e pagina Articoli | **Completo** | ~~Completare la revisione editoriale e la verifica nei principali browser di archivio, filtri e articoli.~~ |
 | CMS | **Work in Progress**  | Implementato Pages CMS, risultato non soddisfacence, alla ricerca di alternativa. Inizialmente le immagini saranno tutte locali al sito. Caricare solo immagini necessarie all'articolo in WebP, Hugo gestisce le anteprime e resto. |
-| Articoli di prova | **Implementati** | Sei demo, inclusa Fabbris con fonti e crediti. Verificare o sostituire i dati di prova prima della pubblicazione; tag conservati per usi futuri. |
+| Articoli di prova | **Completo** | ~~Sei demo, inclusa Fabbris con fonti e crediti. Verificare o sostituire i dati di prova prima della pubblicazione; tag conservati per usi futuri.~~ |
 | Esplora e NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla sezione Esplora. |
 | Preparare contenuti e risorse | **Work in Progress** | Selezionare testi, fotografie e materiali, verificandone provenienza e diritti d'uso. |
 | ~~Email~~ | Completo | ~~Collegare Gmail a Alias Cloudflare per miglior sicurezza, abilita "Email Address Obfuscation" di Cloudflare.~~ |
@@ -132,7 +127,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | Sitemap e robots.txt | **Da verificare** | Sitemap ora disabilitata; rivalutarla per la produzione. Controllare anche il robots.txt gestito da Cloudflare, senza bloccare la lettura del noindex sul test. |
 | Dati strutturati JSON-LD | **Da implementare** | Nessun JSON-LD nel template attuale; definire dati pertinenti e coerenti con i contenuti. |
 | Anteprime social | **Da implementare** | Aggiungere Open Graph e Twitter Card con titolo, descrizione e immagine corretti. |
-| Favicon e identità browser | **Implementato** | SVG originale in `static/favicon.svg`, incluso nel head condiviso. Da valutare. |
+| Favicon e identità browser | **Completo** | ~~SVG originale in `static/favicon.svg`, incluso nel head condiviso.~~ |
 | Google Search Console | **Da verificare** | Dominio verificato, sitemap inviata e indicizzazione controllata. |
 
 ### 3. Cloudflare e infrastruttura
@@ -143,15 +138,15 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | Dominio, DNS e HTTPS | **Da verificare** | `polesinefantasma.it` funzionante in HTTPS, certificato valido e redirect permanente da www. |
 | Sicurezza Cloudflare | **Da verificare** | WAF, protezione bot e header HTTP controllati, senza blocchi indesiderati o incompatibilità. |
 | Cloudflare Web Analytics | **Da verificare** | Analytics attivato, integrato e raccolta delle visite verificata. |
-| Ambiente di test | **Implementato** | Noindex HTTP limitato a `test.polesinefantasma.it` in `static/_headers`. |
+| Ambiente di test | **Implementato** | ~~Noindex HTTP limitato a `test.polesinefantasma.it` in `static/_headers`.~~ |
 
 ### 4. Privacy e conformità
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| Privacy e cookie | **Check finale** | `/privacy/` e collegamento nel footer presenti; verificare il testo prima della pubblicazione. |
+| Privacy e cookie | **Completo** | ~~`/privacy/` e collegamento nel footer presenti; verificare il testo prima della pubblicazione.~~ |
 | Consenso e servizi esterni | **Da verificare** | Allineare la Privacy ai servizi effettivamente attivi e rivalutare il consenso per nuove integrazioni. |
-| Pagina Disclaimer | **Check finale** | `/disclaimer/` e collegamento nel footer presenti; verificare il testo prima della pubblicazione. |
+| Pagina Disclaimer | **Completo** | ~~`/disclaimer/` e collegamento nel footer presenti; verificare il testo prima della pubblicazione.~~ |
 
 ### 5. Qualità tecnica e prestazioni
 
@@ -160,7 +155,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | Responsive e compatibilità | **Verifiche locali parziali** | Completare i controlli locali Edge con test nei principali browser e su dispositivi fisici. |
 | Accessibilità | **Da verificare** | HTML semantico, navigazione da tastiera, contrasto, etichette accessibili e gestione delle eventuali animazioni. |
 | Immagini, font e risorse | **Da verificare** | Dimensioni, formati e caricamento ottimizzati; nessuna risorsa mancante o layout shift evitabile. |
-| Preload dei font | **Implementato** | Special Elite e Source Sans 3 precaricati nel head condiviso; valutare prestazioni e stabilità visiva su caricamento reale. |
+| Preload dei font | **Da verificare** | Special Elite e Source Sans 3 precaricati nel head condiviso; valutare prestazioni e stabilità visiva su caricamento reale. |
 | JavaScript, link e percorsi | **Da verificare** | Nessun errore rilevante in console, collegamento rotto o comportamento imprevisto. |
 | Lighthouse e Core Web Vitals | **Da pianificare** | Test mobile e desktop eseguiti; LCP, CLS e INP valutati e criticità documentate. |
 | Pagina 404 | **Implementato** | Template nativo `layouts/404.html`, senza hero fotografica; da verificare a deploy effettivo. |
@@ -199,6 +194,6 @@ Le fotografie, le immagini, i testi originali, i loghi e gli elementi dell'ident
 ## Documentazione e manutenzione
 
 - [README principale](README.md): panoramica corrente, stato, attività e idee.
-- [Risorse e manutenzione tecnica](docs/risorse.md): responsabilità dei file, modifica delle risorse e workflow di manutenzione; [generazione della mappa e aggiornamento dei centri](docs/risorse.md#rigenerare-la-mappa-del-polesine).
+- [Risorse e manutenzione tecnica](docs/risorse.md): responsabilità dei file, modifica delle risorse e workflow di manutenzione; [generazione della mappa e aggiornamento dei centri](docs/risorse.md#rigenerare-la-mappa-del-polesine), [pin automatici e archivio delle località](docs/risorse.md#mappa-dinamica-pin-degli-articoli).
 - [Inspiration](docs/inspiration.md): raccolta di riferimenti per grafica, contenuti e navigazione del futuro sito.
 - [AGENTS.md](AGENTS.md): regole per gli interventi sul repository.

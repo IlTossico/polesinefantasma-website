@@ -40,7 +40,7 @@ def generate_centers(svg, data, project, root):
     el(centers,'desc',{'id':'descrizione'},'Pallini ed etichette, sovrapponibili alla mappa geografica; sfondo trasparente.')
     left,top,width,height=map(float,svg.get('viewBox').split())
     seen=set()
-    cities=json.loads((data/'centri.json').read_text(encoding='utf8'))
+    cities=json.loads((data/'centri-layer-mappa.json').read_text(encoding='utf8'))
     assert len(cities)==len({c['label'] for c in cities}), 'Nomi duplicati'
     city_layer=copy.deepcopy(ET.parse(data/'mappa-polesine-originale.svg').getroot().find("{*}g[@id='citta']"))
     centers.append(city_layer)
@@ -61,7 +61,7 @@ def generate_centers(svg, data, project, root):
         dot=el(markers,'circle',{'id':'centro-'+ident,'cx':f'{x:.5f}','cy':f'{y:.5f}','r':'4' if highlighted else '3.1','data-lat':str(c['latitude']),'data-lon':str(c['longitude'])})
         el(dot,'title',text=c['label'])
         el(labels,'text',{'id':'nome-'+ident,'x':f"{x+c['dx']:.5f}",'y':f"{y+c['dy']:.5f}",'text-anchor':'end' if c['dx']<0 else 'start','font-size':'15.5' if highlighted else '12.5'},c['label'])
-    el(centers,'metadata',text=json.dumps({'projection':'EPSG:32632', 'cities':cities, 'source':'GeoNames CC BY 4.0; Boara Polesine: OSM node 1241255220, ODbL', 'centri_sha256':hashlib.sha256((data/'centri.json').read_bytes()).hexdigest()},ensure_ascii=False))
+    el(centers,'metadata',text=json.dumps({'projection':'EPSG:32632', 'cities':cities, 'source':'GeoNames CC BY 4.0; Boara Polesine: OSM node 1241255220, ODbL', 'centri_sha256':hashlib.sha256((data/'centri-layer-mappa.json').read_bytes()).hexdigest()},ensure_ascii=False))
     output=root/'assets/images/mappa-centri.svg'
     output.write_text(ET.tostring(centers,encoding='unicode')+'\n',encoding='utf8')
     print(f'{output}: {len(cities)} centri; ocra recuperato dalla mappa originale.')

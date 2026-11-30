@@ -1,0 +1,22 @@
+# Dimensioni nel sistema di coordinate SVG comune ai tre livelli.
+scale = 0.9375
+fill = '#A27B28'
+stroke = '#F4F0E8'
+ink = '#F2F1EC'
+stroke_width = 1.28
+# Punta a y=0, centro della testa a y=-16 dopo la traslazione del simbolo.
+path = 'M0 8 C-3 3 -9 -2 -9 -8 A9 9 0 1 1 9 -8 C9 -2 3 3 0 8Z'
+tip_y = 8
+head_y = -16
+dot_radius = 2.5
+stack_dx = -4
+stack_dy = -3
+# Da questa quantità in poi si usa un solo pin con il numero totale.
+single_pin_from = 4
+font_family = 'Arial, sans-serif'
+font_size = 9
+font_weight = 700
+number_width = 13
+hit_radius = 19
+# Scala dell'area interattiva, indipendente dalla riduzione del simbolo visivo.
+hit_scale = 1.25

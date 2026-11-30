@@ -1,0 +1,41 @@
+{{- $geo := os.ReadFile "data/mappa/localita-pin.json" | transform.Unmarshal -}}
+{{- $style := os.ReadFile "data/mappa/pin.toml" | transform.Unmarshal (dict "format" "toml") -}}
+{{- $groups := partial "mappa/dati-pin.html" . -}}
+{{- $data := dict "projection" $geo.projection "viewBox" $geo.viewbox "locations" $groups -}}
+{{- $json := $data | jsonify | resources.FromString "data/mappa-articoli.json" | fingerprint -}}
+{{- $archive := (site.GetPage "/articoli").RelPermalink -}}
+<svg class="map-pins" xmlns="http://www.w3.org/2000/svg" width="{{ $geo.width }}" height="{{ $geo.height }}" viewBox="{{ $geo.viewbox }}" role="group" aria-label="Articoli nei luoghi del Polesine" data-articles-src="{{ $json.RelPermalink }}">
+  <defs>
+    <symbol id="map-article-pin" overflow="visible">
+      <path d="{{ $style.path }}" transform="translate(0 {{ mul -1 $style.tip_y }})" fill="{{ $style.fill }}" stroke="{{ $style.stroke }}" stroke-width="{{ $style.stroke_width }}" stroke-linejoin="round" />
+    </symbol>
+  </defs>
+  {{ range $groups }}
+    {{ $count := len .articles }}
+    {{ $url := $archive }}
+    {{ $label := printf "%s: %d articoli. Vai all'archivio" .name $count }}
+    {{ if eq $count 1 }}
+      {{ $article := index .articles 0 }}
+      {{ $url = $article.url }}
+      {{ $label = printf "%s: %s" .name $article.title }}
+    {{ end }}
+    <a class="map-pin" href="{{ $url }}" aria-label="{{ $label }}" data-location-id="{{ .id }}" data-count="{{ $count }}" transform="translate({{ .x }} {{ .y }}) scale({{ $style.scale }})">
+      <circle class="map-pin-target" cx="0" cy="{{ $style.head_y }}" r="{{ $style.hit_radius }}" transform="scale({{ div $style.hit_scale $style.scale }})" fill="transparent" aria-hidden="true" />
+      <g aria-hidden="true" pointer-events="none">
+        {{ if and (gt $count 1) (lt $count (int $style.single_pin_from)) }}
+          {{ range seq (sub $count 1) -1 1 }}
+            <use href="#map-article-pin" transform="translate({{ mul . $style.stack_dx }} {{ mul . $style.stack_dy }})" />
+          {{ end }}
+        {{ end }}
+        <use href="#map-article-pin" />
+        {{ if eq $count 1 }}
+          <circle cx="0" cy="{{ $style.head_y }}" r="{{ $style.dot_radius }}" fill="{{ $style.ink }}" />
+        {{ else }}
+          {{ $digits := len (printf "%d" $count) }}
+          {{ $fontSize := math.Min $style.font_size (div (float $style.number_width) (mul (float $digits) 0.65)) }}
+          <text x="0" y="{{ $style.head_y }}" text-anchor="middle" dominant-baseline="central" font-family="{{ $style.font_family }}" font-size="{{ $fontSize }}" font-weight="{{ $style.font_weight }}" fill="{{ $style.ink }}">{{ $count }}</text>
+        {{ end }}
+      </g>
+    </a>
+  {{ end }}
+</svg>

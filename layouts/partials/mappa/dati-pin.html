@@ -1,0 +1,30 @@
+{{- $geo := os.ReadFile "data/mappa/localita-pin.json" | transform.Unmarshal -}}
+{{- range $file, $expected := $geo.source_hashes -}}
+  {{- $content := os.ReadFile $file | replaceRE "\r\n?" "\n" -}}
+  {{- if ne (crypto.SHA256 $content) $expected -}}
+    {{- errorf "Mappa: dati geografici obsoleti (%s). Eseguire python scripts/genera-dati-pin.py prima di Hugo." $file -}}
+  {{- end -}}
+{{- end -}}
+{{- $groups := dict -}}
+{{- range partial "articles-pages.html" . -}}
+  {{- $place := .Params.comune | default "" -}}
+  {{- $key := partial "mappa/normalizza-localita.html" $place -}}
+  {{- $matches := index $geo.lookup $key | default slice -}}
+  {{- if ne (len $matches) 1 -}}
+    {{- $reason := "non riconosciuta" -}}
+    {{- if gt (len $matches) 1 -}}{{- $reason = "ambigua: specificare Nome (Comune) o un alias univoco" -}}{{- end -}}
+    {{- warnf "Mappa: località %q %s nell'articolo %q (%s). Nessun pin generato." $place $reason .Title .File.Path -}}
+  {{- else -}}
+    {{- $id := index $matches 0 -}}
+    {{- $location := index $geo.locations $id -}}
+    {{- $thumbnail := "images/hero-fallback.webp" | relURL -}}
+    {{- $imagePath := or .Params.thumbnail .Params.hero_image "images/hero/background.webp" | strings.TrimPrefix "/" -}}
+    {{- $image := or (.Resources.GetMatch $imagePath) (resources.Get $imagePath) -}}
+    {{- with $image -}}{{- $thumbnail = (.Fill "480x320 webp q80").RelPermalink -}}{{- end -}}
+    {{- $article := dict "title" .Title "url" .RelPermalink "thumbnail" $thumbnail "date" (.Date.Format "2006-01-02") "comune" $place -}}
+    {{- $group := index $groups $id | default (dict "id" $id "name" $location.name "comune" $location.comune "latitude" $location.latitude "longitude" $location.longitude "x" $location.x "y" $location.y "articles" slice) -}}
+    {{- $group = merge $group (dict "articles" ($group.articles | append $article)) -}}
+    {{- $groups = merge $groups (dict $id $group) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $groups "name") -}}

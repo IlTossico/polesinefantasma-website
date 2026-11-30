@@ -255,7 +255,7 @@ Le prime due risposte devono includere `X-Robots-Tag: noindex, nofollow`; i domi
 
 ### Rigenerare la mappa del Polesine
 
-`scripts/genera-mappa-polesine.py` usa senza rete gli snapshot in `data/mappa/`: confini ISTAT/OnData 2026 di Rovigo e Cavarzere, idrografia ARPAV e `centri.json`. Conservare dati e `mappa-polesine-originale.svg`. Le coordinate provengono da GeoNames (CC BY 4.0), salvo Boara Polesine da OpenStreetMap, nodo 1241255220 (ODbL).
+`scripts/genera-mappa-polesine.py` usa senza rete gli snapshot in `data/mappa/`: confini ISTAT/OnData 2026 di Rovigo e Cavarzere, idrografia ARPAV e `centri-layer-mappa.json`. Conservare dati e `mappa-polesine-originale.svg`. Le coordinate provengono da GeoNames (CC BY 4.0), salvo Boara Polesine da OpenStreetMap, nodo 1241255220 (ODbL).
 
 ```powershell
 python scripts/genera-mappa-polesine.py                # Entrambi i livelli
@@ -266,10 +266,62 @@ Serve Python con pyproj; la generazione completa richiede anche Shapely >= 2.1. 
 
 Gli SVG in `assets/images/` sono trasparenti e condividono dimensioni 2400 × 967, viewBox, scala e proiezione UTM 32N (EPSG:32632): **non ritagliarli separatamente**. `mappa-polesine.svg` contiene sagoma e idrografia; `mappa-centri.svg` contiene i 18 centri, con ocra originale `#A1741D`. `layouts/home.html` li sovrappone tramite `.map-layers`, mantenendo proporzioni e scorrimento mobile. `--solo-centri` legge il viewBox dalla mappa esistente senza riscriverla.
 
-Per aggiungere, rimuovere o modificare un centro, intervenire sul relativo oggetto in `data/mappa/centri.json`:
+Per aggiungere, rimuovere o modificare un centro, intervenire sul relativo oggetto in `data/mappa/centri-layer-mappa.json`:
 
 - `label`: nome; `latitude`/`longitude`: coordinate reali WGS84 del pallino.
 - `dx`/`dy`: spostamento della sola etichetta in unità SVG; `dx` negativo la dispone a sinistra del punto.
 - `geonameid` oppure `osm_node`: identificativo numerico positivo e univoco; genera gli ID `centro-…` e `nome-…` (prefisso `osm-` per OSM).
 
 Evitare nomi e ID duplicati; per rimuovere un centro basta eliminarne l’oggetto. Rigenerare con `--solo-centri` e verificare etichette, margini e sovrapposizione nel browser, anche su mobile: il posizionamento non è automatico e i punti fuori viewBox vengono rifiutati. Se cambia il numero di centri o l’estensione comune, aggiornare testo alternativo o dimensioni in `layouts/home.html`, poi ricompilare Hugo.
+
+### Mappa dinamica: pin degli articoli
+
+La homepage sovrappone `assets/images/mappa-polesine.svg` (territorio e acque), `assets/images/mappa-centri.svg` (pallini e nomi) e lo SVG dei pin generato da `layouts/partials/mappa/pin.html`. I tre livelli condividono dimensioni e viewBox; `.map-pins` in `assets/css/main.css` ne mantiene l'allineamento anche durante lo scorrimento mobile. Non ritagliarli separatamente.
+
+#### Archivi e fonti
+
+| File | Funzione |
+| --- | --- |
+| `data/mappa/centri-layer-mappa.json` | Ex `centri.json`: soltanto i 18 centri disegnati, con coordinate GeoNames/OSM e offset delle etichette. |
+| `data/mappa/archivio-localita-geografiche.jsonc` | Archivio modificabile dei luoghi riconosciuti dai pin: 525 località, comprese le sedi dei 50 comuni di Rovigo e di Cavarzere, frazioni, quartieri e località minori. |
+| `data/mappa/comuni-rovigo-istat-20260101.geojson` | Snapshot ISTAT/OnData dei 50 comuni, usato per verificare copertura e nomi comunali. |
+| `data/mappa/localita-pin.json` | Conversione generata: coordinate SVG, indice di nomi/alias e hash delle sorgenti. Non modificare manualmente. |
+| `data/mappa/pin.toml` | Impostazioni del simbolo e dei raggruppamenti. |
+
+Fonti: nodi `place` di [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL, estrazione Overpass del 30 novembre 2026), ritagliati sui confini ISTAT di Rovigo e Cavarzere distribuiti da [OnData](https://www.confini-amministrativi.it/api/v2/it/20260101/unita-territoriali-sovracomunali/29/comuni.geo.json) (CC BY 4.0). Provenienza, attribuzioni ed esclusioni sono registrate in `sources`; le singole voci riportano la fonte delle coordinate.
+
+`centro_layer` riutilizza le coordinate dei centri già disegnati, senza duplicarle. Le note dell'archivio documentano la discrepanza di confine di Frassinelle, verificata sulla fonte comunale, e l'esclusione di un nodo Papozze con coordinate approssimative. L'archivio non è esaustivo e non si aggiorna dalla rete.
+
+#### Aggiungere o correggere una località
+
+Modificare il JSONC, seguendo istruzioni ed esempio nel commento iniziale. Prima cercare il luogo esistente; per una variante del nome basta `aliases`. Una nuova voce richiede `id` univoco e stabile, `name`, `comune`, `aliases`, `latitude`, `longitude` e `source`. Usare coordinate del centro abitato da OSM o fonti istituzionali: WGS84/EPSG:4326, gradi decimali numerici con punto. Non usare coordinate dell'edificio esplorato o centroidi amministrativi.
+
+Maiuscole, accenti italiani, spazi e punteggiatura sono normalizzati automaticamente. Gli alias indicano lo stesso luogo, non frazioni vicine. Per gli omonimi usare `Nome località (Comune)` nel campo `comune` dell'articolo oppure alias univoci documentati: i nomi ancora ambigui non generano pin.
+
+Per aggiungere anche un pallino e un'etichetta alla mappa, inserire il centro in `centri-layer-mappa.json` con gli offset, aggiornare la località JSONC a `centro_layer` eliminando le coordinate duplicate, poi rigenerare il layer dei centri e i dati pin. `comune_capoluogo` identifica una sede comunale e non va aggiunto alle normali frazioni.
+
+```powershell
+python -m pip install pyproj                         # Solo se manca nell'ambiente di manutenzione
+python scripts/genera-mappa-polesine.py --solo-centri # Solo dopo modifiche al layer grafico
+python scripts/genera-dati-pin.py                    # Dopo modifiche a località, centri o proiezione
+python scripts/genera-dati-pin.py --check            # Controlla senza scrivere
+hugo --minify
+```
+
+La conversione riutilizza `projection` di `scripts/genera-mappa-polesine.py`: EPSG:32632, metri divisi per 100 e origine dello SVG originale. Valida coordinate, fonti, unicità, copertura comunale e coerenza dei livelli. Hugo verifica gli hash delle sorgenti, compatibili tra Windows e Cloudflare Pages, e blocca dati obsoleti indicando come rigenerarli. Versionare insieme archivio e JSON derivato; per la normale build Pages basta Hugo, senza Python.
+
+#### Articoli, simboli e interazione
+
+`layouts/partials/mappa/dati-pin.html` usa `articles-pages.html`: include i demo pubblicati ed esclude bozze, date future e contenuti scaduti. Dal solo campo `comune` raggruppa gli articoli per località, senza unire luoghi vicini. Le modifiche agli articoli richiedono soltanto una build Hugo.
+
+`data/mappa/pin.toml` centralizza forma, dimensioni, colori, tipografia, area interattiva, offset e soglia `single_pin_from`. Il simbolo riutilizzabile mostra un pallino per 1 articolo, pin sovrapposti per 2–3 e un solo pin numerato da 4 in poi. La punta anteriore resta sulla coordinata geografica; i numeri si adattano alle cifre.
+
+I pin sono link accessibili da tastiera: il singolo apre l'articolo, il gruppo l'archivio. Funzionano senza JavaScript; non sono presenti popup, tooltip o anteprime. `data-articles-src` indica `data/mappa-articoli.<hash>.json`, con sole località pubblicate e relativi articoli (`title`, `url`, `thumbnail`, `date`, `comune`). Il JSON non viene scaricato automaticamente; archivio completo e indice geografico restano esclusivamente nella fase di manutenzione/build.
+
+#### Verificare e risolvere problemi
+
+```powershell
+python scripts/verifica-pin-mappa.py
+```
+
+Richiede Hugo nel PATH e pyproj; verifica selezione, raggruppamenti, aggiornamenti, alias e dati invalidi in una copia temporanea sotto `.local-preview`. Per nomi sconosciuti o ambigui, l'avviso indica località e articolo: controllare `comune` e archivio, convertire se cambia il JSONC e ricompilare. Correggere coordinate sulla fonte, senza pin di ripiego. Dopo modifiche geografiche o di stile verificare anche allineamento, scorrimento mobile e focus nel browser.
