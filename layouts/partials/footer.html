@@ -1,10 +1,14 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-identity">
-      <p>© 2018-2026 <span class="footer-site-name">Polesine Fantasma</span></p>
+      <p><span class="footer-year"><span class="footer-copyright">© </span>{{ now.Year }}</span> <span class="footer-site-name">Polesine Fantasma</span></p>
       <p class="footer-credit"><a href="https://lostman.cc" target="_blank" rel="noopener noreferrer">Made by Filippo Guidi</a></p>
     </div>
-    <p class="footer-home"><a href="{{ if not .IsHome }}{{ .Site.Home.RelPermalink }}{{ end }}#home">TORNA ALLA HOME</a></p>
+    <div class="footer-socials" role="group" aria-label="Social e contatti">
+      <a class="icon-button" href="mailto:info@polesinefantasma.it" aria-label="Scrivi a info@polesinefantasma.it">{{ partial "icon.html" (dict "name" "email") }}</a>
+      {{ partial "header-socials.html" . }}
+      <a class="icon-button" href="https://www.youtube.com/@polesinefantasma" aria-label="Polesine Fantasma su YouTube">{{ partial "icon.html" (dict "name" "youtube") }}</a>
+    </div>
     <div class="footer-legal">
       <p><a href="{{ (.Site.GetPage "/privacy").RelPermalink }}" aria-label="Privacy Policy">Privacy</a> / <a href="{{ (.Site.GetPage "/disclaimer").RelPermalink }}">Disclaimer</a></p>
       <p class="footer-credit">Legal Information</p>
