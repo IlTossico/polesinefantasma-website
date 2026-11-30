@@ -498,7 +498,6 @@ body.page--404 { display: flex; flex-direction: column; min-height: 100vh; min-h
 .map-popup time { color: var(--muted); font-size: 14px; }
 .map-popup-chevron { color: #A1741D; font-size: 26px; }
 .map-popup-description { margin: 0 0 10px; font-size: 16px; line-height: 1.5; }
-.map-popup-read { display: block; margin-top: 10px; text-decoration: underline; }
 .map-popup-content.is-single .map-popup-article { display: block; }
 .map-popup-content.is-single img { margin-bottom: 14px; }
 .map-popup-content.is-single h3 { font-size: 24px; }

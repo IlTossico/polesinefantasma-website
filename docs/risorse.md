@@ -331,3 +331,8 @@ python scripts/verifica-pin-mappa.py
 ```
 
 Richiede Hugo nel PATH e pyproj; verifica selezione, raggruppamenti, aggiornamenti, alias e dati invalidi in una copia temporanea sotto `.local-preview`. Per nomi sconosciuti o ambigui, l'avviso indica località e articolo: controllare `comune` e archivio, convertire se cambia il JSONC e ricompilare. Correggere coordinate sulla fonte, senza pin di ripiego. Dopo modifiche geografiche o di stile verificare anche allineamento, scorrimento mobile e focus nel browser.
+
+
+### Feed RSS degli articoli
+
+Il feed `/articoli/index.xml` viene aggiornato automaticamente a ogni build tramite il formato RSS nativo di Hugo e il template `layouts/articoli/rss.xml`. Riutilizza `articles-pages.html` per includere soltanto gli articoli pubblicati, escludendo bozze, date future e contenuti scaduti anche nelle anteprime con bozze abilitate. Ordina per data di pubblicazione decrescente e include titolo, descrizione, data e link completo. L?icona RSS della homepage e il riferimento di scoperta automatica in `layouts/baseof.html` usano l?output RSS della sezione, senza dominio hardcoded.

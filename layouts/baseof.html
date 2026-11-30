@@ -17,7 +17,7 @@
   <link rel="preload" href="{{ "fonts/source-sans-3-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-  {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="Polesine Fantasma" href="{{ .RelPermalink }}">{{ end }}
+  {{ with (site.GetPage "/articoli").OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="Polesine Fantasma — Articoli" href="{{ .RelPermalink }}">{{ end }}
   {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" defer></script>
 </head>

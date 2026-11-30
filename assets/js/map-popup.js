@@ -108,7 +108,6 @@
       const date = node('time', '', article.date_label || article.date);
       date.dateTime = article.date;
       text.append(date);
-      if (single) text.append(node('span', 'map-popup-read', 'Leggi articolo'));
       link.append(text);
       if (!single) {
         const arrow = node('span', 'map-popup-chevron', '›');

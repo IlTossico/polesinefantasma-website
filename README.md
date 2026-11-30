@@ -7,9 +7,9 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | Voce | Stato attuale |
 | --- | --- |
 | Versione | **v0.4.1** <br> Homepage, archivio Articoli e pagine articolo disponibili in locale. |
-| Ultimo aggiornamento di questa panoramica | **30 novembre 2026**. |
+| Ultimo aggiornamento di questa panoramica | **1 dicembre 2026**. |
 | Sito | **In sviluppo.** <br>Archivio `/articoli/` con sei demo e una scheda di prova CMS, filtrabili per luogo e periodo; i tre articoli più recenti compaiono in Home. `/esplora/` è una pagina indipendente in Coming Soon. Informative da rivedere e 404 personalizzata. Da finalizzare i contenuti e sviluppare Esplora, CMS e ricerca. |
-| Ultimi interventi completati | Sezioni Articoli ed Esplora aggiornate. Feed condiviso con date sotto il sottotitolo su desktop e mobile. Palette PF, footer con anno automatico e contatti social. Mappa con Cavarzere, 18 centri in due SVG separati e un terzo livello di pin automatici dagli articoli. Archivio di 525 località usato solo in manutenzione/build. |
+| Ultimi interventi completati | Mappa con pin automatici dagli articoli, popup con anteprime cliccabili su desktop e pannello inferiore su mobile. Pin marrone PF con animazione al passaggio del cursore o alla selezione; numeri a dimensione fissa. Icona RSS aggiornata e funzionante. |
 | Lingue | IT, **EN da valutare** |
 | Pubblicazione definitiva | **Incompleta.** <br>Versione Hugo su test.polesinefantasma.it e dominio definitivo con coming-soon. |
 
@@ -19,8 +19,8 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | --- | --- |
 | Pagina | HTML statico generato da Hugo, con articoli Markdown e front matter TOML. |
 | Presentazione | CSS responsive e palette chiara. Hero completa per Home, Coming Soon e informative; compatta per archivio Articoli e singoli articoli. Sidebar affiancata da 768 px e filtri richiudibili su mobile. Accenti marrone PF; giallo elettrico per hover/focus sui fondi scuri e barra H1 degli articoli. La mappa mantiene l’ocra originale dei centri. |
-| Interazioni | JavaScript vanilla per foto casuali, titolo animato, menu mobile, filtri con conteggi e stato nell’URL, copia email in Home e ritorno in alto. Adattamento dei titoli hero mobile e delle barre H1 negli articoli. Pin della mappa accessibili anche senza JavaScript: il singolo apre l'articolo, il gruppo l'archivio; anteprime da sviluppare. |
-| Risorse | Foto WebP responsive con fallback locale; mappa di Rovigo e Cavarzere con due SVG geografici, 18 centri abitati e pin raggruppati per località, generati da Hugo dai soli articoli pubblicati; icone SVG e logo PNG. Font locali: Oswald, Inter, Source Sans 3 e Special Elite. Nessuna libreria frontend esterna. |
+| Interazioni | JavaScript vanilla per foto casuali, titolo animato, menu mobile, filtri con conteggi e stato nell’URL, copia email in Home e ritorno in alto. Adattamento dei titoli hero mobile e delle barre H1 negli articoli. Pin della mappa con anteprime cliccabili: popup su desktop e pannello inferiore su mobile. Senza JavaScript il singolo pin apre l'articolo e il gruppo l'archivio. |
+| Risorse | Foto WebP responsive con fallback locale; mappa di Rovigo e Cavarzere con due SVG geografici, 18 centri abitati e pin raggruppati per località, generati da Hugo dai soli articoli pubblicati; icone SVG e logo PNG. Feed RSS degli articoli aggiornato automaticamente a ogni build. Font locali: Oswald, Inter, Source Sans 3 e Special Elite. Nessuna libreria frontend esterna. |
 | Architettura | Hugo 0.169.0 Extended come generatore statico; nessun backend, database, framework frontend o pacchetto npm. Build in `public/`, predisposta per Cloudflare Pages. |
 
 ```text
@@ -34,7 +34,7 @@ polesinefantasma-website/
 │   ├── baseof.html         # Struttura HTML condivisa
 │   ├── home.html           # Homepage
 │   ├── coming-soon.html    # Pagina provvisoria di Esplora
-│   ├── articoli/           # Archivio e articoli con struttura condivisa
+│   ├── articoli/           # Archivio, articoli e feed RSS della sezione
 │   ├── _markup/           # Immagini Markdown responsive
 │   ├── informational.html  # Template condiviso di Privacy Policy e Disclaimer
 │   ├── 404.html            # Errore nativo Hugo, senza hero fotografica
@@ -47,7 +47,7 @@ polesinefantasma-website/
 ├── assets/
 │   ├── css/main.css        # Stili responsive
 │   ├── js/archive.js       # Filtri, conteggi e URL di Articoli
-│   ├── js/main.js          # Interazioni condivise tra le pagine
+│   ├── js/main.js          # Interazioni condivise; map-popup.js gestisce popup e animazioni dei pin
 │   └── images/
 │       ├── hero/          # Sette foto WebP, inclusa background.webp
 │       ├── mappa-polesine.svg # Sagoma con Cavarzere e idrografia
@@ -111,13 +111,10 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
 | Home | **Implementati** | Didascalia hero da sviluppare, vedi [Ispirazioni](docs/inspiration.md). |
-| Feed e pagina Articoli | **Completo** | ~~Completare la revisione editoriale e la verifica nei principali browser di archivio, filtri e articoli.~~ |
 | CMS | **Work in Progress**  | Implementato Pages CMS, risultato non soddisfacence, alla ricerca di alternativa. Inizialmente le immagini saranno tutte locali al sito. Caricare solo immagini necessarie all'articolo in WebP, Hugo gestisce le anteprime e resto. |
-| Articoli di prova | **Completo** | ~~Sei demo, inclusa Fabbris con fonti e crediti. Verificare o sostituire i dati di prova prima della pubblicazione; tag conservati per usi futuri.~~ |
 | Esplora e NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla sezione Esplora. |
 | Preparare contenuti e risorse | **Work in Progress** | Selezionare testi, fotografie e materiali, verificandone provenienza e diritti d'uso. |
 | ~~Email~~ | Completo | ~~Collegare Gmail a Alias Cloudflare per miglior sicurezza, abilita "Email Address Obfuscation" di Cloudflare.~~ |
-| RSS | **Da finalizzare** | Feed generale in `/index.xml`, comprendente anche le informative, e feed degli articoli in `/articoli/index.xml`. Definire il collegamento definitivo e verificare gli URL sul dominio di produzione. |
 
 ### 2. SEO e indicizzazione
 
@@ -127,7 +124,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | Sitemap e robots.txt | **Da verificare** | Sitemap ora disabilitata; rivalutarla per la produzione. Controllare anche il robots.txt gestito da Cloudflare, senza bloccare la lettura del noindex sul test. |
 | Dati strutturati JSON-LD | **Da implementare** | Nessun JSON-LD nel template attuale; definire dati pertinenti e coerenti con i contenuti. |
 | Anteprime social | **Da implementare** | Aggiungere Open Graph e Twitter Card con titolo, descrizione e immagine corretti. |
-| Favicon e identità browser | **Completo** | ~~SVG originale in `static/favicon.svg`, incluso nel head condiviso.~~ |
+| ~~Favicon e identità browser~~ | Completo | ~~SVG originale in `static/favicon.svg`, incluso nel head condiviso.~~ |
 | Google Search Console | **Da verificare** | Dominio verificato, sitemap inviata e indicizzazione controllata. |
 
 ### 3. Cloudflare e infrastruttura
@@ -138,7 +135,6 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | Dominio, DNS e HTTPS | **Da verificare** | `polesinefantasma.it` funzionante in HTTPS, certificato valido e redirect permanente da www. |
 | Sicurezza Cloudflare | **Da verificare** | WAF, protezione bot e header HTTP controllati, senza blocchi indesiderati o incompatibilità. |
 | Cloudflare Web Analytics | **Da verificare** | Analytics attivato, integrato e raccolta delle visite verificata. |
-| Ambiente di test | **Implementato** | ~~Noindex HTTP limitato a `test.polesinefantasma.it` in `static/_headers`.~~ |
 
 ### 4. Privacy e conformità
 
@@ -166,7 +162,6 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| ~~Predisporre la coming soon~~ | Completa | ~~Pagina provvisoria con logo, sfondo, presentazione e annuncio di prossima apertura.~~ |
 | Verifica finale in produzione | **Da pianificare** | Dominio, HTTPS, redirect, SEO, 404, link, risorse, mobile e anteprime social verificati sul sito pubblico. |
 
 ## Idee per il sito e funzionalità da valutare
