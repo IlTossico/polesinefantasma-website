@@ -15,9 +15,9 @@ Il [README](../README.md) contiene panoramica e attività aperte. Qui sono racco
 | `layouts/partials/header.html`, `footer.html`, `header-socials.html` | Navigazione, social e footer condivisi. |
 | `layouts/partials/hero-image.html`, `hero-image-data.html`, `use-home-hero.html` | Foto, varianti responsive e selezione delle pagine con hero animata. |
 | `layouts/_markup/render-image.html` | Immagini Markdown e didascalie. |
-| `layouts/informational.html`, `coming-soon.html`, `404.html` | Informative, Galleria provvisoria ed errore 404. |
+| `layouts/informational.html`, `coming-soon.html`, `404.html` | Informative, Esplora provvisoria ed errore 404. |
 | `content/articoli/`, `archetypes/articoli.md` | Articoli Markdown e modello per nuove bozze. |
-| `content/privacy.md`, `disclaimer.md`, `galleria.md` | Contenuti delle altre pagine. |
+| `content/privacy.md`, `disclaimer.md`, `esplora.md` | Contenuti delle altre pagine. |
 | `assets/css/main.css` | Stili responsive e animazioni. |
 | `assets/js/main.js`, `archive.js` | Interazioni condivise e filtri dell’archivio. |
 | `assets/images/`, `static/images/articoli/` | Risorse grafiche e fotografie degli articoli. |
@@ -49,7 +49,7 @@ Se l’avvio automatico è disabilitato, usare **Tasks: Manage Automatic Tasks i
 
 - **Home:** testi, mappa e Contatti in `layouts/home.html`; anteprime condivise con Articoli.
 - **Informative:** modificare i rispettivi Markdown mantenendo `layout = 'informational'`. Il campo `title` genera l’H1: non duplicarlo nel corpo.
-- **Galleria:** `content/galleria.md` usa `layout = 'coming-soon'`.
+- **Esplora:** `content/esplora.md` usa `layout = 'coming-soon'`.
 - **Header e footer:** intervenire nei partial condivisi, senza duplicarne il markup nelle pagine.
 
 ### Creare un articolo
@@ -212,9 +212,9 @@ Configurazione di riferimento, da confermare nel pannello Pages:
 
 Per la produzione usare il dominio assoluto corretto con `--baseURL` o in `hugo.toml`: anche i link RSS dipendono da questo valore. Il feed generale `/index.xml` include le informative; per i soli articoli usare quello di Articoli. Il push sul branch collegato pubblica solo se i deploy automatici sono attivi.
 
-### Redirect della sezione Articoli
+### Redirect delle sezioni
 
-`static/_redirects` viene copiato nella build e applicato da Cloudflare Pages: `/esplora` e `/esplora/` rimandano a `/articoli/` con stato 301; `/esplora/*` rimanda a `/articoli/:splat`, includendo singoli articoli e feed RSS. Hugo in locale non applica queste regole HTTP.
+`static/_redirects` viene copiato nella build e applicato da Cloudflare Pages: `/galleria` e `/galleria/` rimandano a `/esplora/` con stato 301. I vecchi percorsi dei singoli articoli sotto `/esplora/` e il feed `/esplora/index.xml` hanno redirect 301 espliciti verso `/articoli/`. Nessuna regola intercetta `/esplora/` o tutti i suoi sottopercorsi: la nuova pagina Esplora rimane indipendente. Conservare le regole dei vecchi articoli anche se si rimuovono le demo; evitare di riutilizzare quei percorsi per nuove pagine. Hugo in locale non applica queste regole HTTP.
 
 ### Pagina 404
 
@@ -226,7 +226,7 @@ curl.exe -I https://DOMINIO-DEL-SITO/percorso/inesistente/
 
 Deve rispondere HTTP 404 senza redirect; verificare nel browser che le risorse si carichino. Aprire direttamente `/404.html` non verifica lo stato HTTP degli URL inesistenti.
 
-La pagina riusa header e footer, ma esclude foto, testi della hero e triangolo storico. Il metatag noindex dipende da `.Kind == "404"`. Non sono previste regole `_redirects` o fallback SPA: verificare il comportamento effettivo sul deploy.
+La pagina riusa header e footer, ma esclude foto, testi della hero e triangolo storico. Il metatag noindex dipende da `.Kind == "404"`. Non sono previsti redirect della pagina 404 o fallback SPA: verificare il comportamento effettivo sul deploy.
 
 ### Indicizzazione provvisoria
 

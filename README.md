@@ -8,7 +8,7 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | --- | --- |
 | Versione | **v0.4.1** <br> Homepage, archivio Articoli e pagine articolo disponibili in locale. |
 | Ultimo aggiornamento di questa panoramica | **30 novembre 2026**. |
-| Sito | **In sviluppo.** <br>Sei articoli demo in Articoli, filtrabili per luogo e periodo; i tre più recenti compaiono in Home. Galleria in Coming Soon, informative da rivedere e 404 personalizzata. Da finalizzare i contenuti e sviluppare galleria, CMS e ricerca. |
+| Sito | **In sviluppo.** <br>Sei articoli demo in Articoli, filtrabili per luogo e periodo; i tre più recenti compaiono in Home. Esplora in Coming Soon, informative da rivedere e 404 personalizzata. Da finalizzare i contenuti e sviluppare Esplora, CMS e ricerca. |
 | Ultimi interventi completati | Anteprime condivise tra Home e Articoli, impaginazione centrata e filtri mobile richiudibili. Articoli con crediti dal front matter, titoli bilanciati e barre ocra, escluse nelle fonti. H1 ridotti e titoli hero adattivi su mobile. |
 | Lingue | IT, **EN da valutare** |
 | Pubblicazione definitiva | **Incompleta.** <br>Versione Hugo su test.polesinefantasma.it e dominio definitivo con coming-soon. |
@@ -33,14 +33,14 @@ polesinefantasma-website/
 ├── layouts/
 │   ├── baseof.html         # Struttura HTML condivisa
 │   ├── home.html           # Homepage
-│   ├── coming-soon.html    # Pagina provvisoria di Galleria
+│   ├── coming-soon.html    # Pagina provvisoria di Esplora
 │   ├── articoli/           # Archivio e articoli con struttura condivisa
 │   ├── _markup/           # Immagini Markdown responsive
 │   ├── informational.html  # Template condiviso di Privacy Policy e Disclaimer
 │   ├── 404.html            # Errore nativo Hugo, senza hero fotografica
 │   └── partials/           # Header, foto hero, footer, feed, icone, history-corner.html e use-home-hero.html
 ├── content/articoli/        # _index.md e sei schede dimostrative demo-01.md–demo-06.md
-├── content/galleria.md     # Pagina /galleria/ con layout coming-soon
+├── content/esplora.md     # Pagina /esplora/ con layout coming-soon
 ├── content/privacy.md      # Testo provvisorio di /privacy/
 ├── content/disclaimer.md   # Testo provvisorio di /disclaimer/
 ├── archetypes/articoli.md   # Modello in bozza con titolo, sottotitolo, fonti e campi dei crediti
@@ -96,10 +96,10 @@ Proposte per le funzionalità definitive
 | Ambito | Proposta |
 | --- | --- |
 | Homepage | Hero fotografica e feed degli ultimi tre articoli già presenti; valutare in futuro eventuali selezioni editoriali. |
-| Galleria Fotografica | Pagina semplice e statica, a sinistra un menu che mostra e divide le foto su ogni progetto/categoria?/luogo e la pagina che le mostra ha tante miniature, abbastanza grandi, premendo la miniatura la foto diventa fullscreen(lightbox); PhotoSwipe, libreria JavaScript per la gestione di questa funzione. Il caricamento delle foto è gestito tramite CMS che auto adatta la pagina con le nuove miniature e si aggiorna automaticamente. |
-| Articoli | Come nella galleria, a sinistra elenco con gli articoli publicati e quando premi ti mostra l'articoli; ordinabili per alfabetico o data di publicazione. Magari una pagina base prima di selezionare il singolo articolo, con spiegazione e feed articoli. Per le foto duplicate tra articoli e galleria, metetre un sistema che richiama nell'articolo la foto della galleria, cosi evitiamo doppi caricamenti. |
+| Esplora | Pagina semplice e statica, a sinistra un menu che mostra e divide le foto su ogni progetto/categoria?/luogo e la pagina che le mostra ha tante miniature, abbastanza grandi, premendo la miniatura la foto diventa fullscreen(lightbox); PhotoSwipe, libreria JavaScript per la gestione di questa funzione. Il caricamento delle foto è gestito tramite CMS che auto adatta la pagina con le nuove miniature e si aggiorna automaticamente. |
+| Articoli | Come nella sezione Esplora, a sinistra elenco con gli articoli publicati e quando premi ti mostra l'articoli; ordinabili per alfabetico o data di publicazione. Magari una pagina base prima di selezionare il singolo articolo, con spiegazione e feed articoli. Per le foto duplicate tra articoli ed Esplora, metetre un sistema che richiama nell'articolo la foto della sezione Esplora, cosi evitiamo doppi caricamenti. |
 | Framework | Hugo già adottato; mantenere generazione statica, template originali e dipendenze limitate. |
-| CMS | Pages CMS, meno complicato di Decap CMS da usare e installare, sistema di autenticazione con GitHub integrato. Perfetto per la gestione di articoli e galleria fotografica. |
+| CMS | Pages CMS, meno complicato di Decap CMS da usare e installare, sistema di autenticazione con GitHub integrato. Perfetto per la gestione di articoli e della sezione Esplora. |
 | Contatti | Aggiungere modulo email a pagina dedicata? |
 | Ricerca | Implementare futuro motore di ricerca, con icona (che apre barra bianca) (vedi screenshot) su header e sezione ricerca sulla sidebar di articoli? |
 
@@ -115,7 +115,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | Feed e pagina Articoli | **Implementati** | Completare la revisione editoriale e la verifica nei principali browser di archivio, filtri e articoli. |
 | CMS | **Work in Progress**  | Implementato Pages CMS, risultato non soddisfacence, alla ricerca di alternativa. Inizialmente le immagini saranno tutte locali al sito. Caricare solo immagini necessarie all'articolo in WebP, Hugo gestisce le anteprime e resto. |
 | Articoli di prova | **Implementati** | Sei demo, inclusa Fabbris con fonti e crediti. Verificare o sostituire i dati di prova prima della pubblicazione; tag conservati per usi futuri. |
-| Galleria e NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla galleria. |
+| Esplora e NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla sezione Esplora. |
 | Preparare contenuti e risorse | **Work in Progress** | Selezionare testi, fotografie e materiali, verificandone provenienza e diritti d'uso. |
 | ~~Email~~ | Completo | ~~Collegare Gmail a Alias Cloudflare per miglior sicurezza, abilita "Email Address Obfuscation" di Cloudflare.~~ |
 | RSS | **Da finalizzare** | Feed generale in `/index.xml`, comprendente anche le informative, e feed degli articoli in `/articoli/index.xml`. Definire il collegamento definitivo e verificare gli URL sul dominio di produzione. |

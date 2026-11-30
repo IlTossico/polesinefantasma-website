@@ -1,4 +1,4 @@
 +++
-title = 'Galleria'
+title = 'Esplora'
 layout = 'coming-soon'
 +++

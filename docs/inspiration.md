@@ -5,14 +5,14 @@ Raccolta di riferimenti per la grafica, i contenuti e la navigazione del futuro 
 ### Idee Confermate o da sistemare
 
 - **Una didascalia fotografica sul bordo della hero.** In basso a destra, sul bordo della foto della hero, una piccola riga con il nome della foto o del luogo e, se c’è un racconto collegato, una freccia per aprirlo o link interattivo al passaggio del mouse. Quando cambia lo sfondo, cambia anche la didascalia. Bianca, con un piccolo trattino giallo ocra, come una didascalia da mostra fotografica.
-- ~~Un pezzo di rullino fisso con le foto che cambiano al refresh della pagina, in fondo alla home.** Una fila di tre o quattro scatti della Galleria con le perforazioni ai bordi. Al click, il rullino avanza di un fotogramma? (ma scompare la foto cosi??) e sotto compare il nome del luogo dello scatto selezionato. Un link “Apri la galleria” chiude la sezione.  ~~
+- ~~Un pezzo di rullino fisso con le foto che cambiano al refresh della pagina, in fondo alla home.** Una fila di tre o quattro scatti della sezione Esplora con le perforazioni ai bordi. Al click, il rullino avanza di un fotogramma? (ma scompare la foto cosi??) e sotto compare il nome del luogo dello scatto selezionato. Un link “Apri la sezione Esplora” chiude la sezione.  ~~
 - ~~Un bordo fotografico sulla hero. Una linea sottile leggermente rientrata dal perimetro della foto, con quattro angoli gialli appena accennati. Riprenderebbe il reticolo delle miniature su scala più grande. O solo angoli, da mirino fotografico. Quattro piccole L sottili, color bianco caldo~~
 
 ### Idee da effettuare nell'immediato
 
 - **Triangolo agganciato al bordo basso sinistro della finestra** ~~Scorre con la pagina e si appoggia sopra la hero, dentro ha come una parte di mappa del polesine (ritaglio di carta geografica, tracciati del Po e Adige) o qualcosa di simile, e premendolo porta a una pagina con la storia del Polesine. Forse una scritta "Storia del Polesine" con una piccola freccia.~~ Momentaneamente fiunche non abbiamo una nostra pagina descrittiva, possiamo collegare la pagina Wikipedia sul Polesine. ~~(in futuro da usare mappa grande dopo articoli?)~~
 - **Una mappa stilizzata del Polesine nella home.** ~~Dopo i primi due articoli, inserirei una fascia a tutta larghezza con il profilo del territorio, il Po e l’Adige tracciati in grigio e pochi punti gialli.~~ Passando su un punto compare il nome dell’esplorazione, cliccandolo si apre il racconto. SOLO COME BOZZA, DA SISTEMARE (~~mappa statica con riferimenti a citta, po e adige. Fondo antracite? fiumi in grigio chiaro e pallini citta e nomi in giallo ocra~~)
-- ~~Un reticolo fotografico sulle anteprime. Al passaggio del mouse, quattro angoli sottili color giallo si stringono attorno alla miniatura e una piccola freccia compare accanto al titolo. È un dettaglio che puoi riprendere anche in Galleria per dare continuità al sito. Striscia gialla che compare sotto al titolo. Giallo Ocra~~. 
+- ~~Un reticolo fotografico sulle anteprime. Al passaggio del mouse, quattro angoli sottili color giallo si stringono attorno alla miniatura e una piccola freccia compare accanto al titolo. È un dettaglio che puoi riprendere anche in Esplora per dare continuità al sito. Striscia gialla che compare sotto al titolo. Giallo Ocra~~.
 
 
 ## Riferimenti
@@ -54,7 +54,7 @@ Colori Sfondo Chi sono - Alternativi
 - moifica il logo sito, togliendo nome PF e solo logo delle stesse diensioni
 - ~~cambia colori palette, menu color giallo elettrico e linee varie con marrone di logo pf~~
 - ~~Sezione Articoli e relativi collegamenti aggiornati~~
-- ~~cancella menu galleria, e crea un nuovo hub al posto di "galleria", che avra a pagina piena (niente sidebar), riquadri con simboli di comuni di cui abbiamo foto o documenti, e aprendo il comune apre una pagina con i contenuti suoi, sempre divisi a riquadri, tra foto, articoli nostri o vedi e altro, crea una demo. diventa hub delle info del polesine, una raccolta. nel comune poi riquadro per singolo progetto e apri progetto e quadrati per oggetto, uno articolo, uno foto nostre, uno video nostro. il riquadro del comune esce in automatico all'aggiunta di foto o link o articoli o trova modo per aggiungerlo da CMS. Vedi se puoi mettere che quando carichi foto su svelti cms, crea o aggiorna il riquadro su quel luogo di quel comune sulla voce del nuovo hub in automatico.
+- ~~cancella menu Esplora, e crea un nuovo hub al posto di "Esplora", che avra a pagina piena (niente sidebar), riquadri con simboli di comuni di cui abbiamo foto o documenti, e aprendo il comune apre una pagina con i contenuti suoi, sempre divisi a riquadri, tra foto, articoli nostri o vedi e altro, crea una demo. diventa hub delle info del polesine, una raccolta. nel comune poi riquadro per singolo progetto e apri progetto e quadrati per oggetto, uno articolo, uno foto nostre, uno video nostro. il riquadro del comune esce in automatico all'aggiunta di foto o link o articoli o trova modo per aggiungerlo da CMS. Vedi se puoi mettere che quando carichi foto su svelti cms, crea o aggiorna il riquadro su quel luogo di quel comune sulla voce del nuovo hub in automatico.
 
 
 
