@@ -21,7 +21,7 @@
     {{ end }}
     <a class="map-pin" href="{{ $url }}" aria-label="{{ $label }}" data-location-id="{{ .id }}" data-count="{{ $count }}" transform="translate({{ .x }} {{ .y }}) scale({{ $style.scale }})">
       <circle class="map-pin-target" cx="0" cy="{{ $style.head_y }}" r="{{ $style.hit_radius }}" transform="scale({{ div $style.hit_scale $style.scale }})" fill="transparent" aria-hidden="true" />
-      <g aria-hidden="true" pointer-events="none">
+      <g class="map-pin-motion" aria-hidden="true" pointer-events="none">
         {{ if and (gt $count 1) (lt $count (int $style.single_pin_from)) }}
           {{ range seq (sub $count 1) -1 1 }}
             <use href="#map-article-pin" transform="translate({{ mul . $style.stack_dx }} {{ mul . $style.stack_dy }})" />
@@ -30,12 +30,15 @@
         <use href="#map-article-pin" />
         {{ if eq $count 1 }}
           <circle cx="0" cy="{{ $style.head_y }}" r="{{ $style.dot_radius }}" fill="{{ $style.ink }}" />
-        {{ else }}
+        {{ end }}
+      </g>
+      {{ if gt $count 1 }}
+        <g class="map-pin-number" style="--pin-head-y: {{ $style.head_y }}px" aria-hidden="true" pointer-events="none">
           {{ $digits := len (printf "%d" $count) }}
           {{ $fontSize := math.Min $style.font_size (div (float $style.number_width) (mul (float $digits) 0.65)) }}
           <text x="0" y="{{ $style.head_y }}" text-anchor="middle" dominant-baseline="central" font-family="{{ $style.font_family }}" font-size="{{ $fontSize }}" font-weight="{{ $style.font_weight }}" fill="{{ $style.ink }}">{{ $count }}</text>
-        {{ end }}
-      </g>
+        </g>
+      {{ end }}
     </a>
   {{ end }}
 </svg>

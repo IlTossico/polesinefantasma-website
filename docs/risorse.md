@@ -322,6 +322,8 @@ I pin mantengono i link all?articolo o all?archivio senza JavaScript. Con JavaSc
 
 Gli stili sono centralizzati nel blocco `.map-popup` di `assets/css/main.css`: larghezza desktop 360 px, altezza mobile massima 65dvh, soglia 767 px, avorio `--section-bg`, dettagli ocra `#A1741D`, font Oswald e transizioni 160?180 ms disabilitate con `prefers-reduced-motion`. La geometria e il contorno dei pin restano configurati separatamente in `data/mappa/pin.toml`.
 
+L?animazione dei pin usa il gruppo SVG `.map-pin-motion`, separato dall?area interattiva fissa. I parametri sono in `.map-pins` di `assets/css/main.css`: `--pin-lift: 8` (pixel schermo), `--pin-zoom: 1.09`, `--pin-duration: 260ms`, `--pin-easing: cubic-bezier(.22, 1, .36, 1)`. `map-popup.js` converte lo spostamento nelle unit? SVG, imposta l?origine sulla punta anteriore e porta il pin interagito in primo piano. L?hover ? limitato ai puntatori precisi su desktop; `aria-expanded` mantiene lo stato durante l?apertura del popup anche su mobile. Il gruppo `.map-pin-number` segue il centro della testa con la sola traslazione, mantenendo la dimensione originale del numero anche durante lo zoom. Il triangolo segue la testa animata tramite aggiornamenti per fotogramma durante la transizione. Con `prefers-reduced-motion` il cambio di stato ? immediato.
+
 #### Verificare e risolvere problemi
 
 ```powershell

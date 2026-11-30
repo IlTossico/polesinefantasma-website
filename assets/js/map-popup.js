@@ -13,7 +13,22 @@
   const closeButton = panel.querySelector('button');
   const content = panel.querySelector('.map-popup-content');
   const mobile = matchMedia('(max-width: 767px)');
+  const hover = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
+  const moving = new Set();
   let active = null, dataPromise, closeTimer, frame;
+  function preparePins() {
+    pins.forEach(pin => {
+      const visual = pin.querySelector('.map-pin-motion');
+      const box = visual.getBBox();
+      // Origine locale (0,0): punta del pin anteriore, anche nei gruppi.
+      visual.style.transformOrigin = `${-box.x}px ${-box.y}px`;
+      const matrix = pin.getScreenCTM();
+      if (matrix) pin.style.setProperty('--pin-unit', `${1 / Math.hypot(matrix.a, matrix.b)}px`);
+    });
+  }
+  function foreground(pin) {
+    if (map.lastElementChild !== pin) map.append(pin);
+  }
   const node = (tag, className, value) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -29,9 +44,10 @@
       panel.removeAttribute('data-side');
       return;
     }
-    const target = active.querySelector('.map-pin-target').getBoundingClientRect();
-    const x = target.left + target.width / 2;
-    const y = target.top + target.height / 2;
+    const visual = active.querySelector('.map-pin-motion');
+    const anchor = new DOMPoint(0, Number(active.querySelector('.map-pin-target').getAttribute('cy')))
+      .matrixTransform(visual.getScreenCTM());
+    const {x, y} = anchor;
     const width = document.documentElement.clientWidth, height = window.innerHeight;
     const gap = 14, margin = 12;
     panel.style.maxHeight = `${height - margin * 2}px`;
@@ -60,7 +76,10 @@
   }
   function schedulePosition() {
     cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(position);
+    frame = requestAnimationFrame(() => {
+      position();
+      if (moving.size && active) schedulePosition();
+    });
   }
   function close(restoreFocus = false) {
     if (!active) return;
@@ -105,6 +124,7 @@
     if (active) close();
     clearTimeout(closeTimer);
     active = pin;
+    foreground(pin);
     pin.setAttribute('aria-expanded', 'true');
     panel.hidden = false;
     panel.querySelector('h2').textContent = 'Esplorazioni';
@@ -136,6 +156,20 @@
     }
   }
   pins.forEach(pin => {
+    pin.querySelector('.map-pin-target').addEventListener('pointerenter', () => {
+      if (hover.matches) foreground(pin);
+    });
+    const visual = pin.querySelector('.map-pin-motion');
+    visual.addEventListener('transitionrun', event => {
+      if (event.propertyName !== 'transform') return;
+      moving.add(pin); schedulePosition();
+    });
+    const endMotion = event => {
+      if (event.propertyName !== 'transform') return;
+      moving.delete(pin); schedulePosition();
+    };
+    visual.addEventListener('transitionend', endMotion);
+    visual.addEventListener('transitioncancel', endMotion);
     pin.setAttribute('aria-controls', panel.id);
     pin.setAttribute('aria-expanded', 'false');
     pin.setAttribute('aria-haspopup', 'dialog');
@@ -159,7 +193,8 @@
   document.addEventListener('focusin', event => {
     if (active && !panel.contains(event.target) && !event.target.closest('.map-pin')) close();
   });
-  window.addEventListener('resize', schedulePosition);
+  preparePins();
+  window.addEventListener('resize', () => { preparePins(); schedulePosition(); });
   document.addEventListener('scroll', schedulePosition, true);
   mobile.addEventListener('change', schedulePosition);
 })();
