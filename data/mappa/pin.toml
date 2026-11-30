@@ -1,6 +1,6 @@
 # Dimensioni nel sistema di coordinate SVG comune ai tre livelli.
 scale = 0.9375
-fill = '#A27B28'
+fill = '#5A4520'
 stroke = '#F4F0E8'
 ink = '#F2F1EC'
 stroke_width = 1.28

@@ -21,7 +21,7 @@
     {{- $imagePath := or .Params.thumbnail .Params.hero_image "images/hero/background.webp" | strings.TrimPrefix "/" -}}
     {{- $image := or (.Resources.GetMatch $imagePath) (resources.Get $imagePath) -}}
     {{- with $image -}}{{- $thumbnail = (.Fill "480x320 webp q80").RelPermalink -}}{{- end -}}
-    {{- $article := dict "title" .Title "url" .RelPermalink "thumbnail" $thumbnail "date" (.Date.Format "2006-01-02") "comune" $place -}}
+    {{- $article := dict "title" .Title "url" .RelPermalink "thumbnail" $thumbnail "description" (.Description | plainify) "date" (.Date.Format "2006-01-02") "date_label" (.Date | time.Format ":date_long") "comune" $place -}}
     {{- $group := index $groups $id | default (dict "id" $id "name" $location.name "comune" $location.comune "latitude" $location.latitude "longitude" $location.longitude "x" $location.x "y" $location.y "articles" slice) -}}
     {{- $group = merge $group (dict "articles" ($group.articles | append $article)) -}}
     {{- $groups = merge $groups (dict $id $group) -}}

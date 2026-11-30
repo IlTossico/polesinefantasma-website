@@ -39,3 +39,5 @@
     </a>
   {{ end }}
 </svg>
+{{ $popupJS := resources.Get "js/map-popup.js" | minify | fingerprint }}
+<script defer src="{{ $popupJS.RelPermalink }}"></script>

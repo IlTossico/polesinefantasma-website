@@ -316,7 +316,11 @@ La conversione riutilizza `projection` di `scripts/genera-mappa-polesine.py`: EP
 
 `data/mappa/pin.toml` centralizza forma, dimensioni, colori, tipografia, area interattiva, offset e soglia `single_pin_from`. Il simbolo riutilizzabile mostra un pallino per 1 articolo, pin sovrapposti per 2–3 e un solo pin numerato da 4 in poi. La punta anteriore resta sulla coordinata geografica; i numeri si adattano alle cifre.
 
-I pin sono link accessibili da tastiera: il singolo apre l'articolo, il gruppo l'archivio. Funzionano senza JavaScript; non sono presenti popup, tooltip o anteprime. `data-articles-src` indica `data/mappa-articoli.<hash>.json`, con sole località pubblicate e relativi articoli (`title`, `url`, `thumbnail`, `date`, `comune`). Il JSON non viene scaricato automaticamente; archivio completo e indice geografico restano esclusivamente nella fase di manutenzione/build.
+I pin mantengono i link all?articolo o all?archivio senza JavaScript. Con JavaScript, clic/tocco o Invio/Spazio aprono una sola anteprima alla volta; stesso pin, X, Esc o interazione esterna la chiudono. Il focus passa alla chiusura e torna al pin quando necessario. Il popup desktop ? ancorato al pin e riposizionato nella finestra; sotto 768 px diventa un pannello inferiore con elenco scorrevole, intestazione fissa e safe area. Il Back to Top viene nascosto mentre il pannello mobile ? aperto.
+
+`data-articles-src` indica `data/mappa-articoli.<hash>.json`, con sole localit? pubblicate e articoli (`title`, `url`, `thumbnail`, `description`, `date`, `date_label`, `comune`). `dati-pin.html` ricava descrizione e data dai contenuti e riutilizza le miniature WebP 480?320. `assets/js/map-popup.js`, caricato da `pin.html` soltanto sulla mappa, scarica il JSON alla prima apertura e riutilizza la stessa richiesta; crea le immagini soltanto per il popup selezionato. In caso di errore offre il link originale e permette di ritentare. Archivio completo e indice geografico restano esclusi dal frontend.
+
+Gli stili sono centralizzati nel blocco `.map-popup` di `assets/css/main.css`: larghezza desktop 360 px, altezza mobile massima 65dvh, soglia 767 px, avorio `--section-bg`, dettagli ocra `#A1741D`, font Oswald e transizioni 160?180 ms disabilitate con `prefers-reduced-motion`. La geometria e il contorno dei pin restano configurati separatamente in `data/mappa/pin.toml`.
 
 #### Verificare e risolvere problemi
 
