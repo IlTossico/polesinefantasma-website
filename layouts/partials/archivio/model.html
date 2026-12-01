@@ -1,0 +1,83 @@
+{{ $d := readFile "data/archivio.json" | transform.Unmarshal }}
+{{ $territori := slice }}{{ $ids := slice }}
+{{ range slice "comuni" "frazioni" "localita" }}
+  {{ range index $d . }}
+    {{ if or (not (findRE `^[a-z0-9]+(-[a-z0-9]+)*$` .id)) (in $ids .id) }}{{ errorf "ID territoriale non valido o duplicato: %s" .id }}{{ end }}
+    {{ $ids = $ids | append .id }}{{ $territori = $territori | append . }}
+    {{ with .comune_id }}{{ if not (where $d.comuni "id" .) }}{{ errorf "Comune di appartenenza inesistente: %s" . }}{{ end }}{{ end }}
+    {{ with .simbolo_comune_id }}{{ if not (where $d.comuni "id" .) }}{{ errorf "Comune del simbolo inesistente: %s" . }}{{ end }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ range slice "luoghi" "articoli" "gallerie" "video" "fonti" }}
+  {{ $collection := . }}{{ $seen := slice }}
+  {{ range index $d $collection }}
+    {{ if or (not (findRE `^[a-z0-9]+(-[a-z0-9]+)*$` .id)) (in $seen .id) }}{{ errorf "ID archivio non valido o duplicato: %s" .id }}{{ end }}
+    {{ $seen = $seen | append .id }}
+    {{ if eq $collection "luoghi" }}
+      {{ if not (in $ids .territorio_id) }}{{ errorf "Territorio inesistente per il luogo %s" .id }}{{ end }}
+    {{ else }}{{ if not (where $d.luoghi "id" .luogo_id) }}{{ errorf "Luogo inesistente: %s" .luogo_id }}{{ end }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $materials := slice }}
+{{ range slice "articoli" "gallerie" "video" "fonti" }}
+  {{ $kind := . }}
+  {{ range index $d $kind }}
+    {{ if .published }}
+      {{ $m := merge . (dict "kind" $kind) }}{{ $valid := true }}
+      {{ if eq $kind "articoli" }}
+        {{ $file := printf "content%s.md" .page }}
+        {{ if fileExists $file }}
+          {{ $meta := index (split (readFile $file) "+++") 1 | transform.Unmarshal (dict "format" "toml") }}
+          {{ $valid = not ($meta.draft | default false) }}
+          {{ range slice "date" "publishDate" }}{{ with index $meta . }}{{ if gt (time.AsTime .) now }}{{ $valid = false }}{{ end }}{{ end }}{{ end }}
+          {{ with $meta.expiryDate }}{{ if le (time.AsTime .) now }}{{ $valid = false }}{{ end }}{{ end }}
+          {{ $m = merge $m (dict "article" $meta) }}
+        {{ else }}{{ errorf "Articolo archivio inesistente: %s" .page }}{{ end }}
+      {{ else if eq $kind "gallerie" }}{{ $valid = gt (len (.images | default slice)) 0 }}
+      {{ else }}{{ $valid = ne (.url | default "") "" }}{{ end }}
+      {{ if $valid }}{{ $materials = $materials | append $m }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $places := slice }}{{ $towns := slice }}
+{{ range $d.luoghi }}
+  {{ $items := where $materials "luogo_id" .id }}
+  {{ if and .published (gt (len $items) 0) }}
+    {{ $photos := slice }}{{ $subtitle := "" }}
+    {{ range where $items "kind" "articoli" }}
+      {{ with .article.hero_image }}{{ $photos = $photos | append . }}{{ end }}
+      {{ with .article.thumbnail }}{{ $photos = $photos | append . }}{{ end }}
+      {{ range findRE `!\[[^\]]*\]\([^\)]+\)` (readFile (printf "content%s.md" .page)) }}
+        {{ $photos = $photos | append (replaceRE `^.*\]\(([^\)]+)\)$` "$1" .) }}
+      {{ end }}
+      {{ if not $subtitle }}{{ $subtitle = .article.hero_subtitle | default "" }}{{ end }}
+    {{ end }}
+    {{/* Solo risorse locali esistenti citate dagli articoli: le gallerie non alimentano le hero. */}}
+    {{ $available := slice }}
+    {{ range $photos }}
+      {{ $src := strings.TrimPrefix "/" . }}
+      {{ if and (not (hasPrefix $src "https://")) (or (fileExists (printf "assets/%s" $src)) (fileExists (printf "static/%s" $src))) }}{{ $available = $available | append $src }}{{ end }}
+    {{ end }}
+    {{ $available = $available | uniq }}{{ $hero := "" }}
+    {{ with $available }}{{ $hero = index . 0 }}{{ end }}
+    {{ if in $available (strings.TrimPrefix "/" (.hero_image | default "")) }}{{ $hero = strings.TrimPrefix "/" .hero_image }}{{ end }}
+    {{ $places = $places | append (merge . (dict "materials" $items "photos" $available "hero" $hero "subtitle" $subtitle "path" (printf "/esplora/%s/%s/" .territorio_id .id))) }}
+  {{ end }}
+{{ end }}
+{{ range $territori }}
+  {{ $children := where $places "territorio_id" .id }}
+  {{ if and .published (gt (len $children) 0) }}
+    {{ $photos := slice }}{{ range $children }}{{ range .photos }}{{ $photos = $photos | append . }}{{ end }}{{ end }}
+    {{ $hero := "" }}{{ with $photos }}{{ $hero = index . 0 }}{{ end }}
+    {{ if in $photos (strings.TrimPrefix "/" (.hero_image | default "")) }}{{ $hero = strings.TrimPrefix "/" .hero_image }}{{ end }}
+    {{ $symbol := dict }}
+    {{ if not .stemma }}
+      {{ with .simbolo_comune_id | default .comune_id }}
+        {{ with index (where $d.comuni "id" .) 0 }}{{ $symbol = dict "stemma" .stemma "stemma_crediti" .stemma_crediti "stemma_title" .title }}{{ end }}
+      {{ end }}
+      {{ if not $symbol.stemma }}{{ $symbol = dict "stemma" "/images/comuni/simbolo-territorio.svg" }}{{ end }}
+    {{ end }}
+    {{ $towns = $towns | append (merge . $symbol (dict "places" $children "hero" $hero "path" (printf "/esplora/%s/" .id))) }}
+  {{ end }}
+{{ end }}
+{{ return (dict "towns" $towns "places" $places) }}

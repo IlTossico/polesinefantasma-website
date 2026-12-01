@@ -1,0 +1,8 @@
+{{ if not .Params.level }}
+  {{ partial "hero-image.html" . }}
+{{ else }}
+  {{ with partial "archivio/resource.html" .Params.entity.hero }}
+    {{ $data := partial "hero-image-data.html" . }}
+    <img class="hero-image" src="{{ $data.src }}" srcset="{{ $data.srcset }}" sizes="100vw" width="{{ $data.width }}" height="{{ $data.height }}" alt="" fetchpriority="high">
+  {{ end }}
+{{ end }}

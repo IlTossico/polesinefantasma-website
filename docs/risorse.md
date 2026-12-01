@@ -15,9 +15,9 @@ Il [README](../README.md) contiene panoramica e attività aperte. Qui sono racco
 | `layouts/partials/header.html`, `footer.html`, `header-socials.html` | Navigazione, social e footer condivisi. |
 | `layouts/partials/hero-image.html`, `hero-image-data.html`, `use-home-hero.html` | Foto, varianti responsive e selezione delle pagine con hero animata. |
 | `layouts/_markup/render-image.html` | Immagini Markdown e didascalie. |
-| `layouts/informational.html`, `coming-soon.html`, `404.html` | Informative, Esplora provvisoria ed errore 404. |
+| `layouts/informational.html`, `404.html` | Informative ed errore 404. |
 | `content/articoli/`, `archetypes/articoli.md` | Articoli Markdown e modello per nuove bozze. |
-| `content/privacy.md`, `disclaimer.md`, `esplora.md` | Contenuti delle altre pagine. |
+| `content/privacy.md`, `disclaimer.md`, `esplora/` | Contenuti delle altre pagine. |
 | `assets/css/main.css` | Stili responsive e animazioni. |
 | `assets/js/main.js`, `archive.js` | Interazioni condivise e filtri dell’archivio. |
 | `assets/images/`, `static/images/articoli/` | Risorse grafiche e fotografie degli articoli. |
@@ -49,7 +49,7 @@ Se l’avvio automatico è disabilitato, usare **Tasks: Manage Automatic Tasks i
 
 - **Home:** testi, mappa e Contatti in `layouts/home.html`; anteprime condivise con Articoli.
 - **Informative:** modificare i rispettivi Markdown mantenendo `layout = 'informational'`. Il campo `title` genera l’H1: non duplicarlo nel corpo.
-- **Esplora:** `content/esplora.md` usa `layout = 'coming-soon'`.
+- **Esplora:** `content/esplora/` e `data/archivio.json` generano l’[Archivio del Polesine](#archivio-del-polesine).
 - **Header e footer:** intervenire nei partial condivisi, senza duplicarne il markup nelle pagine.
 
 ### Creare un articolo
@@ -130,7 +130,7 @@ Aggiungere le foto WebP in `assets/images/hero/` e ricompilare. Hugo genera vari
 
 Le varianti della hero sono larghe 768, 1440 e 2560 px, con qualità WebP 84; `width`, `height` e `srcset` sono ricavati dalle immagini. Un `<template>` evita il download della foto non scelta. Senza JavaScript si usa il fallback; senza storage la scelta resta casuale ma può ripetersi.
 
-Home, Coming Soon e informative usano la hero completa; archivio Articoli e singoli articoli quella compatta. Negli articoli `data-fit-title` abilita sotto 768 px parole intere, righe bilanciate e riduzione del font solo se necessaria. Il calcolo richiede JavaScript, si aggiorna dopo i font e al resize e non modifica il sottotitolo o il desktop.
+Home usa la hero completa; Privacy, Disclaimer, Crediti, Archivio del Polesine, archivio Articoli e singoli articoli quella compatta. Negli articoli `data-fit-title` abilita sotto 768 px parole intere, righe bilanciate e riduzione del font solo se necessaria. Il calcolo richiede JavaScript, si aggiorna dopo i font e al resize e non modifica il sottotitolo o il desktop.
 
 Da 960 px `.hero--home` usa `calc(clamp(480px, calc(100vh - 440px), 1000px) * .94)`; sotto 960 px l’altezza è 390 px, sotto 640 px è 340 px. La hero compatta desktop usa `clamp(310px, 40vh, 510px)`; su mobile l’altezza si adatta al contenuto. Titolo e sottotitolo desktop condividono `--hero-text-scale`, con fallback per browser che non supportano il relativo calcolo CSS.
 
@@ -162,7 +162,7 @@ Animazioni e scorrimento fluido rispettano `prefers-reduced-motion`. Preservare 
 | --- | --- | --- |
 | Special Elite | Nome del sito, titolo della hero e messaggio principale della 404. | Apache 2.0 |
 | Source Sans 3 | Contenuti, titoli delle anteprime, H2/H3 degli articoli e sottotitolo corsivo della hero. | SIL OFL |
-| Oswald | Menu, H1 degli articoli, titoli dell’archivio e della sidebar, Chi sono/Contatti, informative, Coming Soon, numero e link Home della 404, scritta «La Storia». | SIL OFL |
+| Oswald | Menu, H1 degli articoli, titoli dell’archivio e della sidebar, Chi sono/Contatti, informative, numero e link Home della 404, scritta «La Storia». | SIL OFL |
 | Inter | Footer. | SIL OFL |
 
 Usare i file locali in `static/fonts/` e conservarne le licenze. Roboto è presente nella cartella ma non utilizzato dal CSS.
@@ -336,3 +336,107 @@ Richiede Hugo nel PATH e pyproj; verifica selezione, raggruppamenti, aggiornamen
 ### Feed RSS degli articoli
 
 Il feed `/articoli/index.xml` viene aggiornato automaticamente a ogni build tramite il formato RSS nativo di Hugo e il template `layouts/articoli/rss.xml`. Riutilizza `articles-pages.html` per includere soltanto gli articoli pubblicati, escludendo bozze, date future e contenuti scaduti anche nelle anteprime con bozze abilitate. Ordina per data di pubblicazione decrescente e include titolo, descrizione, data e link completo. L?icona RSS della homepage e il riferimento di scoperta automatica in `layouts/baseof.html` usano l?output RSS della sezione, senza dominio hardcoded.
+
+## Archivio del Polesine
+
+`/esplora/` usa la gerarchia Archivio → territorio → luogo/progetto → materiali, senza sidebar. Comuni, frazioni e località compaiono alla pari, in ordine alfabetico, **solo con materiale pubblicato**. Il contenitore segue la mappa Home: massimo 1600 px, margini 32 px desktop e 20 px sotto 768 px. Griglia: una colonna mobile, tre tablet, quattro da 1024 px e cinque da 1440 px; breadcrumb nei livelli successivi.
+
+### Catalogo e pubblicazione
+
+Fonte unica: `data/archivio.json`. Gli ID usano minuscole, numeri e trattini; sono stabili e univoci fra tutti i territori, oppure nella singola collezione per le altre entità.
+
+| Entità | Campi e collegamenti |
+| --- | --- |
+| `comuni`, `frazioni`, `localita` | `id`, `title`, `tipo`, `published`, `subtitle`, eventuale `comune_id`, `fonte_amministrativa`, `stemma`, `stemma_crediti`; `description` e `hero_image` facoltativi. |
+| `luoghi` | `id`, `title`, `published`, `territorio_id`, `cover`, `description`, eventuale `hero_image`. |
+| `articoli` | `id`, `luogo_id`, `published`, `page`: percorso del Markdown originale, senza copiarne il contenuto. |
+| `gallerie` | `id`, `luogo_id`, `title`, `published`, `description`, `images` con `src`, `alt` e `thumbnail` facoltativa. |
+| `video`, `fonti` | `id`, `luogo_id`, `title`, `published`, `description`, `url`. |
+
+Per aggiungere materiale creare o aggiornare territorio e progetto, collegare i materiali, impostare `published` e ricompilare con `hugo`. L’upload delle immagini da solo non pubblica pagine. Il modello `layouts/partials/archivio/model.html` valida riferimenti e ID ed esclude articoli in bozza, futuri o scaduti, gallerie vuote e video/fonti senza URL. L’adapter `content/esplora/_content.gotmpl` genera solo HTML; `layouts/esplora/` e i partial `archivio/` lo visualizzano.
+
+Il catalogo contiene i 50 comuni di Rovigo, Cavarzere e otto frazioni di Adria: Baricetta, Bellombra, Bottrighe, Ca’ Emo, Cavanella Po, Fasana, Mazzorno Sinistro e Valliera, documentate dal [Piano performance comunale 2017–2019](https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686). Passetto e Voltascirocco sono elencate come località nel precedente piano di Protezione Civile, non aggiunte come frazioni; Panarella e Lama Pezzoli non appartengono all’elenco. Attualmente sono visibili sei territori, sette progetti e sette gallerie, comprese demo e prova CMS.
+
+Gli ID determinano gli URL sotto `/esplora/`: rinominare i titoli non richiede nuovi ID. `territorio_id` sostituisce il vecchio `comune_id` dei progetti; cambiarlo sposta la scheda Archivio e richiede un redirect se già pubblicata, senza cambiare l’URL dell’articolo. Il catalogo è predisposto per Sveltia CMS, non installato; mappa e pin Home restano indipendenti.
+
+### Hero e gallerie
+
+Esplora mantiene titolo, sottotitolo e foto casuali da `assets/images/hero/*.webp`, con il fallback condiviso. Tutti i livelli usano la hero compatta; `baseof.html` richiama l’header dedicato `archivio/header.html`.
+
+**Hero di territori e luoghi esclusivamente dalle immagini degli articoli associati**, mai dalle gallerie esterne: prima foto locale disponibile fra `hero_image`, `thumbnail` e immagini Markdown. `hero_image` nei dati può scegliere solo fra queste; senza foto pertinenti resta lo sfondo neutro. I percorsi con o senza `/` iniziale sono equivalenti. Il sottotitolo del territorio usa `subtitle`; quello del luogo deriva dal primo articolo con `hero_subtitle`, altrimenti è assente.
+
+Le gallerie accettano file in `assets/` o `static/` e URL HTTPS indipendenti dal provider. `thumbnail` può indicare una miniatura esterna; altrimenti si usa `src`. Hugo genera le varianti WebP locali e pubblica gli originali senza copie nei sorgenti. `assets/js/gallery.js`, caricato solo nelle gallerie, gestisce dialog, frecce, Esc e ritorno del focus; senza JavaScript si aprono gli originali. Storage S3/NAS e caricamenti CMS restano da integrare.
+
+Fabbris riutilizza `assets/images/hero/dji_0973-copia.webp` e `static/images/articoli/fabbris/f1.webp`, `f2.webp`, `f3.webp`; le altre schede le proprie foto in `assets/images/hero/` e `assets/images/articoli/volkswagen-golf-gti.webp`. Video YouTube e fonte del Carlino aprono direttamente una nuova scheda, senza embed o pagina intermedia.
+
+### Stemmi e Crediti
+
+Per un simbolo proprio compilare `stemma` e `stemma_crediti`. Con `stemma` vuoto si eredita da `simbolo_comune_id` o `comune_id`; altrimenti si usa `static/images/comuni/simbolo-territorio.svg`, segnaposto non araldico. Le frazioni di Adria ereditano il simbolo comunale: documentazione storica e [fonte locale di Bottrighe](https://www.bontemponi.it/il-gruppo/bottrighe/) non hanno fornito riproduzioni storiche verificate da riutilizzare; nessuno stemma è stato ridisegnato.
+
+`stemma_crediti` separa `autore`, `provenienza`, `url_provenienza`, `url_originale`, `licenza`, `url_licenza`, `modifiche` e `note`. Dati ignoti restano vuoti o esplicitamente non documentati. Il vecchio `stemma_source` è sostituito da questi campi, da esporre anche nel futuro CMS senza duplicare attribuzioni.
+
+`crediti-stemmi.html` riusa `(partial "archivio/model.html" .Page).towns`: **solo i simboli visibili** entrano in `/crediti/`, collegata dal footer. Gli stemmi ereditati conservano nome e metadati del comune anche se non visibile; il percorso deduplica i simboli condivisi. Il segnaposto è escluso. Il catalogo completo rimane nel repository: aggiornare i dati e ricompilare, senza modificare la pagina.
+
+## Footer nelle pagine corte
+
+Flexbox su `body` e `.page-surface`, con altezza minima `100dvh` e fallback `100vh`, espande il contenuto nelle pagine corte. Header e footer mantengono le proprie dimensioni; nelle pagine lunghe il flusso resta naturale, senza posizionamento fisso o spazi compensativi.
+
+## Risorse di terze parti: inventario e obblighi
+
+Inventario documentale al 1 dicembre 2026; non certifica autorizzazioni mancanti. I Crediti pubblici sono in `content/crediti.md`, con gli stemmi generati dal catalogo.
+
+### Font locali
+
+Conservare copyright e licenze in `static/fonts/`, pubblicate sotto `/fonts/LICENSE-*.txt`.
+
+| Famiglia e file | Licenza e titolare documentato |
+| --- | --- |
+| `special-elite-latin.woff2` | Apache 2.0, Brian J. Bonislawsky / Astigmatic: [metadati ufficiali](https://github.com/google/fonts/blob/main/apache/specialelite/METADATA.pb), `LICENSE-special-elite.txt` con copyright. NOTICE della famiglia non presente. |
+| `source-sans-3-latin.woff2`, variante italic | OFL 1.1, Adobe; Reserved Font Name «Source». `LICENSE-source-sans-3.txt`. |
+| `oswald-latin.woff2` | OFL 1.1, Oswald Project Authors. `LICENSE-oswald.txt`. |
+| `inter-latin.woff2` | OFL 1.1, Inter Project Authors. `LICENSE-inter.txt`. |
+| `roboto-latin.woff2`, variante italic | OFL 1.1 secondo `LICENSE-roboto.txt`, Roboto Project Authors. Distribuito da Hugo ma non usato dal CSS. |
+
+[OFL 1.1](https://openfontlicense.org/open-font-license-official-text/) richiede copyright e licenza nelle copie e rispetto dei nomi riservati per i derivati, non un credito su ogni pagina. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), sezione 4: licenza, avvisi applicabili, modifiche e NOTICE se fornito. I Crediti non sostituiscono tali file. Ricevute, versioni/hash upstream e cronologia dei subset non sono disponibili; corrispondenza binaria non verificata (`fontTools` assente).
+
+### Cartografia e dati
+
+| Risorsa in `data/mappa/` | Fonte, licenza e obblighi |
+| --- | --- |
+| `rovigo-istat-20260101.geojson`, `cavarzere-istat-20260101.geojson`, `comuni-rovigo-istat-20260101.geojson` | [ISTAT](https://www.istat.it/dati/open-data/), distribuzione [OnData](https://www.confini-amministrativi.it/), CC BY 4.0: citare fonte, distributore, licenza e trasformazioni. Non confondere licenza del software e dei dati. |
+| `centri-layer-mappa.json` | [GeoNames](https://download.geonames.org/export/dump/readme.txt), CC BY 4.0; Boara Polesine da OSM, nodo 1241255220. Conservare ID, attribuzioni e distinzione delle fonti. |
+| `archivio-localita-geografiche.jsonc`, `localita-pin.json` | [OpenStreetMap](https://www.openstreetmap.org/copyright), Overpass 30 novembre 2026, ODbL 1.0: attribuzione e avviso della licenza; per database derivati distribuiti verificare condivisione e disponibilità. Non assegnare una CC o MIT unica all’archivio misto. |
+| `idrografia-arpav.geojson` | ARPAV WFS `https://gaia.arpa.veneto.it/geoserver/ows`, layer `geonode:v_idrografia_rete`: licenza specifica non recuperata. Il [regolamento 2017](https://www.arpa.veneto.it/api/arpav/amministrazione-trasparente/file-e-allegati/accesso-telematico-e-riuso-dei-dati/regolamento_accesso_telematico_e_riutilizzo-dei_dati_2017.pdf/%40%40display-file/file/%40actions) prevede CC BY 3.0 salvo eccezioni: ottenere la scheda del layer, senza dedurre la licenza dall’accesso WFS o da altri dataset. |
+| `sources.comune_frassinelle` nel JSONC | Fonte comunale e data di consultazione conservate; licenza specifica delle coordinate non documentata. |
+| `mappa-polesine-originale.svg` | Sagoma precedente `sagoma-provincia-rovigo.svg` non presente: provenienza iniziale irrisolta. Lo script ricostruisce i confini ISTAT ma conserva stile e riferimento geometrico precedenti. |
+
+Gli SVG in `assets/images/mappa-*.svg` combinano queste fonti: conservare attribuzioni e indicazioni delle elaborazioni, senza presumere una licenza unica. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) richiede fonte, licenza e modifiche. Secondo le [linee guida OSMF](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines), i Crediti da soli non dimostrano la conformità della mappa: restano da valutare attribuzione nelle sue vicinanze e disponibilità dell’eventuale database derivato.
+
+### Immagini, stemmi e icone
+
+| Risorse | Provenienza e limiti |
+| --- | --- |
+| Stemmi territoriali | Fonti puntuali in `stemma_crediti`. Adria/Rovigo: CC BY-SA 4.0, attribuzione, link, modifiche e ShareAlike sugli adattamenti; Cavarzere: pubblico dominio secondo la fonte. Per molti simboli istituzionali autore e riuso non sono documentati: verificare licenze e condizioni degli enti. |
+| `static/icons.svg` | Nessun set, autore o licenza documentati: non attribuire per somiglianza a librerie note. Distinguere copyright delle forme e marchi social. |
+| `assets/images/logo.png`, `static/favicon.svg`, `bimi/logo.svg` | Identità del progetto esclusa da MIT; componenti terze non documentate. BIMI non è caricato dal sito. |
+| Foto Fabbris in `static/images/articoli/fabbris/` e relativa hero | `demo-01.md` cita Nicolò Raimondi, Filippo Guidi e Matteo Franzosi, senza attribuzione per file o autorizzazioni allegate. Non estendere i nomi ad altre immagini. |
+| `assets/images/hero/*.webp`, `static/images/hero-fallback.webp`, `assets/images/articoli/volkswagen-golf-gti.webp` | Registro puntuale di fonte/licenza incompleto; nomi nei demo e prova CMS non attestano i diritti. Acquisire crediti e autorizzazioni. |
+| `assets/images/il-polesine.jpg` | Fonte/licenza ignote; componente «La Storia» disabilitato. Il collegamento a Wikipedia non prova la provenienza dell’immagine. |
+| `screenshot/`, `docs/inspiration.md` | Materiale di sviluppo non pubblicato da Hugo; non trasferirne implicitamente licenze o attribuzioni al sito. |
+
+`COPYRIGHT.md` esclude le immagini dalla MIT ma non prova titolarità o autorizzazioni. Le varianti WebP non acquisiscono nuove licenze. EXIF/IPTC non analizzati sistematicamente (`Pillow` assente); le incertezze derivano dalla documentazione disponibile, non da una verifica completa dei file.
+
+### Software e librerie
+
+Hugo: [Apache 2.0](https://github.com/gohugoio/hugo/blob/master/LICENSE). Gli script cartografici usano pyproj ([MIT](https://github.com/pyproj4/pyproj/blob/main/LICENSE)), basato su PROJ ([MIT](https://proj.org/en/stable/about.html)), e Shapely ([BSD 3-Clause](https://github.com/shapely/shapely/blob/main/LICENSE.txt)), basato su GEOS. Librerie ed eseguibili non sono distribuiti nel sito: se si ridistribuisce l’ambiente, verificare licenze delle versioni effettive e dipendenze transitive, includendo i relativi avvisi. La licenza degli strumenti non si trasferisce all’output.
+
+I quattro script in `assets/js/` sono vanilla: nessuna libreria frontend, CDN di font, dipendenza npm o modulo Hugo rilevato. YouTube e gli altri servizi sono link esterni. Nessun lockfile documenta l’intero ambiente: questo inventario non certifica le dipendenze dei binari installati.
+
+## Simboli territoriali: provenienza e inventario
+
+I sei simboli preesistenti conservano le attribuzioni. I nuovi provengono dai portali ufficiali; Fiesso Umbertiano e Stienta dalle pagine file di Wikipedia. Per Canda, con portale in errore, è usata una copia dell’archivio Wikimedia: rappresentazione attuale e diritti da confermare. Ulteriori SVG non erano recuperabili; nessun raster è stato ridisegnato in vettoriale. Fonte ufficiale non equivale a licenza libera: le condizioni sconosciute restano indicate nel catalogo.
+
+In `static/images/comuni/` si conservano soltanto SVG ottimizzati e WebP, più il segnaposto condiviso. Raster: margini esterni rimossi, WebP qualità 94, lato massimo 512 px, nessun ingrandimento, alpha conservato dove presente; per gli originali opachi si elimina solo il bordo uniforme. SVG: viewBox sui limiti visibili, rimozione dei dati editor e delle definizioni inutilizzate, tracciati a tre decimali; vettori, proporzioni, copyright e metadati preservati.
+
+I campi facoltativi `stemma_viewbox`, `stemma_width`, `stemma_height` restano supportati dal renderer, ma non servono ai file già ritagliati. Originali piccoli o monocromatici, come Bagnolo di Po, richiedono risorse migliori dagli enti: non sono stati ricolorati o ricostruiti. Il futuro CMS potrà sostituire file e metadati senza cambiare template.
+

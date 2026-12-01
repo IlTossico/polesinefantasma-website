@@ -1,0 +1,1526 @@
+{
+  "comuni": [
+    {
+      "id": "rovigo",
+      "title": "Rovigo",
+      "published": true,
+      "stemma": "/images/comuni/rovigo.svg",
+      "subtitle": "Rovigo, capoluogo del Polesine",
+      "hero_image": "",
+      "description": "",
+      "stemma_crediti": {
+        "autore": "MostEpic",
+        "provenienza": "Wikimedia Commons",
+        "url_provenienza": "https://commons.wikimedia.org/wiki/File:Rovigo-Stemma.svg",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Rovigo-Stemma.svg",
+        "licenza": "CC BY-SA 4.0",
+        "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifiche": "Margini esterni rimossi; SVG ottimizzato senza ridisegno.",
+        "note": ""
+      },
+      "codice_istat": "029041",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": ""
+    },
+    {
+      "id": "papozze",
+      "title": "Papozze",
+      "published": true,
+      "stemma": "/images/comuni/papozze.webp",
+      "subtitle": "Papozze in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Papozze",
+        "url_provenienza": "https://comune.papozze.ro.it",
+        "url_originale": "https://mycity.s3.sbg.io.cloud.ovh.net/3781584/maskable_icon_x512-%2835%29-Photoroom.png-Photoroom.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale esclusa dalla licenza del codice."
+      },
+      "codice_istat": "029034",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": ""
+    },
+    {
+      "id": "badia-polesine",
+      "title": "Badia Polesine",
+      "published": true,
+      "stemma": "/images/comuni/badia-polesine.webp",
+      "subtitle": "Badia Polesine in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Badia Polesine",
+        "url_provenienza": "https://www.comune.badiapolesine.ro.it",
+        "url_originale": "https://www.comune.badiapolesine.ro.it/wp-content/uploads/2023/11/badia-polesine.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale esclusa dalla licenza del codice."
+      },
+      "codice_istat": "029004",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": ""
+    },
+    {
+      "id": "porto-tolle",
+      "title": "Porto Tolle",
+      "published": true,
+      "stemma": "/images/comuni/porto-tolle.webp",
+      "subtitle": "Porto Tolle in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Porto Tolle",
+        "url_provenienza": "https://www.comune.portotolle.ro.it",
+        "url_originale": "https://www.comune.portotolle.ro.it/wp-content/uploads/2024/07/stemma-porto-tolle-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale esclusa dalla licenza del codice."
+      },
+      "codice_istat": "029039",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": ""
+    },
+    {
+      "id": "cavarzere",
+      "title": "Cavarzere",
+      "published": true,
+      "stemma": "/images/comuni/cavarzere.svg",
+      "subtitle": "Cavarzere, città metropolitana di Venezia",
+      "hero_image": "",
+      "description": "",
+      "stemma_crediti": {
+        "autore": "F l a n k e r",
+        "provenienza": "Wikimedia Commons",
+        "url_provenienza": "https://commons.wikimedia.org/wiki/File:Cavarzere-Stemma.svg",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/commons/1/12/Cavarzere-Stemma.svg",
+        "licenza": "Pubblico dominio",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; SVG ottimizzato senza ridisegno.",
+        "note": ""
+      },
+      "tipo": "comune",
+      "comune_id": "",
+      "codice_istat": "027006",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/"
+    },
+    {
+      "id": "adria",
+      "title": "Adria",
+      "published": true,
+      "stemma": "/images/comuni/adria.svg",
+      "subtitle": "Adria in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma_crediti": {
+        "autore": "MostEpic",
+        "provenienza": "Wikimedia Commons",
+        "url_provenienza": "https://commons.wikimedia.org/wiki/File:Adria-Stemma.svg",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Adria-Stemma.svg",
+        "licenza": "CC BY-SA 4.0",
+        "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifiche": "Margini esterni rimossi; SVG ottimizzato senza ridisegno.",
+        "note": ""
+      },
+      "codice_istat": "029001",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": ""
+    },
+    {
+      "id": "ariano-nel-polesine",
+      "title": "Ariano nel Polesine",
+      "published": true,
+      "subtitle": "Ariano nel Polesine in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/ariano-nel-polesine.webp",
+      "codice_istat": "029002",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Ariano nel Polesine",
+        "url_provenienza": "https://www.comune.arianonelpolesine.ro.it",
+        "url_originale": "https://www.comune.arianonelpolesine.ro.it/myportal/C_A400/api/content/download?id=621c846b98d56b008b707376",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "arqua-polesine",
+      "title": "Arquà Polesine",
+      "published": true,
+      "subtitle": "Arquà Polesine in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/arqua-polesine.webp",
+      "codice_istat": "029003",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Arquà Polesine",
+        "url_provenienza": "https://www.comune.arqua.ro.it",
+        "url_originale": "https://www.comune.arqua.ro.it/myportal/C_A435/api/content/download?id=664720045f9c83008dca4686",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "bagnolo-di-po",
+      "title": "Bagnolo di Po",
+      "published": true,
+      "subtitle": "Bagnolo di Po in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/bagnolo-di-po.webp",
+      "codice_istat": "029005",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Bagnolo di Po",
+        "url_provenienza": "https://www.comune.bagnolodipo.ro.it",
+        "url_originale": "https://www.comune.bagnolodipo.ro.it/.galleries/immagini/loghi-banner/Comune-di-Bagnolo-Po.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "bergantino",
+      "title": "Bergantino",
+      "published": true,
+      "subtitle": "Bergantino in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/bergantino.webp",
+      "codice_istat": "029006",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Bergantino",
+        "url_provenienza": "https://www.comune.bergantino.ro.it",
+        "url_originale": "https://www.comune.bergantino.ro.it/wp-content/uploads/2024/05/Stemma-Comune-di-Bergantino.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "bosaro",
+      "title": "Bosaro",
+      "published": true,
+      "subtitle": "Bosaro in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/bosaro.webp",
+      "codice_istat": "029007",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Bosaro",
+        "url_provenienza": "https://www.comune.bosaro.ro.it",
+        "url_originale": "https://www.comune.bosaro.ro.it/wp-content/uploads/2024/09/Stemma-Comune-di-Bosaro.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "calto",
+      "title": "Calto",
+      "published": true,
+      "subtitle": "Calto in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/calto.webp",
+      "codice_istat": "029008",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Calto",
+        "url_provenienza": "https://www.comune.calto.ro.it",
+        "url_originale": "https://www.comune.calto.ro.it/wp-content/uploads/2023/08/Stemma-del-Comune-di-Calto.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "canaro",
+      "title": "Canaro",
+      "published": true,
+      "subtitle": "Canaro in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/canaro.webp",
+      "codice_istat": "029009",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Canaro",
+        "url_provenienza": "https://www.comune.canaro.ro.it",
+        "url_originale": "https://www.comune.canaro.ro.it/portals/1761/Skins/skinXhtml/Images/stemma.webp",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "canda",
+      "title": "Canda",
+      "published": true,
+      "subtitle": "Canda in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/canda.webp",
+      "codice_istat": "029010",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Wikipedia, rappresentazione dello stemma comunale",
+        "url_provenienza": "https://it.wikipedia.org/wiki/File:Canda-Stemma.png",
+        "url_originale": "https://ftpmirror.your.org/pub/wikimedia/images/wikipedia/pms/a/a5/Canda-Stemma.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Copia di archivio: corrispondenza con la versione comunale attuale e condizioni di riuso da confermare."
+      }
+    },
+    {
+      "id": "castelguglielmo",
+      "title": "Castelguglielmo",
+      "published": true,
+      "subtitle": "Castelguglielmo in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/castelguglielmo.webp",
+      "codice_istat": "029011",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Castelguglielmo",
+        "url_provenienza": "https://www.comune.castelguglielmo.ro.it",
+        "url_originale": "https://www.comune.castelguglielmo.ro.it/portals/1788/Skins/skinXhtml/Images/stemma.webp",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "castelmassa",
+      "title": "Castelmassa",
+      "published": true,
+      "subtitle": "Castelmassa in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/castelmassa.webp",
+      "codice_istat": "029012",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Castelmassa",
+        "url_provenienza": "https://www.comune.castelmassa.ro.it",
+        "url_originale": "https://www.comune.castelmassa.ro.it/wp-content/uploads/2023/10/Stemma-del-comune-di-Castelmassa.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "castelnovo-bariano",
+      "title": "Castelnovo Bariano",
+      "published": true,
+      "subtitle": "Castelnovo Bariano in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/castelnovo-bariano.webp",
+      "codice_istat": "029013",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Castelnovo Bariano",
+        "url_provenienza": "https://www.comune.castelnovobariano.ro.it",
+        "url_originale": "https://www.comune.castelnovobariano.ro.it/wp-content/uploads/2023/06/stemma_castelnovo-bariano-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "ceneselli",
+      "title": "Ceneselli",
+      "published": true,
+      "subtitle": "Ceneselli in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/ceneselli.webp",
+      "codice_istat": "029014",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Ceneselli",
+        "url_provenienza": "https://www.comune.ceneselli.ro.it",
+        "url_originale": "https://www.comune.ceneselli.ro.it/wp-content/uploads/2023/09/Ceneselli-Logo.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "ceregnano",
+      "title": "Ceregnano",
+      "published": true,
+      "subtitle": "Ceregnano in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/ceregnano.webp",
+      "codice_istat": "029015",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Ceregnano",
+        "url_provenienza": "https://www.comune.ceregnano.ro.it",
+        "url_originale": "https://www.comune.ceregnano.ro.it/myportal/C_C500/api/content/download?id=5c7947c58946440820ad55e5",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "corbola",
+      "title": "Corbola",
+      "published": true,
+      "subtitle": "Corbola in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/corbola.webp",
+      "codice_istat": "029017",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Corbola",
+        "url_provenienza": "https://www.comune.corbola.ro.it",
+        "url_originale": "https://www.comune.corbola.ro.it/myportal/C_C987/api/content/download?id=5c7960aa8946440820ad8685",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "costa-di-rovigo",
+      "title": "Costa di Rovigo",
+      "published": true,
+      "subtitle": "Costa di Rovigo in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/costa-di-rovigo.webp",
+      "codice_istat": "029018",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Costa di Rovigo",
+        "url_provenienza": "https://www.comune.costadirovigo.ro.it",
+        "url_originale": "https://www.comune.costadirovigo.ro.it/wp-content/uploads/2023/08/Costa_di_Rovigo.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "crespino",
+      "title": "Crespino",
+      "published": true,
+      "subtitle": "Crespino in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/crespino.webp",
+      "codice_istat": "029019",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Crespino",
+        "url_provenienza": "https://www.comune.crespino.ro.it",
+        "url_originale": "https://mycity.s3.sbg.io.cloud.ovh.net/3380148/stemma-crespino.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "ficarolo",
+      "title": "Ficarolo",
+      "published": true,
+      "subtitle": "Ficarolo in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/ficarolo.webp",
+      "codice_istat": "029021",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Ficarolo",
+        "url_provenienza": "https://www.comune.ficarolo.ro.it",
+        "url_originale": "https://www.comune.ficarolo.ro.it/wp-content/uploads/2024/10/Stemma-Ficarolo.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "fiesso-umbertiano",
+      "title": "Fiesso Umbertiano",
+      "published": true,
+      "subtitle": "Fiesso Umbertiano in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/fiesso-umbertiano.webp",
+      "codice_istat": "029022",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Wikipedia, rappresentazione dello stemma comunale",
+        "url_provenienza": "https://it.wikipedia.org/wiki/File:Fiesso_Umbertiano-Stemma.png",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/it/7/7f/Fiesso_Umbertiano-Stemma.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Copia di archivio: corrispondenza con la versione comunale attuale e condizioni di riuso da confermare."
+      }
+    },
+    {
+      "id": "frassinelle-polesine",
+      "title": "Frassinelle Polesine",
+      "published": true,
+      "subtitle": "Frassinelle Polesine in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/frassinelle-polesine.webp",
+      "codice_istat": "029023",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Frassinelle Polesine",
+        "url_provenienza": "https://www.comune.frassinelle-polesine.ro.it",
+        "url_originale": "https://www.comune.frassinelle-polesine.ro.it/wp-content/uploads/2023/08/Frassinelle_Polesine-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "fratta-polesine",
+      "title": "Fratta Polesine",
+      "published": true,
+      "subtitle": "Fratta Polesine in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/fratta-polesine.webp",
+      "codice_istat": "029024",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Fratta Polesine",
+        "url_provenienza": "https://www.comune.frattapolesine.ro.it",
+        "url_originale": "https://www.comune.frattapolesine.ro.it/wp-content/uploads/2024/04/Stemma-comunale-di-Fratta-Polesine.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "gaiba",
+      "title": "Gaiba",
+      "published": true,
+      "subtitle": "Gaiba in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/gaiba.webp",
+      "codice_istat": "029025",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Gaiba",
+        "url_provenienza": "https://www.comune.gaiba.ro.it",
+        "url_originale": "https://www.comune.gaiba.ro.it/wp-content/uploads/2024/04/stemma-gaiba.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "gavello",
+      "title": "Gavello",
+      "published": true,
+      "subtitle": "Gavello in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/gavello.webp",
+      "codice_istat": "029026",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Gavello",
+        "url_provenienza": "https://www.comune.gavello.ro.it",
+        "url_originale": "https://www.comune.gavello.ro.it/myportal/C_D942/api/content/download?id=5ed8d726686c6000d80e2a00",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "giacciano-con-baruchella",
+      "title": "Giacciano con Baruchella",
+      "published": true,
+      "subtitle": "Giacciano con Baruchella in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/giacciano-con-baruchella.webp",
+      "codice_istat": "029027",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Giacciano con Baruchella",
+        "url_provenienza": "https://www.comune.giacciano.ro.it",
+        "url_originale": "https://www.comune.giacciano.ro.it/wp-content/uploads/2023/09/Giacciano-con-baruchella.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "guarda-veneta",
+      "title": "Guarda Veneta",
+      "published": true,
+      "subtitle": "Guarda Veneta in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/guarda-veneta.webp",
+      "codice_istat": "029028",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Guarda Veneta",
+        "url_provenienza": "https://www.comune.guardaveneta.ro.it",
+        "url_originale": "https://www.comune.guardaveneta.ro.it/.galleries/immagini/loghi-banner/Stemma-Guarda-con-Sfondo-Trasp.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "lendinara",
+      "title": "Lendinara",
+      "published": true,
+      "subtitle": "Lendinara in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/lendinara.webp",
+      "codice_istat": "029029",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Lendinara",
+        "url_provenienza": "https://www.comune.lendinara.ro.it",
+        "url_originale": "https://www.comune.lendinara.ro.it/myportal/C_E522/api/content/download?id=60e2dc77fcfea200d78db593",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "loreo",
+      "title": "Loreo",
+      "published": true,
+      "subtitle": "Loreo in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/loreo.webp",
+      "codice_istat": "029030",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Loreo",
+        "url_provenienza": "https://www.comune.loreo.ro.it",
+        "url_originale": "https://comune.loreo.ro.it/wp-content/uploads/2024/08/Loreo-Stemma.webp",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "lusia",
+      "title": "Lusia",
+      "published": true,
+      "subtitle": "Lusia in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/lusia.webp",
+      "codice_istat": "029031",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Lusia",
+        "url_provenienza": "https://www.comune.lusia.ro.it",
+        "url_originale": "https://www.comune.lusia.ro.it/wp-content/uploads/2023/11/Lusia-stemma-2.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "melara",
+      "title": "Melara",
+      "published": true,
+      "subtitle": "Melara in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/melara.webp",
+      "codice_istat": "029032",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Melara",
+        "url_provenienza": "https://www.comune.melara.ro.it",
+        "url_originale": "https://mycity.s3.sbg.io.cloud.ovh.net/3748352/logo-melara.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "occhiobello",
+      "title": "Occhiobello",
+      "published": true,
+      "subtitle": "Occhiobello in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/occhiobello.webp",
+      "codice_istat": "029033",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Occhiobello",
+        "url_provenienza": "https://www.comune.occhiobello.ro.it",
+        "url_originale": "https://www.comune.occhiobello.ro.it/demo/images/ob2018/stemma_comune_occhiobello_75x80.jpg",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "pettorazza-grimani",
+      "title": "Pettorazza Grimani",
+      "published": true,
+      "subtitle": "Pettorazza Grimani in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/pettorazza-grimani.webp",
+      "codice_istat": "029035",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Pettorazza Grimani",
+        "url_provenienza": "https://www.comune.pettorazza.ro.it",
+        "url_originale": "https://www.comune.pettorazza.ro.it/wp-content/uploads/2023/04/logo_pettorazza_100.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "pincara",
+      "title": "Pincara",
+      "published": true,
+      "subtitle": "Pincara in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/pincara.webp",
+      "codice_istat": "029036",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Pincara",
+        "url_provenienza": "https://www.comune.pincara.ro.it",
+        "url_originale": "https://www.comune.pincara.ro.it/wp-content/uploads/2024/05/pincara-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "polesella",
+      "title": "Polesella",
+      "published": true,
+      "subtitle": "Polesella in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/polesella.webp",
+      "codice_istat": "029037",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Polesella",
+        "url_provenienza": "https://www.comune.polesella.ro.it",
+        "url_originale": "https://mycity.s3.sbg.io.cloud.ovh.net/3747629/512-Polesella-Stemma.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "pontecchio-polesine",
+      "title": "Pontecchio Polesine",
+      "published": true,
+      "subtitle": "Pontecchio Polesine in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/pontecchio-polesine.webp",
+      "codice_istat": "029038",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Pontecchio Polesine",
+        "url_provenienza": "https://www.comune.pontecchio.ro.it",
+        "url_originale": "https://www.comune.pontecchio.ro.it/s3/150x150/s3/5400/sito/stemma.jpg",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "rosolina",
+      "title": "Rosolina",
+      "published": true,
+      "subtitle": "Rosolina in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/rosolina.webp",
+      "codice_istat": "029040",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Rosolina",
+        "url_provenienza": "https://www.comune.rosolina.ro.it",
+        "url_originale": "https://www.comune.rosolina.ro.it/myportal/C_H573/api/content/download?id=5e29dadc5f8ff00152439692",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "salara",
+      "title": "Salara",
+      "published": true,
+      "subtitle": "Salara in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/salara.webp",
+      "codice_istat": "029042",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Salara",
+        "url_provenienza": "https://www.comune.salara.ro.it",
+        "url_originale": "https://www.comune.salara.ro.it/wp-content/uploads/2023/11/Salara-nosfondo-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "san-bellino",
+      "title": "San Bellino",
+      "published": true,
+      "subtitle": "San Bellino in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/san-bellino.webp",
+      "codice_istat": "029043",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di San Bellino",
+        "url_provenienza": "https://www.comune.sanbellino.ro.it",
+        "url_originale": "https://www.comune.sanbellino.ro.it/s3/150x150/s3/6112/sito/stemma.jpg",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "san-martino-di-venezze",
+      "title": "San Martino di Venezze",
+      "published": true,
+      "subtitle": "San Martino di Venezze in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/san-martino-di-venezze.webp",
+      "codice_istat": "029044",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di San Martino di Venezze",
+        "url_provenienza": "https://www.comune.sanmartinodivenezze.ro.it",
+        "url_originale": "https://www.comune.sanmartinodivenezze.ro.it/s3/150x150/s3/6303/sito/stemma.jpg",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "stienta",
+      "title": "Stienta",
+      "published": true,
+      "subtitle": "Stienta in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/stienta.webp",
+      "codice_istat": "029045",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Wikipedia, rappresentazione dello stemma comunale",
+        "url_provenienza": "https://it.wikipedia.org/wiki/File:Stienta-Stemma.png",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/it/3/3b/Stienta-Stemma.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Copia di archivio: corrispondenza con la versione comunale attuale e condizioni di riuso da confermare."
+      }
+    },
+    {
+      "id": "taglio-di-po",
+      "title": "Taglio di Po",
+      "published": true,
+      "subtitle": "Taglio di Po in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/taglio-di-po.webp",
+      "codice_istat": "029046",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Taglio di Po",
+        "url_provenienza": "https://www.comune.tagliodipo.ro.it",
+        "url_originale": "https://www.comune.tagliodipo.ro.it/wp-content/uploads/2024/07/Stemma-Comune-di-Taglio-di-Po.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "trecenta",
+      "title": "Trecenta",
+      "published": true,
+      "subtitle": "Trecenta in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/trecenta.webp",
+      "codice_istat": "029047",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Trecenta",
+        "url_provenienza": "https://www.comune.trecenta.ro.it",
+        "url_originale": "https://www.comune.trecenta.ro.it/wp-content/uploads/2023/05/Trecenta.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "villadose",
+      "title": "Villadose",
+      "published": true,
+      "subtitle": "Villadose in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/villadose.webp",
+      "codice_istat": "029048",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Villadose",
+        "url_provenienza": "https://www.comune.villadose.ro.it",
+        "url_originale": "https://www.comune.villadose.ro.it/myportal/C_L939/api/content/download?id=60ae6dbbfbad2f015cd7cc57",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "villamarzana",
+      "title": "Villamarzana",
+      "published": true,
+      "subtitle": "Villamarzana in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/villamarzana.webp",
+      "codice_istat": "029049",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Villamarzana",
+        "url_provenienza": "https://www.comune.villamarzana.ro.it",
+        "url_originale": "https://www.comune.villamarzana.ro.it/myportal/C_L967/api/content/download?id=673c9dc43208f5008cd95cb7",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "villanova-del-ghebbo",
+      "title": "Villanova del Ghebbo",
+      "published": true,
+      "subtitle": "Villanova del Ghebbo in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/villanova-del-ghebbo.webp",
+      "codice_istat": "029050",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Villanova del Ghebbo",
+        "url_provenienza": "https://www.comune.villanovadelghebbo.ro.it",
+        "url_originale": "https://www.comune.villanovadelghebbo.ro.it/myportal/C_L985/api/content/download?id=5f0596b07426b000f4dcb776",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "villanova-marchesana",
+      "title": "Villanova Marchesana",
+      "published": true,
+      "subtitle": "Villanova Marchesana in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/villanova-marchesana.webp",
+      "codice_istat": "029051",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Villanova Marchesana",
+        "url_provenienza": "https://www.comune.villanovamarchesana.ro.it",
+        "url_originale": "https://www.comune.villanovamarchesana.ro.it/wp-content/uploads/2023/09/Villanova-Marchesana-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "porto-viro",
+      "title": "Porto Viro",
+      "published": true,
+      "subtitle": "Porto Viro in provincia di Rovigo",
+      "hero_image": "",
+      "description": "",
+      "stemma": "/images/comuni/porto-viro.webp",
+      "codice_istat": "029052",
+      "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+      "tipo": "comune",
+      "comune_id": "",
+      "stemma_crediti": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Porto Viro",
+        "url_provenienza": "https://www.comune.portoviro.ro.it",
+        "url_originale": "https://comune.portoviro.ro.it/wp-content/uploads/2024/10/Porto-Viro-Stemma.webp",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    }
+  ],
+  "luoghi": [
+    {
+      "id": "fabbris",
+      "title": "Ex Concessionario M. Fabbris",
+      "published": true,
+      "cover": "/images/articoli/fabbris/f2.webp",
+      "description": "Dalla vendita delle automobili Fiat, Lancia e Alfa Romeo a uno dei più grandi complessi inutilizzati di Rovigo. La storia di un attività che ha segnato il panorama commerciale del capoluogo polesano.",
+      "hero_image": "",
+      "territorio_id": "rovigo"
+    },
+    {
+      "id": "demo-02",
+      "title": "Te piase",
+      "published": true,
+      "cover": "/images/hero/img_1109.webp",
+      "description": "Un test del test testando il testabile",
+      "hero_image": "",
+      "territorio_id": "rovigo"
+    },
+    {
+      "id": "demo-03",
+      "title": "Mona chi che lese",
+      "published": true,
+      "cover": "/images/hero/dji_0947.webp",
+      "description": "Non sta lesere",
+      "hero_image": "",
+      "territorio_id": "papozze"
+    },
+    {
+      "id": "demo-04",
+      "title": "La memoria delle fabbriche",
+      "published": true,
+      "cover": "/images/hero/_dsc8502.webp",
+      "description": "Scheda dimostrativa. Grandi finestre, ferro e mattoni. Gli spazi del lavoro conservano i segni di una storia collettiva: gesti, abitudini e giornate che oggi possiamo soltanto immaginare. Ne cerchiamo le tracce nei particolari.",
+      "hero_image": "",
+      "territorio_id": "badia-polesine"
+    },
+    {
+      "id": "demo-05",
+      "title": "Oltre il cancello",
+      "published": true,
+      "cover": "/images/hero/_mg_0067-migliorato-nr.webp",
+      "description": "Scheda dimostrativa. Una facciata che scompare tra gli alberi, un viale quasi cancellato. A volte basta cambiare punto di vista per accorgersi di un luogo che è sempre stato lì e tornare a osservarlo con attenzione.",
+      "hero_image": "",
+      "territorio_id": "porto-tolle"
+    },
+    {
+      "id": "demo-06",
+      "title": "Paesaggi che restano",
+      "published": true,
+      "cover": "/images/hero/dji_0973-copia.webp",
+      "description": "Scheda dimostrativa. Tra la nebbia del mattino e le ultime luci della sera, il Polesine cambia volto. Una raccolta di sguardi sul territorio e sui luoghi meno visibili, per conservare qualcosa di ciò che il tempo trasforma.",
+      "hero_image": "",
+      "territorio_id": "cavarzere"
+    },
+    {
+      "id": "test-pages-cms",
+      "title": "Come Nicolo vorrebbe la sua auto",
+      "published": true,
+      "cover": "/images/articoli/volkswagen-golf-gti.webp",
+      "description": "Riuscirá Nicoleone a moddare la sua automobile?",
+      "hero_image": "",
+      "territorio_id": "adria"
+    }
+  ],
+  "articoli": [
+    {
+      "id": "articolo-fabbris",
+      "luogo_id": "fabbris",
+      "page": "/articoli/demo-01",
+      "published": true
+    },
+    {
+      "id": "articolo-demo-02",
+      "luogo_id": "demo-02",
+      "page": "/articoli/demo-02",
+      "published": true
+    },
+    {
+      "id": "articolo-demo-03",
+      "luogo_id": "demo-03",
+      "page": "/articoli/demo-03",
+      "published": true
+    },
+    {
+      "id": "articolo-demo-04",
+      "luogo_id": "demo-04",
+      "page": "/articoli/demo-04",
+      "published": true
+    },
+    {
+      "id": "articolo-demo-05",
+      "luogo_id": "demo-05",
+      "page": "/articoli/demo-05",
+      "published": true
+    },
+    {
+      "id": "articolo-demo-06",
+      "luogo_id": "demo-06",
+      "page": "/articoli/demo-06",
+      "published": true
+    },
+    {
+      "id": "articolo-test-pages-cms",
+      "luogo_id": "test-pages-cms",
+      "page": "/articoli/test_pages_cms",
+      "published": true
+    }
+  ],
+  "gallerie": [
+    {
+      "id": "fotografie-fabbris",
+      "luogo_id": "fabbris",
+      "title": "Fotografie",
+      "published": true,
+      "description": "Fotografie associate all’articolo.",
+      "images": [
+        {
+          "src": "/images/articoli/fabbris/f2.webp",
+          "alt": "Veduta aerea dell’ex concessionario M. Fabbris"
+        },
+        {
+          "src": "/images/articoli/fabbris/f1.webp",
+          "alt": "Vetrine dell’ex concessionario M. Fabbris"
+        },
+        {
+          "src": "/images/articoli/fabbris/f3.webp",
+          "alt": "Veduta aerea dell’ex concessionario M. Fabbris"
+        },
+        {
+          "src": "/images/hero/dji_0973-copia.webp",
+          "alt": "Veduta aerea dell’ex concessionario M. Fabbris"
+        }
+      ]
+    },
+    {
+      "id": "fotografie-demo-02",
+      "luogo_id": "demo-02",
+      "title": "Fotografie",
+      "published": true,
+      "description": "Fotografie associate all’articolo.",
+      "images": [
+        {
+          "src": "/images/hero/img_1109.webp",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto"
+        }
+      ]
+    },
+    {
+      "id": "fotografie-demo-03",
+      "luogo_id": "demo-03",
+      "title": "Fotografie",
+      "published": true,
+      "description": "Fotografie associate all’articolo.",
+      "images": [
+        {
+          "src": "/images/hero/dji_0947.webp",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto"
+        }
+      ]
+    },
+    {
+      "id": "fotografie-demo-04",
+      "luogo_id": "demo-04",
+      "title": "Fotografie",
+      "published": true,
+      "description": "Fotografie associate all’articolo.",
+      "images": [
+        {
+          "src": "/images/hero/_dsc8502.webp",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto"
+        }
+      ]
+    },
+    {
+      "id": "fotografie-demo-05",
+      "luogo_id": "demo-05",
+      "title": "Fotografie",
+      "published": true,
+      "description": "Fotografie associate all’articolo.",
+      "images": [
+        {
+          "src": "/images/hero/_mg_0067-migliorato-nr.webp",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto"
+        }
+      ]
+    },
+    {
+      "id": "fotografie-demo-06",
+      "luogo_id": "demo-06",
+      "title": "Fotografie",
+      "published": true,
+      "description": "Fotografie associate all’articolo.",
+      "images": [
+        {
+          "src": "/images/hero/dji_0973-copia.webp",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto"
+        }
+      ]
+    },
+    {
+      "id": "fotografie-test-pages-cms",
+      "luogo_id": "test-pages-cms",
+      "title": "Fotografie",
+      "published": true,
+      "description": "Fotografie associate all’articolo.",
+      "images": [
+        {
+          "src": "/images/articoli/volkswagen-golf-gti.webp",
+          "alt": "Come Nicolo vorrebbe la sua auto"
+        }
+      ]
+    }
+  ],
+  "video": [
+    {
+      "id": "video-fabbris",
+      "luogo_id": "fabbris",
+      "title": "Video",
+      "published": true,
+      "description": "Riprese del luogo su YouTube.",
+      "url": "https://www.youtube.com/watch?v=0Il1gRpt4Kg"
+    }
+  ],
+  "fonti": [
+    {
+      "id": "fonte-fabbris",
+      "luogo_id": "fabbris",
+      "title": "Fonti esterne",
+      "published": true,
+      "description": "Il Resto del Carlino — approfondimento sull’ex questura.",
+      "url": "https://www.ilrestodelcarlino.it/rovigo/cronaca/partiti-spaccati-sulla-sede-lex-questura-resta-nei-desiderata-pr71ix8r"
+    }
+  ],
+  "frazioni": [
+    {
+      "id": "adria-baricetta",
+      "title": "Baricetta",
+      "tipo": "frazione",
+      "comune_id": "adria",
+      "published": true,
+      "subtitle": "Baricetta — frazione di Adria",
+      "stemma": "",
+      "simbolo_comune_id": "adria",
+      "hero_image": "",
+      "description": "",
+      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
+      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
+    },
+    {
+      "id": "adria-bellombra",
+      "title": "Bellombra",
+      "tipo": "frazione",
+      "comune_id": "adria",
+      "published": true,
+      "subtitle": "Bellombra — frazione di Adria",
+      "stemma": "",
+      "simbolo_comune_id": "adria",
+      "hero_image": "",
+      "description": "",
+      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
+      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
+    },
+    {
+      "id": "adria-bottrighe",
+      "title": "Bottrighe",
+      "tipo": "frazione",
+      "comune_id": "adria",
+      "published": true,
+      "subtitle": "Bottrighe — frazione di Adria",
+      "stemma": "",
+      "simbolo_comune_id": "adria",
+      "hero_image": "",
+      "description": "",
+      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
+      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
+    },
+    {
+      "id": "adria-ca-emo",
+      "title": "Ca’ Emo",
+      "tipo": "frazione",
+      "comune_id": "adria",
+      "published": true,
+      "subtitle": "Ca’ Emo — frazione di Adria",
+      "stemma": "",
+      "simbolo_comune_id": "adria",
+      "hero_image": "",
+      "description": "",
+      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
+      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
+    },
+    {
+      "id": "adria-cavanella-po",
+      "title": "Cavanella Po",
+      "tipo": "frazione",
+      "comune_id": "adria",
+      "published": true,
+      "subtitle": "Cavanella Po — frazione di Adria",
+      "stemma": "",
+      "simbolo_comune_id": "adria",
+      "hero_image": "",
+      "description": "",
+      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
+      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
+    },
+    {
+      "id": "adria-fasana",
+      "title": "Fasana",
+      "tipo": "frazione",
+      "comune_id": "adria",
+      "published": true,
+      "subtitle": "Fasana — frazione di Adria",
+      "stemma": "",
+      "simbolo_comune_id": "adria",
+      "hero_image": "",
+      "description": "",
+      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
+      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
+    },
+    {
+      "id": "adria-mazzorno-sinistro",
+      "title": "Mazzorno Sinistro",
+      "tipo": "frazione",
+      "comune_id": "adria",
+      "published": true,
+      "subtitle": "Mazzorno Sinistro — frazione di Adria",
+      "stemma": "",
+      "simbolo_comune_id": "adria",
+      "hero_image": "",
+      "description": "",
+      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
+      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
+    },
+    {
+      "id": "adria-valliera",
+      "title": "Valliera",
+      "tipo": "frazione",
+      "comune_id": "adria",
+      "published": true,
+      "subtitle": "Valliera — frazione di Adria",
+      "stemma": "",
+      "simbolo_comune_id": "adria",
+      "hero_image": "",
+      "description": "",
+      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
+      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
+    }
+  ],
+  "localita": []
+}

@@ -1,0 +1,9 @@
+{{ $image := false }}
+{{ if and . (not (hasPrefix . "https://")) }}
+  {{ $src := strings.TrimPrefix "/" . }}
+  {{ $image = resources.Get $src }}
+  {{ if and (not $image) (fileExists (printf "static/%s" $src)) }}
+    {{ $image = resources.FromString $src (readFile (printf "static/%s" $src)) }}
+  {{ end }}
+{{ end }}
+{{ return $image }}

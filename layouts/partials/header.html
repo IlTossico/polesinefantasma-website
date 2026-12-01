@@ -6,7 +6,7 @@
   {{ $heading = .Params.hero_title | default "" }}
   {{ $subtitle = .Params.hero_subtitle | default "" }}
 {{ end }}
-<header class="{{ if eq .Kind "404" }}site-header{{ else }}hero{{ if eq .Section "articoli" }} hero--compact{{ else if partial "use-home-hero.html" . }} hero--home{{ end }}{{ end }}" id="home">
+<header class="{{ if eq .Kind "404" }}site-header{{ else }}hero{{ if or (eq .Section "articoli") (eq .Layout "informational") }} hero--compact{{ else if partial "use-home-hero.html" . }} hero--home{{ end }}{{ end }}" id="home">
   {{ if ne .Kind "404" }}
   {{ partial "hero-image.html" . }}
   {{ end }}
@@ -37,7 +37,7 @@
   {{ if ne .Kind "404" }}
   <div class="hero-title">
     {{ $heroParagraph := or $article (eq .Layout "informational") }}
-    {{ if $heroParagraph }}<p class="hero-heading"{{ if $article }} data-fit-title{{ end }}>{{ else }}<h1 class="hero-heading">{{ end }}<span class="sr-only">{{ $heading }}</span><span class="title-ink" aria-hidden="true">{{ $heading }}</span>{{ if $heroParagraph }}</p>{{ else }}</h1>{{ end }}
+    {{ if $heroParagraph }}<p class="hero-heading"{{ if or $article (eq .Layout "informational") }} data-fit-title{{ end }}>{{ else }}<h1 class="hero-heading">{{ end }}<span class="sr-only">{{ $heading }}</span><span class="title-ink" aria-hidden="true">{{ $heading }}</span>{{ if $heroParagraph }}</p>{{ else }}</h1>{{ end }}
     <p class="hero-subtitle">{{ $subtitle }}</p>
   </div>
   {{ end }}
