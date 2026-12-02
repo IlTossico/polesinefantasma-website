@@ -61,3 +61,12 @@ Colori Sfondo Chi sono - Alternativi
 cose di Niccccccolo
 * in futuro font da cambiare e si arrangia nicoleone a trovarli
 * palette colori da sistemare
+
+
+## Rifacciamo tutto da capo
+
+- testare directus su unraid
+- se valido, richiedere licenza
+- creare nuovo branch per migrare ad astra
+- nuovo branch per migrare a directus?
+- chiedi a chatgpt come salvare directus e database su duplicati e gdrive

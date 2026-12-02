@@ -110,7 +110,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| CMS | **Da testare**  | Sveltia CMS predisposto in `/admin/` per articoli, pagine statiche, Home, didascalie hero e Archivio. Autenticazione GitHub ancora da configurare; da completare il collaudo editoriale e verificare salvataggi e pubblicazione. |
+| CMS | **Da pianificare**  | Sveltia CMS non è adeguato alla implementazione dell'Archivio sul Polesine e richiederebbe di essere riscritto, valuto di passare a Directus CMS con host su NAS locale + database PostgreSQL 17. Se ha successo ed è valido, possibile migrazione del framework da Hugo a Astro per migliore integrazione con Directus. |
 | Esplora e NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla sezione Esplora. |
 | ~~Email~~ | Completo | ~~Collegare Gmail a Alias Cloudflare per miglior sicurezza, abilita "Email Address Obfuscation" di Cloudflare.~~ |
 
