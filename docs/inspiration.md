@@ -58,12 +58,6 @@ Colori Sfondo Chi sono - Alternativi
 - ~~cancella menu galleria, e crea un nuovo hub al posto di "galleria", che avra a pagina piena (niente sidebar), riquadri con simboli di comuni di cui abbiamo foto o documenti, e aprendo il comune apre una pagina con i contenuti suoi, sempre divisi a riquadri, tra foto, articoli nostri o extra link come contenuti di altre persone. diventa hub delle info del polesine, una raccolta. nel comune poi riquadro per singolo progetto e apri progetto e quadrati per oggetto, uno articolo, uno foto nostre, uno video nostro. il riquadro del comune esce in automatico all'aggiunta di foto o link o articoli o trova modo per aggiungerlo da CMS. Vedi se puoi mettere che quando carichi foto su svelti cms, crea o aggiorna il riquadro su quel luogo di quel comune sulla voce del nuovo hub in automatico.~~ Implementato, dovrebbe essere tutto modificabile da CMS, con creazione manuale delle sezioni o automatica quando si aggiunge un articolo. da vedere limitazioni. PAGINA ARCHIVIO OK.
 
 
-
-
-
 cose di Niccccccolo
-
-
-
 * in futuro font da cambiare e si arrangia nicoleone a trovarli
 * palette colori da sistemare
