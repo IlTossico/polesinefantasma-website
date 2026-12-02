@@ -14,6 +14,7 @@ Evita resoconti cronologici, dettagli dei test conclusi e ripetizioni tra docume
 - Non aggiungere dipendenze, nuovi file o livelli di astrazione se non portano un beneficio concreto.
 - Mantieni l'architettura statica.
 - Se individui problemi non collegati alla richiesta, segnalali separatamente senza correggerli autonomamente.
+- Per le verifiche usa cartelle temporanee con pulizia automatica anche in caso di errore (`TemporaryDirectory` o `try/finally`). Non lasciare build, copie del progetto, screenshot o profili browser inutilizzati in `.local-preview/` o sul disco. Conserva separatamente soltanto le dipendenze riutilizzabili.
 - Non effettuare commit o deploy senza autorizzazione.
 - Non utilizzare la skill Sites, ChatGPT Sites o altri strumenti di generazione automatica di siti web. Sviluppa e modifica direttamente il codice e i template Hugo nella cartella locale del progetto, utilizzando gli strumenti standard di Codex.
 

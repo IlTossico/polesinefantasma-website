@@ -304,4 +304,6 @@ async function readOPFS(page, file) {
     await browser.close();
     server.close();
   }
-})().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
+})().catch(error => { console.error(error); server.close(); process.exitCode = 1; }).finally(() => {
+  if (process.env.PF_CMS_KEEP_ARTIFACTS !== '1') fs.rmSync(artifacts, { recursive: true, force: true });
+});

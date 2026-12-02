@@ -1,5 +1,6 @@
 """Regressioni CMS/Archivio in una copia temporanea, senza modifiche o commit al progetto."""
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -111,11 +112,14 @@ with tempfile.TemporaryDirectory(prefix='polesinefantasma-cms-hugo-') as temp:
     print('PASS didascalia precedente, didascalia distinta, alt separato, foto senza dettagli e crediti generali')
 
     # Output isolato per il collaudo della lightbox con i casi di metadati sopra.
-    shutil.copytree(output, ARTIFACTS / 'site', dirs_exist_ok=True)
+    if os.environ.get('PF_CMS_KEEP_ARTIFACTS') == '1':
+        shutil.rmtree(ARTIFACTS / 'site', ignore_errors=True)
+        shutil.copytree(output, ARTIFACTS / 'site')
 
     data['luoghi'].append(dict(data['luoghi'][0]))
     archive_path.write_text(json.dumps(data), encoding='utf-8')
-    run = subprocess.run(['hugo', '--source', str(source), '--destination', str(output)],
+    run = subprocess.run(['hugo', '--source', str(source), '--destination', str(output),
+                          '--cacheDir', str(Path(temp) / 'cache')],
                          capture_output=True, text=True, encoding='utf-8')
     assert run.returncode != 0 and 'duplicato' in run.stderr + run.stdout
     print('PASS dati manuali invalidi rifiutati da Hugo')

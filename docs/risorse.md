@@ -1,6 +1,6 @@
 # Risorse e manutenzione tecnica
 
-Il [README](../README.md) contiene panoramica e attività aperte. Qui sono raccolte le istruzioni di manutenzione. `public/`, `resources/` e `.local-preview/` sono output o strumenti locali ignorati da Git: non modificarli come sorgenti.
+Il [README](../README.md) contiene panoramica e attività aperte. Qui sono raccolte le istruzioni di manutenzione. `public/`, `resources/` e `.local-preview/` sono output o strumenti locali ignorati da Git: non modificarli come sorgenti. `.local-preview/` è eliminabile: per nuove verifiche usare cartelle temporanee con pulizia finale, anche in caso di errore.
 
 ## Mappa dei sorgenti
 
@@ -280,7 +280,7 @@ Stili popup e animazioni sono nei blocchi `.map-popup` e `.map-pins` di `main.cs
 python scripts/verifica-pin-mappa.py
 ```
 
-Richiede Hugo nel PATH e pyproj; verifica selezione, raggruppamenti, aggiornamenti, alias e dati invalidi in una copia temporanea sotto `.local-preview`. Per nomi sconosciuti o ambigui, l'avviso indica località e articolo: controllare `comune` e archivio, convertire se cambia il JSONC e ricompilare. Correggere coordinate sulla fonte, senza pin di ripiego. Dopo modifiche geografiche o di stile verificare anche allineamento, scorrimento mobile e focus nel browser.
+Richiede Hugo nel PATH e pyproj (gli strumenti locali conservati in `%TEMP%/polesinefantasma-map-tools` si usano con `$env:PYTHONPATH = Join-Path $env:TEMP 'polesinefantasma-map-tools'`); verifica selezione, raggruppamenti, aggiornamenti, alias e dati invalidi in una copia nella cartella temporanea di sistema, rimossa automaticamente anche in caso di errore. Per nomi sconosciuti o ambigui, l'avviso indica località e articolo: controllare `comune` e archivio, convertire se cambia il JSONC e ricompilare. Correggere coordinate sulla fonte, senza pin di ripiego. Dopo modifiche geografiche o di stile verificare anche allineamento, scorrimento mobile e focus nel browser.
 
 ### Feed RSS degli articoli
 
@@ -372,12 +372,19 @@ python scripts/verifica-cms-hugo.py
 # Dipendenze di collaudo soltanto nella cartella temporanea, non nel progetto.
 $env:PF_CMS_TOOLS = Join-Path $env:TEMP 'polesinefantasma-cms-tools'
 npm.cmd install --prefix $env:PF_CMS_TOOLS --no-package-lock --no-audit --no-fund playwright @sveltia/cms@5.1.0 immutable@5.2.1 @sveltia/ui@0.97.0
-hugo --destination "$env:TEMP/polesinefantasma-cms-check"
-node scripts/verifica-cms-browser.cjs
-python scripts/verifica-cms-hugo.py
+$env:PF_CMS_KEEP_ARTIFACTS = '1'
+try {
+    hugo --destination "$env:TEMP/polesinefantasma-cms-check" --cacheDir "$env:TEMP/polesinefantasma-cms-check/cache"
+    node scripts/verifica-cms-browser.cjs
+    python scripts/verifica-cms-hugo.py
+    node scripts/verifica-cms-browser.cjs
+} finally {
+    Remove-Item Env:PF_CMS_KEEP_ARTIFACTS
+    Remove-Item -LiteralPath "$env:TEMP/polesinefantasma-cms-tests", "$env:TEMP/polesinefantasma-cms-check" -Recurse -Force -ErrorAction SilentlyContinue
+}
 ```
 
-Le prove browser richiedono Edge installato; usano i bundle esatti del pacchetto fissato anziché dipendere dalla disponibilità del CDN. Gli artefatti rimangono in `%TEMP%/polesinefantasma-cms-tests`. Eseguire anche un controllo dell’admin su Firefox/Safari e su dispositivo fisico prima dell’uso editoriale definitivo.
+Le prove browser richiedono Edge installato; usano i bundle esatti del pacchetto fissato anziché dipendere dalla disponibilità del CDN. La copia Hugo viene rimossa automaticamente; il browser elimina i propri artefatti salvo `PF_CMS_KEEP_ARTIFACTS=1`, necessario per passarli tra le prove. Il blocco sopra pulisce gli output condivisi alla fine. Le dipendenze di collaudo sono riutilizzabili e non sono copie del sito. Eseguire anche un controllo dell’admin su Firefox/Safari e su dispositivo fisico prima dell’uso editoriale definitivo.
 
 ## Risorse di terze parti: inventario e obblighi
 

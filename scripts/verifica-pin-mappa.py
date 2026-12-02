@@ -57,11 +57,8 @@ def main():
     assert helper['normalize']('  ARQUÀ-PÓLESINE ') == helper['normalize']('Arqua\u0300 Polesine')
     original_files = list((root / 'content/articoli').glob('*.md')) + [root / 'assets/images/mappa-polesine.svg', root / 'assets/images/mappa-centri.svg']
     hashes = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in original_files}
-    preview = root / '.local-preview'
-    preview.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='verifica-pin-', dir=preview) as temporary:
+    with tempfile.TemporaryDirectory(prefix='polesinefantasma-verifica-pin-') as temporary:
         fixture = Path(temporary).resolve()
-        assert fixture.is_relative_to(preview.resolve())
         for directory in ('layouts', 'assets', 'content', 'data', 'static'):
             shutil.copytree(root / directory, fixture / directory)
         shutil.copy2(root / 'hugo.toml', fixture / 'hugo.toml')
@@ -72,7 +69,7 @@ def main():
         output = fixture / 'public'
 
         def build(*flags, success=True):
-            run = subprocess.run(['hugo', '--source', str(fixture), '--minify', *flags], capture_output=True, text=True, encoding='utf-8')
+            run = subprocess.run(['hugo', '--source', str(fixture), '--cacheDir', str(fixture / 'cache'), '--minify', *flags], capture_output=True, text=True, encoding='utf-8')
             logs = run.stdout + run.stderr
             if not success:
                 assert run.returncode != 0, logs
