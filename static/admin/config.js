@@ -145,7 +145,7 @@ export const config = {
       { name: 'label', label: 'Nome visualizzato nel CMS', widget: 'string', required: false },
     ],
   })), {
-    name: 'archivio', label: 'Archivio del Polesine',
+    name: 'archivio', label: 'Archivio del Polesine', icon: 'archive',
     editor: { preview: false },
     files: [{
       name: 'catalogo', label: 'Luoghi, materiali e territori', file: 'data/archivio.json', format: 'json',
@@ -214,3 +214,25 @@ export const config = {
     }],
   }],
 };
+
+// Lo schema originale resta disponibile per riconoscere e proteggere i riferimenti.
+const archiveFile = config.collections.find(c => c.name === 'archivio').files[0];
+export const archiveSchema = archiveFile.fields.filter(f => f.name !== '_fotografie');
+archiveFile.label = 'Archivio del Polesine';
+archiveFile.fields = [
+  { name: '_archive', label: 'Archivio del Polesine', widget: 'pf-archive', required: false, fields: archiveSchema },
+  ...archiveSchema,
+];
+
+const archiveIndex = config.collections.findIndex(c => c.name === 'archivio');
+const archiveCollection = config.collections[archiveIndex];
+config.collections.splice(archiveIndex, 1, {
+  ...archiveCollection,
+  files: [
+    { name: 'territori', label: 'Catalogo territoriale', icon: 'map' },
+    { name: 'luoghi', label: 'Luoghi documentati', icon: 'location_on' },
+    { name: 'foto', label: 'Libreria fotografica', icon: 'photo_library' },
+  ].map(section => ({ ...section, file: `static/admin/archivio/${section.name}.json`, format: 'json',
+    fields: [{ name: 'apri', label: section.label, widget: 'pf-archive-route', section: section.name, required: false }],
+  })),
+}, { ...archiveCollection, name: 'archivio-dati', hide: true });

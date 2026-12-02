@@ -1,8 +1,10 @@
 // Propagare anche agli import annidati l'identità di avvio locale (vuota in produzione).
-const { createPhotoBrowser, reusePhotos } = await import(
+const { createPhotoBrowser, reusePhotos, usePhotographers } = await import(
   new URL(`./photos.js${new URL(import.meta.url).search}`, import.meta.url).href
 );
 const { registerDates } = await import(new URL(`./dates.js${new URL(import.meta.url).search}`, import.meta.url).href);
+const { registerArchive } = await import(new URL(`./archive.js${new URL(import.meta.url).search}`, import.meta.url).href);
+const { archiveSchema } = await import(new URL(`./config.js${new URL(import.meta.url).search}`, import.meta.url).href);
 // Adattatori limitati all’admin. Usano React e i selettori già inclusi in Sveltia.
 const plain = value => value?.toJS ? value.toJS() : value;
 const territorialLists = ['comuni', 'frazioni', 'localita'];
@@ -108,6 +110,7 @@ export function registerFields(CMS) {
     const photos = plain(value) || [];
     const [error, setError] = useState('');
     const [showLibrary, setShowLibrary] = useState(false);
+    const people = usePhotographers(CMS);
     useImperativeHandle(ref, () => ({ isValid: items =>
       (plain(items) || []).every(photo => photoSource(photo?.src)) ||
       { error: { message: 'Ogni fotografia deve avere un file. I dettagli sono facoltativi.' } },
@@ -148,7 +151,8 @@ export function registerFields(CMS) {
             h('summary', { style: { paddingBlock: '12px', cursor: 'pointer' } }, `Dettagli facoltativi della fotografia ${index + 1}`),
             ...[['src', 'File o URL della fotografia'], ['alt', 'Testo alternativo'], ['caption', 'Didascalia'], ['author', 'Autore (facoltativo)'], ['credits', 'Crediti dello scatto'], ['thumbnail', 'Miniatura separata (facoltativa)']].map(([key, label]) =>
               h('label', { key, style: { display: 'block', marginTop: '8px' } }, label,
-                h('input', { type: 'text', value: key === 'src' && pending ? 'Il percorso sarà assegnato al salvataggio' : photo[key] || '', readOnly: key === 'src' && pending, style: inputStyle, onChange: event => change(index, key, event.target.value) }),
+                h('input', { type: 'text', list: key === 'author' ? `pf-photographers-${forID || 'gallery'}-${index}` : undefined, value: key === 'src' && pending ? 'Il percorso sarà assegnato al salvataggio' : photo[key] || '', readOnly: key === 'src' && pending, style: inputStyle, onChange: event => change(index, key, event.target.value) }),
+                key === 'author' && h('datalist', { id: `pf-photographers-${forID || 'gallery'}-${index}` }, ...people.map(person => h('option', { key: person.title, value: person.title }, person.label || person.title))),
               ),
             ),
           ),
@@ -160,6 +164,10 @@ export function registerFields(CMS) {
   CMS.registerFieldType('pf-reference', ReferenceControl, undefined, { properties: { sources: { type: 'array', items: { type: 'string' }, minItems: 1 } }, required: ['sources'] });
   CMS.registerFieldType('pf-gallery', GalleryControl, undefined, { properties: { fields: { type: 'array', items: { type: 'object' } } } });
   CMS.registerFieldType('pf-photo-library', ({ entry, getAsset }) => h(PhotoBrowser, { data: plain(entry?.get('data')) || {}, getAsset }));
+  registerArchive(CMS, archiveSchema, validateArchive);
+  CMS.registerEventListener({ name: 'postSave', handler: ({ entry }) => {
+    if (entry.get('collection') === 'fotografi') window.dispatchEvent(new CustomEvent('pf-photographer-updated', { detail: plain(entry.get('data')) }));
+  } });
   CMS.registerFieldType('pf-catalog-link', ({ field }) => {
     const target = `#/collections/${field.get('catalog')}`;
     useEffect(() => { window.location.replace(target); }, [target]);
@@ -182,11 +190,12 @@ export function registerFields(CMS) {
           throw new Error('Didascalie non salvate: usare percorsi images/... .webp senza / iniziale e nomi dei luoghi come testo.');
         }
       }
-      if (entry.get('collection') !== 'archivio') return;
-      const data = plain(entry.get('data'));
+      if (!['archivio', 'archivio-dati'].includes(entry.get('collection'))) return;
+      const workspace = entry.getIn(['data', '_archive']);
+      const data = plain(workspace && typeof workspace !== 'string' ? workspace : entry.get('data'));
       const errors = validateArchive(data);
       if (errors.length) throw new Error(`Archivio non salvato:\n${errors.join('\n')}`);
-      return entry.set('data', entry.get('data').delete('_fotografie'));
+      return entry.set('data', (workspace && typeof workspace !== 'string' ? workspace : entry.get('data')).delete('_archive').delete('_fotografie'));
     },
   });
 }

@@ -6,6 +6,22 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Amministrazione — Polesine Fantasma</title>
   <style>nav.primary-sidebar [role="treeitem"][hidden] { display: none !important; }</style>
+  <style>
+    section.field[data-key-path="_archive"] ~ section.field { display: none; }
+    section.field[data-key-path="_archive"] > * { max-width: none !important; }
+    .pf-archive { width: 100%; }
+    .pf-archive nav, .pf-archive-create { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+    .pf-archive button, .pf-archive input, .pf-archive select, .pf-archive textarea { font: inherit; color: inherit; background: transparent; border: 1px solid #888; border-radius: 4px; padding: .5rem; min-height: 44px; max-width: 100%; box-sizing: border-box; }
+    .pf-archive button { cursor: pointer; }
+    .pf-archive option { color: CanvasText; background: Canvas; }
+    .pf-archive-field { display: grid; gap: .4rem; margin-block: 1rem; }
+    .pf-archive details { border: 1px solid #888; border-radius: 4px; padding: .75rem; margin-block: 1rem; }
+    .pf-archive summary { cursor: pointer; padding: .4rem; }
+    .pf-archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin-block: 1rem; }
+    .pf-archive-grid button > span { display: grid; justify-items: center; gap: .75rem; }
+    .pf-archive img { object-fit: contain; max-width: 100%; }
+    .pf-archive-image { margin-block: 1rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  </style>
 </head>
 <body>
   <div id="nc-root"></div>

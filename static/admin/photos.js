@@ -1,6 +1,22 @@
 // Indice derivato dal catalogo corrente: nessuna copia dei file o dei riferimenti geografici.
 export const photoKey = src => /^https:\/\//.test(src || '') ? src : (src || '').replace(/^\//, '');
 
+// Suggerimenti, non copie dei file o nuove identità: il valore salvato rimane il nome.
+export function usePhotographers(CMS) {
+  const { useState, useEffect } = CMS.React;
+  const [people, setPeople] = useState([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(new URL('./cataloghi/data/fotografi.json', import.meta.url), { cache: 'no-store', signal: controller.signal })
+      .then(response => { if (!response.ok) throw new Error(); return response.json(); })
+      .then(rows => { if (Array.isArray(rows)) setPeople(rows); }).catch(() => {});
+    const updated = event => setPeople(rows => [...rows.filter(row => row.title !== event.detail.title), event.detail]);
+    window.addEventListener('pf-photographer-updated', updated);
+    return () => { controller.abort(); window.removeEventListener('pf-photographer-updated', updated); };
+  }, []);
+  return people;
+}
+
 export function archivePhotos(data) {
   const territories = [...(data.comuni || []), ...(data.frazioni || []), ...(data.localita || [])];
   const photos = new Map();
@@ -44,26 +60,32 @@ export function reusePhotos(existing, picked) {
 }
 
 export function createPhotoBrowser(CMS) {
-  const { createElement: h, useState } = CMS.React;
+  const { createElement: h, useState, useEffect } = CMS.React;
   return function PhotoBrowser({ data, getAsset, onPick }) {
     const [filters, setFilters] = useState({});
     const [selected, setSelected] = useState([]);
+    const [search, setSearch] = useState('');
+    const [limit, setLimit] = useState(60);
+    const people = usePhotographers(CMS);
+    useEffect(() => { setLimit(60); }, [filters, search]);
     const photos = archivePhotos(data);
-    const authors = [...new Set(photos.flatMap(p => p.uses.map(u => u.author)).filter(Boolean))].sort();
+    const authors = [...new Set([...people.map(p => p.title), ...photos.flatMap(p => p.uses.map(u => u.author))].filter(Boolean))].sort();
     const options = { comune: data.comuni || [], frazione: data.frazioni || [], luogo: data.luoghi || [],
-      autore: authors.map(a => ({ id: a, title: a })) };
-    const visible = filterPhotos(photos, filters);
+      autore: authors.map(a => ({ id: a, title: people.find(p => p.title === a)?.label || a })) };
+    const visible = filterPhotos(photos, filters).filter(item =>
+      `${item.photo.src} ${item.photo.alt || ''} ${item.photo.caption || ''} ${item.uses.map(u => `${u.place?.title || ''} ${u.author}`).join(' ')}`.toLocaleLowerCase('it').includes(search.toLocaleLowerCase('it')));
     return h('section', { 'aria-label': 'Fotografie', style: { padding: '12px' } },
       h('p', null, 'Fotografie e copertine presenti nel catalogo. I filtri includono anche i contenuti non pubblicati.'),
+      h('label', null, 'Cerca fotografie ', h('input', { type: 'search', value: search, onChange: e => setSearch(e.target.value) })),
       h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '12px' } },
-        ...Object.entries({ comune: 'Comune', frazione: 'Frazione', luogo: 'Luogo', autore: 'Autore' }).map(([key, label]) =>
+        ...Object.entries({ comune: 'Comune', frazione: 'Frazione', luogo: 'Luogo', autore: 'Fotografo' }).map(([key, label]) =>
           h('label', { key }, label, h('select', { 'aria-label': label, value: filters[key] || '', style: { display: 'block', maxWidth: '100%', minHeight: '44px' },
             onChange: e => setFilters({ ...filters, [key]: e.target.value }) },
           h('option', { value: '' }, 'Tutti'), ...options[key].map(o => h('option', { key: o.id, value: o.id }, o.title))))),
       ),
       h('p', { role: 'status' }, `${visible.length} fotografie`),
       h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '12px' } },
-        ...visible.map(item => {
+        ...visible.slice(0, limit).map(item => {
           const photo = item.photo;
           const asset = getAsset?.(photo.thumbnail || photo.src);
           const src = asset?.url || (/^https:\/\//.test(photo.thumbnail || photo.src) ? photo.thumbnail || photo.src : undefined);
@@ -76,6 +98,7 @@ export function createPhotoBrowser(CMS) {
               setSelected(e.target.checked ? [...selected, item.key] : selected.filter(k => k !== item.key)) }), ' Seleziona'),
           );
         })),
+      visible.length > limit && h('button', { type: 'button', onClick: () => setLimit(limit + 60) }, `Mostra altre fotografie (${Math.min(limit, visible.length)}/${visible.length})`),
       onPick && h('button', { type: 'button', disabled: !selected.length, style: { minHeight: '44px', marginTop: '12px' },
         onClick: () => { onPick(photos.filter(p => selected.includes(p.key)).map(p => p.photo)); setSelected([]); } }, `Usa fotografie selezionate (${selected.length})`),
     );

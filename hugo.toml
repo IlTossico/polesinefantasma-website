@@ -16,6 +16,14 @@ disableKinds = ['taxonomy', 'term', 'sitemap']
   source = 'data/home.json'
   target = 'assets/data/home.json'
 
+[[module.mounts]]
+  source = 'static'
+  target = 'static'
+
+[[module.mounts]]
+  source = 'data/cataloghi'
+  target = 'static/admin/cataloghi/data'
+
 [params]
   description = 'Storie, immagini e luoghi del Polesine che resistono allo scorrere del tempo.'
 
