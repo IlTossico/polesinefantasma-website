@@ -45,7 +45,7 @@ L’anteprima usa normalmente `http://localhost:1313/`; la build scrive in `publ
 
 ### Pagine condivise
 
-- **Home:** testi, mappa e Contatti in `layouts/home.html`; anteprime condivise con Articoli.
+- **Home:** testi di Chi sono e Contatti in `data/home.json`, struttura e mappa in `layouts/home.html`; anteprime condivise con Articoli. Il JSON è montato come risorsa Hugo per aggiornarsi anche con `hugo server`.
 - **Informative:** modificare i rispettivi Markdown mantenendo `layout = 'informational'`. Il campo `title` genera l’H1: non duplicarlo nel corpo.
 - **Esplora:** `content/esplora/` e `data/archivio.json` generano l’[Archivio del Polesine](#archivio-del-polesine).
 - **Header e footer:** intervenire nei partial condivisi, senza duplicarne il markup nelle pagine.
@@ -56,7 +56,7 @@ L’anteprima usa normalmente `http://localhost:1313/`; la build scrive in `publ
 hugo new content articoli/nome/index.md
 ```
 
-Compilare l’archetipo, scrivere il contenuto e rimuovere `draft = true` per pubblicare. Mantenere il front matter **TOML delimitato da `+++`**, anche nel futuro CMS.
+Compilare l’archetipo, scrivere il contenuto e rimuovere `draft = true` per pubblicare. Mantenere il front matter **TOML delimitato da `+++`**, anche dal CMS. I nuovi articoli del CMS sono file `.md` direttamente in `content/articoli/`, come richiesto dal modello dell’Archivio.
 
 | Campo | Uso |
 | --- | --- |
@@ -299,7 +299,7 @@ Fonte unica: `data/archivio.json`. Gli ID usano minuscole, numeri e trattini; so
 | `comuni`, `frazioni`, `localita` | `id`, `title`, `tipo`, `published`, `subtitle`, eventuale `comune_id`, `fonte_amministrativa`, `stemma`, `stemma_crediti`; `description` e `hero_image` facoltativi. |
 | `luoghi` | `id`, `title`, `published`, `territorio_id`, `cover`, `description`, eventuale `hero_image`. |
 | `articoli` | `id`, `luogo_id`, `published`, `page`: percorso del Markdown originale, senza copiarne il contenuto. |
-| `gallerie` | `id`, `luogo_id`, `title`, `published`, `description`, `images` con `src`, `alt` e `thumbnail` facoltativa. |
+| `gallerie` | `id`, `luogo_id`, `title`, `published`, `description`, `credits` generali facoltativi; `images` con solo `src` obbligatorio e `alt`, `caption`, `credits`, `thumbnail` facoltativi. |
 | `video`, `fonti` | `id`, `luogo_id`, `title`, `published`, `description`, `url`. |
 
 Pubblicare territorio, luogo e almeno una risorsa valida: articolo non in bozza/futuro/scaduto, galleria non vuota, video o fonte con URL. Il modello `layouts/partials/archivio/model.html` valida ID e riferimenti; `content/esplora/_content.gotmpl` genera automaticamente pagine HTML di territori, luoghi e gallerie. Non è obbligatorio avere un articolo; il solo upload di immagini non pubblica pagine.
@@ -308,7 +308,7 @@ Pubblicare territorio, luogo e almeno una risorsa valida: articolo non in bozza/
 
 Il catalogo contiene i 50 comuni di Rovigo, Cavarzere e otto frazioni di Adria: Baricetta, Bellombra, Bottrighe, Ca’ Emo, Cavanella Po, Fasana, Mazzorno Sinistro e Valliera, documentate dal [Piano performance comunale 2017–2019](https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686). Passetto e Voltascirocco sono elencate come località nel precedente piano di Protezione Civile, non aggiunte come frazioni; Panarella e Lama Pezzoli non appartengono all’elenco.
 
-Gli ID determinano gli URL sotto `/esplora/`: rinominare i titoli non richiede nuovi ID. `territorio_id` sostituisce il vecchio `comune_id` dei progetti; cambiarlo sposta la scheda Archivio e richiede un redirect se già pubblicata, senza cambiare l’URL dell’articolo. Il catalogo è predisposto per Sveltia CMS, non installato; mappa e pin Home restano indipendenti.
+Gli ID determinano gli URL sotto `/esplora/`: rinominare i titoli non richiede nuovi ID. Cambiare `territorio_id` sposta la scheda Archivio e richiede un redirect se già pubblicata, senza cambiare l’URL dell’articolo. Il CMS modifica lo stesso catalogo JSON; mappa e pin Home restano indipendenti.
 
 ### Hero e gallerie
 
@@ -320,7 +320,7 @@ Le gallerie mostrano nella hero soltanto «Fotografie», senza sottotitolo. Nei 
 
 Le gallerie accettano immagini locali in `assets/` o `static/`, oppure URL HTTPS. Hugo genera anteprime WebP locali; `thumbnail` consente un’anteprima separata. Per URL esterni senza `thumbnail`, la griglia carica direttamente `src`: fornire una miniatura per rimandare il download dell’originale alla lightbox.
 
-`assets/js/gallery.js` gestisce dialog, frecce, Esc, swipe, focus e ripristino dello scorrimento. Carica solo l’originale selezionato e rimuove `src` alla chiusura; senza JavaScript il link apre l’originale. Le immagini mantengono le proporzioni. `ResizeObserver` e `load` aggiornano i bordi effettivi: frecce laterali desktop, inferiori mobile, didascalia sotto la foto e spazio di sicurezza quando necessario. Storage S3/NAS e caricamenti CMS restano da integrare.
+`assets/js/gallery.js` gestisce dialog, frecce, Esc, swipe, focus e ripristino dello scorrimento. Carica solo l’originale selezionato e rimuove `src` alla chiusura; senza JavaScript il link apre l’originale. Le immagini mantengono le proporzioni. `ResizeObserver` e `load` aggiornano i bordi effettivi: frecce laterali desktop, inferiori mobile, didascalia sotto la foto e spazio di sicurezza quando necessario. La lightbox distingue `alt` da `caption` e aggiunge i crediti presenti nella stessa area del contatore. Solo per i vecchi oggetti senza proprietà `caption` usa ancora `alt` come didascalia; una `caption` esplicitamente vuota resta nascosta. Storage S3/NAS escluso dall’integrazione attuale.
 
 Video e fonti aprono il collegamento esterno, senza embed. Il template ricava l’ID dagli URL YouTube `watch`, `shorts`, `embed`, `live` o `youtu.be` e usa `https://i.ytimg.com/vi/ID/hqdefault.jpg` con lazy loading; per URL non riconosciuti conserva la copertina del luogo.
 
@@ -328,9 +328,56 @@ Video e fonti aprono il collegamento esterno, senza embed. Il template ricava l�
 
 Per un simbolo proprio compilare `stemma` e `stemma_crediti`. Con `stemma` vuoto si eredita da `simbolo_comune_id` o `comune_id`; altrimenti si usa `static/images/comuni/simbolo-territorio.svg`, segnaposto non araldico. Le frazioni di Adria ereditano il simbolo comunale: documentazione storica e [fonte locale di Bottrighe](https://www.bontemponi.it/il-gruppo/bottrighe/) non hanno fornito riproduzioni storiche verificate da riutilizzare; nessuno stemma è stato ridisegnato.
 
-`stemma_crediti` separa `autore`, `provenienza`, `url_provenienza`, `url_originale`, `licenza`, `url_licenza`, `modifiche` e `note`. Dati ignoti restano vuoti o esplicitamente non documentati. Il vecchio `stemma_source` è sostituito da questi campi, da esporre anche nel futuro CMS senza duplicare attribuzioni.
+`stemma_crediti` separa `autore`, `provenienza`, `url_provenienza`, `url_originale`, `licenza`, `url_licenza`, `modifiche` e `note`, modificabili anche nel CMS. Dati ignoti restano vuoti o esplicitamente non documentati.
 
 `crediti-stemmi.html` riusa `(partial "archivio/model.html" .Page).towns`: **solo i simboli visibili** entrano in `/crediti/`, collegata dal footer. Gli stemmi ereditati conservano nome e metadati del comune anche se non visibile; il percorso deduplica i simboli condivisi. Il segnaposto è escluso. Il catalogo completo rimane nel repository: aggiornare i dati e ricompilare, senza modificare la pagina.
+
+## Amministrazione Sveltia CMS
+
+`/admin/` è servito da `static/admin/`, indipendente dal layout del sito. `index.html` fissa **Sveltia CMS 5.1.0**; `app.js` registra per tutti gli utenti i campi di `fields.js` e avvia il CMS con `config.js`. Immutable.js **5.2.1**, richiesto dagli hook Sveltia, viene caricato prima dell’avvio: se il CDN non risponde, l’editor non si apre senza validazione. Non sostituire gli URL con `latest` o versioni non fissate; per aggiornare ripetere i controlli sotto.
+
+La configurazione pubblica punta esclusivamente a `IlTossico/polesinefantasma-website`, branch **`feat/sveltia-cms`**, con salvataggio diretto. Non usare il branch predefinito remoto `coming-soon`. Nessuna dipendenza npm nella build del sito; il CMS e le sue dipendenze CDN sono caricati solo nell’admin.
+
+### Uso e limiti
+
+- Articoli in TOML; pagine statiche in Markdown; Home in JSON; Archivio nello stesso JSON esistente. I file restano modificabili a mano. L’editor Markdown usa la [modalità sorgente nativa](https://sveltiacms.app/docs/fields/richtext#modes) per conservare shortcode e sintassi Hugo. Il CMS può normalizzare spaziatura e terminatori di riga.
+- Il catalogo è un documento unico con elenchi richiudibili. `pf-reference` riusa il selettore nativo e legge i dati correnti: nomi visibili, ID salvati, senza duplicare comuni o frazioni. Gli hook rifiutano ID duplicati e riferimenti inesistenti. Non rinominare gli ID esistenti; coordinare modifiche simultanee allo stesso file.
+- `pf-gallery` riusa il selettore multiplo nativo e conserva `images` come oggetti, senza migrazioni. I dettagli degli scatti sono facoltativi e chiusi inizialmente; ordine e campi preesistenti vengono conservati. Caricare WebP già preparati, senza ridimensionamento distruttivo. I nuovi file vanno in `assets/images/articoli/`; i file precedenti in `static/` restano selezionabili in sola lettura.
+- Caricare le hero WebP nella libreria Hero e associare il percorso sorgente al nome del luogo nel dizionario delle didascalie. Le rinomine richiedono l’aggiornamento della chiave. Non usare URL esterni per le hero degli articoli, non supportati dal relativo template.
+- I controlli delle bozze e delle date restano quelli di Hugo; `published` da solo non rende visibile un luogo senza risorse valide. L’anteprima CMS non esegue Hugo: verificare su anteprima locale o Pages.
+- Sveltia usa la lingua del browser; per fissare l’italiano scegliere **Impostazioni → Lingua → Italiano**. I controlli personalizzati non dipendono dall’account o dalla modalità locale.
+
+### Completare autenticazione e anteprima remota
+
+Il login remoto **non è configurato**: `backend.base_url` contiene intenzionalmente `https://configurare-authenticator.invalid`. I salvataggi su GitHub e il deploy non sono verificabili finché non vengono completati questi passaggi manuali:
+
+1. Distribuire [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) in un Worker separato, tramite il pulsante ufficiale Deploy to Cloudflare; annotare l’URL HTTPS del Worker. Non integrare Additions o Zero Trust.
+2. Registrare una GitHub App nell’account proprietario: callback **`<URL_WORKER>/callback`**, Contents **Read and write**, Metadata **Read-only**; Pull requests e Workflows **No access** per il workflow diretto. Abilitare scadenza dei token; disabilitare webhook, Device Flow e autorizzazione OAuth durante l’installazione. Installare l’app **solo su questo repository**.
+3. Nel Worker impostare `GITHUB_CLIENT_ID` e il secret cifrato `GITHUB_CLIENT_SECRET`. Non usare App ID o una chiave privata al posto del Client ID. Non mettere credenziali in questo repository, nel frontend o nelle variabili della build Pages.
+4. Copiare dal pannello Pages l’hostname dell’alias stabile dell’anteprima di `feat/sveltia-cms` e inserirlo in `ALLOWED_DOMAINS` del Worker. Usare hostname senza schema, percorso o porta; evitare wildcard generali `*.pages.dev`. Aggiungere solo gli altri domini che devono realmente ospitare l’admin.
+5. Sostituire esclusivamente `backend.base_url` in `static/admin/config.js` con l’URL del Worker. `auth_methods: [oauth]` abilita la GitHub App tramite Authenticator, senza PAT. Il branch resta `feat/sveltia-cms`; nessun client secret deve comparire nel file.
+6. Su Cloudflare Pages verificare repository collegato, anteprime automatiche abilitate per quel branch, Hugo **0.169.0**, build `hugo build --baseURL "$CF_PAGES_URL/"` e output `public`. Non cambiare branch o dominio di produzione/coming-soon. Commit e push per distribuire questi file richiedono autorizzazione separata.
+7. Sull’alias di anteprima aprire `/admin/`: provare login/logout, rinnovo sessione, account con e senza scrittura e un salvataggio seguito dal deploy automatico. I controlli locali non sostituiscono questa verifica. Un branch che vieta push diretti rende incompatibile il salvataggio semplice.
+
+Il pannello admin è pubblico, ma le modifiche remote richiedono i permessi GitHub: nascondere campi nell’interfaccia non limita l’accesso al codice del repository. L’Authenticator resta ufficialmente disponibile; il progetto upstream propone anche Additions, non incluso in questa integrazione.
+
+### Verifiche ripetibili
+
+I primi due comandi non richiedono npm; Python/Hugo lavorano in una copia temporanea. Le prove browser usano il backend nativo `test-repo` nell’OPFS, senza commit né accesso GitHub. Non usare il workflow locale su questo checkout per tali prove: Sveltia può creare commit locali se l’utente lo ha abilitato.
+
+```powershell
+node scripts/verifica-cms.mjs
+python scripts/verifica-cms-hugo.py
+
+# Dipendenze di collaudo soltanto nella cartella temporanea, non nel progetto.
+$env:PF_CMS_TOOLS = Join-Path $env:TEMP 'polesinefantasma-cms-tools'
+npm.cmd install --prefix $env:PF_CMS_TOOLS --no-package-lock --no-audit --no-fund playwright @sveltia/cms@5.1.0 immutable@5.2.1 @sveltia/ui@0.97.0
+hugo --destination "$env:TEMP/polesinefantasma-cms-check"
+node scripts/verifica-cms-browser.cjs
+python scripts/verifica-cms-hugo.py
+```
+
+Le prove browser richiedono Edge installato; usano i bundle esatti del pacchetto fissato anziché dipendere dalla disponibilità del CDN. Gli artefatti rimangono in `%TEMP%/polesinefantasma-cms-tests`. Eseguire anche un controllo dell’admin su Firefox/Safari e su dispositivo fisico prima dell’uso editoriale definitivo.
 
 ## Risorse di terze parti: inventario e obblighi
 
@@ -381,11 +428,11 @@ Gli SVG in `assets/images/mappa-*.svg` combinano queste fonti: conservare attrib
 
 Hugo: [Apache 2.0](https://github.com/gohugoio/hugo/blob/master/LICENSE). Gli script cartografici usano pyproj ([MIT](https://github.com/pyproj4/pyproj/blob/main/LICENSE)), basato su PROJ ([MIT](https://proj.org/en/stable/about.html)), e Shapely ([BSD 3-Clause](https://github.com/shapely/shapely/blob/main/LICENSE.txt)), basato su GEOS. Librerie ed eseguibili non sono distribuiti nel sito: se si ridistribuisce l’ambiente, verificare licenze delle versioni effettive e dipendenze transitive, includendo i relativi avvisi. La licenza degli strumenti non si trasferisce all’output.
 
-I quattro script in `assets/js/` sono vanilla: nessuna libreria frontend, CDN di font, dipendenza npm o modulo Hugo rilevato. YouTube e gli altri servizi sono link esterni; le anteprime video caricano immagini da `i.ytimg.com`. Nessun lockfile documenta l’intero ambiente: questo inventario non certifica le dipendenze dei binari installati.
+I quattro script pubblici in `assets/js/` sono vanilla. Solo `/admin/` carica Sveltia CMS (MIT) e le relative dipendenze da UNPKG, con versioni fissate. YouTube e gli altri servizi sono link esterni; le anteprime video caricano immagini da `i.ytimg.com`. Nessun lockfile documenta l’intero ambiente: questo inventario non certifica le dipendenze dei binari installati.
 
 ## Simboli territoriali: manutenzione
 
 Le fonti puntuali sono in `stemma_crediti`: preservare attribuzioni e incertezze sui diritti. In `static/images/comuni/` usare SVG ottimizzati o WebP senza ridisegnare i simboli. Raster: rimuovere soltanto i margini esterni, lato massimo 512 px senza ingrandimenti, qualità WebP 94 e trasparenza preservata. SVG: mantenere proporzioni, tracciati, copyright e metadati, eliminando soltanto dati editor e definizioni inutilizzate.
 
-I campi facoltativi `stemma_viewbox`, `stemma_width`, `stemma_height` restano supportati dal renderer, ma non servono ai file già ritagliati. Originali piccoli o monocromatici, come Bagnolo di Po, richiedono risorse migliori dagli enti: non sono stati ricolorati o ricostruiti. Il futuro CMS potrà sostituire file e metadati senza cambiare template.
+I campi facoltativi `stemma_viewbox`, `stemma_width`, `stemma_height` restano supportati dal renderer, ma non servono ai file già ritagliati. Originali piccoli o monocromatici, come Bagnolo di Po, richiedono risorse migliori dagli enti: non sono stati ricolorati o ricostruiti. Il CMS consente di sostituire file e metadati senza cambiare template.
 

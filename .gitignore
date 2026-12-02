@@ -2,3 +2,6 @@
 /resources/
 /.hugo_build.lock
 /.local-preview/
+.env*
+.dev.vars*
+/.wrangler/

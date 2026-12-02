@@ -1,0 +1,19 @@
+{
+  "about": {
+    "title": "Chi sono",
+    "paragraphs": [
+      "Polesine Fantasma è un progetto fotografico collaborativo nato percorrendo le strade del Polesine. Raccoglie fotografie e testimonianze su edifici e spazi pubblici in disuso o già scomparsi che hanno lasciato un segno nella vita del territorio. Alcuni si ricordano per la loro architettura, altri per le attività che ospitavano o per il posto che occupavano nella vita quotidiana di un paese.",
+      "L’archivio cresce grazie a chi conosce questi luoghi e ne conserva la memoria. Una fotografia d’epoca, il ricordo di chi ci lavorava o una segnalazione possono aiutare a ricostruirne la storia, anche quando l’edificio è stato demolito. Chi vuole condividere fotografie, ricordi o informazioni può contribuire al progetto."
+    ]
+  },
+  "contacts": {
+    "title": "Contatti",
+    "paragraphs": [
+      "Ti incuriosisce Polesine Fantasma, hai una storia da raccontare o ti piacerebbe collaborare al progetto? Scrivici. Ci fa piacere conoscere chi ha voglia di condividere un ricordo, proporre un’idea o saperne di più su quello che facciamo. Puoi contattarci anche se hai una domanda su un luogo che abbiamo fotografato, se vuoi segnalarci qualcosa che ci è sfuggito o se hai delle foto che ti piacerebbe farci vedere."
+    ],
+    "email": "info@polesinefantasma.it",
+    "facebook": "https://www.facebook.com/polesinefantasma/",
+    "instagram": "https://www.instagram.com/polesine_fantasma/",
+    "youtube": "https://www.youtube.com/@polesinefantasma"
+  }
+}

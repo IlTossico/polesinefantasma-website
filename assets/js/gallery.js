@@ -31,8 +31,9 @@
   function show(index) {
     current = (index + links.length) % links.length;
     image.src = links[current].href;
-    image.alt = links[current].dataset.caption;
-    caption.textContent = `${current + 1} / ${links.length} — ${image.alt}`;
+    const data = links[current].dataset;
+    image.alt = data.alt || '';
+    caption.textContent = [`${current + 1} / ${links.length}`, data.caption, data.credits, data.galleryCredits].filter(Boolean).join(' — ');
   }
   links.forEach((link, index) => link.addEventListener('click', event => {
     event.preventDefault();

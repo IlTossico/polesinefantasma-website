@@ -49,9 +49,11 @@
 </div>
 {{ else if eq $level "galleria" }}
 <div class="pol-archive-grid pol-archive-gallery">
+{{ $galleryCredits := .Params.gallery.credits | default "" }}
 {{ range .Params.gallery.images }}
 {{ $original := .src }}{{ with partial "archivio/resource.html" .src }}{{ $original = .RelPermalink }}{{ end }}
-<a href="{{ $original }}" data-gallery-image data-caption="{{ .alt }}">{{ partial "archivio/image.html" (dict "src" (.thumbnail | default .src) "alt" .alt) }}</a>
+{{ $caption := .alt | default "" }}{{ if isset . "caption" }}{{ $caption = .caption | default "" }}{{ end }}
+<a href="{{ $original }}" data-gallery-image data-alt="{{ .alt | default "" }}" data-caption="{{ $caption }}"{{ with .credits }} data-credits="{{ . }}"{{ end }}{{ with $galleryCredits }} data-gallery-credits="{{ . }}"{{ end }}>{{ partial "archivio/image.html" (dict "src" (.thumbnail | default .src) "alt" (.alt | default "")) }}</a>
 {{ end }}
 </div>
 <dialog class="pol-lightbox" aria-label="Galleria fotografica a schermo intero">
