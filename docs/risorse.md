@@ -338,14 +338,31 @@ Per un simbolo proprio compilare `stemma` e `stemma_crediti`. Con `stemma` vuoto
 
 La configurazione pubblica punta esclusivamente a `IlTossico/polesinefantasma-website`, branch **`feat/sveltia-cms`**, con salvataggio diretto. Non usare il branch predefinito remoto `coming-soon`. Nessuna dipendenza npm nella build del sito; il CMS e le sue dipendenze CDN sono caricati solo nell’admin.
 
+Durante lo sviluppo, `hugo.toml` imposta `Cache-Control: no-store` su `/admin/**` tramite `server.headers`, applicato esclusivamente da `hugo server`. Su `localhost`, `127.0.0.1` e `[::1]`, il bootstrap assegna inoltre un identificatore `dev` a ogni avvio, propagato da `app.js` a `config.js` e `fields.js`, e da questo a `photos.js`: evita anche il riuso di moduli già memorizzati prima della regola HTTP. Un normale ricaricamento aggiorna l’intero grafo; non servono cambi di porta o cancellazioni dello storage. Sui domini di produzione gli URL restano privi del parametro `dev`; `_headers`, sessioni, preferenze e bozze non vengono modificati. Il pannello Developer mostra la configurazione acquisita all’avvio. Non attivare ricaricamenti automatici mentre si modifica un contenuto.
+
 ### Uso e limiti
 
 - Articoli in TOML; pagine statiche in Markdown; Home in JSON; Archivio nello stesso JSON esistente. I file restano modificabili a mano. L’editor Markdown usa la [modalità sorgente nativa](https://sveltiacms.app/docs/fields/richtext#modes) per conservare shortcode e sintassi Hugo. Il CMS può normalizzare spaziatura e terminatori di riga.
+- Gli articoli sono eliminabili, anche con selezione multipla. Sveltia blocca l’operazione se un articolo è ancora associato nell’Archivio tramite il campo obbligatorio `page`: rimuovere o sostituire prima le associazioni e salvare il catalogo. Il blocco riguarda tutta la selezione, evitando eliminazioni parziali e riferimenti interrotti.
 - Il catalogo è un documento unico con elenchi richiudibili. `pf-reference` riusa il selettore nativo e legge i dati correnti: nomi visibili, ID salvati, senza duplicare comuni o frazioni. Gli hook rifiutano ID duplicati e riferimenti inesistenti. Non rinominare gli ID esistenti; coordinare modifiche simultanee allo stesso file.
 - `pf-gallery` riusa il selettore multiplo nativo e conserva `images` come oggetti, senza migrazioni. I dettagli degli scatti sono facoltativi e chiusi inizialmente; ordine e campi preesistenti vengono conservati. Caricare WebP già preparati, senza ridimensionamento distruttivo. I nuovi file vanno in `assets/images/articoli/`; i file precedenti in `static/` restano selezionabili in sola lettura.
 - Caricare le hero WebP nella libreria Hero e associare il percorso sorgente al nome del luogo nel dizionario delle didascalie. Le rinomine richiedono l’aggiornamento della chiave. Non usare URL esterni per le hero degli articoli, non supportati dal relativo template.
 - I controlli delle bozze e delle date restano quelli di Hugo; `published` da solo non rende visibile un luogo senza risorse valide. L’anteprima CMS non esegue Hugo: verificare su anteprima locale o Pages.
 - Sveltia usa la lingua del browser; per fissare l’italiano scegliere **Impostazioni → Lingua → Italiano**. I controlli personalizzati non dipendono dall’account o dalla modalità locale.
+
+### Libreria Fotografie
+
+Dalla pagina **Articoli**, il collegamento **Fotografie dell’Archivio** apre il catalogo con la libreria filtrabile. La terza icona dopo **Ordina** apre invece il pannello media nativo sulla cartella `/static/images/articoli`, con URL pubblici `/images/articoli`. Hero e anteprime mantengono i selettori precedenti; il campo Markdown dichiara esplicitamente `/assets/images/articoli` e `/images/articoli` per conservare la destinazione dei caricamenti. La raccolta separata delle foto preesistenti resta in sola lettura; il pannello Articoli usa gli stessi file, senza copie.
+
+Nel catalogo **Archivio del Polesine ? Luoghi, materiali e territori**, la sezione **Fotografie** mostra miniature delle gallerie, copertine dei luoghi e preferenze hero del catalogo, comprese le bozze. `static/admin/photos.js` deriva l'indice dai dati correnti dell'editor: un percorso condiviso compare una volta, con tutti gli utilizzi. Non comprende file caricati ma non ancora associati al catalogo, n? le immagini presenti soltanto nei corpi degli articoli; questi restano nella libreria media nativa.
+
+I filtri combinabili Comune, Frazione, Luogo e Autore usano le associazioni effettive: comune e frazione derivano dal territorio del luogo, senza duplicare ID nelle fotografie. Cambiare il luogo della galleria aggiorna automaticamente l'indice. `author` ? facoltativo; per i dati precedenti il filtro usa i crediti dello scatto o della galleria, senza modificarli n? dedurne un autore.
+
+**Riutilizza dalla libreria** nelle gallerie seleziona pi? fotografie conservando gli oggetti e i relativi metadati, senza ricopiare i file. Il caricamento multiplo nativo rimane disponibile; lo stesso percorso non viene aggiunto due volte alla galleria. La sezione ? una vista derivata: `_fotografie` viene escluso dal salvataggio tramite `preSave`.
+
+I sottocampi immagine `src` e `thumbnail` di `pf-gallery` dichiarano i riferimenti al motore nativo Sveltia: l'eliminazione di un file referenziato da una galleria ? bloccata. La miniatura resta facoltativa nell'editor. Rimuovere una fotografia dalla galleria elimina solo l'associazione. Per immagini usate esclusivamente in campi facoltativi o Markdown valgono gli avvisi e le conferme native di Sveltia; non equivale a un divieto assoluto. Le eliminazioni manuali fuori dal CMS e quelle su server esterni non sono protette.
+
+Percorsi e metadati esistenti non vengono migrati. L'indice accetta anche URL HTTPS e non dipende dal percorso fisico del repository: un futuro storage S3 richieder? configurazione del provider e aggiornamento coordinato dei riferimenti, senza cambiare la relazione galleria?luogo. Nessuna integrazione S3 ? attiva.
 
 ### Completare autenticazione e anteprima remota
 

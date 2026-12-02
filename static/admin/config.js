@@ -53,11 +53,15 @@ export const config = {
     name: 'articoli',
     label: 'Articoli',
     label_singular: 'Articolo',
+    icon: 'article',
+    description: '[Fotografie dell’Archivio](#/collections/archivio/entries/catalogo)',
     folder: 'content/articoli',
+    media_folder: '/static/images/articoli',
+    public_folder: '/images/articoli',
     format: 'toml-frontmatter',
     extension: 'md',
     create: true,
-    delete: false,
+    delete: true,
     slug: { template: '{{title}}', editable: ['create'] },
     index_file: false,
     preview_path: 'articoli/{{slug}}/',
@@ -81,7 +85,7 @@ export const config = {
       { name: 'expiryDate', label: 'Scadenza', widget: 'datetime', required: false },
       { name: 'tags', label: 'Tag', widget: 'list', required: false },
       { name: 'demo', label: 'Contenuto dimostrativo', widget: 'boolean', required: false, default: false },
-      { name: 'body', label: 'Testo Markdown', widget: 'markdown', modes: ['raw'], hint: 'Includere il titolo visibile con #. Conservare attributi Hugo, shortcode e sezione finale ## Fonti e riferimenti {.article-sources}.' },
+      { name: 'body', label: 'Testo Markdown', widget: 'markdown', media_folder: '/assets/images/articoli', public_folder: '/images/articoli', modes: ['raw'], hint: 'Includere il titolo visibile con #. Conservare attributi Hugo, shortcode e sezione finale ## Fonti e riferimenti {.article-sources}.' },
     ],
   }, {
     name: 'archivio', label: 'Archivio del Polesine',
@@ -89,6 +93,7 @@ export const config = {
     files: [{
       name: 'catalogo', label: 'Luoghi, materiali e territori', file: 'data/archivio.json', format: 'json',
       fields: [
+        { name: '_fotografie', label: 'Fotografie', widget: 'pf-photo-library', required: false },
         list('luoghi', 'Luoghi documentati', [
           id, title, published,
           reference('territorio_id', 'Comune, frazione o località', ['comuni', 'frazioni', 'localita']),
@@ -97,12 +102,15 @@ export const config = {
         ], { hint: 'Un luogo compare sul sito solo con almeno una risorsa pubblicata valida e il territorio pubblicato. Senza fotografie usare una fonte esterna o un video.' }),
         list('articoli', 'Articoli associati ai luoghi', [
           id, placeReference, published,
+          // Il riferimento obbligatorio impedisce a Sveltia di eliminare un articolo ancora associato.
           { name: 'page', label: 'Articolo', widget: 'relation', collection: 'articoli', value_field: '/articoli/{{slug}}', display_fields: ['title'], search_fields: ['title'], hint: 'Creare prima l’articolo. Le bozze, le pubblicazioni future e quelle scadute non rendono visibile il luogo.' },
         ], { summary: '{{fields.page}} — {{fields.luogo_id}}' }),
         list('gallerie', 'Gallerie fotografiche', [
           id, placeReference, { ...title, default: 'Fotografie' }, published, description,
           { name: 'credits', label: 'Crediti generali della galleria', widget: 'text', required: false },
-          { name: 'images', label: 'Fotografie', widget: 'pf-gallery', default: [], required: false, accept: 'image/webp', hint: 'Aggiungere più fotografie insieme. Solo il file è obbligatorio per ciascuno scatto; tutti i dettagli sono facoltativi.' },
+          // I sottocampi rendono visibili i riferimenti al controllo nativo di eliminazione.
+          // La validazione editoriale resta in pf-gallery: thumbnail e metadati sono facoltativi.
+          { name: 'images', label: 'Fotografie', widget: 'pf-gallery', fields: [{ name: 'src', widget: 'image', required: true }, { name: 'thumbnail', widget: 'image', required: true }], default: [], required: false, accept: 'image/webp', hint: 'Aggiungere più fotografie insieme. Solo il file è obbligatorio per ciascuno scatto; tutti i dettagli sono facoltativi.' },
         ]),
         list('video', 'Video', [id, placeReference, { ...title, default: 'Video' }, published, description, url]),
         list('fonti', 'Fonti esterne', [id, placeReference, { ...title, default: 'Fonti esterne' }, published, description, url]),

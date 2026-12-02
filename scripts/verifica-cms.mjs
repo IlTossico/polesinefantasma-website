@@ -41,3 +41,24 @@ assert.equal(photos.length, 3);
 assert.deepEqual(photos[1], { src: 'blob:file-1', alt: '', caption: '', credits: '' });
 assert.equal(photos[2].src, 'blob:file-2');
 console.log(`CMS: ${cases.length} casi invalidi rifiutati; relazioni e caricamento multiplo compatibili con i dati esistenti.`);
+
+// Libreria derivata: nessuna migrazione o duplicazione dei file.
+const { archivePhotos, filterPhotos, reusePhotos } = await import('../static/admin/photos.js');
+const library = archivePhotos(archive);
+assert.equal(library.length, new Set(library.map(p => p.key)).size);
+for (const gallery of archive.gallerie) for (const photo of gallery.images) {
+  assert(library.some(p => p.photo.src === photo.src));
+}
+const fixture = { comuni: [{ id: 'comune' }], frazioni: [{ id: 'frazione', comune_id: 'comune' }],
+  luoghi: [{ id: 'luogo', territorio_id: 'frazione' }],
+  gallerie: [{ luogo_id: 'luogo', images: [{ src: '/images/foto.webp', author: 'Autore', custom: 'conservare' }] }] };
+const indexed = archivePhotos(fixture);
+assert.equal(filterPhotos(indexed, { comune: 'comune', frazione: 'frazione', luogo: 'luogo', autore: 'Autore' }).length, 1);
+assert.equal(filterPhotos(indexed, { comune: 'altro', autore: 'Autore' }).length, 0);
+fixture.frazioni[0].comune_id = 'nuovo';
+assert.equal(filterPhotos(archivePhotos(fixture), { comune: 'nuovo' }).length, 1);
+const reused = reusePhotos([], [fixture.gallerie[0].images[0]]);
+assert.deepEqual(reused[0], fixture.gallerie[0].images[0]);
+assert.notEqual(reused[0], fixture.gallerie[0].images[0]);
+assert.equal(reusePhotos(reused, [{ src: 'images/foto.webp' }]).length, 1);
+console.log('Fotografie: indice, filtri combinati, geografia derivata, metadati e deduplicazione verificati.');

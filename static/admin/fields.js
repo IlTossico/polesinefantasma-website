@@ -1,3 +1,7 @@
+// Propagare anche agli import annidati l'identità di avvio locale (vuota in produzione).
+const { createPhotoBrowser, reusePhotos } = await import(
+  new URL(`./photos.js${new URL(import.meta.url).search}`, import.meta.url).href
+);
 // Adattatori limitati all’admin. Usano React e i selettori già inclusi in Sveltia.
 const plain = value => value?.toJS ? value.toJS() : value;
 const territorialLists = ['comuni', 'frazioni', 'localita'];
@@ -67,11 +71,12 @@ export function archiveWarnings(data) {
 }
 
 export function appendPhotos(existing, picked) {
-  return [...existing, ...picked.map(photo => ({ src: photo.value, alt: '', caption: '', credits: '' }))];
+  return reusePhotos(existing, picked.map(photo => ({ src: photo.value, alt: '', caption: '', credits: '' })));
 }
 
 export function registerFields(CMS) {
   const { createElement: h, useState, useImperativeHandle } = CMS.React;
+  const PhotoBrowser = createPhotoBrowser(CMS);
   const SelectControl = CMS.getFieldType('select').control;
   const inputStyle = { width: '100%', minHeight: '44px', padding: '8px', boxSizing: 'border-box', color: 'inherit', background: 'transparent', border: '1px solid #888', borderRadius: '4px' };
   const buttonStyle = { minWidth: '44px', minHeight: '44px', padding: '8px 12px', font: 'inherit', cursor: 'pointer' };
@@ -92,9 +97,10 @@ export function registerFields(CMS) {
     return h('div', null, control, ...warnings.map(message => h('p', { key: message, role: 'status' }, message)));
   }
 
-  function GalleryControl({ value, onChange, getAsset, pickFile, forID, ref }) {
+  function GalleryControl({ entry, value, onChange, getAsset, pickFile, forID, ref }) {
     const photos = plain(value) || [];
     const [error, setError] = useState('');
+    const [showLibrary, setShowLibrary] = useState(false);
     useImperativeHandle(ref, () => ({ isValid: items =>
       (plain(items) || []).every(photo => photoSource(photo?.src)) ||
       { error: { message: 'Ogni fotografia deve avere un file. I dettagli sono facoltativi.' } },
@@ -116,6 +122,8 @@ export function registerFields(CMS) {
     }
     return h('div', null,
       h('button', { id: forID, type: 'button', onClick: add, style: buttonStyle }, 'Aggiungi fotografie (selezione multipla)'),
+      h('button', { type: 'button', style: buttonStyle, onClick: () => setShowLibrary(!showLibrary), 'aria-expanded': showLibrary }, 'Riutilizza dalla libreria'),
+      showLibrary && h(PhotoBrowser, { data: plain(entry?.get('data')) || {}, getAsset, onPick: picked => { onChange(reusePhotos(photos, picked)); setShowLibrary(false); } }),
       error && h('p', { role: 'alert' }, error),
       ...photos.map((photo, index) => {
         const asset = getAsset?.(photo.src);
@@ -131,7 +139,7 @@ export function registerFields(CMS) {
           ),
           h('details', null,
             h('summary', { style: { paddingBlock: '12px', cursor: 'pointer' } }, `Dettagli facoltativi della fotografia ${index + 1}`),
-            ...[['src', 'File o URL della fotografia'], ['alt', 'Testo alternativo'], ['caption', 'Didascalia'], ['credits', 'Crediti dello scatto'], ['thumbnail', 'Miniatura separata (facoltativa)']].map(([key, label]) =>
+            ...[['src', 'File o URL della fotografia'], ['alt', 'Testo alternativo'], ['caption', 'Didascalia'], ['author', 'Autore (facoltativo)'], ['credits', 'Crediti dello scatto'], ['thumbnail', 'Miniatura separata (facoltativa)']].map(([key, label]) =>
               h('label', { key, style: { display: 'block', marginTop: '8px' } }, label,
                 h('input', { type: 'text', value: key === 'src' && pending ? 'Il percorso sarà assegnato al salvataggio' : photo[key] || '', readOnly: key === 'src' && pending, style: inputStyle, onChange: event => change(index, key, event.target.value) }),
               ),
@@ -143,7 +151,8 @@ export function registerFields(CMS) {
   }
 
   CMS.registerFieldType('pf-reference', ReferenceControl, undefined, { properties: { sources: { type: 'array', items: { type: 'string' }, minItems: 1 } }, required: ['sources'] });
-  CMS.registerFieldType('pf-gallery', GalleryControl);
+  CMS.registerFieldType('pf-gallery', GalleryControl, undefined, { properties: { fields: { type: 'array', items: { type: 'object' } } } });
+  CMS.registerFieldType('pf-photo-library', ({ entry, getAsset }) => h(PhotoBrowser, { data: plain(entry?.get('data')) || {}, getAsset }));
   CMS.registerEventListener({
     name: 'preSave',
     handler: ({ entry }) => {
@@ -158,6 +167,7 @@ export function registerFields(CMS) {
       const data = plain(entry.get('data'));
       const errors = validateArchive(data);
       if (errors.length) throw new Error(`Archivio non salvato:\n${errors.join('\n')}`);
+      return entry.set('data', entry.get('data').delete('_fotografie'));
     },
   });
 }

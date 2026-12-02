@@ -12,6 +12,13 @@
   <script>window.CMS_MANUAL_INIT = true;</script>
   <!-- Versione collaudata: aggiornare solo dopo aver ripetuto le verifiche CMS. -->
   <script src="https://unpkg.com/@sveltia/cms@5.1.0/dist/sveltia-cms.js" crossorigin="anonymous"></script>
-  <script type="module" src="./app.js"></script>
+  <script type="module">
+    const appURL = new URL('./app.js', window.location.href);
+    // Solo sviluppo locale: una nuova identità per l'intero grafo dei moduli a ogni avvio.
+    if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
+      appURL.searchParams.set('dev', crypto.randomUUID());
+    }
+    await import(appURL.href);
+  </script>
 </body>
 </html>

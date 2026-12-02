@@ -21,3 +21,9 @@ disableKinds = ['taxonomy', 'term', 'sitemap']
 
 [params.features]
   wikipediaTriangle = false
+
+# Solo hugo server: anche gli import JavaScript annidati devono essere richiesti di nuovo.
+[[server.headers]]
+  for = '/admin/**'
+  [server.headers.values]
+    Cache-Control = 'no-store'
