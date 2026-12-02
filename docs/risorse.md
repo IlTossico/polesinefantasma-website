@@ -350,6 +350,18 @@ Durante lo sviluppo, `hugo.toml` imposta `Cache-Control: no-store` su `/admin/**
 - I controlli delle bozze e delle date restano quelli di Hugo; `published` da solo non rende visibile un luogo senza risorse valide. L’anteprima CMS non esegue Hugo: verificare su anteprima locale o Pages.
 - Sveltia usa la lingua del browser; per fissare l’italiano scegliere **Impostazioni → Lingua → Italiano**. I controlli personalizzati non dipendono dall’account o dalla modalità locale.
 
+### Cataloghi di fotografi, autori e tag
+
+Le date dell'editor Articoli usano calendari HTML in `static/admin/dates.js`. Date di pubblicazione e aggiornamento conservano eventuali orari preesistenti; programmazione e scadenza espongono anche l'orario. Le modifiche al giorno preservano secondi e fuso del valore originale. `photo_date` resta una stringa: i selettori anno/mese scrivono anno o mese italiano e anno; un valore ISO completo conserva giorno e suffisso temporale e non permette di eliminare il mese perdendo precisione. Valori storici non riconosciuti restano visibili e invariati finché non vengono sostituiti. Nessun formato pubblico viene modificato.
+
+**Cataloghi**, subito dopo Articoli, apre Fotografi, Autori e Tag. I dati permanenti sono gli array JSON in `data/cataloghi/`. I tre file vuoti in `static/admin/cataloghi/` servono soltanto come ingressi di navigazione: `pf-catalog-link` apre il relativo elenco nativo. Le raccolte restano abilitate per consentire la creazione dalle relazioni; `fields.js` nasconde solo i duplicati nel menu laterale tramite l'attributo `hidden`, rispettato anche dalla navigazione a tastiera. Il CSS locale dell'admin ne assicura la visibilità corretta. Ricontrollare questi adattatori aggiornando Sveltia.
+
+Negli articoli i tre campi sono relazioni native multiple con ricerca. **Aggiungi** crea una voce insieme al salvataggio dell'articolo; annullando l'articolo non viene creata una voce isolata. I valori salvati restano elenchi di stringhe TOML, senza ID aggiunti agli articoli. I nomi identici sono rifiutati dalla validazione `unique`; evitare varianti dello stesso nome per maiuscole o accenti.
+
+`title` conserva il nome usato nei riferimenti e `identity` ne impedisce la modifica dopo la creazione; `label` modifica il nome visualizzato nel CMS senza cambiare gli articoli o i nomi pubblici. Per sostituire un nome pubblico, creare la voce corretta e sostituirla negli articoli interessati. L'eliminazione nativa mostra i riferimenti coinvolti e rimuove la voce dai relativi elenchi nello stesso salvataggio. Non eliminare o rinominare manualmente i valori del catalogo ignorando i riferimenti.
+
+`python scripts/sincronizza-cataloghi.py` recupera le voci degli articoli esistenti, preservando etichette personalizzate e voci non utilizzate. Non riscrive gli articoli e non elimina voci. L'importazione confronta Unicode normalizzato e maiuscole/minuscole; si ferma sulle varianti ambigue prima di scrivere. Ripeterla dopo aggiunte manuali di nomi fuori dal CMS; le aggiunte dall'editor sono già registrate dalla relazione nativa.
+
 ### Libreria Fotografie
 
 Dalla pagina **Articoli**, il collegamento **Fotografie dell’Archivio** apre il catalogo con la libreria filtrabile. La terza icona dopo **Ordina** apre invece il pannello media nativo sulla cartella `/static/images/articoli`, con URL pubblici `/images/articoli`. Hero e anteprime mantengono i selettori precedenti; il campo Markdown dichiara esplicitamente `/assets/images/articoli` e `/images/articoli` per conservare la destinazione dei caricamenti. La raccolta separata delle foto preesistenti resta in sola lettura; il pannello Articoli usa gli stessi file, senza copie.

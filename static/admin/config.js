@@ -1,3 +1,10 @@
+const catalogs = [
+  { name: 'fotografi', field: 'photographers', label: 'Fotografi', singular: 'Fotografo', icon: 'photo_camera' },
+  { name: 'autori', field: 'authors', label: 'Autori', singular: 'Autore', icon: 'edit_note' },
+  { name: 'tag', field: 'tags', label: 'Tag', singular: 'Tag', icon: 'sell' },
+];
+const catalogRelation = (name, label) => ({ name, label, widget: 'relation', collection: catalogs.find(c => c.field === name).name,
+  value_field: 'title', display_fields: ['label'], search_fields: ['title', 'label'], multiple: true, dropdown_threshold: 0, required: false });
 // Configurazione pubblica: nessun token, client secret o altro segreto in questo file.
 const id = { name: 'id', label: 'ID stabile', widget: 'string', pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Usare minuscole, numeri e trattini, senza spazi.'], hint: 'Non rinominare gli ID esistenti: sono usati da collegamenti e URL.' };
 const title = { name: 'title', label: 'Nome', widget: 'string' };
@@ -30,6 +37,41 @@ const territoryFields = tipo => [
   { name: 'stemma_width', label: 'Larghezza SVG (avanzato)', widget: 'number', required: false },
   { name: 'stemma_height', label: 'Altezza SVG (avanzato)', widget: 'number', required: false },
 ];
+
+// Corpo dell’archetipo articoli; il titolo Hugo dinamico diventa un segnaposto modificabile.
+const articleBody = `# Titolo articolo
+
+***Scrivi qui il sottotitolo.***
+
+Scrivi qui il racconto.
+
+## Titolo Paragrafo
+
+Scrivi qui il racconto.
+
+<!-- Immagini: ![Testo alternativo](/images/articoli/cartella/foto.webp "Didascalia della foto") -->
+
+## Titolo Paragrafo
+
+Scrivi qui il racconto.
+
+<!-- Immagini: ![Testo alternativo](/images/articoli/cartella/foto.webp "Didascalia della foto") -->
+
+
+---
+
+## Fonti e riferimenti {.article-sources}
+
+### Documentazione storica
+
+<!-- Elenca le fonti consultate: autore o ente, titolo, data e collegamento. -->
+
+### Documentazione fotografica originale
+
+<!-- Indica l'album o la raccolta fotografica di riferimento. -->
+
+---
+`;
 
 export const config = {
   load_config_file: false,
@@ -67,27 +109,42 @@ export const config = {
     preview_path: 'articoli/{{slug}}/',
     fields: [
       { name: 'title', label: 'Titolo', widget: 'string' },
-      { name: 'date', label: 'Data di pubblicazione', widget: 'datetime', time_format: false, format: 'YYYY-MM-DD' },
+      { name: 'date', label: 'Data di pubblicazione', widget: 'pf-calendar' },
       { name: 'draft', label: 'Bozza', widget: 'boolean', default: true },
       { name: 'description', label: 'Descrizione dell’anteprima', widget: 'text', required: false },
-      { name: 'comune', label: 'Comune o località per la mappa', widget: 'string', required: false, hint: 'Conservare il nome riconosciuto dalla mappa; per gli omonimi usare Nome (Comune). Non inserire un ID territoriale.' },
+      { name: 'comune', label: 'Comune o località', widget: 'string', required: false },
       image('hero_image', 'Fotografia della hero', ['global', 'assets:hero']),
       { name: 'hero_title', label: 'Titolo nella hero', widget: 'string', required: false },
       { name: 'hero_subtitle', label: 'Sottotitolo nella hero', widget: 'string', required: false },
       image('thumbnail', 'Fotografia dell’anteprima', ['global', 'assets:hero']),
       { name: 'hero_position', label: 'Inquadratura desktop', widget: 'string', required: false, hint: 'Ad esempio center 35%.' },
       { name: 'hero_position_mobile', label: 'Inquadratura mobile', widget: 'string', required: false },
-      { name: 'photographers', label: 'Fotografi', widget: 'list', required: false },
-      { name: 'photo_date', label: 'Periodo delle fotografie', widget: 'string', required: false },
-      { name: 'authors', label: 'Autori del testo e della ricerca', widget: 'list', required: false },
-      { name: 'lastmod', label: 'Data di aggiornamento', widget: 'datetime', time_format: false, format: 'YYYY-MM-DD', required: false },
-      { name: 'publishDate', label: 'Pubblicazione programmata', widget: 'datetime', required: false },
-      { name: 'expiryDate', label: 'Scadenza', widget: 'datetime', required: false },
-      { name: 'tags', label: 'Tag', widget: 'list', required: false },
-      { name: 'demo', label: 'Contenuto dimostrativo', widget: 'boolean', required: false, default: false },
-      { name: 'body', label: 'Testo Markdown', widget: 'markdown', media_folder: '/assets/images/articoli', public_folder: '/images/articoli', modes: ['raw'], hint: 'Includere il titolo visibile con #. Conservare attributi Hugo, shortcode e sezione finale ## Fonti e riferimenti {.article-sources}.' },
+      catalogRelation('photographers', 'Fotografi'),
+      { name: 'photo_date', label: 'Data scatto fotografie', widget: 'pf-photo-date', required: false },
+      catalogRelation('authors', 'Autori'),
+      { name: 'lastmod', label: 'Data di aggiornamento', widget: 'pf-calendar', required: false },
+      { name: 'publishDate', label: 'Pubblicazione programmata', widget: 'pf-calendar', with_time: true, required: false },
+      { name: 'expiryDate', label: 'Scadenza', widget: 'pf-calendar', with_time: true, required: false },
+      catalogRelation('tags', 'Tag'),
+      { name: 'body', label: 'Testo Markdown', widget: 'markdown', default: articleBody, media_folder: '/assets/images/articoli', public_folder: '/images/articoli', modes: ['raw'], hint: 'Includere il titolo visibile con #. Conservare attributi Hugo, shortcode e sezione finale ## Fonti e riferimenti {.article-sources}.' },
     ],
   }, {
+    name: 'cataloghi', label: 'Cataloghi', icon: 'collections_bookmark', editor: { preview: false },
+    files: catalogs.map(c => ({ name: c.name, label: c.label, icon: c.icon,
+      file: `static/admin/cataloghi/${c.name}.json`, format: 'json',
+      fields: [{ name: 'apri', label: c.label, widget: 'pf-catalog-link', catalog: c.name, required: false }],
+    })),
+  }, ...catalogs.map(c => ({
+    name: c.name, label: c.label, label_singular: c.singular, icon: c.icon,
+    file: `data/cataloghi/${c.name}.json`, format: 'json', create: true, delete: true,
+    identifier_field: 'title', summary: '{{label}}', editor: { preview: false },
+    fields: [
+      { name: 'title', label: 'Nome salvato negli articoli', widget: 'string', unique: true, pattern: ['^\\S(?:.*\\S)?$', 'Inserire un nome senza spazi iniziali o finali.'],
+        hint: 'Definito alla creazione e poi stabile per preservare gli articoli esistenti.' },
+      { name: 'identity', widget: 'hidden', required: false },
+      { name: 'label', label: 'Nome visualizzato nel CMS', widget: 'string', required: false },
+    ],
+  })), {
     name: 'archivio', label: 'Archivio del Polesine',
     editor: { preview: false },
     files: [{

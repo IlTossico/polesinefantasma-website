@@ -2,6 +2,7 @@
 const { createPhotoBrowser, reusePhotos } = await import(
   new URL(`./photos.js${new URL(import.meta.url).search}`, import.meta.url).href
 );
+const { registerDates } = await import(new URL(`./dates.js${new URL(import.meta.url).search}`, import.meta.url).href);
 // Adattatori limitati all’admin. Usano React e i selettori già inclusi in Sveltia.
 const plain = value => value?.toJS ? value.toJS() : value;
 const territorialLists = ['comuni', 'frazioni', 'localita'];
@@ -75,8 +76,14 @@ export function appendPhotos(existing, picked) {
 }
 
 export function registerFields(CMS) {
-  const { createElement: h, useState, useImperativeHandle } = CMS.React;
+  registerDates(CMS);
+  const { createElement: h, useState, useImperativeHandle, useEffect } = CMS.React;
   const PhotoBrowser = createPhotoBrowser(CMS);
+  // `hide` disabilita anche la creazione dalle relazioni: nascondere solo i duplicati nel menu.
+  const groupCatalogs = () => document.querySelectorAll('nav.primary-sidebar [role="treeitem"]')
+    .forEach(item => { if (['Fotografi', 'Autori', 'Tag'].includes(item.dataset.label)) item.hidden = true; });
+  new MutationObserver(groupCatalogs).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-label'] });
+  groupCatalogs();
   const SelectControl = CMS.getFieldType('select').control;
   const inputStyle = { width: '100%', minHeight: '44px', padding: '8px', boxSizing: 'border-box', color: 'inherit', background: 'transparent', border: '1px solid #888', borderRadius: '4px' };
   const buttonStyle = { minWidth: '44px', minHeight: '44px', padding: '8px 12px', font: 'inherit', cursor: 'pointer' };
@@ -153,9 +160,21 @@ export function registerFields(CMS) {
   CMS.registerFieldType('pf-reference', ReferenceControl, undefined, { properties: { sources: { type: 'array', items: { type: 'string' }, minItems: 1 } }, required: ['sources'] });
   CMS.registerFieldType('pf-gallery', GalleryControl, undefined, { properties: { fields: { type: 'array', items: { type: 'object' } } } });
   CMS.registerFieldType('pf-photo-library', ({ entry, getAsset }) => h(PhotoBrowser, { data: plain(entry?.get('data')) || {}, getAsset }));
+  CMS.registerFieldType('pf-catalog-link', ({ field }) => {
+    const target = `#/collections/${field.get('catalog')}`;
+    useEffect(() => { window.location.replace(target); }, [target]);
+    return h('a', { href: target }, 'Apri catalogo');
+  }, undefined, { properties: { catalog: { type: 'string', enum: ['fotografi', 'autori', 'tag'] } }, required: ['catalog'] });
   CMS.registerEventListener({
     name: 'preSave',
     handler: ({ entry }) => {
+      if (['fotografi', 'autori', 'tag'].includes(entry.get('collection'))) {
+        const data = entry.get('data');
+        if (data.get('identity') && data.get('identity') !== data.get('title')) {
+          throw new Error('Il nome salvato deve restare stabile. Modificare il nome visualizzato nel CMS oppure creare una nuova voce.');
+        }
+        return entry.set('data', data.set('identity', data.get('title')).set('label', data.get('label')?.trim() || data.get('title')));
+      }
       if (entry.get('collection') === 'hero') {
         // Il campo root viene appiattito dal serializzatore dopo gli hook.
         const captions = plain(entry.getIn(['data', 'didascalie'])) || {};

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Acqua",
+    "label": "Acqua",
+    "identity": "Acqua"
+  },
+  {
+    "title": "Architettura",
+    "label": "Architettura",
+    "identity": "Architettura"
+  },
+  {
+    "title": "Fotografia",
+    "label": "Fotografia",
+    "identity": "Fotografia"
+  },
+  {
+    "title": "Golf",
+    "label": "Golf",
+    "identity": "Golf"
+  },
+  {
+    "title": "Memoria",
+    "label": "Memoria",
+    "identity": "Memoria"
+  },
+  {
+    "title": "Paesaggio",
+    "label": "Paesaggio",
+    "identity": "Paesaggio"
+  }
+]
