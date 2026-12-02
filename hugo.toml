@@ -4,6 +4,14 @@ defaultContentLanguage = 'it'
 title = 'Polesine Fantasma'
 disableKinds = ['taxonomy', 'term', 'sitemap']
 
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+
+[[module.mounts]]
+  source = 'data/archivio.json'
+  target = 'assets/data/archivio.json'
+
 [params]
   description = 'Storie, immagini e luoghi del Polesine che resistono allo scorrere del tempo.'
 

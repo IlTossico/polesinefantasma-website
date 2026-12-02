@@ -6,7 +6,8 @@
   {{ $heading = .Title }}{{ if not .Params.level }}{{ $heading = "Polesine Fantasma" }}{{ end }}
   {{ $subtitle = .Params.entity.subtitle | default "" }}{{ if not .Params.level }}{{ $subtitle = "Storie, immagini e luoghi che resistono allo scorrere del tempo" }}{{ end }}
 {{ end }}
-<header class="{{ if eq .Kind "404" }}site-header{{ else }}hero hero--compact{{ end }}" id="home">
+{{ if eq .Params.level "galleria" }}{{ $heading = "Fotografie" }}{{ $subtitle = "" }}{{ end }}
+<header class="{{ if eq .Kind "404" }}site-header{{ else }}hero hero--compact{{ if eq .Params.level "galleria" }} hero--gallery{{ end }}{{ end }}" id="home">
   {{ if ne .Kind "404" }}
   {{ partial "archivio/hero.html" . }}
   {{ end }}

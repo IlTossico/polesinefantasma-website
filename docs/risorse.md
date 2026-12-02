@@ -39,9 +39,7 @@ hugo server -D
 hugo build
 ```
 
-L’anteprima è normalmente su `http://localhost:1313/`; la build scrive in `public/` e non pubblica il sito. La task VS Code **Hugo: server di sviluppo** parte all’apertura della cartella se Hugo è nel PATH, la cartella è attendibile e le task automatiche sono abilitate. Evitare server duplicati; per fermarla o riavviarla usare **Tasks: Terminate Task** e **Tasks: Run Task**.
-
-Se l’avvio automatico è disabilitato, usare **Tasks: Manage Automatic Tasks in Folder → Allow Automatic Tasks in Folder**. Un server avviato manualmente è indipendente dalla task; se la porta 1313 è occupata, controllare nel terminale quale porta usa Hugo. La prima elaborazione delle fotografie può richiedere più tempo; le build successive sfruttano la cache.
+L’anteprima usa normalmente `http://localhost:1313/`; la build scrive in `public/` senza deploy. La task VS Code **Hugo: server di sviluppo** si avvia con cartella attendibile, Hugo nel PATH e task automatiche abilitate (**Tasks: Manage Automatic Tasks in Folder**). Per fermarla o riavviarla usare **Tasks: Terminate Task / Run Task**. Evitare server duplicati; se la porta 1313 è occupata, controllare quella indicata nel terminale.
 
 ## Pagine e articoli
 
@@ -73,26 +71,11 @@ Compilare l’archetipo, scrivere il contenuto e rimuovere `draft = true` per pu
 
 Il titolo del front matter resta accessibile tramite un H1 nascosto; il titolo visibile si scrive nel Markdown con `#`. Il sottotitolo usa `***grassetto e corsivo***`.
 
-I crediti vengono generati dopo contenuto e fonti: © automatico, data di aggiornamento in italiano e voci vuote omesse. Non duplicarli nel Markdown. Per distinguere `lastmod` esplicito dal valore automatico di Hugo, il template legge il front matter TOML. Sotto 768 px le intestazioni dei crediti vanno a capo, con 10 px tra i blocchi.
-
-Esempio di compilazione dei crediti nel front matter:
-
-```toml
-photographers = ['Nome fotografo', 'Altro fotografo']
-photo_date = 'gennaio 2024'
-authors = ['Nome autore']
-lastmod = '2026-11-21'
-```
-
-Per ometterli usare elenchi vuoti (`[]`) e stringhe vuote (`''`). `photo_date` viene mostrato insieme ai fotografi, non come voce autonoma. Su desktop intestazione e contenuto restano sulla stessa riga quando lo spazio lo consente.
+I crediti sono generati dopo contenuto e fonti: © automatico, aggiornamento in italiano e voci vuote omesse. Non duplicarli nel Markdown. Il template legge il TOML per distinguere `lastmod` esplicito da quello automatico di Hugo. Per omettere i crediti usare elenchi e stringhe vuoti; `photo_date` compare solo insieme ai fotografi.
 
 ### Titoli, fonti e separatori
 
-H1/H2/H3 mantengono parole intere e usano `text-wrap: balance`. L’H1 misura 30,685 px sotto 768 px; su desktop usa `clamp(34px, 3.5vw, 48px)`.
-
-La barra H1 è fissa, spessa 5 px e larga quanto la riga più lunga. `main.js` misura il testo con `Range` e aggiorna `--heading-line-width` tramite `ResizeObserver`, resize e caricamento dei font. Senza JavaScript usa la larghezza del contenitore del titolo. H2/H3 condividono le barre del feed: 112 px a riposo, 224 px in hover/focus e spessore 3 px.
-
-Le barre usano `#b58b20`, con il bordo inferiore posizionato a `bottom: -8px` rispetto al titolo. H2/H3 si estendono con `scaleX(.5)` → `scaleX(1)` in 220 ms, senza spostare il testo; H1 non ha animazioni. Le regole interessano il corpo `.articles-story`, escludendo il titolo nascosto e la hero.
+I titoli nel corpo `.articles-story` mantengono parole intere e righe bilanciate. `main.js` misura la barra H1 con `Range` e `ResizeObserver`, aggiornando `--heading-line-width` dopo font e resize; senza JavaScript usa la larghezza del contenitore. Barre H2/H3 e separatori sono definiti in `main.css`, senza coinvolgere hero e titolo nascosto.
 
 Aprire la sezione **finale** delle fonti con:
 
@@ -112,7 +95,7 @@ Le immagini elaborabili da Hugo possono stare in `assets/` o nel bundle accanto 
 
 Il render hook aggiunge dimensioni e varianti responsive quando disponibili. La didascalia usa il titolo tra virgolette, oppure il testo alternativo; se entrambi mancano, è omessa.
 
-Le didascalie riprendono la tipografia della data iniziale: 16 px, interlinea 1,7 e colore attenuato. Conservare dimensioni o proporzioni delle immagini per evitare spostamenti del layout; i file in `static/` vengono pubblicati direttamente, senza la pipeline delle risorse Hugo.
+Conservare dimensioni o proporzioni delle immagini per evitare spostamenti del layout. I file in `static/` sono pubblicati direttamente; l’elaborazione delle anteprime dipende dal render hook o dal partial utilizzato.
 
 ### Archivio e filtri
 
@@ -132,27 +115,15 @@ Le varianti della hero sono larghe 768, 1440 e 2560 px, con qualità WebP 84; `w
 
 Home usa la hero completa; Privacy, Disclaimer, Crediti, Archivio del Polesine, archivio Articoli e singoli articoli quella compatta. Negli articoli `data-fit-title` abilita sotto 768 px parole intere, righe bilanciate e riduzione del font solo se necessaria. Il calcolo richiede JavaScript, si aggiorna dopo i font e al resize e non modifica il sottotitolo o il desktop.
 
-Da 960 px `.hero--home` usa `calc(clamp(480px, calc(100vh - 440px), 1000px) * .94)`; sotto 960 px l’altezza è 390 px, sotto 640 px è 340 px. La hero compatta desktop usa `clamp(310px, 40vh, 510px)`; su mobile l’altezza si adatta al contenuto. Titolo e sottotitolo desktop condividono `--hero-text-scale`, con fallback per browser che non supportano il relativo calcolo CSS.
-
-L’animazione del titolo usa `data-typewriter="pending"` e `.title-ink`: non estenderla ai titoli del corpo articolo, delle informative o della 404.
+Le altezze responsive sono definite in `main.css`; la hero compatta mobile si adatta al contenuto. L’animazione usa `data-typewriter="pending"` e `.title-ink`: non estenderla al corpo degli articoli, alle informative o alla 404.
 
 ### Ritorno in alto e navigazione
 
-Il partial condiviso `layouts/partials/back-to-top.html`, incluso da `baseof.html`, espone il pulsante su tutte le pagine. CSS e JavaScript sono centralizzati in `assets/css/main.css` e `assets/js/main.js`. Il pulsante resta nascosto finché la hero è visibile; oltre la hero compare dopo 12 px verso l’alto e scompare dopo 8 px verso il basso. Senza hero la soglia è metà finestra, al massimo 450 px. Quando nascosto è `inert`; il clic sposta il focus al logo e torna in alto senza riapparire durante il ritorno automatico.
+`back-to-top.html` è incluso da `baseof.html`; stile e comportamento sono in `main.css` e `main.js`. Il pulsante compare oltre la hero scorrendo verso l’alto, è `inert` quando nascosto e al clic riporta il focus al logo. Posizione e safe area tengono conto del footer visibile; senza hero la soglia dipende dalla finestra.
 
-| Finestra | Dimensione SVG | Posizione orizzontale | Spessore SVG |
-| --- | --- | --- | --- |
-| Da 1200 px | 60 × 60 px | 24 px dopo il limite del testo | `1.28` |
-| 768–1199 px | 30 × 30 px | 24 px dal bordo destro | `1.6` |
-| Sotto 768 px | 35 × 35 px | 10 px dal bordo destro | `2` |
+Il menu `details/summary` diventa espandibile sotto 1200 px; JavaScript gestisce Escape, clic esterno e cambio di breakpoint. Nei Contatti, Clipboard API copia l’email su HTTPS/localhost; senza supporto resta `mailto:`.
 
-Il cerchio ha diametro 64 px da 1200 px, 44 px sotto; lo chevron mantiene dimensioni e spessori indicati sopra. La distanza inferiore è 24 px (20 px sotto 768 px), rispettando la safe area; JavaScript aggiunge lo spazio occupato dal footer visibile e ricalcola al resize. Dissolvenza di 250 ms; design condiviso con le icone dei Contatti tramite la classe `social-circle`, senza modificare le icone esistenti. Hover attivo solo con puntatore preciso; focus da tastiera visibile. Con movimento ridotto non ci sono transizioni e il ritorno in alto è immediato. Le icone social restano indipendenti.
-
-Il menu usa `details/summary`; JavaScript gestisce Escape, clic esterno, selezione dei link e cambio di breakpoint. La busta nei Contatti copia l’email con Clipboard API su HTTPS/localhost; senza supporto resta il link `mailto:`.
-
-Il menu diventa espandibile sotto 1200 px. La copia email mostra «Copiato!» o «Copia non riuscita» per due secondi. Le ancore di sezione usano `scroll-margin-top: 24px`.
-
-Animazioni e scorrimento fluido rispettano `prefers-reduced-motion`. Preservare focus visibile, etichette accessibili e aree cliccabili di almeno 44 × 44 px.
+Preservare focus, etichette accessibili e controlli di almeno 44 × 44 px. Animazioni e scorrimento fluido rispettano `prefers-reduced-motion`.
 
 ## Risorse grafiche
 
@@ -174,17 +145,9 @@ Usare i file locali in `static/fonts/` e conservarne le licenze. Roboto è prese
 - **Mappa:** conservare proporzioni e scorrimento nel solo `.map-scroll`, utilizzabile da tastiera.
 - **Palette:** `main.css` imposta lo schema chiaro; ocra delle barre `#b58b20`, hover condiviso `--menu-hover`. Verificare il contrasto quando si cambiano colori o sfondi.
 
-### Riferimenti di layout
+### Layout condiviso
 
-| Componente | Indicazioni di manutenzione |
-| --- | --- |
-| Feed Home e Chi sono/Contatti | Da 960 px condividono `.content-layout--home`, massimo 1180 px e margini di almeno 32 px. |
-| Anteprime | Da 960 px foto 260 × 173 px e titoli 30 px; sotto 960 px foto larghe 190 px; sotto 640 px foto da 100 px e titoli 25 px. Mantenere le regole responsive separate. |
-| Mappa | Due SVG sovrapposti 2400 × 967, massimo 1600 px. Su mobile conserva una larghezza minima di 1128 px e scorre solo dentro `.map-scroll`. |
-| Logo e icone | PNG originale usato come maschera; senza supporto resta visibile il logo bianco. Icone header 25 × 25 px dentro controlli 44 × 44 px. |
-| Footer | Tre colonne desktop; sotto 640 px ritorno alla Home sopra copyright e informative. Link condivisi a Privacy, Disclaimer e credito autore. |
-
-`--menu-hover: #f2ca68` governa hover/focus condivisi; il menu aperto su bianco usa `#8a6516`.
+Le regole responsive sono in `main.css`: mantenere distinte Home, Articoli e livelli dell’Archivio. La mappa scorre soltanto in `.map-scroll`, utilizzabile da tastiera. Il footer usa tre colonne su desktop e si riordina su mobile; `body` e `.page-surface` in flexbox lo mantengono a fondo finestra nelle pagine corte, senza posizionamento fisso.
 
 ## Feature flags
 
@@ -218,15 +181,11 @@ Per la produzione usare il dominio assoluto corretto con `--baseURL` o in `hugo.
 
 ### Pagina 404
 
-`layouts/404.html` genera `public/404.html`, senza hero fotografica. In locale aprire `/404.html` per l’anteprima. Dopo il deploy controllare anche un URL inesistente annidato:
+`layouts/404.html` genera `public/404.html`, con header/footer ma senza hero fotografica o triangolo storico. `/404.html` serve per l’anteprima locale; sul deploy verificare un URL inesistente annidato, che deve rispondere **HTTP 404 senza redirect** e caricare le risorse. Non introdurre fallback SPA.
 
 ```powershell
 curl.exe -I https://DOMINIO-DEL-SITO/percorso/inesistente/
 ```
-
-Deve rispondere HTTP 404 senza redirect; verificare nel browser che le risorse si carichino. Aprire direttamente `/404.html` non verifica lo stato HTTP degli URL inesistenti.
-
-La pagina riusa header e footer, ma esclude foto, testi della hero e triangolo storico. Il metatag noindex dipende da `.Kind == "404"`. Non sono previsti redirect della pagina 404 o fallback SPA: verificare il comportamento effettivo sul deploy.
 
 ### Indicizzazione provvisoria
 
@@ -242,16 +201,7 @@ La pagina riusa header e footer, ma esclude foto, testi della hero e triangolo s
 
 Non aggiungere un blocco generale `Disallow: /` sul test: impedirebbe ai crawler di leggere il noindex. Non esiste un `robots.txt` nei sorgenti; controllare anche eventuali regole gestite da Cloudflare. I controlli locali non dimostrano che le impostazioni siano già attive online.
 
-Comandi di controllo dopo il deploy:
-
-```powershell
-curl.exe -I https://test.polesinefantasma.it/
-curl.exe -I https://test.polesinefantasma.it/privacy/
-curl.exe -I https://polesinefantasma.it/
-curl.exe -I https://www.polesinefantasma.it/
-```
-
-Le prime due risposte devono includere `X-Robots-Tag: noindex, nofollow`; i domini principali non devono riceverlo dalla regola del test. Il metatag HTML globale resta comunque indipendente dagli header HTTP: verificarli entrambi. Per gli URL `pages.dev` controllare separatamente preview e dominio di produzione del progetto.
+Dopo il deploy usare `curl.exe -I` su Home e informative del test, domini principali e URL `pages.dev`: il noindex HTTP deve restare limitato al test. Verificare anche il metatag HTML, indipendente dagli header.
 
 ### Rigenerare la mappa del Polesine
 
@@ -276,7 +226,7 @@ Evitare nomi e ID duplicati; per rimuovere un centro basta eliminarne l’oggett
 
 ### Mappa dinamica: pin degli articoli
 
-La homepage sovrappone `assets/images/mappa-polesine.svg` (territorio e acque), `assets/images/mappa-centri.svg` (pallini e nomi) e lo SVG dei pin generato da `layouts/partials/mappa/pin.html`. I tre livelli condividono dimensioni e viewBox; `.map-pins` in `assets/css/main.css` ne mantiene l'allineamento anche durante lo scorrimento mobile. Non ritagliarli separatamente.
+La Home sovrappone i due SVG geografici e i pin generati da `layouts/partials/mappa/pin.html`. Mantenere viewBox e dimensioni comuni, senza ritagli separati.
 
 #### Archivi e fonti
 
@@ -316,13 +266,11 @@ La conversione riutilizza `projection` di `scripts/genera-mappa-polesine.py`: EP
 
 `data/mappa/pin.toml` centralizza forma, dimensioni, colori, tipografia, area interattiva, offset e soglia `single_pin_from`. Il simbolo riutilizzabile mostra un pallino per 1 articolo, pin sovrapposti per 2–3 e un solo pin numerato da 4 in poi. La punta anteriore resta sulla coordinata geografica; i numeri si adattano alle cifre.
 
-I pin mantengono i link all?articolo o all?archivio senza JavaScript. Con JavaScript, clic/tocco o Invio/Spazio aprono una sola anteprima alla volta; stesso pin, X, Esc o interazione esterna la chiudono. Il focus passa alla chiusura e torna al pin quando necessario. Il popup desktop ? ancorato al pin e riposizionato nella finestra; sotto 768 px diventa un pannello inferiore con elenco scorrevole, intestazione fissa e safe area. Il Back to Top viene nascosto mentre il pannello mobile ? aperto.
+Senza JavaScript i pin rimandano all’articolo o all’archivio. `assets/js/map-popup.js` apre una sola anteprima, gestisce tastiera, chiusura e focus; sotto 768 px usa un pannello inferiore e nasconde il Back to Top.
 
-`data-articles-src` indica `data/mappa-articoli.<hash>.json`, con sole localit? pubblicate e articoli (`title`, `url`, `thumbnail`, `description`, `date`, `date_label`, `comune`). `dati-pin.html` ricava descrizione e data dai contenuti e riutilizza le miniature WebP 480?320. `assets/js/map-popup.js`, caricato da `pin.html` soltanto sulla mappa, scarica il JSON alla prima apertura e riutilizza la stessa richiesta; crea le immagini soltanto per il popup selezionato. In caso di errore offre il link originale e permette di ritentare. Archivio completo e indice geografico restano esclusi dal frontend.
+`data-articles-src` indica `data/mappa-articoli.<hash>.json`, prodotto da `dati-pin.html` con soli articoli/località pubblicati e miniature. Il JSON viene scaricato alla prima apertura e riutilizzato; le immagini sono create per il popup selezionato. In caso di errore restano link originale e possibilità di ritentare. Il catalogo geografico completo non viene inviato al frontend.
 
-Gli stili sono centralizzati nel blocco `.map-popup` di `assets/css/main.css`: larghezza desktop 360 px, altezza mobile massima 65dvh, soglia 767 px, avorio `--section-bg`, dettagli ocra `#A1741D`, font Oswald e transizioni 160?180 ms disabilitate con `prefers-reduced-motion`. La geometria e il contorno dei pin restano configurati separatamente in `data/mappa/pin.toml`.
-
-L?animazione dei pin usa il gruppo SVG `.map-pin-motion`, separato dall?area interattiva fissa. I parametri sono in `.map-pins` di `assets/css/main.css`: `--pin-lift: 8` (pixel schermo), `--pin-zoom: 1.09`, `--pin-duration: 260ms`, `--pin-easing: cubic-bezier(.22, 1, .36, 1)`. `map-popup.js` converte lo spostamento nelle unit? SVG, imposta l?origine sulla punta anteriore e porta il pin interagito in primo piano. L?hover ? limitato ai puntatori precisi su desktop; `aria-expanded` mantiene lo stato durante l?apertura del popup anche su mobile. Il gruppo `.map-pin-number` segue il centro della testa con la sola traslazione, mantenendo la dimensione originale del numero anche durante lo zoom. Il triangolo segue la testa animata tramite aggiornamenti per fotogramma durante la transizione. Con `prefers-reduced-motion` il cambio di stato ? immediato.
+Stili popup e animazioni sono nei blocchi `.map-popup` e `.map-pins` di `main.css`; la geometria dei simboli resta in `data/mappa/pin.toml`. `map-popup.js` converte gli spostamenti in unità SVG, mantiene la punta ancorata e i numeri leggibili. Preservare area interattiva fissa, `aria-expanded`, hover limitato ai puntatori precisi e `prefers-reduced-motion`.
 
 #### Verificare e risolvere problemi
 
@@ -332,14 +280,13 @@ python scripts/verifica-pin-mappa.py
 
 Richiede Hugo nel PATH e pyproj; verifica selezione, raggruppamenti, aggiornamenti, alias e dati invalidi in una copia temporanea sotto `.local-preview`. Per nomi sconosciuti o ambigui, l'avviso indica località e articolo: controllare `comune` e archivio, convertire se cambia il JSONC e ricompilare. Correggere coordinate sulla fonte, senza pin di ripiego. Dopo modifiche geografiche o di stile verificare anche allineamento, scorrimento mobile e focus nel browser.
 
-
 ### Feed RSS degli articoli
 
-Il feed `/articoli/index.xml` viene aggiornato automaticamente a ogni build tramite il formato RSS nativo di Hugo e il template `layouts/articoli/rss.xml`. Riutilizza `articles-pages.html` per includere soltanto gli articoli pubblicati, escludendo bozze, date future e contenuti scaduti anche nelle anteprime con bozze abilitate. Ordina per data di pubblicazione decrescente e include titolo, descrizione, data e link completo. L?icona RSS della homepage e il riferimento di scoperta automatica in `layouts/baseof.html` usano l?output RSS della sezione, senza dominio hardcoded.
+`layouts/articoli/rss.xml` usa la stessa selezione di `articles-pages.html`. Link RSS in Home e autodiscovery in `baseof.html` derivano dall’output della sezione, senza dominio hardcoded.
 
 ## Archivio del Polesine
 
-`/esplora/` usa la gerarchia Archivio → territorio → luogo/progetto → materiali, senza sidebar. Comuni, frazioni e località compaiono alla pari, in ordine alfabetico, **solo con materiale pubblicato**. Il contenitore segue la mappa Home: massimo 1600 px, margini 32 px desktop e 20 px sotto 768 px. Griglia: una colonna mobile, tre tablet, quattro da 1024 px e cinque da 1440 px; breadcrumb nei livelli successivi.
+`/esplora/` segue Archivio → territorio → luogo → materiali, senza sidebar. Comuni, frazioni e località sono elencati alfabeticamente solo con materiale pubblicato. Il contenitore e le griglie dei vari livelli sono definiti in `main.css`; il breadcrumb è nei livelli successivi.
 
 ### Catalogo e pubblicazione
 
@@ -353,9 +300,11 @@ Fonte unica: `data/archivio.json`. Gli ID usano minuscole, numeri e trattini; so
 | `gallerie` | `id`, `luogo_id`, `title`, `published`, `description`, `images` con `src`, `alt` e `thumbnail` facoltativa. |
 | `video`, `fonti` | `id`, `luogo_id`, `title`, `published`, `description`, `url`. |
 
-Per aggiungere materiale creare o aggiornare territorio e progetto, collegare i materiali, impostare `published` e ricompilare con `hugo`. L’upload delle immagini da solo non pubblica pagine. Il modello `layouts/partials/archivio/model.html` valida riferimenti e ID ed esclude articoli in bozza, futuri o scaduti, gallerie vuote e video/fonti senza URL. L’adapter `content/esplora/_content.gotmpl` genera solo HTML; `layouts/esplora/` e i partial `archivio/` lo visualizzano.
+Pubblicare territorio, luogo e almeno una risorsa valida: articolo non in bozza/futuro/scaduto, galleria non vuota, video o fonte con URL. Il modello `layouts/partials/archivio/model.html` valida ID e riferimenti; `content/esplora/_content.gotmpl` genera automaticamente pagine HTML di territori, luoghi e gallerie. Non è obbligatorio avere un articolo; il solo upload di immagini non pubblica pagine.
 
-Il catalogo contiene i 50 comuni di Rovigo, Cavarzere e otto frazioni di Adria: Baricetta, Bellombra, Bottrighe, Ca’ Emo, Cavanella Po, Fasana, Mazzorno Sinistro e Valliera, documentate dal [Piano performance comunale 2017–2019](https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686). Passetto e Voltascirocco sono elencate come località nel precedente piano di Protezione Civile, non aggiunte come frazioni; Panarella e Lama Pezzoli non appartengono all’elenco. Attualmente sono visibili sei territori, sette progetti e sette gallerie, comprese demo e prova CMS.
+`hugo.toml` monta `data/archivio.json` come risorsa virtuale `assets/data/archivio.json`, mantenendo gli asset esistenti. Il modello usa `resources.Get` per rigenerare anche con `hugo server`: non sostituirlo con `readFile`, che non attiva l’aggiornamento dell’adapter. Il JSON resta nella posizione originale e non viene pubblicato come asset.
+
+Il catalogo contiene i 50 comuni di Rovigo, Cavarzere e otto frazioni di Adria: Baricetta, Bellombra, Bottrighe, Ca’ Emo, Cavanella Po, Fasana, Mazzorno Sinistro e Valliera, documentate dal [Piano performance comunale 2017–2019](https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686). Passetto e Voltascirocco sono elencate come località nel precedente piano di Protezione Civile, non aggiunte come frazioni; Panarella e Lama Pezzoli non appartengono all’elenco.
 
 Gli ID determinano gli URL sotto `/esplora/`: rinominare i titoli non richiede nuovi ID. `territorio_id` sostituisce il vecchio `comune_id` dei progetti; cambiarlo sposta la scheda Archivio e richiede un redirect se già pubblicata, senza cambiare l’URL dell’articolo. Il catalogo è predisposto per Sveltia CMS, non installato; mappa e pin Home restano indipendenti.
 
@@ -363,11 +312,15 @@ Gli ID determinano gli URL sotto `/esplora/`: rinominare i titoli non richiede n
 
 Esplora mantiene titolo, sottotitolo e foto casuali da `assets/images/hero/*.webp`, con il fallback condiviso. Tutti i livelli usano la hero compatta; `baseof.html` richiama l’header dedicato `archivio/header.html`.
 
+Le gallerie mostrano nella hero soltanto «Fotografie», senza sottotitolo. Nei livelli territorio, luogo e galleria il titolo non viene ripetuto sotto il breadcrumb; nei livelli luogo e galleria è omessa anche la descrizione introduttiva, conservata nei dati.
+
 **Hero di territori e luoghi esclusivamente dalle immagini degli articoli associati**, mai dalle gallerie esterne: prima foto locale disponibile fra `hero_image`, `thumbnail` e immagini Markdown. `hero_image` nei dati può scegliere solo fra queste; senza foto pertinenti resta lo sfondo neutro. I percorsi con o senza `/` iniziale sono equivalenti. Il sottotitolo del territorio usa `subtitle`; quello del luogo deriva dal primo articolo con `hero_subtitle`, altrimenti è assente.
 
-Le gallerie accettano file in `assets/` o `static/` e URL HTTPS indipendenti dal provider. `thumbnail` può indicare una miniatura esterna; altrimenti si usa `src`. Hugo genera le varianti WebP locali e pubblica gli originali senza copie nei sorgenti. `assets/js/gallery.js`, caricato solo nelle gallerie, gestisce dialog, frecce, Esc e ritorno del focus; senza JavaScript si aprono gli originali. Storage S3/NAS e caricamenti CMS restano da integrare.
+Le gallerie accettano immagini locali in `assets/` o `static/`, oppure URL HTTPS. Hugo genera anteprime WebP locali; `thumbnail` consente un’anteprima separata. Per URL esterni senza `thumbnail`, la griglia carica direttamente `src`: fornire una miniatura per rimandare il download dell’originale alla lightbox.
 
-Fabbris riutilizza `assets/images/hero/dji_0973-copia.webp` e `static/images/articoli/fabbris/f1.webp`, `f2.webp`, `f3.webp`; le altre schede le proprie foto in `assets/images/hero/` e `assets/images/articoli/volkswagen-golf-gti.webp`. Video YouTube e fonte del Carlino aprono direttamente una nuova scheda, senza embed o pagina intermedia.
+`assets/js/gallery.js` gestisce dialog, frecce, Esc, swipe, focus e ripristino dello scorrimento. Carica solo l’originale selezionato e rimuove `src` alla chiusura; senza JavaScript il link apre l’originale. Le immagini mantengono le proporzioni. `ResizeObserver` e `load` aggiornano i bordi effettivi: frecce laterali desktop, inferiori mobile, didascalia sotto la foto e spazio di sicurezza quando necessario. Storage S3/NAS e caricamenti CMS restano da integrare.
+
+Video e fonti aprono il collegamento esterno, senza embed. Il template ricava l’ID dagli URL YouTube `watch`, `shorts`, `embed`, `live` o `youtu.be` e usa `https://i.ytimg.com/vi/ID/hqdefault.jpg` con lazy loading; per URL non riconosciuti conserva la copertina del luogo.
 
 ### Stemmi e Crediti
 
@@ -376,10 +329,6 @@ Per un simbolo proprio compilare `stemma` e `stemma_crediti`. Con `stemma` vuoto
 `stemma_crediti` separa `autore`, `provenienza`, `url_provenienza`, `url_originale`, `licenza`, `url_licenza`, `modifiche` e `note`. Dati ignoti restano vuoti o esplicitamente non documentati. Il vecchio `stemma_source` è sostituito da questi campi, da esporre anche nel futuro CMS senza duplicare attribuzioni.
 
 `crediti-stemmi.html` riusa `(partial "archivio/model.html" .Page).towns`: **solo i simboli visibili** entrano in `/crediti/`, collegata dal footer. Gli stemmi ereditati conservano nome e metadati del comune anche se non visibile; il percorso deduplica i simboli condivisi. Il segnaposto è escluso. Il catalogo completo rimane nel repository: aggiornare i dati e ricompilare, senza modificare la pagina.
-
-## Footer nelle pagine corte
-
-Flexbox su `body` e `.page-surface`, con altezza minima `100dvh` e fallback `100vh`, espande il contenuto nelle pagine corte. Header e footer mantengono le proprie dimensioni; nelle pagine lunghe il flusso resta naturale, senza posizionamento fisso o spazi compensativi.
 
 ## Risorse di terze parti: inventario e obblighi
 
@@ -397,7 +346,7 @@ Conservare copyright e licenze in `static/fonts/`, pubblicate sotto `/fonts/LICE
 | `inter-latin.woff2` | OFL 1.1, Inter Project Authors. `LICENSE-inter.txt`. |
 | `roboto-latin.woff2`, variante italic | OFL 1.1 secondo `LICENSE-roboto.txt`, Roboto Project Authors. Distribuito da Hugo ma non usato dal CSS. |
 
-[OFL 1.1](https://openfontlicense.org/open-font-license-official-text/) richiede copyright e licenza nelle copie e rispetto dei nomi riservati per i derivati, non un credito su ogni pagina. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), sezione 4: licenza, avvisi applicabili, modifiche e NOTICE se fornito. I Crediti non sostituiscono tali file. Ricevute, versioni/hash upstream e cronologia dei subset non sono disponibili; corrispondenza binaria non verificata (`fontTools` assente).
+[OFL 1.1](https://openfontlicense.org/open-font-license-official-text/) richiede copyright e licenza nelle copie e rispetto dei nomi riservati per i derivati, non un credito su ogni pagina. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), sezione 4: licenza, avvisi applicabili, modifiche e NOTICE se fornito. I Crediti non sostituiscono tali file. Provenienza dei subset e corrispondenza binaria non verificate.
 
 ### Cartografia e dati
 
@@ -424,19 +373,17 @@ Gli SVG in `assets/images/mappa-*.svg` combinano queste fonti: conservare attrib
 | `assets/images/il-polesine.jpg` | Fonte/licenza ignote; componente «La Storia» disabilitato. Il collegamento a Wikipedia non prova la provenienza dell’immagine. |
 | `screenshot/`, `docs/inspiration.md` | Materiale di sviluppo non pubblicato da Hugo; non trasferirne implicitamente licenze o attribuzioni al sito. |
 
-`COPYRIGHT.md` esclude le immagini dalla MIT ma non prova titolarità o autorizzazioni. Le varianti WebP non acquisiscono nuove licenze. EXIF/IPTC non analizzati sistematicamente (`Pillow` assente); le incertezze derivano dalla documentazione disponibile, non da una verifica completa dei file.
+`COPYRIGHT.md` esclude le immagini dalla MIT ma non prova titolarità o autorizzazioni. Le varianti WebP non acquisiscono nuove licenze. Metadati e autorizzazioni non sono stati verificati sistematicamente.
 
 ### Software e librerie
 
 Hugo: [Apache 2.0](https://github.com/gohugoio/hugo/blob/master/LICENSE). Gli script cartografici usano pyproj ([MIT](https://github.com/pyproj4/pyproj/blob/main/LICENSE)), basato su PROJ ([MIT](https://proj.org/en/stable/about.html)), e Shapely ([BSD 3-Clause](https://github.com/shapely/shapely/blob/main/LICENSE.txt)), basato su GEOS. Librerie ed eseguibili non sono distribuiti nel sito: se si ridistribuisce l’ambiente, verificare licenze delle versioni effettive e dipendenze transitive, includendo i relativi avvisi. La licenza degli strumenti non si trasferisce all’output.
 
-I quattro script in `assets/js/` sono vanilla: nessuna libreria frontend, CDN di font, dipendenza npm o modulo Hugo rilevato. YouTube e gli altri servizi sono link esterni. Nessun lockfile documenta l’intero ambiente: questo inventario non certifica le dipendenze dei binari installati.
+I quattro script in `assets/js/` sono vanilla: nessuna libreria frontend, CDN di font, dipendenza npm o modulo Hugo rilevato. YouTube e gli altri servizi sono link esterni; le anteprime video caricano immagini da `i.ytimg.com`. Nessun lockfile documenta l’intero ambiente: questo inventario non certifica le dipendenze dei binari installati.
 
-## Simboli territoriali: provenienza e inventario
+## Simboli territoriali: manutenzione
 
-I sei simboli preesistenti conservano le attribuzioni. I nuovi provengono dai portali ufficiali; Fiesso Umbertiano e Stienta dalle pagine file di Wikipedia. Per Canda, con portale in errore, è usata una copia dell’archivio Wikimedia: rappresentazione attuale e diritti da confermare. Ulteriori SVG non erano recuperabili; nessun raster è stato ridisegnato in vettoriale. Fonte ufficiale non equivale a licenza libera: le condizioni sconosciute restano indicate nel catalogo.
-
-In `static/images/comuni/` si conservano soltanto SVG ottimizzati e WebP, più il segnaposto condiviso. Raster: margini esterni rimossi, WebP qualità 94, lato massimo 512 px, nessun ingrandimento, alpha conservato dove presente; per gli originali opachi si elimina solo il bordo uniforme. SVG: viewBox sui limiti visibili, rimozione dei dati editor e delle definizioni inutilizzate, tracciati a tre decimali; vettori, proporzioni, copyright e metadati preservati.
+Le fonti puntuali sono in `stemma_crediti`: preservare attribuzioni e incertezze sui diritti. In `static/images/comuni/` usare SVG ottimizzati o WebP senza ridisegnare i simboli. Raster: rimuovere soltanto i margini esterni, lato massimo 512 px senza ingrandimenti, qualità WebP 94 e trasparenza preservata. SVG: mantenere proporzioni, tracciati, copyright e metadati, eliminando soltanto dati editor e definizioni inutilizzate.
 
 I campi facoltativi `stemma_viewbox`, `stemma_width`, `stemma_height` restano supportati dal renderer, ma non servono ai file già ritagliati. Originali piccoli o monocromatici, come Bagnolo di Po, richiedono risorse migliori dagli enti: non sono stati ricolorati o ricostruiti. Il futuro CMS potrà sostituire file e metadati senza cambiare template.
 

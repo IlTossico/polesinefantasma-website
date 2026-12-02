@@ -10,7 +10,7 @@
 {{ if eq $level "luogo" }}<li aria-current="page">{{ .Title }}</li>{{ else }}<li><a href="{{ $entity.path }}">{{ $entity.title }}</a></li><li aria-current="page">{{ .Title }}</li>{{ end }}
 {{ end }}
 </ol></nav>{{ end }}
-<h1>{{ .Title }}</h1>
+{{ if not (in (slice "comune" "luogo" "galleria") $level) }}<h1>{{ .Title }}</h1>{{ end }}
 {{ if eq $level "archivio" }}
 {{ $towns := sort (partial "archivio/model.html" .).towns "title" }}
 <div class="pol-archive-grid pol-archive-towns">
@@ -26,11 +26,10 @@
 <div class="pol-archive-grid">
 {{ range sort $entity.places "title" }}
 <a class="pol-archive-card" href="{{ .path }}">{{ partial "archivio/image.html" (dict "src" .cover "alt" "") }}
-<div class="pol-archive-card-body"><h2>{{ .title }}</h2><p>{{ $labels := slice }}{{ range .materials }}{{ $label := index (dict "articoli" "Articolo" "gallerie" "Fotografie" "video" "Video" "fonti" "Fonti esterne") .kind }}{{ $labels = $labels | append $label }}{{ end }}{{ delimit ($labels | uniq) " · " }}</p></div></a>
+<div class="pol-archive-card-body"><h2>{{ .title }}</h2><p>{{ $labels := slice }}{{ range .materials }}{{ $label := index (dict "articoli" "Articolo" "gallerie" "Fotografie" "video" "Video" "fonti" "Fonti esterne") .kind }}{{ $labels = $labels | append $label }}{{ end }}{{ range $index, $label := ($labels | uniq) }}{{ if $index }}<span class="pol-archive-type-separator"> · </span>{{ end }}<span class="pol-archive-type">{{ $label }}</span>{{ end }}</p></div></a>
 {{ end }}
 </div>
 {{ else if eq $level "luogo" }}
-{{ with $entity.description }}<p>{{ . }}</p>{{ end }}
 <div class="pol-archive-grid">
 {{ range $entity.materials }}
 {{ $href := .url | default "" }}{{ $external := in (slice "video" "fonti") .kind }}
@@ -39,13 +38,16 @@
 {{ $cover := $entity.cover }}
 {{ if eq .kind "articoli" }}{{ $href = (site.GetPage .page).RelPermalink }}{{ $cover = or .article.thumbnail .article.hero_image $cover }}{{ end }}
 {{ if eq .kind "gallerie" }}{{ $href = printf "%s%s/" $entity.path .id }}{{ $cover = (index .images 0).src }}{{ end }}
+{{ if eq .kind "video" }}
+  {{ $youtubeID := replaceRE `^https?://(?:(?:www\.|m\.)?youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|embed/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})(?:[?&#/].*)?$` "$1" $href }}
+  {{ if and (ne $youtubeID $href) (eq (len $youtubeID) 11) }}{{ $cover = printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $youtubeID }}{{ end }}
+{{ end }}
 <a class="pol-archive-card" href="{{ $href }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>
 {{ if eq .kind "fonti" }}<span class="pol-archive-placeholder" aria-hidden="true">{{ partial "icon.html" (dict "name" "document") }}</span>{{ else }}{{ partial "archivio/image.html" (dict "src" $cover "alt" "") }}{{ end }}
 <div class="pol-archive-card-body"><h2>{{ partial "icon.html" (dict "name" $icon) }} {{ $label }}{{ if $external }}<span class="sr-only"> (si apre in una nuova scheda)</span>{{ end }}</h2><p>{{ .description | default "Il nostro racconto" }}</p></div></a>
 {{ end }}
 </div>
 {{ else if eq $level "galleria" }}
-<p>{{ .Params.gallery.description }}</p>
 <div class="pol-archive-grid pol-archive-gallery">
 {{ range .Params.gallery.images }}
 {{ $original := .src }}{{ with partial "archivio/resource.html" .src }}{{ $original = .RelPermalink }}{{ end }}
@@ -53,10 +55,10 @@
 {{ end }}
 </div>
 <dialog class="pol-lightbox" aria-label="Galleria fotografica a schermo intero">
-<button type="button" data-close autofocus aria-label="Chiudi galleria">Chiudi ×</button>
-<button type="button" data-previous aria-label="Fotografia precedente">←</button>
+<button type="button" data-close autofocus aria-label="Chiudi galleria">{{ partial "icon.html" (dict "name" "close") }}</button>
+<button type="button" data-previous aria-label="Fotografia precedente"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
-<button type="button" data-next aria-label="Fotografia successiva">→</button>
+<button type="button" data-next aria-label="Fotografia successiva"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </dialog>
 {{ $js := resources.Get "js/gallery.js" | minify | fingerprint }}<script src="{{ $js.RelPermalink }}" defer></script>
 {{ end }}

@@ -516,7 +516,8 @@ body.page--404 { background: #f6f4ef; color: var(--anthracite); }
 
 /* Archivio: stessa larghezza e soglia responsive della mappa Home. */
 .pol-archive { background: #fff; padding: 32px 0 64px; }
-.pol-archive--archivio { background: #f6f4ef; }
+.pol-archive--archivio, .pol-archive--comune, .pol-archive--luogo, .pol-archive--galleria { background: #f6f4ef; }
+.hero--gallery .hero-title { padding-block: 0; }
 .pol-archive-inner { width: min(1600px, calc(100% - 64px)); margin-inline: auto; }
 .pol-archive h1 { font-family: 'Oswald', Arial, sans-serif; font-weight: 400; }
 .pol-archive-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
@@ -524,6 +525,8 @@ body.page--404 { background: #f6f4ef; color: var(--anthracite); }
 .pol-archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .pol-archive-towns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (min-width: 1024px) { .pol-archive-towns { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .pol-archive--comune .pol-archive-grid, .pol-archive--luogo .pol-archive-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .pol-archive--galleria .pol-archive-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1440px) { .pol-archive-towns { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .pol-archive-card { display: block; min-width: 0; overflow: hidden; border: 1px solid #dedede; border-radius: 3px; background: #fff; color: var(--ink); text-decoration: none; }
 .pol-archive-card:hover { border-color: var(--ink); }
@@ -531,6 +534,7 @@ body.page--404 { background: #f6f4ef; color: var(--anthracite); }
 .pol-archive-card > img, .pol-archive-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .pol-archive-card-body { padding: 14px; }
 .pol-archive-card h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 21px; font-weight: 600; }
+.pol-archive--comune .pol-archive-card h2, .pol-archive--luogo .pol-archive-card h2 { font-size: 25.2px; }
 .pol-archive-card p { margin: 0; }
 .pol-archive-town { padding: 24px; text-align: center; }
 .pol-archive-town > .pol-archive-crest { display: block; width: 100px; height: 100px; aspect-ratio: auto; object-fit: contain; margin: 0 auto 18px; }
@@ -538,19 +542,55 @@ body.page--404 { background: #f6f4ef; color: var(--anthracite); }
 .pol-archive--archivio .pol-archive-card h2 { font-size: 24.15px; line-height: 30px; }
 .pol-archive-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #f6f4ef; }
 .pol-archive-placeholder .icon { width: 48px; height: 48px; }
-.pol-lightbox { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 16px; border: 0; background: #171717; color: #fff; }
-.pol-lightbox[open] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
-.pol-lightbox [data-close] { grid-column: 1 / -1; justify-self: end; }
-.pol-lightbox button { background: #fff; color: #222; border: 1px solid #aaa; border-radius: 3px; padding: 10px 14px; cursor: pointer; align-self: center; }
-.pol-lightbox figure { margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-.pol-lightbox img { max-width: 100%; max-height: calc(100% - 64px); object-fit: contain; }
-.pol-lightbox figcaption { text-align: center; }
+.pol-archive--luogo .pol-archive-placeholder .icon { width: 72px; height: 72px; }
+.pol-lightbox { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); border: 0; background: #171717; color: #fff; }
+.pol-lightbox[open] { display: grid; grid-template-columns: 44px 44px minmax(0, 1fr) 44px; grid-template-rows: 44px minmax(0, 1fr); gap: 8px; }
+.pol-lightbox [data-close] { grid-area: 1 / 4; }
+.pol-lightbox [data-previous] { grid-area: 1 / 1; }
+.pol-lightbox [data-next] { grid-area: 1 / 2; }
+.pol-lightbox button { display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: #fff; border: 0; padding: 10px; cursor: pointer; }
+.pol-lightbox button:focus-visible { outline-color: #fff; outline-offset: -3px; }
+.pol-lightbox figure { grid-area: 2 / 1 / 3 / -1; margin: 0; min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; touch-action: pan-y pinch-zoom; }
+.pol-lightbox img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.pol-lightbox figcaption { max-height: 25dvh; overflow-y: auto; overflow-wrap: anywhere; text-align: center; }
+@media (max-width: 767px), (hover: none), (pointer: coarse) {
+ .pol-lightbox[open] { grid-template-columns: 44px minmax(0, 1fr) 44px; grid-template-rows: 44px minmax(0, 1fr) var(--mobile-photo-reserve, 0px); row-gap: 0; }
+ .pol-lightbox [data-close] { grid-area: 1 / 3; }
+ .pol-lightbox [data-previous] { position: fixed; left: max(8px, env(safe-area-inset-left)); bottom: max(8px, env(safe-area-inset-bottom)); }
+ .pol-lightbox [data-next] { position: fixed; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); }
+ .pol-lightbox figure { grid-area: 2 / 1 / 3 / -1; }
+ .pol-lightbox img { align-self: end; }
+ .pol-lightbox figure { margin-top: 8px; }
+ .pol-lightbox figcaption { padding-inline: 52px; transform: translateY(calc(-1 * var(--photo-letterbox, 0px))); }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+ .pol-lightbox[open] { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+ .pol-lightbox [data-close] { grid-area: 1 / 3; }
+ .pol-lightbox [data-previous] { position: fixed; left: max(8px, calc(var(--photo-left, 60px) - 48px)); top: calc(var(--photo-center-y, 50dvh) - 22px); }
+ .pol-lightbox [data-next] { position: fixed; left: min(calc(100% - 52px), calc(var(--photo-right, 100%) + 4px)); top: calc(var(--photo-center-y, 50dvh) - 22px); }
+ .pol-lightbox figure { grid-area: 2 / 2; }
+}
 .pol-gallery-open { overflow: hidden; }
+.pol-gallery-open body { position: fixed; top: var(--gallery-scroll-top); left: 0; right: 0; }
 @media (max-width: 767px) {
  .pol-archive-inner { width: calc(100% - 40px); }
  .pol-archive { padding-top: 24px; }
+ .pol-archive--comune { padding-top: 12px; }
  .pol-archive-grid { grid-template-columns: 1fr; gap: 16px; }
- .pol-lightbox { padding: 10px; }
- .pol-lightbox[open] { gap: 6px; }
- .pol-lightbox button { padding: 10px; }
+ .pol-archive--galleria .pol-archive-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+ .pol-archive--comune .pol-archive-grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 12px; }
+ .pol-archive--comune .pol-archive-card { display: flex; flex-direction: column; }
+ .pol-archive--comune .pol-archive-card > img, .pol-archive--comune .pol-archive-placeholder { flex-shrink: 0; aspect-ratio: 21 / 9; }
+ .pol-archive--comune .pol-archive-card-body { display: flex; flex-direction: column; flex: 1; padding: 8px; }
+ .pol-archive--comune .pol-archive-card h2 { display: block; margin-bottom: 2px; font-size: 18px; line-height: 21px; overflow-wrap: anywhere; hyphens: auto; }
+ .pol-archive--comune .pol-archive-card p { display: flex; flex-wrap: wrap; gap: 0 12px; overflow: hidden; font-size: 13px; line-height: 17px; }
+ .pol-archive--comune .pol-archive-type-separator { display: none; }
+ .pol-archive--comune .pol-archive-type { position: relative; white-space: nowrap; }
+ /* Il separatore nella spaziatura viene nascosto all'inizio di ogni riga. */
+ .pol-archive--comune .pol-archive-type::before { content: '·'; position: absolute; left: -8px; }
+ .pol-archive--archivio .pol-archive-towns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+ .pol-archive--archivio .pol-archive-town { display: grid; grid-template-rows: 52px 1fr auto; gap: 4px; height: 137px; padding: 10px; }
+ .pol-archive--archivio .pol-archive-town > .pol-archive-crest { width: 52px; height: 52px; margin: 0 auto; }
+ .pol-archive--archivio .pol-archive-town h2 { margin: 0; font-size: 18px; line-height: 20px; }
+ .pol-archive--archivio .pol-archive-town p { margin-top: -8px; font-size: 13px; line-height: 16px; }
 }

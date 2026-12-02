@@ -1176,6 +1176,51 @@
   ],
   "luoghi": [
     {
+      "id": "ciabatta",
+      "title": "ciabatta",
+      "published": true,
+      "cover": "",
+      "description": "",
+      "hero_image": "",
+      "territorio_id": "adria"
+    },
+    {
+      "id": "test1",
+      "title": "test1",
+      "published": true,
+      "cover": "",
+      "description": "",
+      "hero_image": "",
+      "territorio_id": "rovigo"
+    },
+    {
+      "id": "test2",
+      "title": "test2",
+      "published": true,
+      "cover": "",
+      "description": "",
+      "hero_image": "",
+      "territorio_id": "rovigo"
+    },
+    {
+      "id": "test3",
+      "title": "test3",
+      "published": true,
+      "cover": "",
+      "description": "",
+      "hero_image": "",
+      "territorio_id": "rovigo"
+    },
+    {
+      "id": "ex-centro-commerciale-prisma",
+      "title": "Ex Centro Commerciale Prisma",
+      "published": true,
+      "cover": "",
+      "description": "",
+      "hero_image": "",
+      "territorio_id": "porto-viro"
+    },
+    {
       "id": "fabbris",
       "title": "Ex Concessionario M. Fabbris",
       "published": true,
@@ -1399,6 +1444,46 @@
     }
   ],
   "fonti": [
+    {
+      "id": "fonte-test1",
+      "luogo_id": "test1",
+      "title": "Fonti esterne",
+      "published": true,
+      "description": "Instagram — Polesine Fantasma.",
+      "url": "https://www.instagram.com/polesine_fantasma/"
+    },
+    {
+      "id": "fonte-test2",
+      "luogo_id": "test2",
+      "title": "Fonti esterne",
+      "published": true,
+      "description": "Instagram — Polesine Fantasma.",
+      "url": "https://www.instagram.com/polesine_fantasma/"
+    },
+    {
+      "id": "fonte-test3",
+      "luogo_id": "test3",
+      "title": "Fonti esterne",
+      "published": true,
+      "description": "Instagram — Polesine Fantasma.",
+      "url": "https://www.instagram.com/polesine_fantasma/"
+    },
+    {
+      "id": "fonte-ciabatta",
+      "luogo_id": "ciabatta",
+      "title": "ciabatta",
+      "published": true,
+      "description": "ciabatta",
+      "url": "https://www.instagram.com/polesine_fantasma/"
+    },
+    {
+      "id": "fonte-ex-centro-commerciale-prisma",
+      "luogo_id": "ex-centro-commerciale-prisma",
+      "title": "Fonti esterne",
+      "published": true,
+      "description": "Polesine24 — Ex Centro Commerciale Prisma.",
+      "url": "https://www.polesine24.it/24/2019/08/28/news/prisma-monumento-allabbandono-45466/"
+    },
     {
       "id": "fonte-fabbris",
       "luogo_id": "fabbris",
