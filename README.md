@@ -6,9 +6,9 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 
 | Voce | Stato attuale |
 | --- | --- |
-| Versione | **v0.4.2** <br> Homepage, Articoli e Archivio del Polesine disponibili in locale. |
+| Versione | **v0.5.0** <br> Homepage, Articoli e Archivio del Polesine disponibili in locale. |
 | Ultimo aggiornamento di questa panoramica | **2 dicembre 2026**. |
-| Sito | **In sviluppo.** <br>Articoli con sei demo e una prova CMS; Archivio `/esplora/` con dodici luoghi in sette territori e sette gallerie, comprese le prove. Catalogo predisposto per i 50 comuni di Rovigo, Cavarzere e otto frazioni di Adria: compaiono solo i territori con materiale pubblicato. Da finalizzare contenuti, CMS, storage esterno e ricerca. |
+| Sito | **In sviluppo.** <br>Articoli con sei demo e una prova CMS; Archivio `/esplora/` con dodici luoghi in sette territori e sette gallerie, comprese le prove. Catalogo predisposto per i 50 comuni di Rovigo, Cavarzere e otto frazioni di Adria: compaiono solo i territori con materiale pubblicato. Da finalizzare contenuti, storage esterno e ricerca. |
 | Ultimi interventi completati | Griglie responsive dell’Archivio e lightbox aggiornate. Rigenerazione automatica delle pagine territoriali anche durante gli aggiornamenti di `hugo server`. |
 | Lingue | IT, **EN da valutare** |
 | Pubblicazione definitiva | **Incompleta.** <br>Versione Hugo su test.polesinefantasma.it e dominio definitivo con coming-soon. |
@@ -110,7 +110,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| CMS | **Predisposto**  | Implementato Pages CMS, risultato non soddisfacence, alla ricerca di alternativa. Inizialmente le immagini saranno tutte locali al sito. Caricare solo immagini necessarie all'articolo in WebP, Hugo gestisce le anteprime e resto. |
+| CMS | **Da pianificare**  | Sveltia CMS non è adeguato alla implementazione dell'Archivio sul Polesine e richiederebbe di essere riscritto, valuto di passare a Directus CMS con host su NAS locale + database PostgreSQL 17. Se ha successo ed è valido, possibile migrazione del framework da Hugo a Astro per migliore integrazione con Directus. |
 | Esplora e NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla sezione Esplora. |
 | ~~Email~~ | Completo | ~~Collegare Gmail a Alias Cloudflare per miglior sicurezza, abilita "Email Address Obfuscation" di Cloudflare.~~ |
 
@@ -164,8 +164,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 ## Idee per il sito e funzionalità da valutare
 
-Spunti iniziali da discutere, non requisiti approvati né attività già pianificate. Le idee confermate potranno diventare attività di sviluppo.
-Vedi [Inspiration](docs/inspiration.md) per siti web di riferimento.
+Vedi [Inspiration](docs/inspiration.md).
 
 | Idea | Possibile sviluppo |
 | --- | --- |

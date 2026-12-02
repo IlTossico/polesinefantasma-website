@@ -1,6 +1,6 @@
 # Risorse e manutenzione tecnica
 
-Il [README](../README.md) contiene panoramica e attività aperte. Qui sono raccolte le istruzioni di manutenzione. `public/`, `resources/` e `.local-preview/` sono output o strumenti locali ignorati da Git: non modificarli come sorgenti.
+Il [README](../README.md) contiene panoramica e attività aperte. Qui sono raccolte le istruzioni di manutenzione. `public/`, `resources/` e `.local-preview/` sono output o strumenti locali ignorati da Git: non modificarli come sorgenti. `.local-preview/` è eliminabile: per nuove verifiche usare cartelle temporanee con pulizia finale, anche in caso di errore.
 
 ## Mappa dei sorgenti
 
