@@ -109,6 +109,8 @@ Nell’archivio mobile la selezione aggiorna i risultati senza chiudere il panne
 
 ### Foto e titoli hero
 
+`assets/images/hero/captions.json` associa il percorso sorgente della fotografia al solo nome del luogo. Le voci vuote non mostrano nulla: non ricavare nomi dai contenuti dimostrativi. La didascalia segue la foto selezionata, anche casuale e nel fallback senza JavaScript; è esclusa da articoli, singoli luoghi dell’Archivio e relative gallerie. Nelle pagine territoriali descrive la fotografia, non necessariamente il territorio della pagina.
+
 Aggiungere le foto WebP in `assets/images/hero/` e ricompilare. Hugo genera varianti responsive senza ingrandire gli originali. La selezione casuale evita, quando possibile, l’ultima foto salvata in `sessionStorage` (`polesine-hero-last`). Conservare `hero/background.webp` e `static/images/hero-fallback.webp` come fallback.
 
 Le varianti della hero sono larghe 768, 1440 e 2560 px, con qualità WebP 84; `width`, `height` e `srcset` sono ricavati dalle immagini. Un `<template>` evita il download della foto non scelta. Senza JavaScript si usa il fallback; senza storage la scelta resta casuale ma può ripetersi.

@@ -12,4 +12,6 @@
   {{ $full := $source | fingerprint }}
   {{ $srcset = $srcset | append (printf "%s %dw" $full.RelPermalink $source.Width) }}
 {{ end }}
-{{ return (dict "key" $source.Name "src" $large.RelPermalink "srcset" (delimit $srcset ", ") "width" $large.Width "height" $large.Height) }}
+{{ $captions := (resources.Get "images/hero/captions.json") | transform.Unmarshal }}
+{{ $caption := index $captions (strings.TrimPrefix "/" $source.Name) | default "" }}
+{{ return (dict "key" $source.Name "src" $large.RelPermalink "srcset" (delimit $srcset ", ") "width" $large.Width "height" $large.Height "caption" $caption) }}

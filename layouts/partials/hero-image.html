@@ -18,7 +18,7 @@
   {{ end }}
   {{/* Il template è inerte: il browser scarica solo la foto scelta, prima del resto dell'header. */}}
   <template id="hero-image-template"><img class="hero-image" sizes="100vw" width="{{ $fallback.width }}" height="{{ $fallback.height }}" alt="" fetchpriority="high"></template>
-  <noscript><img class="hero-image" src="{{ $fallback.src }}" srcset="{{ $fallback.srcset }}" sizes="100vw" width="{{ $fallback.width }}" height="{{ $fallback.height }}" alt="" fetchpriority="high"></noscript>
+  <noscript><img class="hero-image" src="{{ $fallback.src }}" srcset="{{ $fallback.srcset }}" sizes="100vw" width="{{ $fallback.width }}" height="{{ $fallback.height }}" alt="" fetchpriority="high">{{ with $fallback.caption }}<p class="hero-caption">{{ . }}</p>{{ end }}</noscript>
   <script>
     (() => {
       const photos = {{ $photos }};
@@ -34,9 +34,16 @@
       image.srcset = selected.srcset;
       image.src = selected.src;
       template.replaceWith(image);
+      if (selected.caption) {
+        const caption = document.createElement('p');
+        caption.className = 'hero-caption';
+        caption.textContent = selected.caption;
+        image.after(caption);
+      }
       try { sessionStorage.setItem('polesine-hero-last', selected.key); } catch {}
     })();
   </script>
 {{ else }}
   <img class="hero-image" src="{{ $fallback.src }}" srcset="{{ $fallback.srcset }}" sizes="100vw" width="{{ $fallback.width }}" height="{{ $fallback.height }}" alt="" fetchpriority="high"{{ if $article }} style="--hero-position: {{ .Params.hero_position | default "center 48%" }}; --hero-position-mobile: {{ or .Params.hero_position_mobile .Params.hero_position "center 50%" }}"{{ end }}>
+  {{ if not $article }}{{ with $fallback.caption }}<p class="hero-caption">{{ . }}</p>{{ end }}{{ end }}
 {{ end }}

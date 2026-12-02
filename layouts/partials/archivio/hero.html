@@ -1,8 +1,10 @@
 {{ if not .Params.level }}
   {{ partial "hero-image.html" . }}
 {{ else }}
+  {{ $showCaption := eq .Params.level "comune" }}
   {{ with partial "archivio/resource.html" .Params.entity.hero }}
     {{ $data := partial "hero-image-data.html" . }}
     <img class="hero-image" src="{{ $data.src }}" srcset="{{ $data.srcset }}" sizes="100vw" width="{{ $data.width }}" height="{{ $data.height }}" alt="" fetchpriority="high">
+    {{ if $showCaption }}{{ with $data.caption }}<p class="hero-caption">{{ . }}</p>{{ end }}{{ end }}
   {{ end }}
 {{ end }}
