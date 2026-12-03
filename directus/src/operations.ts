@@ -5,6 +5,98 @@ import { object, string } from './types.ts';
 import { photoFolder, importFolder } from './flows.ts';
 import type { FlowSpec } from './flows.ts';
 import { diagnostic, progress, incompatibility } from './diagnostics.ts';
+import { editorialPresets, articleBookmarks, retiredFieldCollections } from './model.ts';
+import { mapRecords } from './flow-scripts.ts';
+
+/** Migrazione editoriale mirata: metadati, preset e sole etichette geografiche derivate. */
+export async function configureEditorial(api: Api, model: Model, flows: FlowSpec[]): Promise<void> {
+  const fields=(await api.get('/fields') as Json[]).map(object);
+  const collections=(await api.get('/collections') as Json[]).map(object);
+  const operations=await api.all('/operations');
+  const presets=await api.all('/presets');
+  const user=object(await api.get('/users/me?fields=id'));
+  if (!string(user.id)) throw new Error('Utente corrente non identificato.');
+  for (const spec of editorialPresets())
+    if (presets.filter(p => p.collection === spec.collection && !p.user && !p.role && !p.bookmark).length > 1)
+      throw new Error(`Preset globali duplicati: ${string(spec.collection)}.`);
+  for (const spec of articleBookmarks())
+    if (presets.filter(p => p.collection === spec.collection && p.bookmark === spec.bookmark && !p.user && !p.role).length > 1)
+      throw new Error(`Segnalibri condivisi duplicati: ${string(spec.bookmark)}.`);
+  const patches:{path:string;body:Row}[]=[];
+  let newMapField:Model['fields'][number] | undefined;
+  for (const field of model.fields) {
+    const old=fields.find(f => f.collection === field.collection && f.field === field.field);
+    if (!old && field.collection === 'pf_articoli' && field.field === 'posizione_mappa') { newMapField=field; continue; }
+    if (!old || old.type !== field.type) throw new Error(`Campo mancante o tipo inatteso: ${field.collection}.${field.field}. Nessuna ricreazione ammessa.`);
+    const meta:Row={};
+    for (const key of ['display','display_options','options','hidden','readonly','width','sort','translations','note'])
+      if (key in field.meta && !contains(object(old.meta)[key],field.meta[key])) meta[key]=field.meta[key]!;
+    if (Object.keys(meta).length) patches.push({path:`/fields/${field.collection}/${field.field}`,body:{meta}});
+  }
+  const photo=model.collections.find(c => c.collection === 'pf_fotografie')!;
+  const oldPhoto=collections.find(c => c.collection === photo.collection);
+  if (!oldPhoto) throw new Error('Catalogo fotografico mancante.');
+  if (object(oldPhoto.meta).display_template !== photo.meta.display_template)
+    patches.push({path:'/collections/pf_fotografie',body:{meta:{display_template:photo.meta.display_template!}}});
+  for (const spec of flows) for (const operation of spec.operations.filter(op => op.key === 'photo_records')) {
+    const old=operations.find(op => op.id === operation.id);
+    if (!old || old.flow !== operation.flow || old.type !== 'exec') throw new Error('Operazione fotografica mancante o differente.');
+    const previous=string(object(old.options).code), next=string(object(operation.options).code);
+    if (previous !== next) {
+      if (previous.replace(/,\s*demo:\s*false\b/,'') !== next) throw new Error('Flow fotografico modificato: revisione necessaria prima della migrazione.');
+      patches.push({path:`/operations/${string(operation.id)}`,body:{options:operation.options!}});
+    }
+  }
+  for (const collection of retiredFieldCollections) {
+    const field=fields.find(f => f.collection === collection && f.field === 'demo');
+    if (field && (field.type !== 'boolean' || object(field.schema).is_primary_key === true))
+      throw new Error(`Campo da rimuovere inatteso: ${collection}.demo.`);
+  }
+  // Conserva in memoria tutti i valori delle tabelle interessate, escluso il solo campo rimosso.
+  const contentDigest = async (collection:string):Promise<string> => digest((await api.all(`/items/${collection}`))
+    .map(({demo: _removed,posizione_mappa:_derived,...row}) => row).sort((a,b) => string(a.id).localeCompare(string(b.id))));
+  const before=new Map<string,string>();
+  for (const collection of retiredFieldCollections) before.set(collection,await contentDigest(collection));
+  const geography=await api.all('/items/pf_geografia');
+  const geoDigest=(rows:Row[]):string => digest(rows.map(({title:_label,...row}) => row).sort((a,b) => string(a.id).localeCompare(string(b.id))));
+  if (newMapField) await api.post('/fields/pf_articoli',newMapField as unknown as Json);
+  for (const patch of patches) await api.patch(patch.path,patch.body);
+  for (const spec of editorialPresets()) {
+    const globals=presets.filter(p => p.collection === spec.collection && !p.user && !p.role && !p.bookmark);
+    // Aggiorna anche il preset personale corrente, che prevale sul default globale.
+    const targets=[...globals,...presets.filter(p => p.collection === spec.collection && p.user === user.id && !p.bookmark)];
+    for (const old of targets) {
+      const body:Row={layout:spec.layout!,
+        layout_query:{...object(old.layout_query ?? {}),...object(spec.layout_query)},
+        layout_options:{...object(old.layout_options ?? {}),...object(spec.layout_options)}};
+      if (!contains(old,body)) await api.patch(`/presets/${String(old.id)}`,body);
+    }
+    if (!globals.length) await api.post('/presets',{...spec,bookmark:null,user:null,role:null});
+  }
+  for (const spec of articleBookmarks()) {
+    const old=presets.find(p => p.collection === spec.collection && p.bookmark === spec.bookmark && !p.user && !p.role);
+    const body:Row={...spec,user:null,role:null,search:null,filter:spec.filter ?? null};
+    if (!old) await api.post('/presets',body);
+    else if (!contains(old,body)) await api.patch(`/presets/${String(old.id)}`,body);
+  }
+  for (const row of geography) {
+    const oldLabel=`${string(row.name)} (${string(row.comune)})`;
+    if (row.name === row.comune && row.title === oldLabel) await api.patch(`/items/pf_geografia/${string(row.id)}`,{title:row.name!});
+  }
+  await configureFlows(api,flows.filter(spec => spec.operations.some(op => op.key === 'map_records')));
+  const articles=await api.all('/items/pf_articoli?fields=id,posizione_mappa,localita_id.id,localita_id.latitude,localita_id.longitude');
+  for (const row of mapRecords({articles})) await api.patch(`/items/pf_articoli/${string(row.id)}`,{posizione_mappa:row.posizione_mappa!});
+  for (const collection of retiredFieldCollections)
+    if (fields.some(f => f.collection === collection && f.field === 'demo')) await api.removeDemoField(collection);
+  for (const collection of retiredFieldCollections)
+    if (await contentDigest(collection) !== before.get(collection)) throw new Error(`Contenuti variati durante la migrazione: ${collection}. Verificare eventuali scritture concorrenti.`);
+  const after=(await api.get('/fields') as Json[]).map(object);
+  if (after.some(f => retiredFieldCollections.some(c => c === f.collection) && f.field === 'demo'))
+    throw new Error('Rimozione del campo incompleta.');
+  if (geoDigest(geography) !== geoDigest(await api.all('/items/pf_geografia')))
+    throw new Error('Dati geografici variati oltre alle etichette: verificare eventuali scritture concorrenti.');
+  diagnostic('Configurazione editoriale applicata. Contenuti conservati; nessuna importazione o ricreazione dello schema.');
+}
 
 export async function configureFlows(api: Api, specs: FlowSpec[]): Promise<void> {
   diagnostic('[Flow] Lettura di cartelle, Flow e operazioni esistenti: verifica della configurazione eventualmente parziale.');
@@ -139,8 +231,23 @@ export function orderedItems(plan: Plan, model: Model): Item[] {
 
 export async function importItems(api: Api, plan: Plan, model: Model): Promise<void> {
   const items = orderedItems(plan,model);
+  const singletons=new Set(model.collections.filter(c => c.meta.singleton === true).map(c => c.collection));
   const present = new Map<string,Row>();
-  for (const c of Object.keys(plan.rows)) for (const r of await api.all(`/items/${c}`)) present.set(`${c}:${string(r.id)}`,r);
+  for (const c of Object.keys(plan.rows)) {
+    let rows:Row[];
+    if (singletons.has(c)) {
+      if (plan.rows[c]!.length !== 1) throw new Error(`Il piano richiede un solo record per il singleton ${c}.`);
+      const row=object(await api.get(`/items/${c}`));
+      // Un singleton vuoto restituisce i default e id:null, non un elenco vuoto.
+      if (row.id === null) rows=[];
+      else {
+        if (!string(row.id) || row.id !== plan.rows[c]![0]!.id)
+          throw new Error(`Singleton esistente differente: ${c}. Nessuna sovrascrittura.`);
+        rows=[row];
+      }
+    } else rows=await api.all(`/items/${c}`);
+    for (const r of rows) present.set(`${c}:${string(r.id)}`,r);
+  }
   for (const [collection,rows] of Object.entries(plan.rows)) {
     const sources=new Map([...present].filter(([key]) => key.startsWith(`${collection}:`)).map(([,row]) => [row.source_id,row.id]));
     for (const row of rows) if (sources.has(row.source_id) && sources.get(row.source_id) !== row.id)
@@ -151,6 +258,11 @@ export async function importItems(api: Api, plan: Plan, model: Model): Promise<v
     const old = present.get(`${collection}:${string(row.id)}`);
     if (!old) continue;
     for (const [k,v] of Object.entries(row)) {
+      const field=model.fields.find(f => f.collection === collection && f.field === k);
+      // PostgreSQL real conserva float32; il JSON API ne restituisce la forma decimale breve.
+      if (field?.schema?.data_type === 'real' && field.type === 'float' &&
+          typeof old[k] === 'number' && typeof v === 'number' && Number.isFinite(old[k]) && Number.isFinite(v) &&
+          Math.fround(old[k]) === Math.fround(v)) continue;
       if (canonical(old[k] ?? null) !== canonical(v ?? null)) throw new Error(`Record esistente differente: ${collection}/${string(row.id)} campo ${k}. Nessuna sovrascrittura.`);
     }
   }
@@ -159,7 +271,9 @@ export async function importItems(api: Api, plan: Plan, model: Model): Promise<v
   for (const {collection,row} of items) {
     progress('Importazione record',created+skipped+1,items.length,`${collection}/${string(row.id)} — ${present.has(`${collection}:${string(row.id)}`) ? 'già presente':'da creare'}`);
     if (present.has(`${collection}:${string(row.id)}`)) { skipped++; continue; }
-    await api.post(`/items/${collection}`,row); created++;
+    if (singletons.has(collection)) await api.patch(`/items/${collection}`,row);
+    else await api.post(`/items/${collection}`,row);
+    created++;
   }
   console.log(`Record creati: ${created}; già presenti identici: ${skipped}.`);
 }

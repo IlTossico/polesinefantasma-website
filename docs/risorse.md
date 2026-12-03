@@ -1,6 +1,18 @@
 # Risorse e manutenzione tecnica
 
-Gli strumenti del CMS indipendente sono in [`directus/`](../directus/README.md): TypeScript strict, UUID nativi per PK/FK, UUIDv5 per l’importazione con ID originali in `source_id`, Flow fotografici, slug separati e manifest offline del ripristino controllato. L’editoria ordinaria si svolge nell’interfaccia Directus. Il sito Hugo non legge dati dal CMS; lo stato remoto parziale richiede inventario e verifica prima della nuova configurazione.
+Gli strumenti del CMS sono in [`directus/`](../directus/README.md). Directus resta indipendente dal sito Hugo. L'importazione comprende 729 record e 63 file; gli ID originali sono conservati in `source_id`, con PK/FK UUID native e UUIDv5 deterministici per gli importati. Il campo `demo` è stato rimosso senza eliminare contenuti.
+
+Il volume uploads deve essere scrivibile dall'utente Directus. Lo snapshot `directus/exports/schema-workflow-2026-12-03.json`, ignorato da Git, conserva lo schema ma non contenuti, storage, preset o Flow.
+
+## Manutenzione Directus
+
+- Home e Impostazioni sono singleton: l'importatore distingue il record assente (`id: null`) e blocca le sovrascritture. Le coordinate PostgreSQL `real` sono confrontate alla precisione float32; il default articolo usa l'apostrofo tipografico per evitare l'escape esposto da Directus 12.7.
+- `npm.cmd run editorial` prepara il piano; `npm.cmd run editorial -- --execute --confirm IMPRONTA` applica la configurazione gestita con le credenziali nell'ambiente. Non reimporta né elimina record. **Gli script non sono ancora allineati alle ultime regolazioni via API:** possono ricreare Compatta e ripristinare note e opzioni fotografiche precedenti.
+- Articoli ha tre segnalibri condivisi sulla stessa collezione: Tutti gli articoli (Confortevole), Mappa e Workflow editoriale. I preset personali possono prevalere sul default. `lastmod` è una data editoriale, non un timestamp automatico.
+- Il Kanban usa `draft`, `review` e `published`. Il filtro modificabile include tutte le bozze/revisioni e i pubblicati con `date` fra `$NOW(-3 months)` e `$NOW`. Il trascinamento richiede il permesso di aggiornare `status`; il limite configurato è 1000 schede.
+- La mappa legge la cache GeoJSON `posizione_mappa`, derivata dal repertorio in ordine `[longitudine, latitudine]`. Due Flow la aggiornano dopo modifiche ad articoli o repertorio; **Sincronizza mappa — manuale** recupera gli articoli selezionati. Servono permessi di lettura sul campo e sulle relazioni. Coordinate non valide producono `null`; la sincronizzazione avviene dopo il salvataggio.
+- Catalogo e selettore fotografico usano la galleria nativa. Per le anteprime servono MIME e dimensioni corretti: i metadati delle 12 fotografie importate sono stati corretti senza cambiare i binari. `il-polesine.jpg` contiene un PNG. L'anteprima del File non ritaglia l'immagine; la nota sul fallback resta solo sotto Miniatura.
+- Limiti nativi: anteprime M2O senza dimensioni configurabili, finestre laterali, nessun pulsante toolbar per alternare Confortevole/Compatta. I campi tecnici nascosti restano selezionabili nel menu colonne degli amministratori. Nessuna estensione personalizzata installata.
 
 Il [README](../README.md) contiene panoramica e attività aperte. Qui sono raccolte le istruzioni di manutenzione. `public/`, `resources/` e `.local-preview/` sono output o strumenti locali ignorati da Git: non modificarli come sorgenti. `.local-preview/` è eliminabile: per nuove verifiche usare cartelle temporanee con pulizia finale, anche in caso di errore.
 

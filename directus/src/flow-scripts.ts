@@ -13,7 +13,7 @@ export function photoRecords(data: Row): Row {
   const linked = new Set(existing.map(row => row.file));
   const rows = files.filter(file => !linked.has(file.id)).map(file => ({
     id: file.id!, file: file.id!, title: file.title || file.filename_download || 'Fotografia',
-    alt: '', caption: '', credits: '', demo: false,
+    alt: '', caption: '', credits: '',
   }));
   return { rows, has_rows: rows.length > 0 };
 }
@@ -23,6 +23,26 @@ export function verifyPhotoRace(data: Row): boolean {
   const existing = new Set((data.after_create as Row[]).map(row => row.file));
   if (!planned.every(row => existing.has(row.file))) throw new Error('Catalogazione incompleta: ripetere Catalogare fotografie selezionate dalla libreria File.');
   return true;
+}
+
+/** Payload batch nativo: aggiorna soltanto la cache geografica, senza toccare stato o testo. */
+export function mapRecords(data: Row): Row[] {
+  const rows:Row[]=[];
+  for (const article of data.articles as Row[]) {
+    const place=article.localita_id && typeof article.localita_id === 'object' && !Array.isArray(article.localita_id)
+      ? article.localita_id : {};
+    const latitude=place.latitude, longitude=place.longitude;
+    const valid=typeof latitude === 'number' && typeof longitude === 'number' &&
+      Number.isFinite(latitude) && Number.isFinite(longitude) && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180;
+    const point=valid ? {type:'Point',coordinates:[longitude,latitude]} : null;
+    const old=article.posizione_mappa;
+    if (point === null && (old === null || old === undefined)) continue;
+    if (point && old && typeof old === 'object' && !Array.isArray(old) && old.type === 'Point' &&
+        Array.isArray(old.coordinates) && old.coordinates.length === 2 &&
+        old.coordinates[0] === longitude && old.coordinates[1] === latitude) continue;
+    rows.push({id:article.id!,posizione_mappa:point});
+  }
+  return rows;
 }
 
 export function createSlug(data: Row): Row {

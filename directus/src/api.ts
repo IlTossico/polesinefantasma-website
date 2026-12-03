@@ -4,6 +4,7 @@ import { object, string } from './types.ts';
 import type { Json, Row, Asset } from './types.ts';
 import { importFolder } from './flows.ts';
 import { diagnostic, remoteFailure, sanitize } from './diagnostics.ts';
+import { retiredFieldCollections } from './model.ts';
 
 export function connect(fetcher?: typeof globalThis.fetch) {
   const url = process.env.DIRECTUS_URL ?? 'http://10.10.0.20:8055';
@@ -28,6 +29,11 @@ export function connect(fetcher?: typeof globalThis.fetch) {
   async function get(path: string): Promise<Json> { return request('GET',path); }
   async function post(path: string, body: Json): Promise<Json> { return request('POST',path,body); }
   async function patch(path: string, body: Json): Promise<Json> { return request('PATCH',path,body); }
+  async function removeDemoField(collection: string): Promise<void> {
+    if (!retiredFieldCollections.some(c => c === collection)) throw new Error('Collezione non autorizzata alla rimozione del campo.');
+    const path=`/fields/${collection}/demo`;
+    await safe('DELETE',path,`${collection}.demo`,() => client.request(customEndpoint({path,method:'DELETE'})));
+  }
   async function all(path: string): Promise<Row[]> {
     const result: Row[] = [];
     for (let offset=0;;offset+=100) {
@@ -49,6 +55,6 @@ export function connect(fetcher?: typeof globalThis.fetch) {
     data.append('file',new Blob([readFileSync(a.path)]),a.filename);
     await safe('POST','/files',`File ${a.id} (${a.filename})`,() => client.request(uploadFiles(data)));
   }
-  return { get,post,patch,all,upload,snapshot:async (): Promise<unknown> => safe('GET','/schema/snapshot','Snapshot dello schema',() => client.request(schemaSnapshot())) };
+  return { get,post,patch,all,upload,removeDemoField,snapshot:async (): Promise<unknown> => safe('GET','/schema/snapshot','Snapshot dello schema',() => client.request(schemaSnapshot())) };
 }
 export type Api = ReturnType<typeof connect>;

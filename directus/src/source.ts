@@ -25,7 +25,8 @@ export function frontMatter(text: string): { meta: Row; body: string } {
   return { meta: object(JSON.parse(JSON.stringify(parse(m[1]!)))), body: m[2]! };
 }
 export function articleTemplate(): string {
-  return frontMatter(branchFile('archetypes/articoli.md')).body.replace(/{{[^\n]+}}/g, 'Titolo articolo');
+  // L'apostrofo tipografico evita l'escape SQL esposto nel default da Directus 12.7.
+  return frontMatter(branchFile('archetypes/articoli.md')).body.replace(/{{[^\n]+}}/g, 'Titolo articolo').replace("l'album", 'l’album');
 }
 function normalize(name: string): string { return name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); }
 function walk(dir: string): string[] {
@@ -51,7 +52,7 @@ export function buildPlan(): Plan {
     const a = asset(path), id = `foto-${a.sha256.slice(0,32)}`;
     photoByPath.set(key,id);
     if (!(rows.pf_fotografie ?? []).some(r => r.id === id)) add('pf_fotografie', { id, title:basename(path), file:a.id,
-      source_path:key, sha256:a.sha256, demo:false });
+      source_path:key, sha256:a.sha256 });
     return id;
   }
   const catalogIds = new Map<string,string>();
@@ -90,17 +91,16 @@ export function buildPlan(): Plan {
   const originalGeo = object(JSON.parse(stripped.replace(/("(?:\\.|[^"\\])*")|,\s*(?=[}\]])/g, (_all,quoted: string | undefined) => quoted ?? '')));
   const geoSource = new Map(list(originalGeo.localita).map(r => [string(r.id),r]));
   for (const [id,v] of Object.entries(object(geo.locations))) {
-    const g = object(v); add('pf_geografia',{id,name:g.name!,comune:g.comune!,title:`${string(g.name)} (${string(g.comune)})`,
+    const g = object(v); add('pf_geografia',{id,name:g.name!,comune:g.comune!,title:g.name === g.comune ? g.name! : `${string(g.name)} (${string(g.comune)})`,
       latitude:g.latitude!,longitude:g.longitude!,place:geoSource.get(id)?.place ?? '',
       originale:{ ...geoSource.get(id), sources:originalGeo.sources ?? {} }});
   }
-  const articleMap = new Map<string,string>(), demoArticles = new Set<string>();
+  const articleMap = new Map<string,string>();
   const articlePhotos = new Map<string,Set<string>>();
   for (const p of walk('content/articoli').filter(p => p.endsWith('.md') && !p.endsWith('/_index.md'))) {
     const {meta:m,body} = frontMatter(read(p));
     const slug = p.slice('content/articoli/'.length).replace(/(?:\/index)?\.md$/,'');
     const id = slug; articleMap.set(`/articoli/${slug}`,id);
-    const demo = m.demo === true || /^demo-|test[_-]/.test(basename(p)); if (demo) demoArticles.add(id);
     const matches = object(geo.lookup)[normalize(string(m.comune))];
     if (!Array.isArray(matches) || matches.length !== 1) throw new Error(`Località articolo non univoca: ${p}`);
     const dateText = string(m.photo_date), months = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
@@ -111,7 +111,7 @@ export function buildPlan(): Plan {
       localita_id:matches[0]!,description:m.description ?? '',hero_image:photo(string(m.hero_image)),thumbnail:photo(string(m.thumbnail)),
       hero_title:m.hero_title ?? '',hero_subtitle:m.hero_subtitle ?? '',photo_year:year ? Number(year):null,
       photo_month:month ? Number(month):monthIndex >= 0 ? monthIndex+1:null,lastmod:m.lastmod || null,
-      publish_date:m.publishDate || null,expiry_date:m.expiryDate || null,body,source_path:p,legacy:m,demo});
+      publish_date:m.publishDate || null,expiry_date:m.expiryDate || null,body,source_path:p,legacy:m});
     const associated = new Set<string>();
     for (const src of [string(m.hero_image),string(m.thumbnail),...Array.from(body.matchAll(/!\[[^\]]*\]\(<?([^\s)>]+)>?(?:\s+"[^"]*")?\)/g), match => match[1]!)]) {
       const image = photo(src); if (image) associated.add(image);
@@ -122,14 +122,11 @@ export function buildPlan(): Plan {
       if (Array.isArray(m[key])) (m[key] as Json[]).forEach((v,i) => { if (typeof v === 'string') junction(`pf_articoli_${key}`,id,catalog(c,v),i+1); });
   }
   const fractionMap = new Map(list(archive.frazioni).map(r => [string(r.id),string(r.comune_id)]));
-  const demoPlaces = new Set<string>();
-  for (const r of list(archive.articoli)) if (demoArticles.has(articleMap.get(string(r.page)) ?? '')) demoPlaces.add(string(r.luogo_id));
   for (const r of list(archive.luoghi)) {
     const territory = string(r.territorio_id), fraction = fractionMap.has(territory) ? territory : null;
-    const demo = demoPlaces.has(string(r.id)) || /^test|ciabatta/.test(string(r.id)); if (demo) demoPlaces.add(string(r.id));
     add('pf_luoghi',{id:r.id!,title:r.title!,published:r.published!,description:r.description ?? '',
       comune_id:fraction ? fractionMap.get(fraction)!:territory,frazione_id:fraction,territorio_originale:territory,
-      cover:photo(string(r.cover)),hero_image:photo(string(r.hero_image)),demo});
+      cover:photo(string(r.cover)),hero_image:photo(string(r.hero_image))});
   }
   for (const r of list(archive.articoli)) {
     const target = articleMap.get(string(r.page)); if (!target) throw new Error('Articolo associato inesistente.');
@@ -141,7 +138,7 @@ export function buildPlan(): Plan {
   }
   for (const r of list(archive.articoli)) for (const image of articlePhotos.get(articleMap.get(string(r.page)) ?? '') ?? []) associate(image,string(r.luogo_id));
   for (const [key,c] of [['gallerie','pf_gallerie'],['video','pf_video'],['fonti','pf_fonti']] as const) for (const r of list(archive[key])) {
-    const out: Row = {...r,demo:demoPlaces.has(string(r.luogo_id))}; delete out.images;
+    const out: Row = {...r}; delete out.images;
     add(c,out);
     if (key === 'gallerie') list(r.images).forEach((image,i) => {
       const id = photo(string(image.src)); if (!id) throw new Error('Fotografia senza file.');
@@ -172,8 +169,6 @@ export function buildPlan(): Plan {
   add('pf_impostazioni',{id:'globali',title:config.title!,description:object(config.params).description!,email:contacts.email!,
     facebook:contacts.facebook!,instagram:contacts.instagram!,youtube:contacts.youtube!,
     wikipedia_triangle:object(object(config.params).features).wikipediaTriangle ?? false});
-  // Le fotografie condivise con contenuti reali non vanno marcate eliminabili automaticamente.
-  warnings.push('Demo: marcati articoli e materiali di prova; fotografie condivise da valutare manualmente prima di eliminare.');
   warnings.push('Markdown e metadati originali preservati: i percorsi Hugo saranno risolti nella futura integrazione frontend.');
   for (const c of slugCollections) for (const row of rows[c] ?? []) row.slug = row.id!;
   return remapPlan({rows,assets,warnings},buildModel(articleTemplate()));

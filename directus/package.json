@@ -11,6 +11,7 @@
     "plan": "node src/cli.ts plan",
     "reset-plan": "node src/cli.ts reset-plan",
     "configure": "node src/cli.ts configure",
+    "editorial": "node src/cli.ts editorial",
     "import": "node src/cli.ts import",
     "snapshot": "node src/cli.ts snapshot"
   },

@@ -1,6 +1,41 @@
 import type { Collection, Field, Model, Relation, Row } from './types.ts';
 import { slugCollections } from './flows.ts';
 
+export const photoTemplate = '{{file}} {{file.filename_download}}';
+export const retiredFieldCollections = ['pf_articoli','pf_luoghi','pf_fotografie','pf_gallerie','pf_video','pf_fonti'] as const;
+
+export const articleColumns = ['hero_image','title','date','status','localita_id','authors','lastmod'];
+
+export function editorialPresets(): Row[] {
+  return [
+    {collection:'pf_articoli',layout:'tabular',
+      layout_query:{tabular:{fields:articleColumns,sort:['-date'],limit:25}},
+      layout_options:{tabular:{spacing:'comfortable',widths:{hero_image:180,title:360,date:180,status:180,localita_id:260,authors:260,lastmod:190}}}},
+    {collection:'pf_fotografie',layout:'cards',
+      layout_query:{cards:{sort:['title'],limit:50}},
+      layout_options:{cards:{imageSource:'file',title:'{{file.filename_download}}',subtitle:'{{title}}',size:6,imageFit:'contain',icon:'photo'}}},
+  ];
+}
+
+export function articleBookmarks(): Row[] {
+  const all=editorialPresets().find(p => p.collection === 'pf_articoli')!;
+  return [
+    {...all,bookmark:'Tutti gli articoli',icon:'view_agenda'},
+    {...all,bookmark:'Compatta',icon:'view_headline',
+      layout_query:{tabular:{fields:articleColumns.filter(f => f !== 'hero_image'),sort:['-date'],limit:50}},
+      layout_options:{tabular:{...((all.layout_options as Row).tabular as Row),spacing:'compact'}}},
+    {collection:'pf_articoli',bookmark:'Mappa',icon:'map',layout:'map',
+      layout_query:{map:{sort:['-date'],limit:1000}},
+      layout_options:{map:{geometryField:'posizione_mappa',displayTemplate:'{{title}} — {{localita_id.title}}',clusterData:true}}},
+    {collection:'pf_articoli',bookmark:'Workflow editoriale',icon:'view_kanban',layout:'kanban',
+      filter:{_or:[{status:{_in:['draft','review']}},{_and:[{status:{_eq:'published'}},{date:{_gte:'$NOW(-3 months)',_lte:'$NOW'}}]}]},
+      layout_query:{kanban:{limit:1000}},
+      layout_options:{kanban:{groupField:'status',titleField:'title',dateField:'date',textField:'localita_id',
+        imageSource:null,tagsField:null,userField:null,showUngrouped:false,
+        groupOrder:{groupField:'status',sortMap:{draft:0,review:1,published:2}}}}},
+  ];
+}
+
 export function buildModel(template: string): Model {
   const collections: Collection[] = [], fields: Field[] = [], relations: Relation[] = [];
   const label = (name: string): Row[] => [{ language: 'it-IT', translation: name }];
@@ -28,7 +63,10 @@ export function buildModel(template: string): Model {
     const file = target === 'directus_files';
     const f = field(c, n, title, 'uuid', { interface: file ? 'file-image' : 'select-dropdown-m2o',
       special: [file ? 'file' : 'm2o'], required,
-      options: { enableCreate: true, enableSelect: true, template: '{{title}}' }, ...meta }, { is_nullable: !required,data_type:'uuid' });
+      options: { enableCreate: true, enableSelect: true, template: target === 'pf_fotografie' ? photoTemplate : '{{title}}',
+        ...(target === 'pf_fotografie' ? {enableLink:true}:{}) },
+      ...(target === 'pf_fotografie' ? {display:'related-values',display_options:{template:'{{file}}'}}:{}),
+      ...(file && c === 'pf_fotografie' ? {display:'image',display_options:{circle:false}}:{}), ...meta }, { is_nullable: !required,data_type:'uuid' });
     relations.push({ collection: c, field: n, related_collection: target, schema: { on_delete: 'RESTRICT' },
       meta: { many_collection: c, many_field: n, one_collection: target, one_field: inverse, one_deselect_action: 'nullify' } });
     if (inverse) field(target, inverse, title, 'alias', { interface: 'list-o2m', special: ['o2m'],
@@ -99,9 +137,9 @@ export function buildModel(template: string): Model {
   field('pf_luoghi', 'description', 'Descrizione', 'text');
   field('pf_luoghi', 'territorio_originale', 'ID territoriale originale', 'string', { hidden: true });
   for (const [n, t] of [['cover', 'Fotografia dell’anteprima'], ['hero_image', 'Preferenza hero']]) ref('pf_luoghi', n!, t!, 'pf_fotografie');
-  field('pf_luoghi', 'demo', 'Contenuto dimostrativo', 'boolean');
   for (const [n, t] of [['name', 'Nome geografico'], ['comune', 'Comune'], ['place', 'Tipo geografico'], ['title', 'Località / Comune']]) field('pf_geografia', n!, t!);
-  field('pf_geografia', 'latitude', 'Latitudine', 'float'); field('pf_geografia', 'longitude', 'Longitudine', 'float');
+  field('pf_geografia', 'latitude', 'Latitudine', 'float', {}, {data_type:'real'});
+  field('pf_geografia', 'longitude', 'Longitudine', 'float', {}, {data_type:'real'});
   field('pf_geografia', 'originale', 'Dati geografici e fonti originali', 'json');
   ref('pf_fotografie', 'file', 'File originale', 'directus_files', null, true);
   fields.at(-1)!.schema!.is_unique = true;
@@ -112,14 +150,13 @@ export function buildModel(template: string): Model {
   for (const [n, t] of [['alt', 'Testo alternativo'], ['caption', 'Didascalia'], ['credits', 'Crediti']]) field('pf_fotografie', n!, t!, 'text');
   field('pf_fotografie', 'source_path', 'Percorso sorgente originale', 'string', { hidden: true });
   field('pf_fotografie', 'sha256', 'Impronta del file', 'string', { hidden: true });
-  field('pf_fotografie', 'photo_date', 'Data scatto', 'date'); field('pf_fotografie', 'demo', 'Contenuto dimostrativo', 'boolean');
+  field('pf_fotografie', 'photo_date', 'Data scatto', 'date');
   many('pf_fotografie', 'fotografi', 'Fotografi', 'pf_fotografi'); many('pf_fotografie', 'tags', 'Tag', 'pf_tag');
   many('pf_fotografie', 'luoghi', 'Luoghi associati', 'pf_luoghi');
   many('pf_fotografie', 'comuni', 'Comuni associati', 'pf_comuni');
   many('pf_fotografie', 'frazioni', 'Frazioni associate', 'pf_frazioni');
   for (const c of ['pf_gallerie', 'pf_video', 'pf_fonti']) {
     descriptive(c); ref(c, 'luogo_id', ({ pf_gallerie: 'Gallerie fotografiche', pf_video: 'Video', pf_fonti: 'Fonti esterne' } as Record<string,string>)[c]!, 'pf_luoghi', c.slice(3), true);
-    field(c, 'demo', 'Contenuto dimostrativo', 'boolean');
     if (c !== 'pf_gallerie') field(c, 'url', 'Collegamento esterno', 'string', { note: 'Inserire un URL completo HTTPS.' });
   }
   field('pf_gallerie', 'credits', 'Crediti generali della galleria', 'text');
@@ -134,12 +171,16 @@ export function buildModel(template: string): Model {
   }
   article('title', 'Titolo');
   article('status', 'Stato', 'string', 'generali', { interface: 'select-dropdown', options: {
-    choices: [{ text: 'Bozza', value: 'draft' }, { text: 'Pubblicato', value: 'published' }] } }, { default_value: 'draft' });
-  article('date', 'Data articolo', 'date');
-  ref('pf_articoli', 'localita_id', 'Località / Comune', 'pf_geografia', null, false, { group: 'generali' });
+    choices: [{ text: 'Bozza', value: 'draft' }, { text: 'Da revisionare', value: 'review' }, { text: 'Pubblicato', value: 'published' }] } }, { default_value: 'draft' });
+  article('date', 'Data articolo', 'date', 'generali', {display:'datetime',display_options:{format:'dd/MM/yyyy',relative:false}});
+  fields.find(f => f.collection === 'pf_articoli' && f.field === 'status')!.meta.display = 'labels';
+  fields.find(f => f.collection === 'pf_articoli' && f.field === 'status')!.meta.display_options = {
+    choices:[{text:'Bozza',value:'draft',color:'#A2B5CD'},{text:'Da revisionare',value:'review',color:'#FFC23B'},{text:'Pubblicato',value:'published',color:'#2ECDA7'}]};
+  ref('pf_articoli', 'localita_id', 'Località', 'pf_geografia', null, false,
+    { group: 'generali',display:'related-values',display_options:{template:'{{title}}'} });
   article('description', 'Descrizione anteprima', 'text');
   for (const [n,t] of [['hero_image', 'Immagine Hero'], ['thumbnail', 'Miniatura (facoltativo)']])
-    ref('pf_articoli', n!, t!, 'pf_fotografie', null, false, { group: 'hero', note: 'La miniatura vuota utilizza l’immagine Hero.' });
+    ref('pf_articoli', n!, t!, 'pf_fotografie', null, false, { group: 'hero', width:'full', note: 'La miniatura vuota utilizza l’immagine Hero. Aprire la fotografia per l’anteprima grande del file.' });
   article('hero_title', 'Titolo Hero', 'string', 'hero'); article('hero_subtitle', 'Sottotitolo Hero', 'string', 'hero');
   many('pf_articoli', 'authors', 'Autori', 'pf_autori', 'crediti'); many('pf_articoli', 'photographers', 'Fotografi', 'pf_fotografi', 'crediti');
   article('photo_year', 'Anno scatto (facoltativo)', 'integer', 'crediti', { interface:'select-dropdown',
@@ -147,7 +188,11 @@ export function buildModel(template: string): Model {
     note: 'Anno indipendente dal mese; è consentito indicare solo l’anno.' });
   article('photo_month', 'Mese scatto (facoltativo)', 'integer', 'crediti', { interface: 'select-dropdown', options: {
     choices: ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'].map((m,i) => ({ text:m, value:i+1 })) } });
-  many('pf_articoli', 'tags', 'Tag', 'pf_tag', 'crediti'); article('lastmod', 'Ultimo aggiornamento editoriale (facoltativo)', 'date', 'crediti');
+  many('pf_articoli', 'tags', 'Tag', 'pf_tag', 'crediti');
+  article('lastmod', 'Ultima modifica', 'date', 'crediti', {display:'datetime',display_options:{format:'dd/MM/yyyy',relative:false},
+    note:'Data dell’ultima modifica editoriale; campo esistente, non aggiornato automaticamente da Directus.'});
+  const authors=fields.find(f => f.collection === 'pf_articoli' && f.field === 'authors')!;
+  authors.meta.display='related-values'; authors.meta.display_options={template:'{{item.label}}'};
   many('pf_articoli', 'fotografie_corpo', 'Fotografie nel contenuto', 'pf_fotografie', 'crediti');
   article('publish_date', 'Pubblicazione programmata (facoltativo)', 'timestamp', 'programmazione');
   article('expiry_date', 'Scadenza (facoltativo)', 'timestamp', 'programmazione', { note: 'Esclude dalla pubblicazione senza cancellare il contenuto.' });
@@ -156,7 +201,9 @@ export function buildModel(template: string): Model {
     note: 'Includere il titolo visibile con #. Conservare attributi Hugo, shortcode e ## Fonti e riferimenti {.article-sources}. Collegare le immagini anche in Fotografie nel contenuto per proteggerne i riferimenti; riutilizzare i file con /assets/ID.' }, { default_value: template });
   article('source_path', 'Percorso originale', 'string', 'generali', { hidden: true });
   article('legacy', 'Metadati originali', 'json', 'generali', { hidden: true });
-  article('demo', 'Contenuto dimostrativo', 'boolean', 'crediti');
+  article('posizione_mappa', 'Posizione mappa (derivata)', 'json', 'generali', {hidden:true,readonly:true,
+    interface:'map',options:{geometryType:'Point'},
+    note:'GeoJSON tecnico sincronizzato dalla località del repertorio geografico; non modificare direttamente.'});
   many('pf_luoghi', 'articoli', 'Articoli associati', 'pf_articoli');
   field('pf_luoghi_articoli', 'published', 'Associazione pubblicata', 'boolean');
   for (const [n,t] of [['title','Titolo'], ['body','Testo Markdown'], ['layout','Layout originale']]) field('pf_pagine', n!, t!, n === 'body' ? 'text' : 'string',
@@ -172,6 +219,8 @@ export function buildModel(template: string): Model {
   // Protegge i riferimenti originali e impedisce campi tecnici nelle sezioni editoriali.
   for (const f of fields) if (f.field === 'legacy' || f.field === 'source_path') f.meta.readonly = true;
   for (const f of fields) {
+    if (['source_id','source_path','sha256','legacy','originale','territorio_originale'].includes(f.field))
+      f.meta = {...f.meta,hidden:true,readonly:true};
     if (f.field === 'id')
       f.meta = {...f.meta,special:['uuid'],hidden:true,readonly:true};
     if (f.field === 'title' && !['pf_geografia','pf_hero'].includes(f.collection)) f.meta.required = true;
@@ -188,6 +237,7 @@ export function buildModel(template: string): Model {
     if (rootOrder.includes(c.collection)) c.meta.sort = rootOrder.indexOf(c.collection);
     if (c.meta.group === 'pf_gestione') c.meta.sort = ['pf_home','pf_hero','pf_pagine','pf_impostazioni'].indexOf(c.collection);
     if (['pf_autori','pf_fotografi','pf_tag'].includes(c.collection)) c.meta.display_template = '{{label}}';
+    if (c.collection === 'pf_fotografie') c.meta.display_template = photoTemplate;
     fields.filter(f => f.collection === c.collection).sort((a,b) => Number(a.meta.sort)-Number(b.meta.sort))
       .forEach((f,i) => { f.meta.sort=i; });
   }

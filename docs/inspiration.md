@@ -66,7 +66,51 @@ cose di Niccccccolo
 ## Rifacciamo tutto da capo
 
 - testare directus su unraid
-- se valido, richiedere licenza
+- ~~se valido, richiedere licenza~~
 - creare nuovo branch per migrare ad astra
 - nuovo branch per migrare a directus?
 - chiedi a chatgpt come salvare directus e database su duplicati e gdrive
+
+
+
+## Estensioni Directus da creare
+
+### Interfaccia fotografica
+
+**Priorità alta**
+
+- Anteprime grandi (400–500 px) nei campi Hero e Miniatura.
+- Immagini con proporzioni originali, senza ritagli.
+- Nome del file e pulsanti di gestione.
+- Selettore fotografico in una finestra centrale e ampia.
+- Griglia fotografica con ricerca e filtri.
+- Riutilizzabile in tutto il CMS.
+
+### Kanban avanzato
+
+**Priorità media**
+
+- Selettore temporale rapido: 1, 3, 6, 12 mesi oppure tutti, applicato soltanto agli articoli pubblicati.
+- Intervallo temporale attivo sempre visibile.
+- Bozze e articoli da revisionare sempre visibili, indipendentemente dalla data.
+- Pallini colorati nelle intestazioni delle colonne: grigio per Bozza, giallo per Da revisionare, verde per Pubblicato.
+- Eventuali avatar dei collaboratori sulle schede.
+- Riutilizzabile nel futuro Kanban delle esplorazioni.
+
+### Finestre centrali
+
+**Priorità bassa**
+
+- Sostituire i pannelli laterali di selezione e modifica con finestre centrali.
+- Maggiore spazio disponibile.
+- Applicazione più generale all’interfaccia del CMS.
+
+
+## Estensioni da valutare in futuro
+
+| Estensione | Funzione |
+| --- | --- |
+|Editor Markdown avanzato |	Inserimento fotografico direttamente dal catalogo |
+|Wiki e documenti |	Organizzazione in stile Notion |
+|Dashboard PF |	Statistiche, attività recenti e progetti |
+|Kanban esplorazioni avanzato |	Pianificazione e assegnazione delle attività |

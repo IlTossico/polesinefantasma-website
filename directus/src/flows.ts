@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { stripTypeScriptTypes } from 'node:module';
 import type { Json, Row } from './types.ts';
-import { fileKeys, photoRecords, verifyPhotoRace, createSlug, updateSlug } from './flow-scripts.ts';
+import { fileKeys, photoRecords, verifyPhotoRace, mapRecords, createSlug, updateSlug } from './flow-scripts.ts';
 
 export const photoFolder = { id:'db2c415f-a16e-4e45-8b6a-fdc91c7c75d0', name:'Fotografie Polesine Fantasma' };
 export const importFolder = { id:'7553f642-277d-4c87-8414-4d7b569bcd6e', name:'Importazione storica Polesine Fantasma' };
@@ -75,6 +75,20 @@ export function buildFlows(): FlowSpec[] {
           query:{fields:['id','slug'],limit:-1}}}]:[]),
         {key:'slug',type:'exec',options:{code:script(action === 'create' ? createSlug:updateSlug)}},
       ]));
+  }
+  for (const kind of ['articolo','repertorio','manuale']) {
+    const manual=kind === 'manuale', geographic=kind === 'repertorio';
+    flows.push(makeFlow(`mappa:${kind}`,`Sincronizza mappa — ${kind}`,
+      manual ? {collections:['pf_articoli'],location:'collection',async:true,requireSelection:true} :
+        {type:'action',scope:geographic ? ['items.update']:['items.create','items.update'],
+          collections:[geographic ? 'pf_geografia':'pf_articoli']},[
+        {key:'keys',type:'exec',options:{code:script(fileKeys)}},
+        {key:'articles',type:'item-read',options:{collection:'pf_articoli',permissions:'$full',emitEvents:false,query:{
+          fields:['id','posizione_mappa','localita_id.id','localita_id.latitude','localita_id.longitude'],limit:-1,
+          filter:{[geographic ? 'localita_id':'id']:{_in:'{{keys}}'}}}}},
+        {key:'map_records',type:'exec',options:{code:script(mapRecords)}},
+        {key:'update_map',type:'item-update',options:{collection:'pf_articoli',permissions:'$full',emitEvents:false,payload:'{{map_records}}'}},
+      ],manual ? 'manual':'event'));
   }
   return flows;
 }
