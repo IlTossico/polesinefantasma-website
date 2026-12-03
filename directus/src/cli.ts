@@ -1,15 +1,26 @@
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { buildModel } from './model.ts';
 import { buildPlan, articleTemplate, branchFile, root, sveltiaRef } from './source.ts';
 import { connect } from './api.ts';
 import { configure, configureFlows, digest, importItems, orderedItems } from './operations.ts';
 import { buildFlows, photoFolder, importFolder } from './flows.ts';
+import { sanitize } from './diagnostics.ts';
+import { prepareReset } from './reset-plan.ts';
 
 async function main(): Promise<void> {
   const [command='plan',...args] = process.argv.slice(2);
   const value = (flag: string): string | undefined => { const i=args.indexOf(flag); return i < 0 ? undefined : args[i+1]; };
-  if (!['plan','configure','import','snapshot'].includes(command)) throw new Error('Comando non riconosciuto.');
+  if (!['plan','configure','import','snapshot','reset-plan'].includes(command)) throw new Error('Comando non riconosciuto.');
+  if (command === 'reset-plan') {
+    if (args.includes('--execute')) throw new Error('reset-plan non ammette esecuzione remota.');
+    const inventory=value('--inventory'), output=value('--output');
+    if (!inventory || !output) throw new Error('Specificare --inventory e --output per il manifest offline.');
+    const manifest=prepareReset(JSON.parse(readFileSync(resolve(inventory),'utf8').replace(/^\uFEFF/,'')),buildModel(articleTemplate()));
+    const path=resolve(output); mkdirSync(dirname(path),{recursive:true});
+    writeFileSync(path,JSON.stringify(manifest,null,2)+'\n',{encoding:'utf8',flag:'wx'});
+    console.log('Manifest offline preparato. Nessuna cancellazione implementata o eseguita.'); return;
+  }
   if (command === 'snapshot') {
     if (!args.includes('--execute')) throw new Error('Snapshot remoto: richiede --execute.');
     const path = resolve(value('--output') ?? 'exports/schema-final.json');
@@ -42,7 +53,7 @@ async function main(): Promise<void> {
 }
 main().catch((error: unknown) => {
   // Non stampare errori dell’SDK: possono contenere header, payload e credenziali.
-  console.error('Operazione interrotta. Nessuna cancellazione o sovrascrittura automatica. Verificare piano, ambiente e compatibilità dello schema.');
-  if (error instanceof Error && !('stdout' in error) && !('stderr' in error)) console.error(error.message);
+  console.error('Operazione interrotta: la configurazione potrebbe essere parziale. Nessun rollback o ripristino automatico eseguito.');
+  if (error instanceof Error && !('stdout' in error) && !('stderr' in error)) console.error(sanitize(error.message));
   process.exitCode=1;
 });

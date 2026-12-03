@@ -12,7 +12,7 @@ export function photoRecords(data: Row): Row {
   const files = data.files as Row[], existing = data.existing as Row[];
   const linked = new Set(existing.map(row => row.file));
   const rows = files.filter(file => !linked.has(file.id)).map(file => ({
-    id: `file-${String(file.id)}`, file: file.id!, title: file.title || file.filename_download || 'Fotografia',
+    id: file.id!, file: file.id!, title: file.title || file.filename_download || 'Fotografia',
     alt: '', caption: '', credits: '', demo: false,
   }));
   return { rows, has_rows: rows.length > 0 };

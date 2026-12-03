@@ -69,7 +69,7 @@ L’importazione usa i contenuti correnti del branch di lavoro come fonte dei da
 | --- | --- |
 | Comuni e frazioni | ID, stati, denominazioni, codici ISTAT, fonti amministrative, stemmi e attribuzioni separate |
 | Luoghi | ID, stato, descrizione, copertina, preferenza hero e territorio originale |
-| Articoli | ID derivato dal percorso originale, Markdown, stati, crediti, date, tag; front matter integrale in `legacy` |
+| Articoli | UUIDv5, ID originale in `source_id`, slug originale, Markdown, stati, crediti, date e tag; front matter integrale in `legacy` |
 | Associazioni articolo | ID originale e stato della singola associazione |
 | Gallerie | ID, titolo, descrizione, stato, sequenza e metadati contestuali |
 | Video/fonti | ID, titoli, descrizioni, stati e URL |
@@ -84,7 +84,7 @@ I cataloghi di autori/fotografi/tag conservano nome salvato e nome visualizzato.
 
 ## Identificativi e indirizzi
 
-In precedenza l’ID richiedeva compilazione manuale in articoli, comuni, frazioni, luoghi, pagine statiche e repertorio geografico. Ora **tutte le nuove voci ricevono un ID tecnico UUID**, nascosto e non modificabile nel modulo. I valori importati restano identici, anche quando non sono UUID: la colonna rimane testuale e la generazione nativa interviene sui valori mancanti.
+In precedenza l’ID richiedeva compilazione manuale in articoli, comuni, frazioni, luoghi, pagine statiche e repertorio geografico. Ora **tutte le nuove voci ricevono un ID tecnico UUID**, nascosto e non modificabile nel modulo. Gli identificativi storici sono conservati in `source_id` testuale univoco; le PK e tutte le FK sono colonne UUID native. Gli importati ricevono UUIDv5 deterministici, i nuovi contenuti ricevono UUID generati nativamente.
 
 Gli indirizzi sono separati dagli ID tecnici. Articoli, comuni, frazioni, luoghi, gallerie e pagine statiche hanno il campo **Slug / indirizzo personalizzato**:
 
@@ -92,9 +92,9 @@ Gli indirizzi sono separati dagli ID tecnici. Articoli, comuni, frazioni, luoghi
 - Si può personalizzarlo nel modulo senza intervenire sul terminale. Se il valore normalizzato è già occupato, il salvataggio viene rifiutato con un messaggio; scegliere un altro indirizzo.
 - Per gli slug automatici già occupati vengono provati suffissi `-2`, `-3`, ecc. La colonna univoca è l’ultima protezione contro collisioni simultanee: se due salvataggi competono sullo stesso slug, uno può essere rifiutato dal database; ripeterlo ricalcola il suffisso, senza sovrascrivere l’altro contenuto.
 - Modificare il titolo non rigenera lo slug. Per modificarlo occorre intervenire esplicitamente sul campo, un contenuto alla volta. Non è consentito svuotare uno slug già assegnato.
-- L’importazione imposta `slug` all’ID pubblico originale senza normalizzarlo o rinominarlo: ad esempio `test_pages_cms` mantiene gli underscore. ID delle associazioni, relazioni e percorsi originali sono conservati.
+- L’importazione imposta `slug` all’ID pubblico originale senza normalizzarlo o rinominarlo: ad esempio `test_pages_cms` mantiene gli underscore. Gli ID originali delle associazioni restano in `source_id`; tutte le FK vengono rimappate agli UUID tecnici e i percorsi originali restano conservati.
 
-Il vincolo SQL univoco è per collezione; i Flow controllano anche gli slug dell’altra collezione per comuni e frazioni, che condividono il livello territoriale degli URL attuali. Salvataggi esattamente simultanei nelle due tabelle non condividono un indice SQL: questo raro caso richiede revisione prima di pubblicare. Il futuro frontend dovrà usare gli slug per i segmenti pubblici e gli ID per le relazioni, mantenendo la struttura dei percorsi originali; per gli importati coincidono. Cambiare uno slug già pubblicato richiederà un redirect nella futura integrazione: questi script non modificano URL o redirect Hugo.
+Il vincolo SQL univoco è per collezione; i Flow controllano anche gli slug dell’altra collezione per comuni e frazioni, che condividono il livello territoriale degli URL attuali. Salvataggi esattamente simultanei nelle due tabelle non condividono un indice SQL: questo raro caso richiede revisione prima di pubblicare. Il futuro frontend dovrà usare gli slug per i segmenti pubblici e gli ID per le relazioni, mantenendo la struttura dei percorsi originali; per gli importati lo slug coincide con l’identificativo pubblico originale, non con la nuova PK UUID. Cambiare uno slug già pubblicato richiederà un redirect nella futura integrazione: questi script non modificano URL o redirect Hugo.
 
 ## Piano, configurazione e importazione
 
@@ -124,13 +124,88 @@ try {
 
 Sostituire IMPRONTA con quella del piano corrente. Non passare il token sulla riga di comando, non salvarlo in file e non attivare log HTTP dettagliati. Le richieste non seguono redirect e gli errori remoti vengono sintetizzati senza header o payload. La conferma è un blocco degli script, non una richiesta di autorizzazione ulteriore da parte dell’agente.
 
-`configure` crea collezioni, campi, relazioni, cartelle e Flow mancanti. I Flow vengono creati inattivi e attivati solo dopo il completamento delle operazioni. L’unica `PATCH` di configurazione completa l’operazione iniziale e attiva un Flow gestito, verificato e creato inattivo: non aggiorna contenuti o Flow estranei. Un Flow disattivato manualmente non viene riattivato automaticamente. Su elementi preesistenti differenti si ferma; non cancella dati. La configurazione precedente non è stata applicata al CMS: questi strumenti preparano la prima installazione, non una migrazione automatica di uno schema già usato. `import` rileva conflitti prima degli upload, salta i record identici e crea quelli mancanti. La prima importazione va eseguita prima delle modifiche editoriali.
+`configure` crea gli elementi mancanti e si ferma su elementi preesistenti differenti, senza cancellazioni. Non converte automaticamente lo schema parziale precedente: usare prima la procedura controllata sotto descritta. I Flow sono creati inattivi e attivati soltanto a grafo completo; questa è l’unica PATCH di configurazione ammessa, senza alterare Flow estranei o riattivare quelli disabilitati manualmente. `import` verifica i conflitti prima degli upload, salta record identici e crea quelli mancanti. Completare l’importazione iniziale prima del lavoro editoriale.
 
 Non è una transazione unica: un errore può lasciare parte dello schema o alcuni file/record già creati. Ripetere lo stesso comando riprende la creazione degli elementi mancanti; le divergenze richiedono revisione manuale. Un ID file già esistente viene riutilizzato solo se porta l’impronta dell’importatore. File caricati in precedenza con altri ID non sono deduplicati automaticamente contro lo storage: non vengono adottati silenziosamente.
 
 `snapshot` usa l’endpoint ufficiale dello schema e scrive un nuovo JSON, senza applicarlo. Include lo schema dell’istanza, anche eventuali collezioni estranee a questo progetto: rivederlo prima di condividerlo. Non è un backup di contenuti, file, utenti, Flow o policy. La specifica riproducibile dei Flow è inclusa nel piano; per conservarne modifiche effettuate dal CMS usare anche l’esportazione nativa dei Flow. Lo snapshot finale autentico potrà esistere soltanto dopo l’esecuzione sul CMS; non viene simulato da un file locale.
 
 I Flow sono 2 per fotografie (automatico e recupero manuale) e 12 per gli slug (creazione e aggiornamento di 6 collezioni). Le operazioni leggono/scrivono solo collezioni fisse del progetto e File. Usano accountability di sistema per poter rilevare duplicati e collisioni anche nei record non visibili al redattore; l’amministrazione dei Flow resta riservata agli amministratori. La registrazione è limitata all’attività, senza salvare il payload completo dei Flow.
+
+## Diagnostica delle operazioni
+
+L’esecuzione remota mostra fase e avanzamento, collezione/campo/relazione o nome e ID del Flow. Ogni richiesta indica numero progressivo, metodo HTTP ed endpoint, senza query, payload o header. Gli elementi già presenti vengono distinti da quelli da creare; le verifiche di compatibilità e il comportamento di ripresa restano invariati.
+
+In caso di errore vengono mostrati stato HTTP, codice e messaggi Directus, con gli eventuali dettagli testuali `collection`, `field` e `reason`. Sono omessi oggetti di risposta completi, header e dati arbitrari delle estensioni. Valori sensibili delle variabili d’ambiente, credenziali negli URL, query, token e valori di autenticazione riconoscibili vengono oscurati; i messaggi sono limitati e privati dei caratteri di controllo. Se manca una risposta HTTP, il messaggio lo specifica.
+
+Esempio di diagnostica, senza dati sensibili:
+
+```text
+[Creazione campi 32/227] pf_articoli.slug
+[Richiesta 8] POST /fields/pf_articoli — pf_articoli / slug — in corso
+[Richiesta 8] POST /fields/pf_articoli — pf_articoli / slug — HTTP 400 — [INVALID_PAYLOAD] Messaggio restituito da Directus
+```
+
+L’interruzione ricorda che lo stato remoto può essere parziale: non vengono eseguiti rollback, cancellazioni o correzioni automatiche. La diagnostica non dimostra che un endpoint diverso da quello fallito sia accessibile con gli stessi permessi.
+
+Le incompatibilità dello schema riportano il percorso della proprietà (`meta.special`, `meta.sort`, `schema.is_nullable`, ecc.) e i valori JSON atteso/rilevato. Le verifiche di collezioni, campi e relazioni completano l’intero preflight prima di fermarsi, senza scritture se esiste anche un solo conflitto. Le proprietà aggiuntive restituite dal server non sono confrontate; le proprietà richieste restano rigorose, inclusi tipi e ordine degli array. Proprietà assenti e `null` mantengono l’equivalenza già usata dal confronto; l’assenza viene indicata quando causa una differenza. Valori sensibili vengono oscurati e valori lunghi possono essere troncati.
+
+Per `pf_articoli.id` il modello richiede ora `type: "uuid"`, `schema.data_type: "uuid"`, PK non nullable e generazione nativa. Una colonna SQL testuale viene rifiutata anche se il tipo applicativo restituito da Directus è UUID.
+
+Directus ricostruisce `schema` dall’introspezione del database e `meta` dai metadati persistiti. Un diverso ordinamento, flag, default o metadati di un tentativo precedente può interessare più entità. Le differenze bloccano la configurazione; le collezioni presenti non vengono considerate automaticamente complete.
+
+Riferimenti tecnici ufficiali: [lettura e introspezione dei campi](https://github.com/directus/directus/blob/main/api/src/services/fields.ts), [creazione delle collezioni e dei campi iniziali](https://github.com/directus/directus/blob/main/api/src/services/collections.ts). Questi sorgenti non attestano la versione installata sull’istanza locale.
+
+## Identità UUID e ripristino dello stato incompleto
+
+Il modello ora usa `type: uuid` e verifica esplicitamente `schema.data_type: uuid` per tutte le PK e FK. `meta.special: ["uuid"]` genera automaticamente i nuovi ID. Non viene introdotta alcuna equivalenza fra UUID e colonne testuali. Il comportamento precedente (SQL testuale con tipo applicativo UUID) è incompatibile con gli identificativi storici: Directus riconosce `special: uuid` come tipo UUID e ne valida le chiavi.
+
+Ogni tabella PF ha `source_id` testuale nullable e univoco, nascosto e readonly. Tutti i 729 record importati conservano lì gli identificativi originali. I nuovi record possono lasciarlo nullo. Gli slug degli importati restano esattamente quelli originali, inclusi gli underscore. L’identità tecnica UUID e l’indirizzo pubblico sono separati.
+
+`identifiers.ts` definisce un namespace immutabile e UUIDv5 standard derivati da collezione e ID sorgente, con SHA-1 previsto dall’algoritmo UUIDv5. Non viene usato come password o meccanismo crittografico. Le collisioni sono verificate prima di produrre il piano. I file sono deduplicati per SHA-256 e ricevono UUIDv5 dal relativo hash; le FK verso File usano tali UUID, mentre le altre FK usano la mappatura dei record. Nessun identificativo sorgente viene convertito forzatamente con un cast SQL.
+
+Ripetere il piano produce gli stessi UUID e riferimenti. L’importazione verifica anche che uno `source_id` presente non sia già associato a un UUID diverso: in tal caso si ferma prima degli upload. Record modificati editorialmente non vengono sovrascritti. Non cambiare namespace o regola di derivazione dopo l’importazione.
+
+Il sito Hugo non usa queste nuove PK. La futura integrazione dovrà costruire URL dagli slug e collegamenti dagli UUID. `source_id`, `source_path`, il front matter originale e gli altri riferimenti documentali mantengono la provenienza. Menu, contenuti, crediti, stati, ordine fotografico e flussi editoriali restano invariati.
+
+### Procedura controllata di ripristino
+
+**Nessuna cancellazione è implementata.** Il solo comando `reset-plan` è offline e rifiuta `--execute`. Prepara un manifest revisionabile da un inventario completo dell’istanza, acquisito separatamente solo quando autorizzato.
+
+1. Acquisire backup ripristinabile di database e storage, snapshot, versioni Directus/PostgreSQL e inventario completo di collezioni, campi e relazioni. Non dedurre il tipo SQL dal solo `type` dell’API: leggere `schema.data_type` e confrontarlo, se necessario, con `information_schema.columns`.
+2. Verificare tramite conteggi effettivi che le tabelle PF candidate siano vuote e abbiano soltanto il campo ID. Non sostituire i conteggi mancanti con zero. Se sono già presenti contenuti o campi aggiuntivi, fermarsi.
+3. Verificare con un amministratore le dipendenze nell’intera istanza e nel database: FK, viste, trigger e altri oggetti SQL, gruppi editoriali, Flow/operazioni, policy/permessi, preset e integrazioni. Registrare dipendenze esterne e oggetti non riconosciuti. Lo snapshot Directus da solo non certifica l’assenza di tutte le dipendenze SQL/applicative.
+4. Preparare l’inventario JSON sotto descritto e generare il manifest. Il comando usa l’allowlist esatta del modello, non il prefisso `pf_`; preserva tutti gli altri oggetti e blocca anche relazioni interne già presenti, dato che lo stato concordato è ancora privo di FK. Verifica nome/traduzioni, gruppo, visibilità, singleton e struttura ID dei candidati.
+5. Revisionare manifest, backup e inventario. Prima di qualunque rimozione acquisire autorizzazione esplicita sul manifest e ripetere i controlli in una finestra senza scritture concorrenti.
+6. Solo nella futura operazione autorizzata: ricreare esclusivamente gli oggetti elencati tramite API Directus, tabelle prima dei gruppi; non usare un `CASCADE` indiscriminato e non modificare direttamente `directus_*`. Conservare File, storage, cartelle, Flow e dati esterni. Le due collezioni ancora assenti non sono candidate alla cancellazione.
+7. Configurare il modello aggiornato, verificare PK/FK UUID SQL native, importare e controllare conteggi, relazioni, slug e ripetibilità. Esportare lo snapshot finale.
+
+```powershell
+npm.cmd run reset-plan -- --inventory exports/inventory-reviewed.json --output exports/reset-manifest.json
+```
+
+Il file di inventario deve contenere:
+
+```json
+{
+  "collections": [],
+  "fields": [],
+  "relations": [],
+  "rowCounts": { "pf_articoli": 0 },
+  "evidence": {
+    "fullInstance": true,
+    "sqlDependenciesChecked": true,
+    "appDependenciesChecked": true,
+    "reviewedBy": "Nome dell’operatore",
+    "checkedAt": "DATA_ORA_ISO_DELLA_VERIFICA",
+    "externalDependencies": []
+  }
+}
+```
+
+Gli array nell’esempio sono segnaposto: inserire i risultati integrali reali, non un elenco filtrato. `rowCounts` richiede un conteggio reale per ogni tabella candidata. `evidence` attesta verifiche svolte dall’operatore; non viene generato automaticamente né sostituisce un controllo SQL. Il manifest rifiuta evidenze mancanti, dipendenze dichiarate, conteggi non nulli o mancanti, inventari più vecchi di 24 ore e strutture inattese. Non può certificare che un’attestazione fornita dall’operatore sia veritiera o che lo stato remoto non cambi successivamente. Include l’hash dell’inventario e l’elenco esplicito degli oggetti da preservare; non contiene comandi di cancellazione.
+
+Riferimenti tecnici: [riconoscimento tipo Directus](https://github.com/directus/directus/blob/main/api/src/utils/get-local-type.ts), [generatore UUID](https://github.com/directus/directus/blob/main/api/src/services/payload.ts), [validazione chiavi](https://github.com/directus/directus/blob/main/api/src/utils/validate-keys.ts), [UUID PostgreSQL](https://www.postgresql.org/docs/17/datatype-uuid.html). La versione effettivamente installata resta da verificare quando sarà consentito l’accesso remoto.
 
 ## Controlli locali
 

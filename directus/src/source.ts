@@ -7,6 +7,8 @@ import { parse } from 'smol-toml';
 import { object, string, list } from './types.ts';
 import type { Json, Row, Plan, Asset } from './types.ts';
 import { slugCollections } from './flows.ts';
+import { buildModel } from './model.ts';
+import { remapPlan, uuidV5 } from './identifiers.ts';
 
 export const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 export const sveltiaRef = 'feat/sveltia-cms';
@@ -16,7 +18,7 @@ export function branchFile(path: string): string {
 export function read(path: string): string { return readFileSync(resolve(root, path), 'utf8').replace(/^\uFEFF/, ''); }
 function json(path: string): Row { return object(JSON.parse(read(path))); }
 export function stable(value: string): string { return createHash('sha256').update(value).digest('hex').slice(0, 40); }
-export function fileId(hash: string): string { return `${hash.slice(0,8)}-${hash.slice(8,12)}-4${hash.slice(13,16)}-8${hash.slice(17,20)}-${hash.slice(20,32)}`; }
+export function fileId(hash: string): string { return uuidV5(`file-sha256:${hash}`); }
 export function frontMatter(text: string): { meta: Row; body: string } {
   const m = /^\+\+\+\r?\n([\s\S]*?)\r?\n\+\+\+(?:\r?\n)?([\s\S]*)$/.exec(text);
   if (!m) throw new Error('Front matter TOML mancante o non valido.');
@@ -174,7 +176,7 @@ export function buildPlan(): Plan {
   warnings.push('Demo: marcati articoli e materiali di prova; fotografie condivise da valutare manualmente prima di eliminare.');
   warnings.push('Markdown e metadati originali preservati: i percorsi Hugo saranno risolti nella futura integrazione frontend.');
   for (const c of slugCollections) for (const row of rows[c] ?? []) row.slug = row.id!;
-  return {rows,assets,warnings};
+  return remapPlan({rows,assets,warnings},buildModel(articleTemplate()));
 }
 
 export function relativeAsset(asset: Asset): string { return relative(root,asset.path); }

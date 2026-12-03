@@ -1,15 +1,147 @@
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 import { buildFlows, photoFolder, slugCollections, script } from './flows.ts';
 import { createSlug, updateSlug, photoRecords, fileKeys, verifyPhotoRace } from './flow-scripts.ts';
 import { buildModel } from './model.ts';
 import { buildPlan, articleTemplate, read, frontMatter } from './source.ts';
-import { orderedItems, configureFlows } from './operations.ts';
+import { orderedItems, configureFlows, configure, importItems } from './operations.ts';
 import type { Api } from './api.ts';
 import type { Json, Row } from './types.ts';
+import { sanitize, remoteFailure, differences } from './diagnostics.ts';
+import { connect } from './api.ts';
+import { uuidV5, importId, isUuid } from './identifiers.ts';
+import { prepareReset } from './reset-plan.ts';
 
 const template=articleTemplate(), model=buildModel(template), plan=buildPlan();
+
+test('ripristino offline: solo oggetti riconosciuti, vuoti e senza dipendenze', () => {
+  const c=structuredClone(model.collections.find(c => c.collection === 'pf_articoli')!);
+  const id=structuredClone(model.fields.find(f => f.collection === c.collection && f.field === 'id')!);
+  id.type='string'; id.schema={data_type:'character varying',is_primary_key:true,is_nullable:false};
+  const inventory={collections:[c],fields:[id],relations:[],rowCounts:{pf_articoli:0},evidence:{fullInstance:true,
+    sqlDependenciesChecked:true,appDependenciesChecked:true,reviewedBy:'Operatore di prova',checkedAt:new Date().toISOString(),externalDependencies:[]}};
+  assert.deepEqual(prepareReset(inventory,model).deleteOrder,['pf_articoli']);
+  assert.throws(() => prepareReset({...inventory,rowCounts:{pf_articoli:1}},model),/non vuota/);
+  assert.throws(() => prepareReset({...inventory,fields:[id,{...id,field:'contenuto'}]},model),/solo ID/);
+  assert.throws(() => prepareReset({...inventory,relations:[{collection:'altro',related_collection:'pf_articoli'}]},model),/Relazioni/);
+  assert.throws(() => prepareReset({...inventory,evidence:{...inventory.evidence,externalDependencies:['vista esterna']}},model),/Dipendenze/);
+  assert.throws(() => prepareReset({...inventory,evidence:{...inventory.evidence,sqlDependenciesChecked:false}},model),/verifica esplicita/);
+  assert.throws(() => prepareReset({...inventory,rowCounts:{}},model),/conteggio mancante/);
+});
+
+test('UUID nativi: contratto SQL, UUIDv5 ripetibili e identificativi sorgente preservati', () => {
+  assert.equal(uuidV5('www.widgets.com','6ba7b810-9dad-11d1-80b4-00c04fd430c8'),'21f7f8de-8051-5b89-8680-0195ef798b6a');
+  for (const [collection,rows] of Object.entries(plan.rows)) for (const row of rows) {
+    assert.ok(isUuid(row.id)); assert.equal(row.id,importId(collection,String(row.source_id)));
+    assert.ok(typeof row.source_id === 'string');
+  }
+  for (const field of model.fields.filter(f => f.field === 'id')) {
+    assert.equal(field.type,'uuid'); assert.equal(field.schema!.data_type,'uuid');
+    const source=model.fields.find(f => f.collection === field.collection && f.field === 'source_id')!;
+    assert.equal(source.type,'string'); assert.equal(source.schema!.is_unique,true);
+  }
+  for (const relation of model.relations) {
+    const field=model.fields.find(f => f.collection === relation.collection && f.field === relation.field)!;
+    assert.equal(field.type,'uuid'); assert.equal(field.schema!.data_type,'uuid');
+  }
+  assert.deepEqual(buildPlan(),plan); assert.equal(orderedItems(plan,model).length,729);
+  assert.ok(plan.assets.every(asset => /^[0-9a-f-]{14}5/.test(asset.id)));
+  assert.equal(new Set(Object.values(plan.rows).flat().map(r => r.id)).size,729);
+});
+
+test('importazione UUID ripetibile e conflitto source_id bloccato prima degli upload', async () => {
+  const tables=new Map<string,Row[]>(); let creates=0, uploads=0;
+  const logs=mock.method(console,'log',() => {});
+  const api:Api={get:async () => [],all:async path => structuredClone(tables.get(path) ?? []),
+    post:async (path,body) => {const rows=tables.get(path) ?? []; rows.push(structuredClone(body as Row)); tables.set(path,rows); creates++; return body;},
+    patch:async () => {throw new Error('PATCH inattesa');},upload:async () => {uploads++;},snapshot:async () => null};
+  try {
+    await importItems(api,plan,model); assert.equal(creates,729);
+    await importItems(api,plan,model); assert.equal(creates,729);
+    const row=tables.get('/items/pf_comuni')![0]!; row.id=uuidV5('UUID estraneo');
+    const before=uploads;
+    await assert.rejects(importItems(api,plan,model),/UUID diverso/); assert.equal(uploads,before);
+  } finally {logs.mock.restore();}
+});
+
+test('API UUID con storage testuale rimane incompatibile', async () => {
+  const c=model.collections.find(c => c.collection === 'pf_articoli')!;
+  const f=model.fields.find(f => f.collection === 'pf_articoli' && f.field === 'id')!;
+  const logs=mock.method(console,'log',() => {}); let writes=0;
+  const api:Api={get:async path => (path === '/collections' ? [c]:path === '/fields' ?
+    [{...f,schema:{...f.schema,data_type:'character varying'}}]:[]) as unknown as Json,
+    all:async () => [],post:async () => {writes++;return null;},patch:async () => {writes++;return null;},upload:async () => {},snapshot:async () => null};
+  try {await assert.rejects(configure(api,{collections:[c],fields:[f],relations:[]}),/incompatibilità/); assert.equal(writes,0);}
+  finally {logs.mock.restore();}
+});
+
+test('differenze puntuali: tipi, null, proprietà assenti, array e metadati aggiuntivi', () => {
+  assert.deepEqual(differences({schema:{is_nullable:true}},{schema:{is_nullable:false}}),['schema.is_nullable: atteso=false; rilevato=true']);
+  assert.deepEqual(differences({extra:'restituito dal server'},{meta:null}),[]);
+  assert.equal(differences({sort:'0'},{sort:0}).length,1);
+  assert.match(differences({},{special:['uuid']})[0]!,/proprietà assente/);
+  assert.match(differences({special:['uuid','cast']},{special:['uuid']})[0]!,/special/);
+  assert.deepEqual(differences({meta:{hidden:true,id:100}},{meta:{hidden:true}}),[]);
+});
+
+test('schema parziale: segnala tutti i conflitti di collezioni, campi e relazioni prima delle scritture', async () => {
+  const c=model.collections.find(c => c.collection === 'pf_articoli')!;
+  const f=model.fields.find(f => f.collection === 'pf_articoli' && f.field === 'id')!;
+  const r=model.relations[0]!;
+  const lines:string[]=[]; let writes=0;
+  const log=mock.method(console,'log',(...args:unknown[]) => { lines.push(args.map(String).join(' ')); });
+  const api:Api={get:async path => ({'/collections':[{...c,meta:{...c.meta,hidden:true}}],
+    '/fields':[{...f,meta:{...f.meta,readonly:false},schema:{...f.schema,is_nullable:true}}],
+    '/relations':[{...r,schema:{...r.schema,on_delete:'CASCADE'}}]}[path] as unknown as Json),
+    all:async () => [],post:async () => {writes++;return null;},patch:async () => {writes++;return null;},
+    upload:async () => {writes++;},snapshot:async () => null};
+  try {
+    await assert.rejects(configure(api,{collections:[c,...model.collections.filter(x => ['pf_articoli_fotografie_corpo','pf_luoghi_articoli'].includes(x.collection))],fields:[f],relations:[r]}),/3 incompatibilità/);
+    assert.equal(writes,0);
+    for (const property of ['meta.hidden','meta.readonly','schema.is_nullable','schema.on_delete']) assert.ok(lines.some(line => line.includes(property) && line.includes('atteso=') && line.includes('rilevato=')));
+    assert.ok(lines.some(line => line.includes('pf_luoghi_articoli') && line.includes('da creare')));
+  } finally { log.mock.restore(); }
+});
+
+test('diagnostica: stato HTTP e messaggi Directus senza segreti, header o query', () => {
+  const previous=process.env.DIRECTUS_TOKEN;
+  process.env.DIRECTUS_TOKEN='segreto-amministrativo-riservato';
+  try {
+    const error={response:{status:400,headers:{authorization:'Bearer mai-stampare-header'}},
+      errors:[{message:'Campo non valido; password="frase segreta"; token=token-sconosciuto',extensions:{code:'INVALID_PAYLOAD',payload:{token:'mai-stampare-payload'}}}]};
+    const result=remoteFailure(error,'POST /fields/pf_articoli — pf_articoli.slug').message;
+    assert.match(result,/HTTP 400/); assert.match(result,/INVALID_PAYLOAD/); assert.match(result,/Campo non valido/);
+    for (const secret of ['frase segreta','token-sconosciuto','mai-stampare-header','mai-stampare-payload']) assert.ok(!result.includes(secret));
+    const text=sanitize('Bearer segreto-amministrativo-riservato https://utente:password@esempio.invalid/path?access_token=nascosto#segreto\nAuthorization: Basic headersegreto\nX-API-Key: altra-chiave');
+    for (const secret of ['segreto-amministrativo-riservato','utente','password@','nascosto','headersegreto','altra-chiave','Authorization']) assert.ok(!text.includes(secret));
+    assert.match(remoteFailure(new TypeError('fetch non riuscita'),'GET /fields').message,/nessuna risposta HTTP/);
+    assert.match(remoteFailure({response:{status:403},errors:[{extensions:{code:'FORBIDDEN'}}]},'GET /collections').message,/FORBIDDEN/);
+  } finally { if (previous === undefined) delete process.env.DIRECTUS_TOKEN; else process.env.DIRECTUS_TOKEN=previous; }
+});
+
+test('diagnostica SDK: richiesta simulata, metodo/endpoint, avanzamento ed errore sanitizzato', async () => {
+  const previousToken=process.env.DIRECTUS_TOKEN, previousUrl=process.env.DIRECTUS_URL;
+  process.env.DIRECTUS_TOKEN='token-di-prova-non-stampare'; process.env.DIRECTUS_URL='http://directus.invalid';
+  const lines:string[]=[];
+  const logs=mock.method(console,'log',(...args:unknown[]) => { lines.push(args.map(String).join(' ')); });
+  const fetch=mock.method(globalThis,'fetch',async () => new Response(JSON.stringify({errors:[{
+    message:'La colonna slug non è valida: token-di-prova-non-stampare',extensions:{code:'INVALID_PAYLOAD'}}]}),{status:400,headers:{'Content-Type':'application/json'}}));
+  try {
+    await assert.rejects(connect(globalThis.fetch).post('/fields/pf_articoli',{collection:'pf_articoli',field:'slug'}),error => {
+      assert.ok(error instanceof Error); assert.match(error.message,/POST \/fields\/pf_articoli/);
+      assert.match(error.message,/pf_articoli \/ slug/); assert.match(error.message,/HTTP 400/);
+      assert.match(error.message,/INVALID_PAYLOAD/); assert.ok(!error.message.includes(process.env.DIRECTUS_TOKEN!));
+      return true;
+    });
+    assert.equal(fetch.mock.callCount(),1); assert.ok(lines.some(line => line.includes('in corso')));
+    assert.ok(lines.every(line => !line.includes(process.env.DIRECTUS_TOKEN!)));
+  } finally {
+    fetch.mock.restore(); logs.mock.restore();
+    if (previousToken === undefined) delete process.env.DIRECTUS_TOKEN; else process.env.DIRECTUS_TOKEN=previousToken;
+    if (previousUrl === undefined) delete process.env.DIRECTUS_URL; else process.env.DIRECTUS_URL=previousUrl;
+  }
+});
 function execute(fn: (data: Row) => Json, data: Row): Json {
   const module: {exports: ((input: Row) => Json) | null} = {exports:null};
   runInNewContext(script(fn),{module},{timeout:1000});
@@ -24,9 +156,9 @@ test('ID tecnici automatici; slug separati e identificativi importati intatti', 
   for (const collection of slugCollections) {
     const slug=model.fields.find(f => f.collection === collection && f.field === 'slug')!;
     assert.equal(slug.schema!.is_unique,true);
-    for (const row of plan.rows[collection] ?? []) assert.equal(row.slug,row.id);
+    for (const row of plan.rows[collection] ?? []) assert.equal(row.slug,row.source_id);
   }
-  const article=plan.rows.pf_articoli!.find(row => row.id === 'test_pages_cms')!;
+  const article=plan.rows.pf_articoli!.find(row => row.source_id === 'test_pages_cms')!;
   assert.equal(article.slug,'test_pages_cms');
   assert.equal(article.body,frontMatter(read('content/articoli/test_pages_cms.md')).body);
   assert.equal(orderedItems(plan,model).length,Object.values(plan.rows).flat().length);
@@ -79,9 +211,10 @@ test('slug assegnato stabile quando cambia il titolo; ID protetto', () => {
 });
 
 test('100 upload: un record per file, ripetizioni e concorrenza senza duplicati', () => {
-  const files:Row[]=Array.from({length:100},(_,i) => ({id:`file-${i}`,title:`Foto ${i}`,filename_download:`foto-${i}.webp`}));
+  const files:Row[]=Array.from({length:100},(_,i) => ({id:uuidV5(`file-${i}`),title:`Foto ${i}`,filename_download:`foto-${i}.webp`}));
   const first=execute(photoRecords,{files,existing:[]}) as Row;
   const rows=first.rows as Row[];
+  assert.ok(rows.every(row => isUuid(row.id)));
   assert.equal(rows.length,100); assert.equal(new Set(rows.map(row => row.id)).size,100);
   assert.equal(first.has_rows,true);
   const second=execute(photoRecords,{files,existing:rows}) as Row;

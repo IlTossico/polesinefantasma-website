@@ -15,15 +15,20 @@ export function buildModel(template: string): Model {
     collections.push({ collection: c, schema: folder ? null : {}, meta: { translations: label(title),
       group, hidden, singleton, sort: collections.length, icon: folder ? 'folder' : 'article',
       display_template: folder ? null : '{{title}}' } });
-    if (!folder) field(c, 'id', 'ID stabile', 'string', {
-      note: 'Non rinominare: preserva collegamenti e identificativi esistenti.' }, { is_primary_key: true, is_nullable: false });
+    if (!folder) {
+      field(c, 'id', 'ID tecnico', 'uuid', {note:'UUID tecnico generato automaticamente; non modificare.'},
+        {is_primary_key:true,is_nullable:false,data_type:'uuid'});
+      field(c,'source_id','Identificativo originale','string',{hidden:true,readonly:true,
+        note:'Identificativo storico preservato dall’importazione; indipendente dallo slug.'},
+        {is_unique:true,is_nullable:true});
+    }
   }
   function ref(c: string, n: string, title: string, target: string, inverse: string | null = null,
     required = false, meta: Row = {}): Field {
     const file = target === 'directus_files';
-    const f = field(c, n, title, file ? 'uuid' : 'string', { interface: file ? 'file-image' : 'select-dropdown-m2o',
+    const f = field(c, n, title, 'uuid', { interface: file ? 'file-image' : 'select-dropdown-m2o',
       special: [file ? 'file' : 'm2o'], required,
-      options: { enableCreate: true, enableSelect: true, template: '{{title}}' }, ...meta }, { is_nullable: !required });
+      options: { enableCreate: true, enableSelect: true, template: '{{title}}' }, ...meta }, { is_nullable: !required,data_type:'uuid' });
     relations.push({ collection: c, field: n, related_collection: target, schema: { on_delete: 'RESTRICT' },
       meta: { many_collection: c, many_field: n, one_collection: target, one_field: inverse, one_deselect_action: 'nullify' } });
     if (inverse) field(target, inverse, title, 'alias', { interface: 'list-o2m', special: ['o2m'],
