@@ -112,7 +112,13 @@ def generate(root):
     lookup = {}
     linked_centers = set()
     coordinates = {}
+    catalog = json.loads((root / 'data/archivio.json').read_text(encoding='utf-8'))['comuni']
+    expected_seats = {r['title']: r['id'] for r in catalog}
+    if set(expected_seats) != set(municipal_boundaries):
+        raise ValueError('Catalogo comunale incoerente con i confini ISTAT')
     for record in archive['localita']:
+        if record.get('name') != record.get('comune') or expected_seats.get(record.get('name')) != record.get('id'):
+            raise ValueError('Sono ammessi soltanto i comuni del catalogo')
         ident = record['id']
         name = record['name']
         if not isinstance(ident, str) or not re.fullmatch('[a-z0-9-]+', ident) or ident in locations:
@@ -175,7 +181,7 @@ def generate(root):
         x, y = project(float(dot.get('data-lon')), float(dot.get('data-lat')))
         if abs(x - float(dot.get('cx'))) > 0.00001 or abs(y - float(dot.get('cy'))) > 0.00001:
             raise ValueError('Proiezione diversa dal layer dei centri: ' + dot.get('id'))
-    inputs = ['data/mappa/archivio-localita-geografiche.jsonc', 'data/mappa/centri-layer-mappa.json',
+    inputs = ['data/archivio.json', 'data/mappa/archivio-localita-geografiche.jsonc', 'data/mappa/centri-layer-mappa.json',
               'data/mappa/mappa-polesine-originale.svg', 'data/mappa/rovigo-istat-20260101.geojson',
               'data/mappa/cavarzere-istat-20260101.geojson', 'assets/images/mappa-polesine.svg',
               'data/mappa/comuni-rovigo-istat-20260101.geojson',
@@ -201,7 +207,7 @@ def main():
     else:
         output.write_text(serialized, encoding='utf-8')
     ambiguous = [key for key, ids in result['lookup'].items() if len(ids) > 1]
-    print(f"{len(result['locations'])} località valide; {len(ambiguous)} nomi ambigui (richiedono il comune negli articoli).")
+    print(f"{len(result['locations'])} comuni validi; {len(ambiguous)} nomi ambigui.")
 
 
 if __name__ == '__main__':

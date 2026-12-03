@@ -21,14 +21,14 @@ Check, test e piano non richiedono token e non accedono alla rete. Lo script leg
 | Voce | Collezioni |
 | --- | --- |
 | Articoli | `pf_articoli` |
-| Archivio Polesine → Catalogo territoriale | `pf_comuni`, frazioni modificabili nel campo annidato `frazioni` |
+| Archivio Polesine → Catalogo territoriale | `pf_comuni`: 51 comuni, con stemmi, centro comunale e articoli associati |
 | Archivio Polesine → Luoghi documentati | `pf_luoghi`, materiali modificabili nei campi annidati |
 | Cataloghi | `pf_fotografie`, `pf_fotografi`, `pf_autori`, `pf_tag` |
 | Gestione sito | `pf_home` e `pf_impostazioni` singleton; `pf_hero`, `pf_pagine` |
 
-`pf_frazioni`, `pf_geografia`, `pf_gallerie`, `pf_video`, `pf_fonti` e le tabelle ponte sono nascoste dal menu, non dai selettori relazionali. Non esiste una collezione editoriale per altre località. `pf_geografia` conserva il repertorio tecnico con nomi qualificati, coordinate, alias e provenienza originali.
+`pf_gallerie`, `pf_video`, `pf_fonti` e le tabelle ponte sono nascoste dal menu, non dai selettori relazionali. Il solo repertorio geografico è `pf_comuni`; `pf_frazioni`, `pf_fotografie_frazioni` e `pf_geografia` sono eliminate.
 
-Comuni → frazioni e comuni → luoghi sono relazioni 1:N; la frazione del luogo è facoltativa e filtrata dal comune con il template nativo `{{comune_id}}`. Cambiando comune occorre svuotare la vecchia frazione: il filtro dell’interfaccia non è un vincolo SQL trasversale. Il repertorio geografico degli articoli è separato dall’appartenenza archivistica del luogo.
+Comuni → luoghi e comuni → articoli sono relazioni 1:N. Negli articoli `comune_id` è obbligatorio e `frazione_localita` è testo facoltativo. La vista Mappa nativa appartiene ai comuni e usa `posizione`, punto pubblico del centro comunale; dalla scheda si accede agli articoli associati. Bottrighe va indicata nel testo Frazione/località scegliendo Adria come Comune. Non esistono coordinate per luogo/articolo né Flow di sincronizzazione geografica.
 
 Luoghi ↔ articoli è N:N con identificativi originali delle associazioni e relativo `published`. Gallerie, video e fonti appartengono a un luogo. Non è obbligatorio associarvi un articolo. Le regole di visibilità del sito (territorio/luogo pubblicato e almeno un materiale valido) restano requisiti della futura integrazione, non automazioni che cancellano record nel CMS.
 
@@ -40,7 +40,7 @@ Il Markdown è preservato letteralmente, inclusi shortcode, attributi Hugo e H1 
 
 Il catalogo `pf_fotografie` contiene un riferimento a `directus_files`; articoli, Hero, copertine e gallerie riutilizzano quel record e il medesimo file. I file locali importati sono deduplicati per SHA-256, compresi quelli usati sia come hero sia in galleria. Gli stemmi sono file separati dal catalogo fotografico. I metadati generali alt/didascalia/crediti sono distinti dai corrispondenti valori contestuali nella tabella ponte della galleria. Il campo `sort` governa l’ordinamento manuale nativo; rimuovere un’associazione non elimina il file.
 
-Le foto possono essere associate a più luoghi, comuni, frazioni, fotografi e tag. Nell’importazione i riferimenti territoriali vengono ricavati dai luoghi degli articoli e delle gallerie; non si attribuiscono arbitrariamente a ogni foto tutti i fotografi elencati nell’articolo. Le relazioni consentono filtri nativi per territorio, luogo, fotografo, data e tag. `comune_id`, `frazione_id` e `luogo_id` sono riferimenti principali facoltativi; le relazioni multiple gestiscono il riuso. Per nuovi caricamenti impostare territorio e riferimenti dopo il caricamento, anche con modifica multipla; l’ereditarietà dai luoghi è una regola di lettura quando i riferimenti principali sono vuoti, non una sincronizzazione automatica fra campi.
+Le foto possono essere associate a più luoghi, comuni, fotografi e tag. Nell’importazione i riferimenti comunali vengono ricavati dai luoghi degli articoli e delle gallerie; non si attribuiscono arbitrariamente a ogni foto tutti i fotografi elencati nell’articolo. Le relazioni consentono filtri nativi per comune, luogo, fotografo, data e tag. `comune_id` e `luogo_id` sono riferimenti principali facoltativi; le relazioni multiple gestiscono il riuso. Per nuovi caricamenti impostare territorio e riferimenti dopo il caricamento, anche con modifica multipla; l’ereditarietà dai luoghi è una regola di lettura quando i riferimenti principali sono vuoti, non una sincronizzazione automatica fra campi. La semplificazione geografica conserva i metadati fotografici.
 
 Il lavoro editoriale ordinario è interamente grafico, dopo la configurazione iniziale:
 
@@ -67,13 +67,13 @@ L’importazione usa i contenuti correnti del branch di lavoro come fonte dei da
 
 | Dato | Conservazione |
 | --- | --- |
-| Comuni e frazioni | ID, stati, denominazioni, codici ISTAT, fonti amministrative, stemmi e attribuzioni separate |
+| Comuni | 50 comuni di Rovigo più Cavarzere; ID, stati, denominazioni, codici ISTAT, fonti amministrative, stemmi e attribuzioni separate |
 | Luoghi | ID, stato, descrizione, copertina, preferenza hero e territorio originale |
 | Articoli | UUIDv5, ID originale in `source_id`, slug originale, Markdown, stati, crediti, date e tag; front matter integrale in `legacy` |
 | Associazioni articolo | ID originale e stato della singola associazione |
 | Gallerie | ID, titolo, descrizione, stato, sequenza e metadati contestuali |
 | Video/fonti | ID, titoli, descrizioni, stati e URL |
-| Geografia | 525 località; dati originali e provenienza, senza geocodifica online |
+| Geografia | Solo centri comunali; Comune obbligatorio e Frazione/località testuale negli articoli, senza coordinate per articolo |
 | Hero | Sette riferimenti fotografici, didascalie e stato |
 | Home | Titoli e paragrafi da Sveltia; contatti nelle impostazioni globali |
 | Pagine statiche | Titolo, layout e Markdown, compreso lo shortcode dei Crediti |
@@ -84,9 +84,9 @@ I cataloghi di autori/fotografi/tag conservano nome salvato e nome visualizzato.
 
 ## Identificativi e indirizzi
 
-In precedenza l’ID richiedeva compilazione manuale in articoli, comuni, frazioni, luoghi, pagine statiche e repertorio geografico. Ora **tutte le nuove voci ricevono un ID tecnico UUID**, nascosto e non modificabile nel modulo. Gli identificativi storici sono conservati in `source_id` testuale univoco; le PK e tutte le FK sono colonne UUID native. Gli importati ricevono UUIDv5 deterministici, i nuovi contenuti ricevono UUID generati nativamente.
+In precedenza l’ID richiedeva compilazione manuale in articoli, comuni, luoghi, pagine statiche e repertorio geografico. Ora **tutte le nuove voci ricevono un ID tecnico UUID**, nascosto e non modificabile nel modulo. Gli identificativi storici sono conservati in `source_id` testuale univoco; le PK e tutte le FK sono colonne UUID native. Gli importati ricevono UUIDv5 deterministici, i nuovi contenuti ricevono UUID generati nativamente.
 
-Gli indirizzi sono separati dagli ID tecnici. Articoli, comuni, frazioni, luoghi, gallerie e pagine statiche hanno il campo **Slug / indirizzo personalizzato**:
+Gli indirizzi sono separati dagli ID tecnici. Articoli, comuni, luoghi, gallerie e pagine statiche hanno il campo **Slug / indirizzo personalizzato**:
 
 - Alla creazione si può lasciarlo vuoto: il Flow bloccante lo ricava dal titolo, normalizzando accenti, spazi e punteggiatura; viene assegnato al salvataggio.
 - Si può personalizzarlo nel modulo senza intervenire sul terminale. Se il valore normalizzato è già occupato, il salvataggio viene rifiutato con un messaggio; scegliere un altro indirizzo.
@@ -94,11 +94,11 @@ Gli indirizzi sono separati dagli ID tecnici. Articoli, comuni, frazioni, luoghi
 - Modificare il titolo non rigenera lo slug. Per modificarlo occorre intervenire esplicitamente sul campo, un contenuto alla volta. Non è consentito svuotare uno slug già assegnato.
 - L’importazione imposta `slug` all’ID pubblico originale senza normalizzarlo o rinominarlo: ad esempio `test_pages_cms` mantiene gli underscore. Gli ID originali delle associazioni restano in `source_id`; tutte le FK vengono rimappate agli UUID tecnici e i percorsi originali restano conservati.
 
-Il vincolo SQL univoco è per collezione; i Flow controllano anche gli slug dell’altra collezione per comuni e frazioni, che condividono il livello territoriale degli URL attuali. Salvataggi esattamente simultanei nelle due tabelle non condividono un indice SQL: questo raro caso richiede revisione prima di pubblicare. Il futuro frontend dovrà usare gli slug per i segmenti pubblici e gli ID per le relazioni, mantenendo la struttura dei percorsi originali; per gli importati lo slug coincide con l’identificativo pubblico originale, non con la nuova PK UUID. Cambiare uno slug già pubblicato richiederà un redirect nella futura integrazione: questi script non modificano URL o redirect Hugo.
+Il vincolo SQL univoco è per collezione; non esiste più il controllo incrociato degli slug delle frazioni. Il futuro frontend dovrà usare gli slug per i segmenti pubblici e gli UUID per le relazioni. Cambiare uno slug già pubblicato richiederà un redirect nella futura integrazione: questi script non modificano URL o redirect Hugo.
 
 ## Piano, configurazione e importazione
 
-Tutti i comandi tranne `snapshot` sono locali per impostazione predefinita. Il riepilogo contiene l’impronta SHA-256 del modello, dei dati, dei 14 Flow e delle cartelle gestite. `--output` esporta il piano completo, incluse le operazioni native dei Flow, e rifiuta file già esistenti; usare `exports/`, ignorata da Git. Nessun Flow viene installato eseguendo soltanto il piano.
+Tutti i comandi tranne `snapshot` sono locali per impostazione predefinita. Il riepilogo contiene l’impronta SHA-256 del modello, dei dati, dei 12 Flow e delle cartelle gestite. `--output` esporta il piano completo, incluse le operazioni native dei Flow, e rifiuta file già esistenti; usare `exports/`, ignorata da Git. Nessun Flow viene installato eseguendo soltanto il piano.
 
 ```powershell
 npm.cmd run plan -- --output exports/piano.json
@@ -160,7 +160,7 @@ Riferimenti tecnici ufficiali: [lettura e introspezione dei campi](https://githu
 
 Il modello ora usa `type: uuid` e verifica esplicitamente `schema.data_type: uuid` per tutte le PK e FK. `meta.special: ["uuid"]` genera automaticamente i nuovi ID. Non viene introdotta alcuna equivalenza fra UUID e colonne testuali. Il comportamento precedente (SQL testuale con tipo applicativo UUID) è incompatibile con gli identificativi storici: Directus riconosce `special: uuid` come tipo UUID e ne valida le chiavi.
 
-Ogni tabella PF ha `source_id` testuale nullable e univoco, nascosto e readonly. Tutti i 729 record importati conservano lì gli identificativi originali. I nuovi record possono lasciarlo nullo. Gli slug degli importati restano esattamente quelli originali, inclusi gli underscore. L’identità tecnica UUID e l’indirizzo pubblico sono separati.
+Ogni tabella PF ha `source_id` testuale nullable e univoco, nascosto e readonly. Tutti i 196 record importati conservano lì gli identificativi originali. I nuovi record possono lasciarlo nullo. Gli slug degli importati restano esattamente quelli originali, inclusi gli underscore. L’identità tecnica UUID e l’indirizzo pubblico sono separati.
 
 `identifiers.ts` definisce un namespace immutabile e UUIDv5 standard derivati da collezione e ID sorgente, con SHA-1 previsto dall’algoritmo UUIDv5. Non viene usato come password o meccanismo crittografico. Le collisioni sono verificate prima di produrre il piano. I file sono deduplicati per SHA-256 e ricevono UUIDv5 dal relativo hash; le FK verso File usano tali UUID, mentre le altre FK usano la mappatura dei record. Nessun identificativo sorgente viene convertito forzatamente con un cast SQL.
 
@@ -216,7 +216,7 @@ Riferimenti tecnici: [riconoscimento tipo Directus](https://github.com/directus/
 - Nessuna verifica remota della versione Directus installata, della UI, delle policy o dei limiti dello storage: collaudo necessario prima dell’uso ordinario.
 - I gruppi e i selettori usano interfacce native; le etichette dei campi sono italiane. Per avere anche i pulsanti del sistema in italiano selezionare la lingua italiana nel profilo Directus.
 - Pubblicazione programmata/scadenza memorizzano dati: non cambiano autonomamente il sito Hugo e non avviano build. La futura integrazione dovrà applicare le stesse regole temporali di Hugo.
-- I campi relazionali proteggono riferimenti reali; il filtro comune/frazione e l’ereditarietà territoriale non sostituiscono validazioni trasversali o policy. Le automazioni predisposte sono esclusivamente i Flow nativi descritti sopra.
+- I campi relazionali proteggono riferimenti reali; l’ereditarietà territoriale non sostituisce le policy. Le automazioni rimaste gestiscono fotografie e slug, senza sincronizzazione geografica.
 - Gli articoli con immagini esterne o bundle non presenti nei dati correnti richiedono una mappatura esplicita: l’importatore si ferma su file mancanti senza inventare percorsi o scaricare risorse esterne.
 - La gestione editoriale conserva `demo` separato dallo stato e non considera i dati di prova pronti per la pubblicazione definitiva.
 

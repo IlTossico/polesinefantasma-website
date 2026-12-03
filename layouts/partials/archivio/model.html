@@ -1,11 +1,9 @@
 {{ $d := (resources.Get "data/archivio.json") | transform.Unmarshal }}
 {{ $territori := slice }}{{ $ids := slice }}
-{{ range slice "comuni" "frazioni" "localita" }}
+{{ range slice "comuni" }}
   {{ range index $d . }}
     {{ if or (not (findRE `^[a-z0-9]+(-[a-z0-9]+)*$` .id)) (in $ids .id) }}{{ errorf "ID territoriale non valido o duplicato: %s" .id }}{{ end }}
     {{ $ids = $ids | append .id }}{{ $territori = $territori | append . }}
-    {{ with .comune_id }}{{ if not (where $d.comuni "id" .) }}{{ errorf "Comune di appartenenza inesistente: %s" . }}{{ end }}{{ end }}
-    {{ with .simbolo_comune_id }}{{ if not (where $d.comuni "id" .) }}{{ errorf "Comune del simbolo inesistente: %s" . }}{{ end }}{{ end }}
   {{ end }}
 {{ end }}
 {{ range slice "luoghi" "articoli" "gallerie" "video" "fonti" }}
@@ -72,9 +70,6 @@
     {{ if in $photos (strings.TrimPrefix "/" (.hero_image | default "")) }}{{ $hero = strings.TrimPrefix "/" .hero_image }}{{ end }}
     {{ $symbol := dict }}
     {{ if not .stemma }}
-      {{ with .simbolo_comune_id | default .comune_id }}
-        {{ with index (where $d.comuni "id" .) 0 }}{{ $symbol = dict "stemma" .stemma "stemma_crediti" .stemma_crediti "stemma_title" .title }}{{ end }}
-      {{ end }}
       {{ if not $symbol.stemma }}{{ $symbol = dict "stemma" "/images/comuni/simbolo-territorio.svg" }}{{ end }}
     {{ end }}
     {{ $towns = $towns | append (merge . $symbol (dict "places" $children "hero" $hero "path" (printf "/esplora/%s/" .id))) }}

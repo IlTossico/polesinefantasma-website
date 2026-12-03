@@ -71,29 +71,20 @@ export function buildPlan(): Plan {
   for (const [source,c] of [['autori','pf_autori'],['fotografi','pf_fotografi'],['tag','pf_tag']] as const)
     for (const r of list(JSON.parse(branchFile(`data/cataloghi/${source}.json`)) as Json)) catalog(c,string(r.title),string(r.label) || string(r.title));
   const archive = json('data/archivio.json');
-  if (list(archive.localita).length) throw new Error('Catalogo con località territoriali: definire prima la corrispondenza comune/frazione.');
-  for (const [source,c] of [['comuni','pf_comuni'],['frazioni','pf_frazioni']] as const) for (const r of list(archive[source])) {
+  for (const [source,c] of [['comuni','pf_comuni']] as const) for (const r of list(archive[source])) {
     const credits = r.stemma_crediti ? object(r.stemma_crediti) : {};
     const out: Row = {};
     for (const n of ['id','title','published','subtitle','description','tipo','codice_istat','fonte_amministrativa',
       'note_simbolo','stemma_viewbox','stemma_width','stemma_height']) if (r[n] !== undefined) out[n] = r[n]!;
-    if (c === 'pf_frazioni') out.comune_id = r.comune_id ?? null;
-    out.simbolo_comune_id = r.simbolo_comune_id || null;
     out.hero_image = photo(string(r.hero_image));
     out.stemma = r.stemma ? asset(`static/${string(r.stemma).replace(/^\//,'')}`).id : null;
     for (const [n,v] of Object.entries(credits)) out[`stemma_${n}`] = v;
     add(c,out);
   }
   const geo = json('data/mappa/localita-pin.json');
-  // Parser JSONC originale del repertorio, senza dipendenze aggiuntive e senza eseguire Python.
-  const source = read('data/mappa/archivio-localita-geografiche.jsonc');
-  const stripped = source.replace(/("(?:\\.|[^"\\])*")|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*/g, (_all, quoted: string | undefined) => quoted ?? '');
-  const originalGeo = object(JSON.parse(stripped.replace(/("(?:\\.|[^"\\])*")|,\s*(?=[}\]])/g, (_all,quoted: string | undefined) => quoted ?? '')));
-  const geoSource = new Map(list(originalGeo.localita).map(r => [string(r.id),r]));
-  for (const [id,v] of Object.entries(object(geo.locations))) {
-    const g = object(v); add('pf_geografia',{id,name:g.name!,comune:g.comune!,title:g.name === g.comune ? g.name! : `${string(g.name)} (${string(g.comune)})`,
-      latitude:g.latitude!,longitude:g.longitude!,place:geoSource.get(id)?.place ?? '',
-      originale:{ ...geoSource.get(id), sources:originalGeo.sources ?? {} }});
+  for (const row of rows.pf_comuni ?? []) {
+    const point=object(object(geo.locations)[string(row.id)]);
+    row.posizione={type:'Point',coordinates:[point.longitude!,point.latitude!]};
   }
   const articleMap = new Map<string,string>();
   const articlePhotos = new Map<string,Set<string>>();
@@ -102,13 +93,13 @@ export function buildPlan(): Plan {
     const slug = p.slice('content/articoli/'.length).replace(/(?:\/index)?\.md$/,'');
     const id = slug; articleMap.set(`/articoli/${slug}`,id);
     const matches = object(geo.lookup)[normalize(string(m.comune))];
-    if (!Array.isArray(matches) || matches.length !== 1) throw new Error(`Località articolo non univoca: ${p}`);
+    if (!Array.isArray(matches) || matches.length !== 1) throw new Error(`Comune articolo non valido: ${p}`);
     const dateText = string(m.photo_date), months = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
     const year = /\b(\d{4})\b/.exec(dateText)?.[1];
     const month = /^\d{4}-(\d{2})/.exec(dateText)?.[1];
     const monthIndex = months.findIndex(x => dateText.toLowerCase().includes(x));
     add('pf_articoli',{id,title:m.title ?? '',status:m.draft === true ? 'draft':'published',date:string(m.date).slice(0,10),
-      localita_id:matches[0]!,description:m.description ?? '',hero_image:photo(string(m.hero_image)),thumbnail:photo(string(m.thumbnail)),
+      comune_id:matches[0]!,frazione_localita:m.frazione_localita || null,description:m.description ?? '',hero_image:photo(string(m.hero_image)),thumbnail:photo(string(m.thumbnail)),
       hero_title:m.hero_title ?? '',hero_subtitle:m.hero_subtitle ?? '',photo_year:year ? Number(year):null,
       photo_month:month ? Number(month):monthIndex >= 0 ? monthIndex+1:null,lastmod:m.lastmod || null,
       publish_date:m.publishDate || null,expiry_date:m.expiryDate || null,body,source_path:p,legacy:m});
@@ -121,11 +112,10 @@ export function buildPlan(): Plan {
     for (const [key,c] of [['authors','pf_autori'],['photographers','pf_fotografi'],['tags','pf_tag']] as const)
       if (Array.isArray(m[key])) (m[key] as Json[]).forEach((v,i) => { if (typeof v === 'string') junction(`pf_articoli_${key}`,id,catalog(c,v),i+1); });
   }
-  const fractionMap = new Map(list(archive.frazioni).map(r => [string(r.id),string(r.comune_id)]));
   for (const r of list(archive.luoghi)) {
-    const territory = string(r.territorio_id), fraction = fractionMap.has(territory) ? territory : null;
+    const territory = string(r.territorio_id);
     add('pf_luoghi',{id:r.id!,title:r.title!,published:r.published!,description:r.description ?? '',
-      comune_id:fraction ? fractionMap.get(fraction)!:territory,frazione_id:fraction,territorio_originale:territory,
+      comune_id:territory,territorio_originale:territory,
       cover:photo(string(r.cover)),hero_image:photo(string(r.hero_image))});
   }
   for (const r of list(archive.articoli)) {
@@ -148,13 +138,12 @@ export function buildPlan(): Plan {
   }
   const placeRows = new Map((rows.pf_luoghi ?? []).map(r => [string(r.id),r]));
   for (const [image,places] of photoPlaces) {
-    const comuni = new Set<string>(), frazioni = new Set<string>();
+    const comuni = new Set<string>();
     Array.from(places).forEach((place,i) => {
       junction('pf_fotografie_luoghi',image,place,i+1);
-      const r=placeRows.get(place)!; comuni.add(string(r.comune_id)); if (r.frazione_id) frazioni.add(string(r.frazione_id));
+      const r=placeRows.get(place)!; comuni.add(string(r.comune_id));
     });
     Array.from(comuni).forEach((comune,i) => junction('pf_fotografie_comuni',image,comune,i+1));
-    Array.from(frazioni).forEach((frazione,i) => junction('pf_fotografie_frazioni',image,frazione,i+1));
   }
   for (const [src,caption] of Object.entries(json('assets/images/hero/captions.json'))) {
     const id = photo(src); if (id) add('pf_hero',{id:stable(src),title:basename(src),fotografia:id,caption,published:true});

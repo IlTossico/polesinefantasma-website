@@ -1,16 +1,17 @@
 # Risorse e manutenzione tecnica
 
-Gli strumenti del CMS sono in [`directus/`](../directus/README.md). Directus resta indipendente dal sito Hugo. L'importazione comprende 729 record e 63 file; gli ID originali sono conservati in `source_id`, con PK/FK UUID native e UUIDv5 deterministici per gli importati. Il campo `demo` è stato rimosso senza eliminare contenuti.
+Gli strumenti del CMS sono in [`directus/`](../directus/). Directus resta indipendente dal sito Hugo. Il piano comprende 196 record e 63 file; gli ID originali sono conservati in `source_id`, con PK/FK UUID native e UUIDv5 deterministici per gli importati. Il modello comunale è descritto anche nel [README di Directus](../directus/README.md).
 
-Il volume uploads deve essere scrivibile dall'utente Directus. Lo snapshot `directus/exports/schema-workflow-2026-12-03.json`, ignorato da Git, conserva lo schema ma non contenuti, storage, preset o Flow.
+Il volume uploads deve essere scrivibile dall'utente Directus. `directus/exports/schema-geography-final.json`, ignorato da Git, conserva lo schema corrente; `geography-before-*.json` conserva schema, dati PF e configurazioni precedenti alla semplificazione, senza i binari dello storage. Queste esportazioni non sostituiscono un backup completo di database e file.
 
 ## Manutenzione Directus
 
-- Home e Impostazioni sono singleton: l'importatore distingue il record assente (`id: null`) e blocca le sovrascritture. Le coordinate PostgreSQL `real` sono confrontate alla precisione float32; il default articolo usa l'apostrofo tipografico per evitare l'escape esposto da Directus 12.7.
+- Home e Impostazioni sono singleton: l'importatore distingue il record assente (`id: null`) e blocca le sovrascritture. Il default articolo usa l'apostrofo tipografico per evitare l'escape esposto da Directus 12.7.
 - `npm.cmd run editorial` prepara il piano; `npm.cmd run editorial -- --execute --confirm IMPRONTA` applica la configurazione gestita con le credenziali nell'ambiente. Non reimporta né elimina record. **Gli script non sono ancora allineati alle ultime regolazioni via API:** possono ricreare Compatta e ripristinare note e opzioni fotografiche precedenti.
-- Articoli ha tre segnalibri condivisi sulla stessa collezione: Tutti gli articoli (Confortevole), Mappa e Workflow editoriale. I preset personali possono prevalere sul default. `lastmod` è una data editoriale, non un timestamp automatico.
+- Articoli mantiene Tutti gli articoli (Confortevole) e Workflow editoriale; Mappa appartiene al catalogo comunale. I preset personali possono prevalere sul default. `lastmod` è una data editoriale, non un timestamp automatico.
 - Il Kanban usa `draft`, `review` e `published`. Il filtro modificabile include tutte le bozze/revisioni e i pubblicati con `date` fra `$NOW(-3 months)` e `$NOW`. Il trascinamento richiede il permesso di aggiornare `status`; il limite configurato è 1000 schede.
-- La mappa legge la cache GeoJSON `posizione_mappa`, derivata dal repertorio in ordine `[longitudine, latitudine]`. Due Flow la aggiornano dopo modifiche ad articoli o repertorio; **Sincronizza mappa — manuale** recupera gli articoli selezionati. Servono permessi di lettura sul campo e sulle relazioni. Coordinate non valide producono `null`; la sincronizzazione avviene dopo il salvataggio.
+- Unico repertorio: `pf_comuni`, con i 50 comuni di Rovigo e Cavarzere. Articoli usa `comune_id` obbligatorio e `frazione_localita` testuale facoltativo; la relazione inversa Articoli associati è nella scheda comunale. Luoghi e fotografie conservano i riferimenti comunali. `pf_frazioni`, `pf_fotografie_frazioni` e `pf_geografia` sono eliminate.
+- La mappa nativa legge `pf_comuni.posizione`, punto pubblico del centro comunale in ordine `[longitudine, latitudine]`. Non esistono coordinate per luogo/articolo né Flow di sincronizzazione geografica. Per Bottrighe scegliere Adria e compilare Frazione/località; il punto resta Adria. Le coordinate comunali sono readonly nell'interfaccia. I 12 Flow rimasti gestiscono fotografie e slug.
 - Catalogo e selettore fotografico usano la galleria nativa. Per le anteprime servono MIME e dimensioni corretti: i metadati delle 12 fotografie importate sono stati corretti senza cambiare i binari. `il-polesine.jpg` contiene un PNG. L'anteprima del File non ritaglia l'immagine; la nota sul fallback resta solo sotto Miniatura.
 - Limiti nativi: anteprime M2O senza dimensioni configurabili, finestre laterali, nessun pulsante toolbar per alternare Confortevole/Compatta. I campi tecnici nascosti restano selezionabili nel menu colonne degli amministratori. Nessuna estensione personalizzata installata.
 
@@ -221,7 +222,7 @@ Dopo il deploy usare `curl.exe -I` su Home e informative del test, domini princi
 
 ### Rigenerare la mappa del Polesine
 
-`scripts/genera-mappa-polesine.py` usa senza rete gli snapshot in `data/mappa/`: confini ISTAT/OnData 2026 di Rovigo e Cavarzere, idrografia ARPAV e `centri-layer-mappa.json`. Conservare dati e `mappa-polesine-originale.svg`. Le coordinate provengono da GeoNames (CC BY 4.0), salvo Boara Polesine da OpenStreetMap, nodo 1241255220 (ODbL).
+`scripts/genera-mappa-polesine.py` usa senza rete gli snapshot in `data/mappa/`: confini ISTAT/OnData 2026 di Rovigo e Cavarzere, idrografia ARPAV e `centri-layer-mappa.json`. Conservare dati e `mappa-polesine-originale.svg`. Le coordinate dei centri disegnati provengono da GeoNames (CC BY 4.0).
 
 ```powershell
 python scripts/genera-mappa-polesine.py                # Entrambi i livelli
@@ -230,7 +231,7 @@ python scripts/genera-mappa-polesine.py --solo-centri  # Solo pallini ed etichet
 
 Serve Python con pyproj; la generazione completa richiede anche Shapely >= 2.1. Sono strumenti di manutenzione, non dipendenze di Hugo. Per la copia esterna dello script passare `--root` con il percorso del repository.
 
-Gli SVG in `assets/images/` sono trasparenti e condividono dimensioni 2400 × 967, viewBox, scala e proiezione UTM 32N (EPSG:32632): **non ritagliarli separatamente**. `mappa-polesine.svg` contiene sagoma e idrografia; `mappa-centri.svg` contiene i 18 centri, con ocra originale `#A1741D`. `layouts/home.html` li sovrappone tramite `.map-layers`, mantenendo proporzioni e scorrimento mobile. `--solo-centri` legge il viewBox dalla mappa esistente senza riscriverla.
+Gli SVG in `assets/images/` sono trasparenti e condividono dimensioni 2400 × 967, viewBox, scala e proiezione UTM 32N (EPSG:32632): **non ritagliarli separatamente**. `mappa-polesine.svg` contiene sagoma e idrografia; `mappa-centri.svg` contiene 15 centri comunali, con ocra originale `#A1741D`. `layouts/home.html` li sovrappone tramite `.map-layers`, mantenendo proporzioni e scorrimento mobile. `--solo-centri` legge il viewBox dalla mappa esistente senza riscriverla.
 
 Per aggiungere, rimuovere o modificare un centro, intervenire sul relativo oggetto in `data/mappa/centri-layer-mappa.json`:
 
@@ -248,23 +249,23 @@ La Home sovrappone i due SVG geografici e i pin generati da `layouts/partials/ma
 
 | File | Funzione |
 | --- | --- |
-| `data/mappa/centri-layer-mappa.json` | Ex `centri.json`: soltanto i 18 centri disegnati, con coordinate GeoNames/OSM e offset delle etichette. |
-| `data/mappa/archivio-localita-geografiche.jsonc` | Archivio modificabile dei luoghi riconosciuti dai pin: 525 località, comprese le sedi dei 50 comuni di Rovigo e di Cavarzere, frazioni, quartieri e località minori. |
+| `data/mappa/centri-layer-mappa.json` | I 15 centri comunali disegnati, con coordinate GeoNames e offset delle etichette. |
+| `data/mappa/archivio-localita-geografiche.jsonc` | Soltanto i 51 centri comunali, con ID coincidenti con `data/archivio.json`; nessuna frazione o posizione di edifici. |
 | `data/mappa/comuni-rovigo-istat-20260101.geojson` | Snapshot ISTAT/OnData dei 50 comuni, usato per verificare copertura e nomi comunali. |
 | `data/mappa/localita-pin.json` | Conversione generata: coordinate SVG, indice di nomi/alias e hash delle sorgenti. Non modificare manualmente. |
 | `data/mappa/pin.toml` | Impostazioni del simbolo e dei raggruppamenti. |
 
 Fonti: nodi `place` di [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL, estrazione Overpass del 30 novembre 2026), ritagliati sui confini ISTAT di Rovigo e Cavarzere distribuiti da [OnData](https://www.confini-amministrativi.it/api/v2/it/20260101/unita-territoriali-sovracomunali/29/comuni.geo.json) (CC BY 4.0). Provenienza, attribuzioni ed esclusioni sono registrate in `sources`; le singole voci riportano la fonte delle coordinate.
 
-`centro_layer` riutilizza le coordinate dei centri già disegnati, senza duplicarle. Le note dell'archivio documentano la discrepanza di confine di Frassinelle, verificata sulla fonte comunale, e l'esclusione di un nodo Papozze con coordinate approssimative. L'archivio non è esaustivo e non si aggiorna dalla rete.
+`centro_layer` riutilizza le coordinate dei centri già disegnati, senza duplicarle. Le note dell'archivio documentano la discrepanza di confine di Frassinelle, verificata sulla fonte comunale, e l'esclusione di un nodo Papozze con coordinate approssimative. Il repertorio copre tutti i comuni del progetto e non si aggiorna dalla rete.
 
-#### Aggiungere o correggere una località
+#### Correggere un centro comunale
 
-Modificare il JSONC, seguendo istruzioni ed esempio nel commento iniziale. Prima cercare il luogo esistente; per una variante del nome basta `aliases`. Una nuova voce richiede `id` univoco e stabile, `name`, `comune`, `aliases`, `latitude`, `longitude` e `source`. Usare coordinate del centro abitato da OSM o fonti istituzionali: WGS84/EPSG:4326, gradi decimali numerici con punto. Non usare coordinate dell'edificio esplorato o centroidi amministrativi.
+Modificare il JSONC mantenendo una voce per comune: `id` come nel catalogo, `name` e `comune` uguali al nome comunale, `comune_capoluogo`, `aliases` e coordinate con `source`, oppure `centro_layer`. Usare coordinate pubbliche del centro comunale da OSM o fonti istituzionali: WGS84/EPSG:4326, gradi decimali numerici con punto. Non inserire frazioni o coordinate degli edifici esplorati.
 
-Maiuscole, accenti italiani, spazi e punteggiatura sono normalizzati automaticamente. Gli alias indicano lo stesso luogo, non frazioni vicine. Per gli omonimi usare `Nome località (Comune)` nel campo `comune` dell'articolo oppure alias univoci documentati: i nomi ancora ambigui non generano pin.
+Negli articoli Hugo `comune` deve corrispondere al nome di un comune del catalogo; un valore vuoto o non valido blocca la build. `frazione_localita` è testo facoltativo e non influenza pin o filtri. Ad esempio: `comune = 'Adria'`, `frazione_localita = 'Bottrighe'`.
 
-Per aggiungere anche un pallino e un'etichetta alla mappa, inserire il centro in `centri-layer-mappa.json` con gli offset, aggiornare la località JSONC a `centro_layer` eliminando le coordinate duplicate, poi rigenerare il layer dei centri e i dati pin. `comune_capoluogo` identifica una sede comunale e non va aggiunto alle normali frazioni.
+Per disegnare anche un'etichetta comunale, inserire il centro in `centri-layer-mappa.json` con gli offset, aggiornare la voce JSONC a `centro_layer` eliminando le coordinate duplicate, poi rigenerare il layer dei centri e i dati pin. Un cambio del punto comunale in Directus va applicato anche a `pf_comuni.posizione`: non esiste sincronizzazione automatica con Hugo.
 
 ```powershell
 python -m pip install pyproj                         # Solo se manca nell'ambiente di manutenzione
@@ -278,7 +279,7 @@ La conversione riutilizza `projection` di `scripts/genera-mappa-polesine.py`: EP
 
 #### Articoli, simboli e interazione
 
-`layouts/partials/mappa/dati-pin.html` usa `articles-pages.html`: include i demo pubblicati ed esclude bozze, date future e contenuti scaduti. Dal solo campo `comune` raggruppa gli articoli per località, senza unire luoghi vicini. Le modifiche agli articoli richiedono soltanto una build Hugo.
+`layouts/partials/mappa/dati-pin.html` usa `articles-pages.html`: include i demo pubblicati ed esclude bozze, date future e contenuti scaduti. Dal solo campo `comune` raggruppa gli articoli sul centro comunale, comprese tutte le relative frazioni testuali. Le modifiche agli articoli richiedono soltanto una build Hugo.
 
 `data/mappa/pin.toml` centralizza forma, dimensioni, colori, tipografia, area interattiva, offset e soglia `single_pin_from`. Il simbolo riutilizzabile mostra un pallino per 1 articolo, pin sovrapposti per 2–3 e un solo pin numerato da 4 in poi. La punta anteriore resta sulla coordinata geografica; i numeri si adattano alle cifre.
 
@@ -294,7 +295,7 @@ Stili popup e animazioni sono nei blocchi `.map-popup` e `.map-pins` di `main.cs
 python scripts/verifica-pin-mappa.py
 ```
 
-Richiede Hugo nel PATH e pyproj; verifica selezione, raggruppamenti, aggiornamenti, alias e dati invalidi in una copia temporanea sotto `.local-preview`. Per nomi sconosciuti o ambigui, l'avviso indica località e articolo: controllare `comune` e archivio, convertire se cambia il JSONC e ricompilare. Correggere coordinate sulla fonte, senza pin di ripiego. Dopo modifiche geografiche o di stile verificare anche allineamento, scorrimento mobile e focus nel browser.
+Richiede Hugo nel PATH e pyproj; verifica selezione, raggruppamenti comunali, località testuali e dati invalidi in una copia temporanea eliminata automaticamente. Per comuni mancanti o non validi correggere il campo `comune`; convertire se cambia il JSONC e ricompilare. Dopo modifiche geografiche o di stile verificare anche allineamento, scorrimento mobile e focus nel browser.
 
 ### Feed RSS degli articoli
 
@@ -302,7 +303,7 @@ Richiede Hugo nel PATH e pyproj; verifica selezione, raggruppamenti, aggiornamen
 
 ## Archivio del Polesine
 
-`/esplora/` segue Archivio → territorio → luogo → materiali, senza sidebar. Comuni, frazioni e località sono elencati alfabeticamente solo con materiale pubblicato. Il contenitore e le griglie dei vari livelli sono definiti in `main.css`; il breadcrumb è nei livelli successivi.
+`/esplora/` segue Archivio → comune → luogo → materiali, senza sidebar. Soltanto i comuni sono elencati alfabeticamente, con i rispettivi stemmi e solo con materiale pubblicato. Il contenitore e le griglie dei vari livelli sono definiti in `main.css`; il breadcrumb è nei livelli successivi.
 
 ### Catalogo e pubblicazione
 
@@ -310,7 +311,7 @@ Fonte unica: `data/archivio.json`. Gli ID usano minuscole, numeri e trattini; so
 
 | Entità | Campi e collegamenti |
 | --- | --- |
-| `comuni`, `frazioni`, `localita` | `id`, `title`, `tipo`, `published`, `subtitle`, eventuale `comune_id`, `fonte_amministrativa`, `stemma`, `stemma_crediti`; `description` e `hero_image` facoltativi. |
+| `comuni` | `id`, `title`, `tipo`, `published`, `subtitle`, `fonte_amministrativa`, `stemma`, `stemma_crediti`; `description` e `hero_image` facoltativi. |
 | `luoghi` | `id`, `title`, `published`, `territorio_id`, `cover`, `description`, eventuale `hero_image`. |
 | `articoli` | `id`, `luogo_id`, `published`, `page`: percorso del Markdown originale, senza copiarne il contenuto. |
 | `gallerie` | `id`, `luogo_id`, `title`, `published`, `description`, `images` con `src`, `alt` e `thumbnail` facoltativa. |
@@ -320,7 +321,7 @@ Pubblicare territorio, luogo e almeno una risorsa valida: articolo non in bozza/
 
 `hugo.toml` monta `data/archivio.json` come risorsa virtuale `assets/data/archivio.json`, mantenendo gli asset esistenti. Il modello usa `resources.Get` per rigenerare anche con `hugo server`: non sostituirlo con `readFile`, che non attiva l’aggiornamento dell’adapter. Il JSON resta nella posizione originale e non viene pubblicato come asset.
 
-Il catalogo contiene i 50 comuni di Rovigo, Cavarzere e otto frazioni di Adria: Baricetta, Bellombra, Bottrighe, Ca’ Emo, Cavanella Po, Fasana, Mazzorno Sinistro e Valliera, documentate dal [Piano performance comunale 2017–2019](https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686). Passetto e Voltascirocco sono elencate come località nel precedente piano di Protezione Civile, non aggiunte come frazioni; Panarella e Lama Pezzoli non appartengono all’elenco.
+Il catalogo contiene esclusivamente i 50 comuni di Rovigo e Cavarzere, per un totale di 51. I luoghi fanno riferimento direttamente al comune; frazioni e località non generano livelli o pagine geografiche autonome.
 
 Gli ID determinano gli URL sotto `/esplora/`: rinominare i titoli non richiede nuovi ID. `territorio_id` sostituisce il vecchio `comune_id` dei progetti; cambiarlo sposta la scheda Archivio e richiede un redirect se già pubblicata, senza cambiare l’URL dell’articolo. Il catalogo è predisposto per Sveltia CMS, non installato; mappa e pin Home restano indipendenti.
 
@@ -340,7 +341,7 @@ Video e fonti aprono il collegamento esterno, senza embed. Il template ricava l�
 
 ### Stemmi e Crediti
 
-Per un simbolo proprio compilare `stemma` e `stemma_crediti`. Con `stemma` vuoto si eredita da `simbolo_comune_id` o `comune_id`; altrimenti si usa `static/images/comuni/simbolo-territorio.svg`, segnaposto non araldico. Le frazioni di Adria ereditano il simbolo comunale: documentazione storica e [fonte locale di Bottrighe](https://www.bontemponi.it/il-gruppo/bottrighe/) non hanno fornito riproduzioni storiche verificate da riutilizzare; nessuno stemma è stato ridisegnato.
+Per il simbolo comunale compilare `stemma` e `stemma_crediti`. Con `stemma` vuoto si usa `static/images/comuni/simbolo-territorio.svg`, segnaposto non araldico. Non esiste più ereditarietà geografica fra simboli.
 
 `stemma_crediti` separa `autore`, `provenienza`, `url_provenienza`, `url_originale`, `licenza`, `url_licenza`, `modifiche` e `note`. Dati ignoti restano vuoti o esplicitamente non documentati. Il vecchio `stemma_source` è sostituito da questi campi, da esporre anche nel futuro CMS senza duplicare attribuzioni.
 
@@ -369,7 +370,7 @@ Conservare copyright e licenze in `static/fonts/`, pubblicate sotto `/fonts/LICE
 | Risorsa in `data/mappa/` | Fonte, licenza e obblighi |
 | --- | --- |
 | `rovigo-istat-20260101.geojson`, `cavarzere-istat-20260101.geojson`, `comuni-rovigo-istat-20260101.geojson` | [ISTAT](https://www.istat.it/dati/open-data/), distribuzione [OnData](https://www.confini-amministrativi.it/), CC BY 4.0: citare fonte, distributore, licenza e trasformazioni. Non confondere licenza del software e dei dati. |
-| `centri-layer-mappa.json` | [GeoNames](https://download.geonames.org/export/dump/readme.txt), CC BY 4.0; Boara Polesine da OSM, nodo 1241255220. Conservare ID, attribuzioni e distinzione delle fonti. |
+| `centri-layer-mappa.json` | [GeoNames](https://download.geonames.org/export/dump/readme.txt), CC BY 4.0. Conservare ID e attribuzioni. |
 | `archivio-localita-geografiche.jsonc`, `localita-pin.json` | [OpenStreetMap](https://www.openstreetmap.org/copyright), Overpass 30 novembre 2026, ODbL 1.0: attribuzione e avviso della licenza; per database derivati distribuiti verificare condivisione e disponibilità. Non assegnare una CC o MIT unica all’archivio misto. |
 | `idrografia-arpav.geojson` | ARPAV WFS `https://gaia.arpa.veneto.it/geoserver/ows`, layer `geonode:v_idrografia_rete`: licenza specifica non recuperata. Il [regolamento 2017](https://www.arpa.veneto.it/api/arpav/amministrazione-trasparente/file-e-allegati/accesso-telematico-e-riuso-dei-dati/regolamento_accesso_telematico_e_riutilizzo-dei_dati_2017.pdf/%40%40display-file/file/%40actions) prevede CC BY 3.0 salvo eccezioni: ottenere la scheda del layer, senza dedurre la licenza dall’accesso WFS o da altri dataset. |
 | `sources.comune_frassinelle` nel JSONC | Fonte comunale e data di consultazione conservate; licenza specifica delle coordinate non documentata. |

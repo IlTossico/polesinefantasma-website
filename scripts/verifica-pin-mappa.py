@@ -101,14 +101,20 @@ def main():
         for file in articles.rglob('*.md'):
             if file.name != '_index.md':
                 file.unlink()
+        catalog_path = fixture / 'data/archivio.json'
+        catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
+        catalog['articoli'] = []
+        catalog_path.write_text(json.dumps(catalog), encoding='utf-8')
+        (fixture / 'data/mappa/localita-pin.json').write_text(
+            json.dumps(helper['generate'](fixture)), encoding='utf-8')
 
         for count in (1, 2, 3, 4, 12, 105):
             for file in articles.glob('pin-test-*.md'):
                 file.unlink()
             for number in range(count):
-                article(str(number), ' BÓTTRIGHE ' if number % 2 else 'Bottrighe (Adria)')
+                article(str(number), 'Adria', 'frazione_localita = "Bottrighe"' if number % 2 else '')
             parsed, groups, _ = build()
-            group = next(g for g in groups if g['name'] == 'Bottrighe')
+            group = next(g for g in groups if g['name'] == 'Adria')
             assert len(group['articles']) == count
             pin = next(p for p in parsed.pins if p['data-location-id'] == group['id'])
             assert pin['uses'] == (count if count < 4 else 1), pin
@@ -120,48 +126,37 @@ def main():
 
         for file in articles.glob('pin-test-*.md'):
             file.unlink()
-        changed = article('variazione', 'Rottanova')
+        changed = article('variazione', 'Cavarzere')
         _, groups, _ = build()
-        assert any(g['name'] == 'Rottanova' for g in groups)
-        article('variazione', 'Valliera')
+        assert any(g['name'] == 'Cavarzere' for g in groups)
+        article('variazione', 'Adria', 'frazione_localita = "Bottrighe"')
         _, groups, _ = build()
-        assert any(g['name'] == 'Valliera' for g in groups) and not any(g['name'] == 'Rottanova' for g in groups)
+        assert any(g['name'] == 'Adria' for g in groups) and not any(g['name'] == 'Cavarzere' for g in groups)
         changed.unlink()
         _, groups, _ = build()
-        assert not any(g['name'] in ('Valliera', 'Rottanova') for g in groups)
-        print('OK: aggiunta, modifica, eliminazione e frazioni senza etichetta geografica.')
+        assert not any(g['name'] in ('Adria', 'Cavarzere') for g in groups)
+        print('OK: aggiunta, modifica ed eliminazione; Bottrighe resta testo e il pin è su Adria.')
 
-        article('bozza', 'Bottrighe', 'draft = true')
-        article('futuro', 'Bottrighe', 'publishDate = "2999-01-01"')
-        article('data-futura', 'Bottrighe', 'date = "2999-01-01"')
+        article('bozza', 'Adria', 'draft = true')
+        article('futuro', 'Adria', 'publishDate = "2999-01-01"')
+        article('data-futura', 'Adria', 'date = "2999-01-01"')
         # Evita due campi date nel front matter dell'ultima fixture.
         future = articles / 'pin-test-data-futura.md'
         future.write_text(future.read_text(encoding='utf-8').replace('date = "2020-01-01"\n', ''), encoding='utf-8')
-        article('scaduto', 'Bottrighe', 'expiryDate = "2021-01-01"')
+        article('scaduto', 'Adria', 'expiryDate = "2021-01-01"')
         _, groups, _ = build('--buildDrafts', '--buildFuture', '--buildExpired')
-        assert not any(g['name'] == 'Bottrighe' for g in groups)
+        assert not any(g['name'] == 'Adria' for g in groups)
         article('sconosciuto', 'Localita sicuramente inesistente')
-        ambiguous = next(key for key, ids in expected['lookup'].items() if len(ids) > 1)
-        article('ambiguo', ambiguous)
-        _, groups, logs = build()
-        assert 'non riconosciuta' in logs and 'pin-test-sconosciuto.md' in logs
-        assert 'ambigua' in logs and 'pin-test-ambiguo.md' in logs
-        assert sum(len(g['articles']) for g in groups) == 0
-        print('OK: bozze, futuro e scadenze esclusi; avvisi per nomi mancanti e ambigui.')
-
-        ambiguous_ids = {ident for ids in expected['lookup'].values() if len(ids) > 1 for ident in ids}
-        for ident in sorted(ambiguous_ids):
-            place = expected['locations'][ident]
-            qualified = f"{place['name']} ({place['comune']})"
-            if len(expected['lookup'].get(helper['normalize'](qualified), [])) == 1:
-                article('ambiguo', qualified)
-                _, groups, logs = build()
-                assert 'pin-test-ambiguo.md' not in logs
-                assert any(a['title'] == 'Verifica pin ambiguo' for g in groups for a in g['articles'])
-                break
-        else:
-            raise AssertionError('Manca un caso di omonimia risolvibile col comune')
-        print('OK: omonimia risolta con Nome (Comune), senza assegnazioni arbitrarie.')
+        assert 'Comune obbligatorio o non valido' in build(success=False)
+        # Il comune è obbligatorio: un nome di frazione nel campo comune blocca la build.
+        (articles / 'pin-test-sconosciuto.md').unlink()
+        article('frazione', 'Bottrighe')
+        assert 'Comune obbligatorio o non valido' in build(success=False)
+        (articles / 'pin-test-frazione.md').unlink()
+        article('mancante', '')
+        assert 'Comune obbligatorio o non valido' in build(success=False)
+        (articles / 'pin-test-mancante.md').unlink()
+        print('OK: bozze, futuro e scadenze esclusi; comune sconosciuto, vuoto o frazione rifiutati.')
 
         jsonc = fixture / 'data/mappa/archivio-localita-geografiche.jsonc'
         original = jsonc.read_text(encoding='utf-8')

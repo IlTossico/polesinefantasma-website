@@ -2,7 +2,7 @@ import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 import { buildFlows, photoFolder, slugCollections, script } from './flows.ts';
-import { createSlug, updateSlug, photoRecords, fileKeys, verifyPhotoRace, mapRecords } from './flow-scripts.ts';
+import { createSlug, updateSlug, photoRecords, fileKeys, verifyPhotoRace } from './flow-scripts.ts';
 import { buildModel } from './model.ts';
 import { buildPlan, articleTemplate, branchFile, read, frontMatter } from './source.ts';
 import { orderedItems, configureFlows, configure, importItems } from './operations.ts';
@@ -45,9 +45,9 @@ test('UUID nativi: contratto SQL, UUIDv5 ripetibili e identificativi sorgente pr
     const field=model.fields.find(f => f.collection === relation.collection && f.field === relation.field)!;
     assert.equal(field.type,'uuid'); assert.equal(field.schema!.data_type,'uuid');
   }
-  assert.deepEqual(buildPlan(),plan); assert.equal(orderedItems(plan,model).length,729);
+  assert.deepEqual(buildPlan(),plan); assert.equal(orderedItems(plan,model).length,196);
   assert.ok(plan.assets.every(asset => /^[0-9a-f-]{14}5/.test(asset.id)));
-  assert.equal(new Set(Object.values(plan.rows).flat().map(r => r.id)).size,729);
+  assert.equal(new Set(Object.values(plan.rows).flat().map(r => r.id)).size,196);
 });
 
 test('importazione UUID ripetibile e conflitto source_id bloccato prima degli upload', async () => {
@@ -58,25 +58,24 @@ test('importazione UUID ripetibile e conflitto source_id bloccato prima degli up
     all:async path => {assert.ok(!singletonPaths.has(path));return structuredClone(tables.get(path) ?? []);},
     post:async (path,body) => {
       assert.ok(!singletonPaths.has(path));const rows=tables.get(path) ?? [], row=structuredClone(body as Row);
-      if (path === '/items/pf_geografia') for (const field of ['latitude','longitude']) row[field]=Math.fround(Number(row[field]));
       rows.push(row); tables.set(path,rows); creates++; return body;
     },
     patch:async (path,body) => {assert.ok(singletonPaths.has(path));assert.ok(!tables.has(path));tables.set(path,[structuredClone(body as Row)]);creates++;return body;},
     upload:async () => {uploads++;},removeDemoField:async () => {throw new Error('Rimozione inattesa');},snapshot:async () => null};
   try {
-    await importItems(api,plan,model); assert.equal(creates,729);
-    await importItems(api,plan,model); assert.equal(creates,729);
-    const geo=tables.get('/items/pf_geografia')![0]!, originalLatitude=geo.latitude;
+    await importItems(api,plan,model); assert.equal(creates,196);
+    await importItems(api,plan,model); assert.equal(creates,196);
+    const comune=tables.get('/items/pf_comuni')![0]!, originalPoint=comune.posizione;
     const beforeCoordinateConflict=uploads;
-    geo.latitude=Number(originalLatitude)+0.01;
-    await assert.rejects(importItems(api,plan,model),/campo latitude/);
-    assert.equal(uploads,beforeCoordinateConflict); assert.equal(creates,729);
-    geo.latitude=originalLatitude!;
+    comune.posizione={type:'Point',coordinates:[0,0]};
+    await assert.rejects(importItems(api,plan,model),/campo posizione/);
+    assert.equal(uploads,beforeCoordinateConflict); assert.equal(creates,196);
+    comune.posizione=originalPoint!;
     const home=tables.get('/items/pf_home')![0]!, originalHomeId=home.id;
     const beforeSingletonConflict=uploads;
     home.id=uuidV5('Home estranea');
     await assert.rejects(importItems(api,plan,model),/Singleton esistente differente/);
-    assert.equal(uploads,beforeSingletonConflict); assert.equal(creates,729);
+    assert.equal(uploads,beforeSingletonConflict); assert.equal(creates,196);
     home.id=originalHomeId!;
     const row=tables.get('/items/pf_comuni')![0]!; row.id=uuidV5('UUID estraneo');
     const before=uploads;
@@ -218,7 +217,7 @@ test('installazione Flow ripetibile, ripresa e conflitti senza accessi remoti', 
   tables['/flows']!.push({...structuredClone(flows[0]!.flow),status:'inactive',operation:null});
   tables['/operations']!.push(structuredClone(flows[0]!.operations.find(op => !op.resolve && !op.reject)!));
   await configureFlows(api,flows);
-  assert.equal(tables['/flows']!.length,17);
+  assert.equal(tables['/flows']!.length,12);
   assert.equal(tables['/folders']!.length,2);
   assert.ok(tables['/flows']!.every(row => row.status === 'active'));
   const firstWrites=writes;
@@ -255,25 +254,21 @@ test('100 upload: un record per file, ripetizioni e concorrenza senza duplicati'
   assert.equal(file.schema!.is_unique,true); // Guardia SQL anche per due esecuzioni concorrenti.
 });
 
-test('mappa: sincronizzazione batch, cancellazione localita e nessuna modifica dei contenuti', () => {
-  const articles:Row[]=[
-    {id:'uno',status:'review',body:'Testo originale',localita_id:{longitude:12,latitude:45},posizione_mappa:null},
-    {id:'due',status:'draft',localita_id:null,posizione_mappa:{type:'Point',coordinates:[12,45]}},
-    {id:'tre',localita_id:{longitude:0,latitude:0},posizione_mappa:null},
-    {id:'quattro',localita_id:{longitude:12,latitude:95},posizione_mappa:null},
-  ];
-  const before=structuredClone(articles);
-  const result=execute(mapRecords,{articles}) as Row[];
-  assert.deepEqual(result,[{id:'uno',posizione_mappa:{type:'Point',coordinates:[12,45]}},
-    {id:'due',posizione_mappa:null},{id:'tre',posizione_mappa:{type:'Point',coordinates:[0,0]}}]);
-  assert.deepEqual(articles,before);
-  for (const row of result) Object.assign(articles.find(a => a.id === row.id)!,row);
-  assert.deepEqual(execute(mapRecords,{articles}),[]);
-  assert.equal(articles[0]!.status,'review'); assert.equal(articles[0]!.body,'Testo originale');
+test('geografia comunale: comune obbligatorio, località testuale e nessuna cache per articolo', () => {
+  const comune=model.fields.find(f => f.collection === 'pf_articoli' && f.field === 'comune_id')!;
+  assert.equal(comune.meta.required,true); assert.equal(comune.schema!.is_nullable,false);
+  assert.ok(model.relations.some(r => r.collection === 'pf_articoli' && r.field === 'comune_id' && r.related_collection === 'pf_comuni'));
+  assert.equal(model.fields.find(f => f.collection === 'pf_articoli' && f.field === 'frazione_localita')!.type,'string');
+  assert.equal(plan.rows.pf_comuni!.length,51);
+  assert.ok(!model.fields.some(f => f.field === 'posizione_mappa' || f.field === 'frazione_id'));
+  assert.ok(!model.collections.some(c => ['pf_geografia','pf_frazioni','pf_fotografie_frazioni'].includes(c.collection)));
+  const points=new Map(plan.rows.pf_comuni!.map(r => [r.id,r.posizione]));
+  for (const article of plan.rows.pf_articoli!) assert.ok(points.has(article.comune_id));
+  assert.ok(!JSON.stringify(buildFlows()).includes('map_records'));
 });
 
 test('Flow nativi: filtri fotografici, recupero grafico e grafo completo', () => {
-  const flows=buildFlows(); assert.equal(flows.length,17);
+  const flows=buildFlows(); assert.equal(flows.length,12);
   for (const spec of flows) {
     assert.equal(spec.flow.accountability,'activity');
     const ids=new Set(spec.operations.map(op => op.id));

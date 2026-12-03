@@ -104,14 +104,6 @@
     "dy": 4
   },
   {
-    "label": "Polesine Camerini",
-    "geonameid": 3170391,
-    "latitude": 44.93743,
-    "longitude": 12.44035,
-    "dx": 8,
-    "dy": 4
-  },
-  {
     "label": "Cavarzere",
     "geonameid": 3179294,
     "latitude": 45.13518,
@@ -120,26 +112,10 @@
     "dy": 4
   },
   {
-    "label": "Rosolina Mare",
-    "geonameid": 3219328,
-    "latitude": 45.13193,
-    "longitude": 12.32324,
-    "dx": 8,
-    "dy": 3
-  },
-  {
     "label": "Arquà Polesine",
     "geonameid": 6535022,
     "latitude": 45.01008,
     "longitude": 11.73981,
-    "dx": 8,
-    "dy": 4
-  },
-  {
-    "label": "Boara Polesine",
-    "osm_node": 1241255220,
-    "latitude": 45.1062163,
-    "longitude": 11.7951425,
     "dx": 8,
     "dy": 4
   }

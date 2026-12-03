@@ -6,9 +6,8 @@ import { photoFolder, importFolder } from './flows.ts';
 import type { FlowSpec } from './flows.ts';
 import { diagnostic, progress, incompatibility } from './diagnostics.ts';
 import { editorialPresets, articleBookmarks, retiredFieldCollections } from './model.ts';
-import { mapRecords } from './flow-scripts.ts';
 
-/** Migrazione editoriale mirata: metadati, preset e sole etichette geografiche derivate. */
+/** Migrazione editoriale mirata: metadati, preset. */
 export async function configureEditorial(api: Api, model: Model, flows: FlowSpec[]): Promise<void> {
   const fields=(await api.get('/fields') as Json[]).map(object);
   const collections=(await api.get('/collections') as Json[]).map(object);
@@ -23,10 +22,8 @@ export async function configureEditorial(api: Api, model: Model, flows: FlowSpec
     if (presets.filter(p => p.collection === spec.collection && p.bookmark === spec.bookmark && !p.user && !p.role).length > 1)
       throw new Error(`Segnalibri condivisi duplicati: ${string(spec.bookmark)}.`);
   const patches:{path:string;body:Row}[]=[];
-  let newMapField:Model['fields'][number] | undefined;
   for (const field of model.fields) {
     const old=fields.find(f => f.collection === field.collection && f.field === field.field);
-    if (!old && field.collection === 'pf_articoli' && field.field === 'posizione_mappa') { newMapField=field; continue; }
     if (!old || old.type !== field.type) throw new Error(`Campo mancante o tipo inatteso: ${field.collection}.${field.field}. Nessuna ricreazione ammessa.`);
     const meta:Row={};
     for (const key of ['display','display_options','options','hidden','readonly','width','sort','translations','note'])
@@ -54,12 +51,9 @@ export async function configureEditorial(api: Api, model: Model, flows: FlowSpec
   }
   // Conserva in memoria tutti i valori delle tabelle interessate, escluso il solo campo rimosso.
   const contentDigest = async (collection:string):Promise<string> => digest((await api.all(`/items/${collection}`))
-    .map(({demo: _removed,posizione_mappa:_derived,...row}) => row).sort((a,b) => string(a.id).localeCompare(string(b.id))));
+    .map(({demo: _removed,...row}) => row).sort((a,b) => string(a.id).localeCompare(string(b.id))));
   const before=new Map<string,string>();
   for (const collection of retiredFieldCollections) before.set(collection,await contentDigest(collection));
-  const geography=await api.all('/items/pf_geografia');
-  const geoDigest=(rows:Row[]):string => digest(rows.map(({title:_label,...row}) => row).sort((a,b) => string(a.id).localeCompare(string(b.id))));
-  if (newMapField) await api.post('/fields/pf_articoli',newMapField as unknown as Json);
   for (const patch of patches) await api.patch(patch.path,patch.body);
   for (const spec of editorialPresets()) {
     const globals=presets.filter(p => p.collection === spec.collection && !p.user && !p.role && !p.bookmark);
@@ -79,13 +73,6 @@ export async function configureEditorial(api: Api, model: Model, flows: FlowSpec
     if (!old) await api.post('/presets',body);
     else if (!contains(old,body)) await api.patch(`/presets/${String(old.id)}`,body);
   }
-  for (const row of geography) {
-    const oldLabel=`${string(row.name)} (${string(row.comune)})`;
-    if (row.name === row.comune && row.title === oldLabel) await api.patch(`/items/pf_geografia/${string(row.id)}`,{title:row.name!});
-  }
-  await configureFlows(api,flows.filter(spec => spec.operations.some(op => op.key === 'map_records')));
-  const articles=await api.all('/items/pf_articoli?fields=id,posizione_mappa,localita_id.id,localita_id.latitude,localita_id.longitude');
-  for (const row of mapRecords({articles})) await api.patch(`/items/pf_articoli/${string(row.id)}`,{posizione_mappa:row.posizione_mappa!});
   for (const collection of retiredFieldCollections)
     if (fields.some(f => f.collection === collection && f.field === 'demo')) await api.removeDemoField(collection);
   for (const collection of retiredFieldCollections)
@@ -93,8 +80,6 @@ export async function configureEditorial(api: Api, model: Model, flows: FlowSpec
   const after=(await api.get('/fields') as Json[]).map(object);
   if (after.some(f => retiredFieldCollections.some(c => c === f.collection) && f.field === 'demo'))
     throw new Error('Rimozione del campo incompleta.');
-  if (geoDigest(geography) !== geoDigest(await api.all('/items/pf_geografia')))
-    throw new Error('Dati geografici variati oltre alle etichette: verificare eventuali scritture concorrenti.');
   diagnostic('Configurazione editoriale applicata. Contenuti conservati; nessuna importazione o ricreazione dello schema.');
 }
 

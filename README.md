@@ -8,8 +8,8 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | --- | --- |
 | Versione | **v0.5.0** <br> Homepage, Articoli e Archivio del Polesine disponibili in locale. |
 | Ultimo aggiornamento di questa panoramica | **3 dicembre 2026**. |
-| Sito | **In sviluppo.** <br>Articoli con sei demo e una prova CMS; Archivio `/esplora/` con dodici luoghi in sette territori e sette gallerie, comprese le prove. Catalogo predisposto per i 50 comuni di Rovigo, Cavarzere e otto frazioni di Adria: compaiono solo i territori con materiale pubblicato. Da finalizzare contenuti, storage esterno e ricerca. |
-| Ultimi interventi completati | Directus 12.7.0 configurato sul NAS. Viste condivise degli articoli, Kanban editoriale e mappa sincronizzata dal repertorio geografico; galleria fotografica e metadati delle anteprime corretti. Il sito Hugo resta indipendente dal CMS. |
+| Sito | **In sviluppo.** <br>Articoli con sei demo e una prova CMS; Archivio `/esplora/` con dodici luoghi e sette gallerie, comprese le prove. Catalogo limitato ai 51 comuni (50 di Rovigo più Cavarzere): compaiono solo i comuni con materiale pubblicato, con i rispettivi stemmi. Da finalizzare contenuti, storage esterno e ricerca. |
+| Ultimi interventi completati | Geografia semplificata in Hugo e Directus: solo comuni, Comune obbligatorio negli articoli e Frazione/località testuale facoltativa. Mappe sui centri comunali; eliminate frazioni come entità, coordinate per articolo e sincronizzazione GeoJSON. Contenuti e metadati fotografici conservati. Il sito Hugo resta indipendente dal CMS. |
 | Lingue | IT |
 | Pubblicazione definitiva | **Incompleta.** <br>Versione Hugo su test.polesinefantasma.it e dominio definitivo con coming-soon. |
 
@@ -99,9 +99,10 @@ Con `false` il componente non viene generato; i sorgenti restano disponibili. Le
 Proposte per le funzionalità definitive
 
 | Ambito | Proposta |
-| --- | --- | |
+| --- | --- |
 | Contatti | Aggiungere modulo email a pagina dedicata? |
 | Ricerca | Implementare futuro motore di ricerca, con icona (che apre barra bianca) (vedi screenshot) su header e sezione ricerca sulla sidebar di articoli? |
+| Mappa Home | **Ora ogni luogo esplorato ha solo pin relativi al comune, implementare pin relativi a posizione reale? o posizone frazione? coordinate?** |
 
 ## Checklist — Sviluppo e pubblicazione di Polesine Fantasma
 
@@ -111,7 +112,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| CMS | **Work in progress** | Directus 12.7.0 sul NAS con contenuti importati, UUID nativi. Da consolidare negli script le ultime regolazioni via API e completare il collaudo manuale. Integrazione con Hugo ancora da progettare; nessuna migrazione di framework avviata. |
+| CMS | **Work in progress** | Directus 12.7.0 sul NAS con contenuti importati, UUID nativi e modello comunale aggiornato negli script. Da consolidare le altre regolazioni editoriali via API e completare il collaudo manuale. Integrazione con Hugo ancora da progettare; nessuna migrazione di framework avviata. |
 | CMS Addon | **Da pianificare** | Vedi file [inspiration](docs/inspiration.md) per la lista di estensioni da valutare e creare. |
 | CMS Addon | **Da pianificare** | Da affiungere in futuro, sezione Area di Lavoro, con organizzazione attivita future, luoghi da esplorare e wiki. Vedi file PDF su PC. |
 | Esplora e NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla sezione Esplora. |
@@ -190,6 +191,6 @@ Le fotografie, le immagini, i testi originali, i loghi e gli elementi dell'ident
 
 - [README principale](README.md): panoramica corrente, stato, attività e idee.
 - [Risorse e manutenzione tecnica](docs/risorse.md): responsabilità dei file, modifica delle risorse e workflow di manutenzione; [generazione della mappa e aggiornamento dei centri](docs/risorse.md#rigenerare-la-mappa-del-polesine), [pin automatici e archivio delle località](docs/risorse.md#mappa-dinamica-pin-degli-articoli).
-- [Manutenzione Directus](docs/risorse.md#manutenzione-directus): configurazione editoriale, sincronizzazione geografica e limiti nativi. Le ultime regolazioni via API non sono ancora consolidate negli script: rieseguirli può ripristinare impostazioni precedenti.
+- [Manutenzione Directus](docs/risorse.md#manutenzione-directus): modello comunale, mappa nativa dei comuni e limiti editoriali.
 - [Inspiration](docs/inspiration.md): raccolta di riferimenti per grafica e contenuti.
 - [AGENTS.md](AGENTS.md): regole per gli interventi sul repository.

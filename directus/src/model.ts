@@ -4,13 +4,13 @@ import { slugCollections } from './flows.ts';
 export const photoTemplate = '{{file}} {{file.filename_download}}';
 export const retiredFieldCollections = ['pf_articoli','pf_luoghi','pf_fotografie','pf_gallerie','pf_video','pf_fonti'] as const;
 
-export const articleColumns = ['hero_image','title','date','status','localita_id','authors','lastmod'];
+export const articleColumns = ['hero_image','title','date','status','comune_id','authors','lastmod'];
 
 export function editorialPresets(): Row[] {
   return [
     {collection:'pf_articoli',layout:'tabular',
       layout_query:{tabular:{fields:articleColumns,sort:['-date'],limit:25}},
-      layout_options:{tabular:{spacing:'comfortable',widths:{hero_image:180,title:360,date:180,status:180,localita_id:260,authors:260,lastmod:190}}}},
+      layout_options:{tabular:{spacing:'comfortable',widths:{hero_image:180,title:360,date:180,status:180,comune_id:260,authors:260,lastmod:190}}}},
     {collection:'pf_fotografie',layout:'cards',
       layout_query:{cards:{sort:['title'],limit:50}},
       layout_options:{cards:{imageSource:'file',title:'{{file.filename_download}}',subtitle:'{{title}}',size:6,imageFit:'contain',icon:'photo'}}},
@@ -24,13 +24,13 @@ export function articleBookmarks(): Row[] {
     {...all,bookmark:'Compatta',icon:'view_headline',
       layout_query:{tabular:{fields:articleColumns.filter(f => f !== 'hero_image'),sort:['-date'],limit:50}},
       layout_options:{tabular:{...((all.layout_options as Row).tabular as Row),spacing:'compact'}}},
-    {collection:'pf_articoli',bookmark:'Mappa',icon:'map',layout:'map',
-      layout_query:{map:{sort:['-date'],limit:1000}},
-      layout_options:{map:{geometryField:'posizione_mappa',displayTemplate:'{{title}} — {{localita_id.title}}',clusterData:true}}},
+    {collection:'pf_comuni',bookmark:'Mappa',icon:'map',layout:'map',
+      layout_query:{map:{sort:['title'],limit:1000}},
+      layout_options:{map:{geometryField:'posizione',displayTemplate:'{{title}}',clusterData:true}}},
     {collection:'pf_articoli',bookmark:'Workflow editoriale',icon:'view_kanban',layout:'kanban',
       filter:{_or:[{status:{_in:['draft','review']}},{_and:[{status:{_eq:'published'}},{date:{_gte:'$NOW(-3 months)',_lte:'$NOW'}}]}]},
       layout_query:{kanban:{limit:1000}},
-      layout_options:{kanban:{groupField:'status',titleField:'title',dateField:'date',textField:'localita_id',
+      layout_options:{kanban:{groupField:'status',titleField:'title',dateField:'date',textField:'comune_id',
         imageSource:null,tagsField:null,userField:null,showUngrouped:false,
         groupOrder:{groupField:'status',sortMap:{draft:0,review:1,published:2}}}}},
   ];
@@ -95,8 +95,7 @@ export function buildModel(template: string): Model {
   collection('pf_gestione', 'Gestione sito', null, false, false, true);
   const specs: [string, string, string | null, boolean][] = [
     ['pf_articoli', 'Articoli', null, false], ['pf_comuni', 'Catalogo territoriale', 'pf_archivio', false],
-    ['pf_frazioni', 'Frazioni', null, true], ['pf_luoghi', 'Luoghi documentati', 'pf_archivio', false],
-    ['pf_geografia', 'Repertorio geografico tecnico', null, true],
+    ['pf_luoghi', 'Luoghi documentati', 'pf_archivio', false],
     ['pf_fotografie', 'Fotografie', 'pf_cataloghi', false], ['pf_fotografi', 'Fotografi', 'pf_cataloghi', false],
     ['pf_autori', 'Autori', 'pf_cataloghi', false], ['pf_tag', 'Tag', 'pf_cataloghi', false],
     ['pf_gallerie', 'Gallerie fotografiche', null, true], ['pf_video', 'Video', null, true],
@@ -110,7 +109,7 @@ export function buildModel(template: string): Model {
     field(c, 'title', 'Nome salvato', 'string', { note: 'Nome stabile. Per la sola visualizzazione modificare Nome visualizzato.' }, { is_unique: true });
     field(c, 'label', 'Nome visualizzato');
   }
-  for (const c of ['pf_comuni', 'pf_frazioni']) {
+  for (const c of ['pf_comuni']) {
     descriptive(c);
     for (const [n, t] of [['subtitle', 'Sottotitolo'], ['tipo', 'Tipo di territorio'], ['codice_istat', 'Codice ISTAT'],
       ['fonte_amministrativa', 'Fonte amministrativa'], ['note_simbolo', 'Note sul simbolo'],
@@ -118,35 +117,27 @@ export function buildModel(template: string): Model {
     ref(c, 'stemma', 'Stemma proprio', 'directus_files');
     ref(c, 'hero_image', 'Preferenza hero', 'pf_fotografie', null, false,
       { note: 'Solo immagini degli articoli associati; mai dalle gallerie.' });
-    ref(c, 'simbolo_comune_id', 'Eredita lo stemma dal comune', 'pf_comuni');
     for (const [n, t] of Object.entries({ autore: 'Autore', provenienza: 'Provenienza', url_provenienza: 'URL della fonte',
       url_originale: 'URL del file originale', licenza: 'Licenza', url_licenza: 'URL della licenza', modifiche: 'Modifiche effettuate', note: 'Note' }))
       field(c, `stemma_${n}`, t, 'text');
     for (const n of ['stemma_width', 'stemma_height']) field(c, n, 'Dimensione SVG (avanzato)', 'integer');
   }
-  ref('pf_frazioni', 'comune_id', 'Frazioni del comune', 'pf_comuni', 'frazioni', true);
+  field('pf_comuni', 'posizione', 'Centro comunale', 'json', {interface:'map',readonly:true,
+    options:{geometryType:'Point'},note:'Posizione della sede comunale; non indica il luogo esplorato.'});
   for (const c of ['pf_luoghi', 'pf_fotografie']) {
     field(c, 'title', 'Nome');
     ref(c, 'comune_id', 'Comune', 'pf_comuni', null, c === 'pf_luoghi');
-    const f = ref(c, 'frazione_id', 'Frazione (facoltativa)', 'pf_frazioni', null, false,
-      { note: 'Selezionare prima il comune. Cambiandolo rimuovere la frazione precedente.' });
-    f.meta.options = { enableCreate: false, enableSelect: true, template: '{{title}}',
-      filter: { comune_id: { _eq: '{{comune_id}}' } } };
   }
   published('pf_luoghi');
   field('pf_luoghi', 'description', 'Descrizione', 'text');
   field('pf_luoghi', 'territorio_originale', 'ID territoriale originale', 'string', { hidden: true });
   for (const [n, t] of [['cover', 'Fotografia dell’anteprima'], ['hero_image', 'Preferenza hero']]) ref('pf_luoghi', n!, t!, 'pf_fotografie');
-  for (const [n, t] of [['name', 'Nome geografico'], ['comune', 'Comune'], ['place', 'Tipo geografico'], ['title', 'Località / Comune']]) field('pf_geografia', n!, t!);
-  field('pf_geografia', 'latitude', 'Latitudine', 'float', {}, {data_type:'real'});
-  field('pf_geografia', 'longitude', 'Longitudine', 'float', {}, {data_type:'real'});
-  field('pf_geografia', 'originale', 'Dati geografici e fonti originali', 'json');
   ref('pf_fotografie', 'file', 'File originale', 'directus_files', null, true);
   fields.at(-1)!.schema!.is_unique = true;
   field('pf_fotografie', 'caricamento', 'Caricamento multiplo', 'alias', {interface:'presentation-notice',special:['alias','no-data'],
     options:{text:'Caricare o trascinare 40–100 fotografie nella cartella “Fotografie Polesine Fantasma” della libreria File. Il catalogo si aggiorna automaticamente. Selezionare più record per catalogarli insieme; poi aggiungerli dalla galleria con Seleziona esistenti.',color:'info'}});
   ref('pf_fotografie', 'luogo_id', 'Luogo documentato', 'pf_luoghi', null, false,
-    { note: 'Se comune/frazione sono vuoti, il territorio effettivo è quello del luogo collegato.' });
+    { note: 'Se il comune è vuoto, il territorio effettivo è quello del luogo collegato.' });
   for (const [n, t] of [['alt', 'Testo alternativo'], ['caption', 'Didascalia'], ['credits', 'Crediti']]) field('pf_fotografie', n!, t!, 'text');
   field('pf_fotografie', 'source_path', 'Percorso sorgente originale', 'string', { hidden: true });
   field('pf_fotografie', 'sha256', 'Impronta del file', 'string', { hidden: true });
@@ -154,7 +145,6 @@ export function buildModel(template: string): Model {
   many('pf_fotografie', 'fotografi', 'Fotografi', 'pf_fotografi'); many('pf_fotografie', 'tags', 'Tag', 'pf_tag');
   many('pf_fotografie', 'luoghi', 'Luoghi associati', 'pf_luoghi');
   many('pf_fotografie', 'comuni', 'Comuni associati', 'pf_comuni');
-  many('pf_fotografie', 'frazioni', 'Frazioni associate', 'pf_frazioni');
   for (const c of ['pf_gallerie', 'pf_video', 'pf_fonti']) {
     descriptive(c); ref(c, 'luogo_id', ({ pf_gallerie: 'Gallerie fotografiche', pf_video: 'Video', pf_fonti: 'Fonti esterne' } as Record<string,string>)[c]!, 'pf_luoghi', c.slice(3), true);
     if (c !== 'pf_gallerie') field(c, 'url', 'Collegamento esterno', 'string', { note: 'Inserire un URL completo HTTPS.' });
@@ -176,8 +166,11 @@ export function buildModel(template: string): Model {
   fields.find(f => f.collection === 'pf_articoli' && f.field === 'status')!.meta.display = 'labels';
   fields.find(f => f.collection === 'pf_articoli' && f.field === 'status')!.meta.display_options = {
     choices:[{text:'Bozza',value:'draft',color:'#A2B5CD'},{text:'Da revisionare',value:'review',color:'#FFC23B'},{text:'Pubblicato',value:'published',color:'#2ECDA7'}]};
-  ref('pf_articoli', 'localita_id', 'Località', 'pf_geografia', null, false,
-    { group: 'generali',display:'related-values',display_options:{template:'{{title}}'} });
+  ref('pf_articoli', 'comune_id', 'Comune', 'pf_comuni', 'articoli', true,
+    { group: 'generali',display:'related-values',display_options:{template:'{{title}}'},
+      options:{enableCreate:false,enableSelect:true,template:'{{title}}'} });
+  fields.find(f => f.collection === 'pf_comuni' && f.field === 'articoli')!.meta.translations = label('Articoli associati');
+  article('frazione_localita', 'Frazione/località');
   article('description', 'Descrizione anteprima', 'text');
   for (const [n,t] of [['hero_image', 'Immagine Hero'], ['thumbnail', 'Miniatura (facoltativo)']])
     ref('pf_articoli', n!, t!, 'pf_fotografie', null, false, { group: 'hero', width:'full', note: 'La miniatura vuota utilizza l’immagine Hero. Aprire la fotografia per l’anteprima grande del file.' });
@@ -201,9 +194,6 @@ export function buildModel(template: string): Model {
     note: 'Includere il titolo visibile con #. Conservare attributi Hugo, shortcode e ## Fonti e riferimenti {.article-sources}. Collegare le immagini anche in Fotografie nel contenuto per proteggerne i riferimenti; riutilizzare i file con /assets/ID.' }, { default_value: template });
   article('source_path', 'Percorso originale', 'string', 'generali', { hidden: true });
   article('legacy', 'Metadati originali', 'json', 'generali', { hidden: true });
-  article('posizione_mappa', 'Posizione mappa (derivata)', 'json', 'generali', {hidden:true,readonly:true,
-    interface:'map',options:{geometryType:'Point'},
-    note:'GeoJSON tecnico sincronizzato dalla località del repertorio geografico; non modificare direttamente.'});
   many('pf_luoghi', 'articoli', 'Articoli associati', 'pf_articoli');
   field('pf_luoghi_articoli', 'published', 'Associazione pubblicata', 'boolean');
   for (const [n,t] of [['title','Titolo'], ['body','Testo Markdown'], ['layout','Layout originale']]) field('pf_pagine', n!, t!, n === 'body' ? 'text' : 'string',
@@ -223,7 +213,7 @@ export function buildModel(template: string): Model {
       f.meta = {...f.meta,hidden:true,readonly:true};
     if (f.field === 'id')
       f.meta = {...f.meta,special:['uuid'],hidden:true,readonly:true};
-    if (f.field === 'title' && !['pf_geografia','pf_hero'].includes(f.collection)) f.meta.required = true;
+    if (f.field === 'title' && f.collection !== 'pf_hero') f.meta.required = true;
   }
   for (const c of slugCollections) {
     const title = fields.find(f => f.collection === c && f.field === 'title')!;

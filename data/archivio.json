@@ -20,8 +20,7 @@
       },
       "codice_istat": "029041",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
-      "tipo": "comune",
-      "comune_id": ""
+      "tipo": "comune"
     },
     {
       "id": "papozze",
@@ -43,8 +42,7 @@
       },
       "codice_istat": "029034",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
-      "tipo": "comune",
-      "comune_id": ""
+      "tipo": "comune"
     },
     {
       "id": "badia-polesine",
@@ -66,8 +64,7 @@
       },
       "codice_istat": "029004",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
-      "tipo": "comune",
-      "comune_id": ""
+      "tipo": "comune"
     },
     {
       "id": "porto-tolle",
@@ -89,8 +86,7 @@
       },
       "codice_istat": "029039",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
-      "tipo": "comune",
-      "comune_id": ""
+      "tipo": "comune"
     },
     {
       "id": "cavarzere",
@@ -111,7 +107,6 @@
         "note": ""
       },
       "tipo": "comune",
-      "comune_id": "",
       "codice_istat": "027006",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/"
     },
@@ -135,8 +130,7 @@
       },
       "codice_istat": "029001",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
-      "tipo": "comune",
-      "comune_id": ""
+      "tipo": "comune"
     },
     {
       "id": "ariano-nel-polesine",
@@ -149,7 +143,6 @@
       "codice_istat": "029002",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Ariano nel Polesine",
@@ -172,7 +165,6 @@
       "codice_istat": "029003",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Arquà Polesine",
@@ -195,7 +187,6 @@
       "codice_istat": "029005",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Bagnolo di Po",
@@ -218,7 +209,6 @@
       "codice_istat": "029006",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Bergantino",
@@ -241,7 +231,6 @@
       "codice_istat": "029007",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Bosaro",
@@ -264,7 +253,6 @@
       "codice_istat": "029008",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Calto",
@@ -287,7 +275,6 @@
       "codice_istat": "029009",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Canaro",
@@ -310,7 +297,6 @@
       "codice_istat": "029010",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Wikipedia, rappresentazione dello stemma comunale",
@@ -333,7 +319,6 @@
       "codice_istat": "029011",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Castelguglielmo",
@@ -356,7 +341,6 @@
       "codice_istat": "029012",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Castelmassa",
@@ -379,7 +363,6 @@
       "codice_istat": "029013",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Castelnovo Bariano",
@@ -402,7 +385,6 @@
       "codice_istat": "029014",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Ceneselli",
@@ -425,7 +407,6 @@
       "codice_istat": "029015",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Ceregnano",
@@ -448,7 +429,6 @@
       "codice_istat": "029017",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Corbola",
@@ -471,7 +451,6 @@
       "codice_istat": "029018",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Costa di Rovigo",
@@ -494,7 +473,6 @@
       "codice_istat": "029019",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Crespino",
@@ -517,7 +495,6 @@
       "codice_istat": "029021",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Ficarolo",
@@ -540,7 +517,6 @@
       "codice_istat": "029022",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Wikipedia, rappresentazione dello stemma comunale",
@@ -563,7 +539,6 @@
       "codice_istat": "029023",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Frassinelle Polesine",
@@ -586,7 +561,6 @@
       "codice_istat": "029024",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Fratta Polesine",
@@ -609,7 +583,6 @@
       "codice_istat": "029025",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Gaiba",
@@ -632,7 +605,6 @@
       "codice_istat": "029026",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Gavello",
@@ -655,7 +627,6 @@
       "codice_istat": "029027",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Giacciano con Baruchella",
@@ -678,7 +649,6 @@
       "codice_istat": "029028",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Guarda Veneta",
@@ -701,7 +671,6 @@
       "codice_istat": "029029",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Lendinara",
@@ -724,7 +693,6 @@
       "codice_istat": "029030",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Loreo",
@@ -747,7 +715,6 @@
       "codice_istat": "029031",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Lusia",
@@ -770,7 +737,6 @@
       "codice_istat": "029032",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Melara",
@@ -793,7 +759,6 @@
       "codice_istat": "029033",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Occhiobello",
@@ -816,7 +781,6 @@
       "codice_istat": "029035",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Pettorazza Grimani",
@@ -839,7 +803,6 @@
       "codice_istat": "029036",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Pincara",
@@ -862,7 +825,6 @@
       "codice_istat": "029037",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Polesella",
@@ -885,7 +847,6 @@
       "codice_istat": "029038",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Pontecchio Polesine",
@@ -908,7 +869,6 @@
       "codice_istat": "029040",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Rosolina",
@@ -931,7 +891,6 @@
       "codice_istat": "029042",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Salara",
@@ -954,7 +913,6 @@
       "codice_istat": "029043",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di San Bellino",
@@ -977,7 +935,6 @@
       "codice_istat": "029044",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di San Martino di Venezze",
@@ -1000,7 +957,6 @@
       "codice_istat": "029045",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Wikipedia, rappresentazione dello stemma comunale",
@@ -1023,7 +979,6 @@
       "codice_istat": "029046",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Taglio di Po",
@@ -1046,7 +1001,6 @@
       "codice_istat": "029047",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Trecenta",
@@ -1069,7 +1023,6 @@
       "codice_istat": "029048",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Villadose",
@@ -1092,7 +1045,6 @@
       "codice_istat": "029049",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Villamarzana",
@@ -1115,7 +1067,6 @@
       "codice_istat": "029050",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Villanova del Ghebbo",
@@ -1138,7 +1089,6 @@
       "codice_istat": "029051",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Villanova Marchesana",
@@ -1161,7 +1111,6 @@
       "codice_istat": "029052",
       "fonte_amministrativa": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
       "tipo": "comune",
-      "comune_id": "",
       "stemma_crediti": {
         "autore": "",
         "provenienza": "Sito ufficiale del Comune di Porto Viro",
@@ -1492,120 +1441,5 @@
       "description": "Il Resto del Carlino — approfondimento sull’ex questura.",
       "url": "https://www.ilrestodelcarlino.it/rovigo/cronaca/partiti-spaccati-sulla-sede-lex-questura-resta-nei-desiderata-pr71ix8r"
     }
-  ],
-  "frazioni": [
-    {
-      "id": "adria-baricetta",
-      "title": "Baricetta",
-      "tipo": "frazione",
-      "comune_id": "adria",
-      "published": true,
-      "subtitle": "Baricetta — frazione di Adria",
-      "stemma": "",
-      "simbolo_comune_id": "adria",
-      "hero_image": "",
-      "description": "",
-      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
-      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
-    },
-    {
-      "id": "adria-bellombra",
-      "title": "Bellombra",
-      "tipo": "frazione",
-      "comune_id": "adria",
-      "published": true,
-      "subtitle": "Bellombra — frazione di Adria",
-      "stemma": "",
-      "simbolo_comune_id": "adria",
-      "hero_image": "",
-      "description": "",
-      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
-      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
-    },
-    {
-      "id": "adria-bottrighe",
-      "title": "Bottrighe",
-      "tipo": "frazione",
-      "comune_id": "adria",
-      "published": true,
-      "subtitle": "Bottrighe — frazione di Adria",
-      "stemma": "",
-      "simbolo_comune_id": "adria",
-      "hero_image": "",
-      "description": "",
-      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
-      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
-    },
-    {
-      "id": "adria-ca-emo",
-      "title": "Ca’ Emo",
-      "tipo": "frazione",
-      "comune_id": "adria",
-      "published": true,
-      "subtitle": "Ca’ Emo — frazione di Adria",
-      "stemma": "",
-      "simbolo_comune_id": "adria",
-      "hero_image": "",
-      "description": "",
-      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
-      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
-    },
-    {
-      "id": "adria-cavanella-po",
-      "title": "Cavanella Po",
-      "tipo": "frazione",
-      "comune_id": "adria",
-      "published": true,
-      "subtitle": "Cavanella Po — frazione di Adria",
-      "stemma": "",
-      "simbolo_comune_id": "adria",
-      "hero_image": "",
-      "description": "",
-      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
-      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
-    },
-    {
-      "id": "adria-fasana",
-      "title": "Fasana",
-      "tipo": "frazione",
-      "comune_id": "adria",
-      "published": true,
-      "subtitle": "Fasana — frazione di Adria",
-      "stemma": "",
-      "simbolo_comune_id": "adria",
-      "hero_image": "",
-      "description": "",
-      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
-      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
-    },
-    {
-      "id": "adria-mazzorno-sinistro",
-      "title": "Mazzorno Sinistro",
-      "tipo": "frazione",
-      "comune_id": "adria",
-      "published": true,
-      "subtitle": "Mazzorno Sinistro — frazione di Adria",
-      "stemma": "",
-      "simbolo_comune_id": "adria",
-      "hero_image": "",
-      "description": "",
-      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
-      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
-    },
-    {
-      "id": "adria-valliera",
-      "title": "Valliera",
-      "tipo": "frazione",
-      "comune_id": "adria",
-      "published": true,
-      "subtitle": "Valliera — frazione di Adria",
-      "stemma": "",
-      "simbolo_comune_id": "adria",
-      "hero_image": "",
-      "description": "",
-      "fonte_amministrativa": "https://myp3.comune.adria.ro.it/myportal/C_A059/api/content/download?id=5db2cdd43ea4f000db95e686",
-      "note_simbolo": "In assenza di una rappresentazione storica verificata, utilizza lo stemma comunale di Adria."
-    }
-  ],
-  "localita": []
+  ]
 }

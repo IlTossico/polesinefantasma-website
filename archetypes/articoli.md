@@ -3,6 +3,7 @@ title = '{{ replace .File.ContentBaseName "-" " " | title }}'
 date = '{{ .Date }}'
 draft = true
 comune = ''
+frazione_localita = ''
 description = ''
 hero_image = 'images/hero/background.webp'
 hero_title = ''
