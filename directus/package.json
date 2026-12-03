@@ -1,0 +1,24 @@
+{
+  "name": "polesinefantasma-directus",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test src/checks.test.ts",
+    "plan": "node src/cli.ts plan",
+    "configure": "node src/cli.ts configure",
+    "import": "node src/cli.ts import",
+    "snapshot": "node src/cli.ts snapshot"
+  },
+  "dependencies": {
+    "@directus/sdk": "^20.3.0",
+    "smol-toml": "^1.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.0"
+  }
+}

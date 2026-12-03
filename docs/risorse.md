@@ -1,5 +1,7 @@
 # Risorse e manutenzione tecnica
 
+Gli strumenti del CMS indipendente sono in [`directus/`](../directus/README.md): TypeScript strict, piano locale, configurazione/importazione API, Flow nativi per upload fotografici e slug stabili, snapshot e controlli locali. L’editoria ordinaria si svolge nell’interfaccia Directus. Il sito Hugo attuale non legge dati dal CMS; la configurazione remota resta da eseguire.
+
 Il [README](../README.md) contiene panoramica e attività aperte. Qui sono raccolte le istruzioni di manutenzione. `public/`, `resources/` e `.local-preview/` sono output o strumenti locali ignorati da Git: non modificarli come sorgenti. `.local-preview/` è eliminabile: per nuove verifiche usare cartelle temporanee con pulizia finale, anche in caso di errore.
 
 ## Mappa dei sorgenti

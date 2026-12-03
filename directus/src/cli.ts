@@ -1,0 +1,48 @@
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { buildModel } from './model.ts';
+import { buildPlan, articleTemplate, branchFile, root, sveltiaRef } from './source.ts';
+import { connect } from './api.ts';
+import { configure, configureFlows, digest, importItems, orderedItems } from './operations.ts';
+import { buildFlows, photoFolder, importFolder } from './flows.ts';
+
+async function main(): Promise<void> {
+  const [command='plan',...args] = process.argv.slice(2);
+  const value = (flag: string): string | undefined => { const i=args.indexOf(flag); return i < 0 ? undefined : args[i+1]; };
+  if (!['plan','configure','import','snapshot'].includes(command)) throw new Error('Comando non riconosciuto.');
+  if (command === 'snapshot') {
+    if (!args.includes('--execute')) throw new Error('Snapshot remoto: richiede --execute.');
+    const path = resolve(value('--output') ?? 'exports/schema-final.json');
+    mkdirSync(dirname(path),{recursive:true});
+    const result = await connect().snapshot();
+    writeFileSync(path,JSON.stringify(result,null,2)+'\n',{encoding:'utf8',flag:'wx'});
+    console.log('Snapshot esportato; nessun file preesistente sovrascritto.'); return;
+  }
+  const model = buildModel(articleTemplate());
+  const plan = buildPlan();
+  orderedItems(plan,model);
+  const flows=buildFlows();
+  const fingerprint = digest({model,plan,flows,photoFolder,importFolder});
+  console.log(JSON.stringify({branch:'feat/directus-cms',sveltia:sveltiaRef,impronta:fingerprint,
+    collezioni:model.collections.length,campi:model.fields.length,relazioni:model.relations.length,flow:flows.length,
+    file:plan.assets.length,record:Object.fromEntries(Object.entries(plan.rows).map(([k,v]) => [k,v.length])),avvisi:plan.warnings},null,2));
+  const output = value('--output');
+  if (output) {
+    const path=resolve(output); mkdirSync(dirname(path),{recursive:true});
+    writeFileSync(path,JSON.stringify({model,plan,flows,photoFolder,importFolder,sveltiaConfig:branchFile('static/admin/config.js')},null,2)+'\n',{encoding:'utf8',flag:'wx'});
+  }
+  if (!args.includes('--execute')) { console.log('Solo piano locale. Nessun accesso a Directus.'); return; }
+  if (command === 'plan') throw new Error('plan non ammette --execute.');
+  if (value('--confirm') !== fingerprint) throw new Error('Passare --confirm con l’impronta del piano appena revisionato.');
+  const currentBranch = (await import('node:child_process')).execFileSync('git',['branch','--show-current'],{cwd:root,encoding:'utf8'}).trim();
+  if (currentBranch !== 'feat/directus-cms') throw new Error('Branch attivo diverso da feat/directus-cms.');
+  const api=connect();
+  if (command === 'configure') { await configure(api,model); await configureFlows(api,flows); }
+  else await importItems(api,plan,model);
+}
+main().catch((error: unknown) => {
+  // Non stampare errori dell’SDK: possono contenere header, payload e credenziali.
+  console.error('Operazione interrotta. Nessuna cancellazione o sovrascrittura automatica. Verificare piano, ambiente e compatibilità dello schema.');
+  if (error instanceof Error && !('stdout' in error) && !('stderr' in error)) console.error(error.message);
+  process.exitCode=1;
+});
