@@ -1,6 +1,6 @@
 {
   "name": "directus-extension-searchable-m2o-dropdown",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "files": [

@@ -25,13 +25,20 @@ const locked = computed(() => props.disabled || props.nonEditable || props.enabl
 const template = computed(() => props.template || collections.getCollection(target.value)?.meta?.display_template || `{{${primary.value}}}`);
 const templateFields = computed(() => [...template.value.matchAll(/{{\s*([\w.]+)\s*}}/g)].map(m => m[1]!));
 const key = computed(() => typeof props.value === 'object' && props.value !== null ? props.value[primary.value] : props.value);
-const open = ref(false), search = ref(''), label = ref(''), rows = ref<Item[]>([]), active = ref(-1);
-const loading = ref(false), failed = ref(false), more = ref(false), input = ref<HTMLInputElement>();
+const open = ref(false), search = ref(''), label = ref(''), options = ref<Item[]>([]), active = ref(-1);
+const loading = ref(false), failed = ref(false), input = ref<HTMLInputElement>();
 const uid = `m2o-${Math.random().toString(36).slice(2)}`;
-let timer: ReturnType<typeof setTimeout> | undefined;
 let generation = 0, labelGeneration = 0;
 const readPath = (row: Item, path: string): any => path.split('.').reduce((value, part) => value?.[part], row);
 const text = (row: Item) => template.value.replace(/{{\s*([\w.]+)\s*}}/g, (_: string, path: string) => String(readPath(row, path) ?? '')).trim() || String(row[primary.value]);
+const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().trim();
+const rows = computed(() => {
+  const query = normalize(search.value);
+  return options.value.filter(row => !query || normalize(text(row)).includes(query)).sort((a, b) => {
+    const exact = Number(normalize(text(b)) === query) - Number(normalize(text(a)) === query);
+    return exact || text(a).localeCompare(text(b), 'it', { sensitivity: 'base', numeric: true });
+  });
+});
 // Resolve native field filter templates against the current unsaved form values.
 function resolveFilter(value: any): any {
   if (typeof value === 'string') {
@@ -44,23 +51,29 @@ function resolveFilter(value: any): any {
   return value;
 }
 const filter = computed(() => resolveFilter(props.filter));
-async function load(append = false) {
+async function load() {
   const version = ++generation;
   if (locked.value || !open.value) return;
-  loading.value = true; failed.value = false;
-  if (!append) { rows.value = []; active.value = -1; }
-  const offset = append ? rows.value.length : 0;
+  loading.value = true; failed.value = false; options.value = []; active.value = -1;
+  const result: Item[] = [], seen = new Set<Key>();
+  const path = `/items/${encodeURIComponent(target.value)}`;
+  const params = { fields: [...new Set([primary.value, ...templateFields.value])], filter: filter.value, limit: 100, sort: [primary.value] };
   try {
-    const response = await api.get(`/items/${encodeURIComponent(target.value)}`, { params: {
-      fields: [...new Set([primary.value, ...templateFields.value])],
-      search: search.value || undefined, filter: filter.value, limit: 50, offset,
-      sort: [primary.value],
-    } });
-    if (version !== generation) return;
-    const batch = response.data.data;
-    rows.value = append ? [...rows.value, ...batch] : batch;
-    more.value = batch.length === 50;
-  } catch { if (version === generation) { failed.value = true; more.value = false; } }
+    // Continue until an empty page, including servers with a smaller configured page limit.
+    for (let offset = 0; ; ) {
+      const response = await api.get(path, { params: { ...params, offset } });
+      if (version !== generation) return;
+      const batch: Item[] = response.data.data;
+      if (!batch.length) break;
+      for (const row of batch) {
+        if (seen.has(row[primary.value])) throw new Error('Pagination did not advance.');
+        seen.add(row[primary.value]); result.push(row);
+      }
+      offset += batch.length;
+    }
+    options.value = result;
+    active.value = normalize(search.value) && rows.value.length ? 0 : -1;
+  } catch { if (version === generation) { failed.value = true; options.value = []; } }
   finally { if (version === generation) loading.value = false; }
 }
 watch([key, target, template], async () => {
@@ -75,10 +88,10 @@ watch([key, target, template], async () => {
   } catch { if (version === labelGeneration) label.value = String(key.value); }
 }, { immediate: true });
 watch(open, (value) => { if (value) { load(); } else { ++generation; loading.value = false; search.value = ''; } });
-watch([search, filter], () => {
-  ++generation; clearTimeout(timer);
-  rows.value = []; active.value = -1; more.value = false;
-  if (open.value) timer = setTimeout(() => load(), 200);
+watch(search, () => { active.value = normalize(search.value) && rows.value.length ? 0 : -1; });
+watch([filter, target, primary, template], () => {
+  ++generation; options.value = []; active.value = -1;
+  if (open.value) load();
 }, { deep: true });
 watch(locked, value => { if (value) open.value = false; });
 function select(row: Item) { if (locked.value) return; emit('input', row[primary.value]); open.value = false; input.value?.focus(); }
@@ -94,18 +107,18 @@ function keyboard(event: KeyboardEvent) {
     document.getElementById(`${uid}-${active.value}`)?.scrollIntoView({ block: 'nearest' });
   }
 }
-onBeforeUnmount(() => { clearTimeout(timer); ++generation; ++labelGeneration; });
+onBeforeUnmount(() => { ++generation; ++labelGeneration; });
 </script>
 
 <template>
   <v-menu v-model="open" attached :disabled="locked" :close-on-content-click="false">
     <template #activator>
-      <div class="control" :class="{ locked }">
+      <div class="control" :class="{ locked }" @click.stop="!locked && (open = true)">
         <input ref="input" :value="open ? search : label" :disabled="locked" role="combobox"
           aria-autocomplete="list" aria-haspopup="listbox" :aria-expanded="open" :aria-controls="uid"
           :aria-label="fieldInfo?.meta?.translations?.find((t: any) => t.language === 'it-IT')?.translation || field"
           :aria-required="required" :aria-activedescendant="open && active >= 0 ? `${uid}-${active}` : undefined"
-          :placeholder="$t('select_an_item')" autocomplete="off" @click="open = true" @keydown="keyboard"
+          :placeholder="$t('select_an_item')" autocomplete="off" @click.stop="open = true" @keydown="keyboard"
           @input="search = ($event.target as HTMLInputElement).value; open = true">
         <button v-if="key != null && !required && !locked" type="button" :aria-label="$t('deselect')" @click.stop="clear"><v-icon name="close" /></button>
         <button type="button" :disabled="locked" :aria-label="$t('select_an_item')" @click.stop="open = !open; input?.focus()"><v-icon name="expand_more" /></button>
@@ -119,7 +132,6 @@ onBeforeUnmount(() => { clearTimeout(timer); ++generation; ++labelGeneration; })
       <v-list-item v-if="loading || failed || !rows.length" role="status">
         <v-list-item-content>{{ loading ? $t('loading') : failed ? $t('unexpected_error') : $t('no_items') }}</v-list-item-content>
       </v-list-item>
-      <v-list-item v-if="more && !loading" clickable @click="load(true)"><v-list-item-content>{{ $t('load_more') }}</v-list-item-content></v-list-item>
       <v-list-item v-if="failed" clickable @click="load()"><v-list-item-content>{{ $t('retry') }}</v-list-item-content></v-list-item>
     </v-list>
   </v-menu>
