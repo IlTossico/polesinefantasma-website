@@ -12,7 +12,7 @@
     "noEmit": true
   },
   "include": [
-    "*/src/**/*.ts",
-    "*/src/**/*.vue"
+    "src/**/*.ts",
+    "src/**/*.vue"
   ]
 }

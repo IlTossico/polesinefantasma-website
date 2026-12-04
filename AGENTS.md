@@ -20,8 +20,9 @@ Evita resoconti cronologici, dettagli dei test conclusi e ripetizioni tra docume
 - Non eseguire test automatizzati per modifiche estetiche, testuali o semplici configurazioni.
 - Non creare nuovi script di verifica senza esplicita autorizzazione.
 - Non avviare browser automatizzati o installare dipendenze per i test senza autorizzazione.
-- Esegui soltanto i controlli sintattici e le verifiche strettamente necessarie.
+- Esegui soltanto i controlli sintattici e le verifiche strettamente necessarie, evita verifiche ridondanti.
 - Il collaudo visivo e funzionale ordinario viene effettuato manualmente dall'utente.
+- Cerca di limitare l'uso di token.
 
 ## Architettura e qualità del sito
 

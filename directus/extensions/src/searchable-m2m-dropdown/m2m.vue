@@ -6,7 +6,7 @@ type Row = Record<string, any>;
 const props = defineProps<{
   collection: string; field: string; primaryKey?: string | number | null;
   value?: Row | (string | number | Row)[]; disabled?: boolean; nonEditable?: boolean;
-  template?: string; filter?: Row; width?: string; version?: Row | null;
+  template?: string; filter?: Row; width?: string; version?: Row | null; enableCreate?: boolean;
 }>();
 const emit = defineEmits<{ input: [Row | (string | number | Row)[]] }>();
 const api = useApi();
@@ -22,6 +22,40 @@ const saved = ref<Row[]>([]), loading = ref(false), failed = ref(false), labels 
 let generation = 0;
 const locked = computed(() => props.disabled || props.nonEditable || loading.value || failed.value || !related.value ||
   !permissions.hasPermission(junction.value, 'create') || !permissions.hasPermission(related.value?.related_collection, 'read'));
+const createActive = ref(false), creating = ref(false), createError = ref(''), creationEdits = ref<Row>({});
+const canCreate = computed(() => props.enableCreate === true && !locked.value &&
+  permissions.hasPermission(related.value?.related_collection, 'create'));
+function openCreate() {
+  if (!canCreate.value || creating.value) return;
+  createError.value = '';
+  createActive.value = true;
+}
+function setCreateActive(active: boolean) {
+  createActive.value = active;
+  if (!active && !creating.value) creationEdits.value = {};
+}
+async function createItem(edits: Row) {
+  if (!canCreate.value || creating.value) return;
+  const context = generation, collection = related.value.related_collection;
+  creationEdits.value = { ...edits };
+  creating.value = true;
+  createError.value = '';
+  try {
+    const response = await api.post(`/items/${encodeURIComponent(collection)}`, edits, { params: {
+      fields: [...new Set([relatedPk.value, ...displayFields.value])],
+    } });
+    creationEdits.value = {};
+    if (context === generation) add(response.data.data);
+  } catch (error: any) {
+    if (context === generation) createError.value = error?.response?.data?.errors?.[0]?.message || 'Creazione non riuscita. Riprova.';
+  } finally { creating.value = false; }
+}
+watch([() => props.primaryKey, () => props.collection, () => props.field], () => {
+  createActive.value = false;
+  creationEdits.value = {};
+  createError.value = '';
+});
+watch(canCreate, allowed => { if (!allowed) createActive.value = false; });
 const searchTemplate = computed(() => props.template?.replace(/{{\s*([\w.]+)\s*}}/g, (match, path: string) =>
   path.startsWith(relatedField.value + '.') ? '{{' + path.slice(relatedField.value.length + 1) + '}}' : match));
 const displayTemplate = computed(() => searchTemplate.value || '{{' + relatedPk.value + '}}');
@@ -101,8 +135,12 @@ onBeforeUnmount(() => { ++generation; });
 </script>
 
 <template>
-  <div>
+  <div class="m2m-control">
+    <button v-if="canCreate" type="button" class="create" :disabled="creating" @click="openCreate">
+      + Crea nuovo
+    </button>
     <v-notice v-if="failed" type="warning">{{ $t('unexpected_error') }}</v-notice>
+    <v-notice v-if="createError" type="danger">{{ createError }}</v-notice>
     <Dropdown v-if="related" :collection="junction" :field="relatedField"
       :disabled="locked" :non-editable="nonEditable" :filter="selectionFilter" :template="searchTemplate" @selected="add" />
     <v-list v-if="visible.length" class="selections">
@@ -113,10 +151,18 @@ onBeforeUnmount(() => { ++generation; });
         </button>
       </v-list-item>
     </v-list>
+    <drawer-item v-if="related && canCreate" :active="createActive" @update:active="setCreateActive"
+      :collection="related.related_collection" primary-key="+" :edits="creationEdits"
+      :disabled="creating" :prevent-cancel-with-edits="true" @input="createItem" />
   </div>
 </template>
 
 <style scoped>
+.m2m-control { position: relative; }
+.create { position: absolute; inset-inline-end: 0; inset-block-end: calc(100% + 8px); padding: 0; border: 0; background: transparent; color: var(--theme--foreground-subdued); font: inherit; font-size: 12px; line-height: 20px; cursor: pointer; }
+.create:hover { color: var(--theme--foreground); }
+.create:disabled { opacity: 0.5; cursor: wait; }
+.create:focus-visible { outline: 2px solid var(--theme--primary); outline-offset: 3px; }
 .selections { margin-block-start: 8px; }
 .remove { display: flex; padding: 8px; border: 0; background: transparent; color: var(--theme--foreground-subdued); cursor: pointer; }
 .remove:hover { color: var(--theme--foreground); }

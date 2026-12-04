@@ -9,7 +9,7 @@
   "directus:extension": {
     "type": "interface",
     "path": "dist/index.js",
-    "source": "src/index.ts",
+    "source": "../src/searchable-m2o-dropdown/index.ts",
     "host": "^12.7.0"
   }
 }

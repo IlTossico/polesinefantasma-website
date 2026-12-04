@@ -1,6 +1,6 @@
 {
   "name": "directus-extension-searchable-m2m-dropdown",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
   "files": [
@@ -9,7 +9,7 @@
   "directus:extension": {
     "type": "interface",
     "path": "dist/index.js",
-    "source": "src/index.ts",
+    "source": "../src/searchable-m2m-dropdown/index.ts",
     "host": "^12.7.0"
   }
 }
