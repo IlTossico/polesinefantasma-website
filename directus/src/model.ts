@@ -167,7 +167,7 @@ export function buildModel(template: string): Model {
   fields.find(f => f.collection === 'pf_articoli' && f.field === 'status')!.meta.display_options = {
     choices:[{text:'Bozza',value:'draft',color:'#A2B5CD'},{text:'Da revisionare',value:'review',color:'#FFC23B'},{text:'Pubblicato',value:'published',color:'#2ECDA7'}]};
   ref('pf_articoli', 'comune_id', 'Comune', 'pf_comuni', 'articoli', true,
-    { group: 'generali',display:'related-values',display_options:{template:'{{title}}'},
+    { group: 'generali',interface:'searchable-m2o-dropdown',display:'related-values',display_options:{template:'{{title}}'},
       options:{enableCreate:false,enableSelect:true,template:'{{title}}'} });
   fields.find(f => f.collection === 'pf_comuni' && f.field === 'articoli')!.meta.translations = label('Articoli associati');
   article('frazione_localita', 'Frazione/località');
@@ -176,6 +176,8 @@ export function buildModel(template: string): Model {
     ref('pf_articoli', n!, t!, 'pf_fotografie', null, false, { group: 'hero', width:'full', note: 'La miniatura vuota utilizza l’immagine Hero. Aprire la fotografia per l’anteprima grande del file.' });
   article('hero_title', 'Titolo Hero', 'string', 'hero'); article('hero_subtitle', 'Sottotitolo Hero', 'string', 'hero');
   many('pf_articoli', 'authors', 'Autori', 'pf_autori', 'crediti'); many('pf_articoli', 'photographers', 'Fotografi', 'pf_fotografi', 'crediti');
+  for (const name of ['authors', 'photographers'])
+    fields.find(f => f.collection === 'pf_articoli' && f.field === name)!.meta.interface = 'searchable-m2m-dropdown';
   article('photo_year', 'Anno scatto (facoltativo)', 'integer', 'crediti', { interface:'select-dropdown',
     options:{ allowOther:true, choices:Array.from({length:228},(_,i) => ({text:String(1800+i),value:1800+i})).reverse() },
     note: 'Anno indipendente dal mese; è consentito indicare solo l’anno.' });
