@@ -9,7 +9,7 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | Versione | **v0.5.0** <br> Homepage, Articoli e Archivio del Polesine disponibili in locale. |
 | Ultimo aggiornamento di questa panoramica | **3 dicembre 2026**. |
 | Sito | **In sviluppo.** <br>Articoli con sei demo e una prova CMS; Archivio `/esplora/` con dodici luoghi e sette gallerie, comprese le prove. Catalogo limitato ai 51 comuni (50 di Rovigo più Cavarzere): compaiono solo i comuni con materiale pubblicato, con i rispettivi stemmi. Da finalizzare contenuti, storage esterno e ricerca. |
-| Ultimi interventi completati | Geografia semplificata in Hugo e Directus: solo comuni, Comune obbligatorio negli articoli e Frazione/località testuale facoltativa. Mappe sui centri comunali; eliminate frazioni come entità, coordinate per articolo e sincronizzazione GeoJSON. Contenuti e metadati fotografici conservati. Il sito Hugo resta indipendente dal CMS. |
+| Ultimi interventi completati | Geografia semplificata in Hugo e Directus: solo comuni, Comune obbligatorio negli articoli e Frazione/località testuale facoltativa. Mappe pubbliche sui centri comunali; eliminate frazioni come entità. Nel CMS, Point privato PostGIS per articolo e mappa con fallback comunale, esclusi dalla policy di esportazione sito. Contenuti e metadati fotografici conservati. Il sito Hugo resta indipendente dal CMS. |
 | Lingue | IT |
 | Pubblicazione definitiva | **Incompleta.** <br>Versione Hugo su test.polesinefantasma.it e dominio definitivo con coming-soon. |
 
@@ -21,7 +21,7 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | Presentazione | CSS responsive e palette chiara. Hero completa in Home, compatta in Archivio, Articoli, Privacy, Disclaimer e Crediti. Archivio senza sidebar. Sidebar e filtri dedicati ad Articoli. Accenti marrone PF e giallo elettrico; ocra originale nella mappa. |
 | Interazioni | JavaScript vanilla per foto casuali, titolo animato, menu mobile, filtri con conteggi e stato nell’URL, copia email in Home e ritorno in alto. Adattamento dei titoli hero mobile e delle barre H1 negli articoli. Pin della mappa con anteprime cliccabili: popup su desktop e pannello inferiore su mobile. Senza JavaScript il singolo pin apre l'articolo e il gruppo l'archivio. Lightbox delle gallerie con tastiera, swipe, adattamento alla rotazione e ripristino dello scorrimento. |
 | Risorse | Foto WebP responsive con fallback locale; mappa di Rovigo e Cavarzere con due SVG geografici, 18 centri abitati e pin raggruppati per località, generati da Hugo dai soli articoli pubblicati; icone SVG e logo PNG. Feed RSS degli articoli aggiornato automaticamente a ogni build. Font locali: Oswald, Inter, Source Sans 3 e Special Elite. Nessuna libreria frontend esterna. |
-| Architettura | Hugo 0.169.0 Extended come generatore statico, senza backend o framework frontend per il sito pubblico. Build in `public/`, predisposta per Cloudflare Pages. Directus sul NAS con PostgreSQL gestisce il CMS separato; SDK, TypeScript e dipendenze npm sono confinati in `directus/`. Nessuna integrazione CMS → Hugo attiva. |
+| Architettura | Hugo 0.169.0 Extended come generatore statico, senza backend o framework frontend per il sito pubblico. Build in `public/`, predisposta per Cloudflare Pages. Directus sul NAS con PostgreSQL 17, aggiornato all'immagine PostGIS 17-3.7, gestisce il CMS separato; SDK, TypeScript e dipendenze npm sono confinati in `directus/`. Nessuna integrazione CMS → Hugo attiva. |
 
 ```text
 polesinefantasma-website/

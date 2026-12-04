@@ -1,0 +1,2604 @@
+{
+  "format": 1,
+  "directus": "12.7.0",
+  "vendor": "postgres",
+  "flows": [
+    {
+      "id": "171d5d0e-da20-4b92-8613-ba8fd5428685",
+      "name": "Proteggi slug — articoli",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.update"
+        ],
+        "collections": [
+          "pf_articoli"
+        ],
+        "return": "$last"
+      },
+      "operation": "91565696-a62c-4354-8aed-53c131abd722",
+      "folder": null
+    },
+    {
+      "id": "21d5b7f6-8889-4fca-8eff-12882f15bbd5",
+      "name": "Mappa articoli - articolo",
+      "icon": "map",
+      "color": null,
+      "description": "Mappa riservata al CMS: preferisce posizione_privata, con fallback a comune_id.posizione. posizione_mappa puo contenere coordinate precise e non deve essere esportato o accessibile al pubblico.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "action",
+        "scope": [
+          "items.create",
+          "items.update"
+        ],
+        "collections": [
+          "pf_articoli"
+        ]
+      },
+      "operation": "239d092f-9e40-4114-8435-50e298836dd4",
+      "folder": null
+    },
+    {
+      "id": "2e0d350e-54d7-4628-bffb-4ac8d29fba76",
+      "name": "Nuovo articolo - collega o crea esplorazione completata",
+      "icon": "explore",
+      "color": null,
+      "description": null,
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "pf_articoli"
+        ],
+        "return": "esplorazione"
+      },
+      "operation": "461808d2-a3f8-4587-b558-0c1fd566eb67",
+      "folder": null
+    },
+    {
+      "id": "30352b93-9767-405c-85a9-674aae82e8bf",
+      "name": "Proteggi slug — gallerie",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.update"
+        ],
+        "collections": [
+          "pf_gallerie"
+        ],
+        "return": "$last"
+      },
+      "operation": "a95a15d0-f4ac-4a70-8d7f-7b11e9a308af",
+      "folder": null
+    },
+    {
+      "id": "48025a2b-ac69-44a9-882d-f66824444dc1",
+      "name": "Assegna slug — pagine",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "pf_pagine"
+        ],
+        "return": "$last"
+      },
+      "operation": "36717c5b-80cc-4250-8fe4-5ac792ec4d49",
+      "folder": null
+    },
+    {
+      "id": "5a227a10-e37b-4949-8064-51d70a28fc4e",
+      "name": "Catalogare fotografie selezionate",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "manual",
+      "accountability": "activity",
+      "options": {
+        "collections": [
+          "directus_files"
+        ],
+        "location": "collection",
+        "async": true,
+        "requireSelection": true
+      },
+      "operation": "51211f8a-3dcf-46ac-86b3-71260ee1c503",
+      "folder": null
+    },
+    {
+      "id": "6777da89-e5d5-40ee-8b26-4d473f377561",
+      "name": "Assegna slug — comuni",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "pf_comuni"
+        ],
+        "return": "$last"
+      },
+      "operation": "935420a7-a30f-4afe-8518-35a45e9908d8",
+      "folder": null
+    },
+    {
+      "id": "69c2e5e7-52a6-4e87-855f-df1f1f655315",
+      "name": "Proteggi slug — luoghi",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.update"
+        ],
+        "collections": [
+          "pf_luoghi"
+        ],
+        "return": "$last"
+      },
+      "operation": "01c18a5f-cfd2-4cff-8a65-485f860eec26",
+      "folder": null
+    },
+    {
+      "id": "6d3b550a-a33a-44b5-841c-d3f1099bff87",
+      "name": "Mappa articoli - manuale",
+      "icon": "map",
+      "color": null,
+      "description": "Mappa riservata al CMS: preferisce posizione_privata, con fallback a comune_id.posizione. posizione_mappa puo contenere coordinate precise e non deve essere esportato o accessibile al pubblico.",
+      "status": "active",
+      "trigger": "manual",
+      "accountability": "activity",
+      "options": {
+        "collections": [
+          "pf_articoli"
+        ],
+        "location": "collection",
+        "async": false,
+        "requireSelection": true
+      },
+      "operation": "6aacd936-ae03-496b-8189-484f0165cca1",
+      "folder": null
+    },
+    {
+      "id": "6da7abc8-fbe5-4866-9517-6d2ea865765f",
+      "name": "Fotografie - blocca cancellazione se utilizzate",
+      "icon": "verified_user",
+      "color": null,
+      "description": "Controlla relazioni e richiami testuali diretti per UUID o percorso sorgente in articoli e pagine; include conservativamente commenti e codice. Nessuna cancellazione automatica di record o file. Non interpreta riferimenti Hugo dinamici.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.delete"
+        ],
+        "collections": [
+          "pf_fotografie"
+        ],
+        "return": "proteggi_fotografie"
+      },
+      "operation": "758ae120-7adb-43dc-837a-fe49555861f9",
+      "folder": null
+    },
+    {
+      "id": "70f1037c-e5b2-427b-846f-d6a0f557aa0e",
+      "name": "Assegna slug — articoli",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "pf_articoli"
+        ],
+        "return": "$last"
+      },
+      "operation": "01e4a149-acdd-48bd-8a29-0bc62a47a583",
+      "folder": null
+    },
+    {
+      "id": "8057e691-e45a-4540-982a-2efd19abbfd0",
+      "name": "Fotografie - proteggi file originali",
+      "icon": "verified_user",
+      "color": null,
+      "description": "Blocca la cancellazione dei file catalogati e dei file richiamati per UUID nel Markdown. La rimozione di associazioni non elimina i file originali.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "files.delete"
+        ],
+        "collections": [
+          "directus_files"
+        ],
+        "return": "proteggi_file"
+      },
+      "operation": "906700cb-aaf0-419a-98e2-27d3a73cfc25",
+      "folder": null
+    },
+    {
+      "id": "858e9972-6d50-40f5-ac4d-6cb32a41336e",
+      "name": "Tag - nomi univoci senza distinzione maiuscole",
+      "icon": "verified_user",
+      "color": null,
+      "description": "Normalizza una chiave univoca senza cambiare la capitalizzazione mostrata. Blocca anche nomi visualizzati duplicati; il vincolo UNIQUE protegge i nomi salvati dalle creazioni concorrenti.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create",
+          "items.update"
+        ],
+        "collections": [
+          "pf_tag"
+        ],
+        "return": "valida_tag"
+      },
+      "operation": "457ae781-fc0b-4907-8e09-728e0b053919",
+      "folder": null
+    },
+    {
+      "id": "8a10a284-ca6a-440a-8815-d154b520168f",
+      "name": "Mappa articoli - comune",
+      "icon": "map",
+      "color": null,
+      "description": "Mappa riservata al CMS: preferisce posizione_privata, con fallback a comune_id.posizione. posizione_mappa puo contenere coordinate precise e non deve essere esportato o accessibile al pubblico.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "action",
+        "scope": [
+          "items.update"
+        ],
+        "collections": [
+          "pf_comuni"
+        ]
+      },
+      "operation": "d11cab2a-6c28-4171-8598-fc941b46747c",
+      "folder": null
+    },
+    {
+      "id": "9f1861ec-e936-4920-830f-1a304b895363",
+      "name": "Assegna slug — luoghi",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "pf_luoghi"
+        ],
+        "return": "$last"
+      },
+      "operation": "e3e9a95f-d997-478a-8a9b-904d51757460",
+      "folder": null
+    },
+    {
+      "id": "ab1c3aeb-219f-4d8e-bf14-84881c3feb7d",
+      "name": "Esplorazioni - posizione della mappa",
+      "icon": "explore",
+      "color": null,
+      "description": null,
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create",
+          "items.update"
+        ],
+        "collections": [
+          "pf_esplorazioni"
+        ],
+        "return": "geografia"
+      },
+      "operation": "7dffe09e-5590-4099-894a-e3e10ca40877",
+      "folder": null
+    },
+    {
+      "id": "ad381664-d082-4580-8975-daf21af41a25",
+      "name": "Proteggi slug — comuni",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.update"
+        ],
+        "collections": [
+          "pf_comuni"
+        ],
+        "return": "$last"
+      },
+      "operation": "96224abf-95b2-4ea0-8948-1960fcd5fb1d",
+      "folder": null
+    },
+    {
+      "id": "c164b11d-b421-4b84-8091-9142e51c8c48",
+      "name": "Assegna slug — gallerie",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "pf_gallerie"
+        ],
+        "return": "$last"
+      },
+      "operation": "18b1e631-0d15-4bec-87b5-51932319b9c2",
+      "folder": null
+    },
+    {
+      "id": "ddb28638-1621-40fd-8852-f562fbb80a6b",
+      "name": "Catalogare automaticamente gli upload fotografici",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "action",
+        "scope": [
+          "files.upload",
+          "files.update"
+        ],
+        "collections": [
+          "directus_files"
+        ]
+      },
+      "operation": "ec33911e-4f64-47d4-8b13-8c88fcac5439",
+      "folder": null
+    },
+    {
+      "id": "e4c6db54-1b80-493b-8297-7125b1ab83b8",
+      "name": "Proteggi slug — pagine",
+      "icon": "auto_awesome",
+      "color": null,
+      "description": "Polesine Fantasma — configurazione gestita e riproducibile, versione 1.",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "activity",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.update"
+        ],
+        "collections": [
+          "pf_pagine"
+        ],
+        "return": "$last"
+      },
+      "operation": "43c63059-4d3e-4f6d-8c68-5ebc76865951",
+      "folder": null
+    }
+  ],
+  "operations": [
+    {
+      "id": "01c18a5f-cfd2-4cff-8a65-485f860eec26",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_luoghi",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "6eab5248-39d5-4e43-82b6-46874ed5e560",
+      "reject": null,
+      "flow": "69c2e5e7-52a6-4e87-855f-df1f1f655315"
+    },
+    {
+      "id": "01e4a149-acdd-48bd-8a29-0bc62a47a583",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "764b4ee4-109e-4756-8e0a-825ada1d50c7",
+      "reject": null,
+      "flow": "70f1037c-e5b2-427b-846f-d6a0f557aa0e"
+    },
+    {
+      "id": "0459db89-47a2-4c93-86f4-358866816740",
+      "name": "Crea i record fotografici",
+      "key": "crea_fotografie",
+      "type": "item-create",
+      "position_x": 120,
+      "position_y": 420,
+      "options": {
+        "collection": "pf_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "payload": "{{photo_records.rows}}"
+      },
+      "resolve": null,
+      "reject": "8801596f-5cd2-4f44-87b4-b6bfba2a1418",
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "0467ab47-59d4-48a6-84f9-c409f56b4d0d",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function updateSlug(data     )      {\n  const trigger = data.$trigger       , payload = { ...trigger.payload        };\n  if ('id' in payload) throw new Error('L’identificativo tecnico non può essere modificato.');\n  if (!('slug' in payload)) return payload; // Una modifica del titolo non rigenera l’URL.\n  const keys = trigger.keys ?? trigger.key ?? [];\n  const ids = (Array.isArray(keys) ? keys : [keys]).map(String);\n  if (ids.length !== 1) throw new Error('Personalizzare lo slug di un contenuto alla volta.');\n  const value = typeof payload.slug === 'string' ? payload.slug.trim() : '';\n  if (!value) throw new Error('Lo slug assegnato non può essere svuotato.');\n  const slug = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(value) ? value : value.normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'');\n  if (!slug) throw new Error('Inserire uno slug con lettere o numeri.');\n  if ((data.occupied         ).some(row => String(row.id) !== ids[0] && row.slug === slug) ||\n      (data.occupied_other                      ?? []).some(row => row.slug === slug))\n    throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\n  payload.slug = slug;\n  return payload;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "171d5d0e-da20-4b92-8613-ba8fd5428685"
+    },
+    {
+      "id": "08b13494-6020-43b4-8f48-ca641fd10254",
+      "name": "Leggi punti privati e comunali",
+      "key": "articles",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 120,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "posizione_mappa",
+            "comune_id.id",
+            "comune_id.posizione",
+            "posizione_privata"
+          ],
+          "filter": {
+            "id": {
+              "_in": "{{keys}}"
+            }
+          },
+          "limit": -1
+        }
+      },
+      "resolve": "c0fae4ac-3809-42ce-83c8-a4d9a66466bf",
+      "reject": null,
+      "flow": "21d5b7f6-8889-4fca-8eff-12882f15bbd5"
+    },
+    {
+      "id": "0b6e5148-20f4-444d-ae3b-03b52031600c",
+      "name": "pagine",
+      "key": "pagine",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 740,
+      "options": {
+        "collection": "pf_pagine",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "body"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "1b76300a-e182-431e-af7f-83587202a5d2",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "16ae3541-b889-417b-8e40-e10b29e5cf7c",
+      "name": "pagine",
+      "key": "pagine",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 260,
+      "options": {
+        "collection": "pf_pagine",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "body"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "283e0456-961a-4947-b8dc-86f86266f3cf",
+      "reject": null,
+      "flow": "8057e691-e45a-4540-982a-2efd19abbfd0"
+    },
+    {
+      "id": "18b1e631-0d15-4bec-87b5-51932319b9c2",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_gallerie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "e56f9afb-ddd8-4f51-8d3d-e4cbf5507038",
+      "reject": null,
+      "flow": "c164b11d-b421-4b84-8091-9142e51c8c48"
+    },
+    {
+      "id": "1a1c84d3-dd37-451b-80cb-606634f47f0e",
+      "name": "Prepara i nuovi record fotografici",
+      "key": "photo_records",
+      "type": "exec",
+      "position_x": 80,
+      "position_y": 260,
+      "options": {
+        "code": "module.exports = function photoRecords(data     )      {\n  const files = data.files         , existing = data.existing         ;\n  const linked = new Set(existing.map(row => row.file));\n  const rows = files.filter(file => !linked.has(file.id)).map(file => ({\n    id: file.id , file: file.id , title: file.title || file.filename_download || 'Fotografia',\n    alt: '', caption: '', credits: '',\n  }));\n  return { rows, has_rows: rows.length > 0 };\n};"
+      },
+      "resolve": "3a594f2f-46b5-4b70-830c-96c7b1718448",
+      "reject": null,
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "1b16a722-84c8-4741-8eb7-05d51aa9c702",
+      "name": "Leggi i riferimenti già catalogati",
+      "key": "existing",
+      "type": "item-read",
+      "position_x": 60,
+      "position_y": 180,
+      "options": {
+        "collection": "pf_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "file"
+          ],
+          "filter": {
+            "file": {
+              "_in": "{{keys}}"
+            }
+          },
+          "limit": -1
+        }
+      },
+      "resolve": "91c4688f-e6ed-44c9-8967-68e858c11979",
+      "reject": null,
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "1b76300a-e182-431e-af7f-83587202a5d2",
+      "name": "proteggi fotografie",
+      "key": "proteggi_fotografie",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 820,
+      "options": {
+        "code": "module.exports=data=>{\n const refs=[\"riferimenti_0\", \"riferimenti_1\", \"riferimenti_2\", \"riferimenti_3\", \"riferimenti_4\", \"riferimenti_5\"];\n if(refs.some(k=>(data[k]||[]).length)) throw new Error('Fotografia ancora utilizzata: rimuovere prima i riferimenti dai contenuti.');\n const texts=[...(data.articoli||[]),...(data.pagine||[])].map(r=>{let s=String(r.body||'');try{s=decodeURIComponent(s);}catch{}return s.toLowerCase();});\n for(const p of data.fotografie||[]){\n  const path=String(p.source_path||'').replace(/^(static|assets)\\//,'').replace(/^\\//,'');\n  const needles=[p.id,p.file,path].filter(Boolean).map(s=>String(s).toLowerCase());\n  if(texts.some(s=>needles.some(n=>s.includes(n)))) throw new Error('Fotografia richiamata nel testo Markdown: rimuovere prima il riferimento.');\n }\n return data.$trigger.payload??data.chiavi;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "1cbe9cfb-d420-4afc-88ae-eaa6975eff17",
+      "name": "Preferisci il punto privato, altrimenti il comune",
+      "key": "points",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 220,
+      "options": {
+        "code": "module.exports = data => {\n const point = p => {\n  const c=p?.coordinates;\n  return p?.type==='Point' && Array.isArray(c) && c.length===2 && c.every(v=>typeof v==='number' && Number.isFinite(v)) && Math.abs(c[0])<=180 && Math.abs(c[1])<=90 ? {type:'Point',coordinates:[c[0],c[1]]} : null;\n };\n const rows=[];\n for(const a of data.articles || []) {\n  const p=point(a.posizione_privata) || point(a.comune_id?.posizione);\n  if(JSON.stringify(a.posizione_mappa ?? null)!==JSON.stringify(p)) rows.push({id:a.id,posizione_mappa:p});\n }\n return rows;\n};"
+      },
+      "resolve": "431a1c91-6a9e-481d-8903-33d2b40613e9",
+      "reject": null,
+      "flow": "8a10a284-ca6a-440a-8815-d154b520168f"
+    },
+    {
+      "id": "20e2390f-ab6c-48d2-bae5-820bf3311c14",
+      "name": "riferimenti 0",
+      "key": "riferimenti_0",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 180,
+      "options": {
+        "collection": "pf_luoghi",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "hero_image",
+            "cover"
+          ],
+          "limit": -1,
+          "filter": {
+            "_or": [
+              {
+                "hero_image": {
+                  "_in": "{{chiavi}}"
+                }
+              },
+              {
+                "cover": {
+                  "_in": "{{chiavi}}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "resolve": "4a34cda2-79bc-4b8b-9d01-5ad46ea6e5e1",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "239d092f-9e40-4114-8435-50e298836dd4",
+      "name": "Identifica i record interessati",
+      "key": "keys",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports = data => { const trigger=data.$trigger || {}; const keys=trigger.keys ?? trigger.key ?? trigger.body?.keys ?? []; return (Array.isArray(keys) ? keys : [keys]).filter(key => typeof key === 'string' || typeof key === 'number'); };"
+      },
+      "resolve": "08b13494-6020-43b4-8f48-ca641fd10254",
+      "reject": null,
+      "flow": "21d5b7f6-8889-4fca-8eff-12882f15bbd5"
+    },
+    {
+      "id": "283e0456-961a-4947-b8dc-86f86266f3cf",
+      "name": "proteggi file",
+      "key": "proteggi_file",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 340,
+      "options": {
+        "code": "module.exports=data=>{\n if((data.catalogo||[]).length) throw new Error('File originale presente nel catalogo fotografico: non puo essere eliminato dalla libreria File.');\n const texts=[...(data.articoli||[]),...(data.pagine||[])].map(r=>String(r.body||'').toLowerCase());\n if(data.chiavi.some(k=>texts.some(s=>s.includes(k.toLowerCase())))) throw new Error('File utilizzato nel Markdown: rimuovere prima il riferimento.');\n return data.$trigger.payload??data.chiavi;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "8057e691-e45a-4540-982a-2efd19abbfd0"
+    },
+    {
+      "id": "292aa436-d5d6-4942-8ea1-71d337fa643f",
+      "name": "Leggi le fotografie ammesse",
+      "key": "files",
+      "type": "item-read",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "collection": "directus_files",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "title",
+            "filename_download"
+          ],
+          "limit": -1,
+          "filter": {
+            "_and": [
+              {
+                "id": {
+                  "_in": "{{keys}}"
+                }
+              },
+              {
+                "folder": {
+                  "_eq": "db2c415f-a16e-4e45-8b6a-fdc91c7c75d0"
+                }
+              },
+              {
+                "type": {
+                  "_in": [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp",
+                    "image/avif",
+                    "image/tiff"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "resolve": "d8c6a4cd-23d1-4506-8a6a-f3c541bf9790",
+      "reject": null,
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "2e72f2e3-d77c-4dea-97c6-f4d5421f45ed",
+      "name": "catalogo",
+      "key": "catalogo",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 100,
+      "options": {
+        "collection": "pf_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "file"
+          ],
+          "limit": -1,
+          "filter": {
+            "file": {
+              "_in": "{{chiavi}}"
+            }
+          }
+        }
+      },
+      "resolve": "e9f2515c-c8ec-44b9-96f8-00f93be91026",
+      "reject": null,
+      "flow": "8057e691-e45a-4540-982a-2efd19abbfd0"
+    },
+    {
+      "id": "31f441d2-034d-487a-8c59-ac8aa4d0921e",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function updateSlug(data     )      {\r\n  const trigger = data.$trigger       , payload = { ...trigger.payload        };\r\n  if ('id' in payload) throw new Error('L’identificativo tecnico non può essere modificato.');\r\n  if (!('slug' in payload)) return payload; // Una modifica del titolo non rigenera l’URL.\r\n  const keys = trigger.keys ?? trigger.key ?? [];\r\n  const ids = (Array.isArray(keys) ? keys : [keys]).map(String);\r\n  if (ids.length !== 1) throw new Error('Personalizzare lo slug di un contenuto alla volta.');\r\n  const value = typeof payload.slug === 'string' ? payload.slug.trim() : '';\r\n  if (!value) throw new Error('Lo slug assegnato non può essere svuotato.');\r\n  const slug = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(value) ? value : value.normalize('NFD')\r\n    .replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'');\r\n  if (!slug) throw new Error('Inserire uno slug con lettere o numeri.');\r\n  if ((data.occupied         ).some(row => String(row.id) !== ids[0] && row.slug === slug) ||\r\n      (data.occupied_other                      ?? []).some(row => row.slug === slug))\r\n    throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\r\n  payload.slug = slug;\r\n  return payload;\r\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "ad381664-d082-4580-8975-daf21af41a25"
+    },
+    {
+      "id": "3202bcc1-33b2-48cd-8857-a4999bfb000a",
+      "name": "Verifica catalogazione concorrente",
+      "key": "after_create",
+      "type": "item-read",
+      "position_x": 400,
+      "position_y": 500,
+      "options": {
+        "collection": "pf_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "file"
+          ],
+          "filter": {
+            "file": {
+              "_in": "{{keys}}"
+            }
+          },
+          "limit": -1
+        }
+      },
+      "resolve": "ca61ce51-0137-42eb-8328-4f197c9be773",
+      "reject": null,
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "36717c5b-80cc-4250-8fe4-5ac792ec4d49",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_pagine",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "5b217aaa-3938-4a85-8619-9bc93f6abd9e",
+      "reject": null,
+      "flow": "48025a2b-ac69-44a9-882d-f66824444dc1"
+    },
+    {
+      "id": "3a594f2f-46b5-4b70-830c-96c7b1718448",
+      "name": "Controlla se ci sono fotografie nuove",
+      "key": "da_creare",
+      "type": "condition",
+      "position_x": 100,
+      "position_y": 340,
+      "options": {
+        "filter": {
+          "photo_records": {
+            "has_rows": {
+              "_eq": true
+            }
+          }
+        }
+      },
+      "resolve": "7c0c2172-760c-4859-8d92-ef26738e8cb4",
+      "reject": "ce06bbfa-6a4c-4fbe-82da-93f86d09b07f",
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "42c0d0ee-b73b-4a3b-82b4-557996a73203",
+      "name": "Controlla i riferimenti creati",
+      "key": "verifica_concorrenza",
+      "type": "exec",
+      "position_x": 400,
+      "position_y": 600,
+      "options": {
+        "code": "module.exports = function verifyPhotoRace(data     )          {\n  const planned = (data.photo_records       ).rows         ;\n  const existing = new Set((data.after_create         ).map(row => row.file));\n  if (!planned.every(row => existing.has(row.file))) throw new Error('Catalogazione incompleta: ripetere Catalogare fotografie selezionate dalla libreria File.');\n  return true;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "431a1c91-6a9e-481d-8903-33d2b40613e9",
+      "name": "Aggiorna la cache geografica degli articoli",
+      "key": "update_map",
+      "type": "item-update",
+      "position_x": 20,
+      "position_y": 320,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "payload": "{{points}}"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "8a10a284-ca6a-440a-8815-d154b520168f"
+    },
+    {
+      "id": "43c63059-4d3e-4f6d-8c68-5ebc76865951",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_pagine",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "72926e27-ef7c-408a-8efd-bbc1620d59b2",
+      "reject": null,
+      "flow": "e4c6db54-1b80-493b-8297-7125b1ab83b8"
+    },
+    {
+      "id": "457ae781-fc0b-4907-8e09-728e0b053919",
+      "name": "catalogo",
+      "key": "catalogo",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_tag",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "title",
+            "label"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "9a50abae-0607-4955-a2e3-3f6c9aa172ad",
+      "reject": null,
+      "flow": "858e9972-6d50-40f5-ac4d-6cb32a41336e"
+    },
+    {
+      "id": "461808d2-a3f8-4587-b558-0c1fd566eb67",
+      "name": "esplorazione",
+      "key": "esplorazione",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports=d=>{const p={...d.$trigger.payload};const current=p.esplorazione_id;const e=current&&typeof current==='object'?{...current}:current?{id:current}:{};if(p.title!=null&&String(p.title).trim())e.title=p.title;if(p.comune_id!=null)e.comune_id=p.comune_id;if(p.posizione_privata!=null)e.posizione_privata=p.posizione_privata;e.status='completate';p.esplorazione_id=e;return p;};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "2e0d350e-54d7-4628-bffb-4ac8d29fba76"
+    },
+    {
+      "id": "4a34cda2-79bc-4b8b-9d01-5ad46ea6e5e1",
+      "name": "riferimenti 1",
+      "key": "riferimenti_1",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 260,
+      "options": {
+        "collection": "pf_articoli_fotografie_corpo",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "item"
+          ],
+          "limit": -1,
+          "filter": {
+            "_or": [
+              {
+                "item": {
+                  "_in": "{{chiavi}}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "resolve": "64373965-a4e4-4276-9e2a-7b19f5c43ebe",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "5072e871-df18-4907-ba94-63fa558831c8",
+      "name": "existing",
+      "key": "existing",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 100,
+      "options": {
+        "collection": "pf_esplorazioni",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "comune_id",
+            "posizione_privata"
+          ],
+          "limit": -1,
+          "filter": {
+            "id": {
+              "_in": "{{keys}}"
+            }
+          }
+        }
+      },
+      "resolve": "87d16388-651d-4fb8-9a57-4bb7d2074ec0",
+      "reject": null,
+      "flow": "ab1c3aeb-219f-4d8e-bf14-84881c3feb7d"
+    },
+    {
+      "id": "510650bc-d344-4351-9bd4-5d688c5da5d4",
+      "name": "riferimenti 5",
+      "key": "riferimenti_5",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 580,
+      "options": {
+        "collection": "pf_gallerie_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "thumbnail",
+            "item"
+          ],
+          "limit": -1,
+          "filter": {
+            "_or": [
+              {
+                "thumbnail": {
+                  "_in": "{{chiavi}}"
+                }
+              },
+              {
+                "item": {
+                  "_in": "{{chiavi}}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "resolve": "a00fbeb6-6ca5-4e3e-9dd2-a0444949905d",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "51211f8a-3dcf-46ac-86b3-71260ee1c503",
+      "name": "Identifica i file selezionati",
+      "key": "keys",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports = function fileKeys(data     )           {\n  const trigger = data.$trigger       ;\n  const body = trigger.body                   ;\n  const keys = trigger.keys ?? trigger.key ?? body?.keys ?? [];\n  return (Array.isArray(keys) ? keys : [keys]).filter((key)                => typeof key === 'string');\n};"
+      },
+      "resolve": "e05b1eef-cba0-424b-8b8e-0d3da7bb60d9",
+      "reject": null,
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "593fbcc6-d449-4cf6-8736-93cbe7819c80",
+      "name": "Leggi punti privati e comunali",
+      "key": "articles",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 120,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "posizione_mappa",
+            "comune_id.id",
+            "comune_id.posizione",
+            "posizione_privata"
+          ],
+          "filter": {
+            "comune_id": {
+              "_in": "{{keys}}"
+            }
+          },
+          "limit": -1
+        }
+      },
+      "resolve": "1cbe9cfb-d420-4afc-88ae-eaa6975eff17",
+      "reject": null,
+      "flow": "8a10a284-ca6a-440a-8815-d154b520168f"
+    },
+    {
+      "id": "5b217aaa-3938-4a85-8619-9bc93f6abd9e",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function createSlug(data     )      {\n  const payload = { ...(data.$trigger       ).payload        };\n  const existing = [...data.occupied         ,...(data.occupied_other                      ?? [])];\n  const taken = new Set(existing.map(row => String(row.slug || row.id)));\n  const supplied = typeof payload.slug === 'string' && payload.slug.trim() !== '';\n  const raw = String(supplied ? payload.slug : payload.title || payload.name || 'contenuto');\n  // Gli slug espliciti validi (compresi gli underscore storici) restano identici.\n  const base = (supplied && /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(raw)) ? raw :\n    raw.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'') || 'contenuto';\n  let slug = base;\n  for (let n=2; taken.has(slug); n++) slug = `${base}-${n}`;\n  if (supplied && taken.has(base)) throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\n  payload.slug = slug;\n  return payload;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "48025a2b-ac69-44a9-882d-f66824444dc1"
+    },
+    {
+      "id": "60cac0c4-b538-44f1-8857-b2be72576ff6",
+      "name": "Aggiorna la cache geografica degli articoli",
+      "key": "update_map",
+      "type": "item-update",
+      "position_x": 20,
+      "position_y": 320,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "payload": "{{points}}"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "21d5b7f6-8889-4fca-8eff-12882f15bbd5"
+    },
+    {
+      "id": "64373965-a4e4-4276-9e2a-7b19f5c43ebe",
+      "name": "riferimenti 2",
+      "key": "riferimenti_2",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 340,
+      "options": {
+        "collection": "pf_hero",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "fotografia"
+          ],
+          "limit": -1,
+          "filter": {
+            "_or": [
+              {
+                "fotografia": {
+                  "_in": "{{chiavi}}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "resolve": "ed211fe5-ffef-41d8-8e81-fc5bc29d6623",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "64396316-ddab-47ef-8219-9641dea5df8e",
+      "name": "Leggi punti privati e comunali",
+      "key": "articles",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 120,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "posizione_mappa",
+            "comune_id.id",
+            "comune_id.posizione",
+            "posizione_privata"
+          ],
+          "filter": {
+            "id": {
+              "_in": "{{keys}}"
+            }
+          },
+          "limit": -1
+        }
+      },
+      "resolve": "cf16b3ab-3cb3-4653-8b48-4443b3870e91",
+      "reject": null,
+      "flow": "6d3b550a-a33a-44b5-841c-d3f1099bff87"
+    },
+    {
+      "id": "6aacd936-ae03-496b-8189-484f0165cca1",
+      "name": "Identifica i record interessati",
+      "key": "keys",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports = data => { const trigger=data.$trigger || {}; const keys=trigger.keys ?? trigger.key ?? trigger.body?.keys ?? []; return (Array.isArray(keys) ? keys : [keys]).filter(key => typeof key === 'string' || typeof key === 'number'); };"
+      },
+      "resolve": "64396316-ddab-47ef-8219-9641dea5df8e",
+      "reject": null,
+      "flow": "6d3b550a-a33a-44b5-841c-d3f1099bff87"
+    },
+    {
+      "id": "6eab5248-39d5-4e43-82b6-46874ed5e560",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function updateSlug(data     )      {\n  const trigger = data.$trigger       , payload = { ...trigger.payload        };\n  if ('id' in payload) throw new Error('L’identificativo tecnico non può essere modificato.');\n  if (!('slug' in payload)) return payload; // Una modifica del titolo non rigenera l’URL.\n  const keys = trigger.keys ?? trigger.key ?? [];\n  const ids = (Array.isArray(keys) ? keys : [keys]).map(String);\n  if (ids.length !== 1) throw new Error('Personalizzare lo slug di un contenuto alla volta.');\n  const value = typeof payload.slug === 'string' ? payload.slug.trim() : '';\n  if (!value) throw new Error('Lo slug assegnato non può essere svuotato.');\n  const slug = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(value) ? value : value.normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'');\n  if (!slug) throw new Error('Inserire uno slug con lettere o numeri.');\n  if ((data.occupied         ).some(row => String(row.id) !== ids[0] && row.slug === slug) ||\n      (data.occupied_other                      ?? []).some(row => row.slug === slug))\n    throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\n  payload.slug = slug;\n  return payload;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "69c2e5e7-52a6-4e87-855f-df1f1f655315"
+    },
+    {
+      "id": "722126fe-60d1-4e5c-834e-2cbdb5dcd37e",
+      "name": "Aggiorna la cache geografica degli articoli",
+      "key": "update_map",
+      "type": "item-update",
+      "position_x": 20,
+      "position_y": 320,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "payload": "{{points}}"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "6d3b550a-a33a-44b5-841c-d3f1099bff87"
+    },
+    {
+      "id": "72682878-daf3-4127-8f0c-f9f4ab9b625a",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function updateSlug(data     )      {\n  const trigger = data.$trigger       , payload = { ...trigger.payload        };\n  if ('id' in payload) throw new Error('L’identificativo tecnico non può essere modificato.');\n  if (!('slug' in payload)) return payload; // Una modifica del titolo non rigenera l’URL.\n  const keys = trigger.keys ?? trigger.key ?? [];\n  const ids = (Array.isArray(keys) ? keys : [keys]).map(String);\n  if (ids.length !== 1) throw new Error('Personalizzare lo slug di un contenuto alla volta.');\n  const value = typeof payload.slug === 'string' ? payload.slug.trim() : '';\n  if (!value) throw new Error('Lo slug assegnato non può essere svuotato.');\n  const slug = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(value) ? value : value.normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'');\n  if (!slug) throw new Error('Inserire uno slug con lettere o numeri.');\n  if ((data.occupied         ).some(row => String(row.id) !== ids[0] && row.slug === slug) ||\n      (data.occupied_other                      ?? []).some(row => row.slug === slug))\n    throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\n  payload.slug = slug;\n  return payload;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "30352b93-9767-405c-85a9-674aae82e8bf"
+    },
+    {
+      "id": "72926e27-ef7c-408a-8efd-bbc1620d59b2",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function updateSlug(data     )      {\n  const trigger = data.$trigger       , payload = { ...trigger.payload        };\n  if ('id' in payload) throw new Error('L’identificativo tecnico non può essere modificato.');\n  if (!('slug' in payload)) return payload; // Una modifica del titolo non rigenera l’URL.\n  const keys = trigger.keys ?? trigger.key ?? [];\n  const ids = (Array.isArray(keys) ? keys : [keys]).map(String);\n  if (ids.length !== 1) throw new Error('Personalizzare lo slug di un contenuto alla volta.');\n  const value = typeof payload.slug === 'string' ? payload.slug.trim() : '';\n  if (!value) throw new Error('Lo slug assegnato non può essere svuotato.');\n  const slug = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(value) ? value : value.normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'');\n  if (!slug) throw new Error('Inserire uno slug con lettere o numeri.');\n  if ((data.occupied         ).some(row => String(row.id) !== ids[0] && row.slug === slug) ||\n      (data.occupied_other                      ?? []).some(row => row.slug === slug))\n    throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\n  payload.slug = slug;\n  return payload;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "e4c6db54-1b80-493b-8297-7125b1ab83b8"
+    },
+    {
+      "id": "758ae120-7adb-43dc-837a-fe49555861f9",
+      "name": "chiavi",
+      "key": "chiavi",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports=d=>{const k=d.$trigger.keys??d.$trigger.key??d.$trigger.payload??[];return (Array.isArray(k)?k:[k]).filter(x=>typeof x==='string');};"
+      },
+      "resolve": "87111672-d9ba-49ba-b214-c06e1976030e",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "764b4ee4-109e-4756-8e0a-825ada1d50c7",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function createSlug(data     )      {\n  const payload = { ...(data.$trigger       ).payload        };\n  const existing = [...data.occupied         ,...(data.occupied_other                      ?? [])];\n  const taken = new Set(existing.map(row => String(row.slug || row.id)));\n  const supplied = typeof payload.slug === 'string' && payload.slug.trim() !== '';\n  const raw = String(supplied ? payload.slug : payload.title || payload.name || 'contenuto');\n  // Gli slug espliciti validi (compresi gli underscore storici) restano identici.\n  const base = (supplied && /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(raw)) ? raw :\n    raw.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'') || 'contenuto';\n  let slug = base;\n  for (let n=2; taken.has(slug); n++) slug = `${base}-${n}`;\n  if (supplied && taken.has(base)) throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\n  payload.slug = slug;\n  return payload;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "70f1037c-e5b2-427b-846f-d6a0f557aa0e"
+    },
+    {
+      "id": "7c0c2172-760c-4859-8d92-ef26738e8cb4",
+      "name": "Crea i record fotografici",
+      "key": "crea_fotografie",
+      "type": "item-create",
+      "position_x": 120,
+      "position_y": 420,
+      "options": {
+        "collection": "pf_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "payload": "{{photo_records.rows}}"
+      },
+      "resolve": null,
+      "reject": "3202bcc1-33b2-48cd-8857-a4999bfb000a",
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "7dffe09e-5590-4099-894a-e3e10ca40877",
+      "name": "keys",
+      "key": "keys",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports=d=>{const k=d.$trigger.keys??d.$trigger.key??[];return Array.isArray(k)?k:[k];};"
+      },
+      "resolve": "5072e871-df18-4907-ba94-63fa558831c8",
+      "reject": null,
+      "flow": "ab1c3aeb-219f-4d8e-bf14-84881c3feb7d"
+    },
+    {
+      "id": "87111672-d9ba-49ba-b214-c06e1976030e",
+      "name": "fotografie",
+      "key": "fotografie",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 100,
+      "options": {
+        "collection": "pf_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "file",
+            "source_path"
+          ],
+          "limit": -1,
+          "filter": {
+            "id": {
+              "_in": "{{chiavi}}"
+            }
+          }
+        }
+      },
+      "resolve": "20e2390f-ab6c-48d2-bae5-820bf3311c14",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "87d16388-651d-4fb8-9a57-4bb7d2074ec0",
+      "name": "comuni",
+      "key": "comuni",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 180,
+      "options": {
+        "collection": "pf_comuni",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "posizione"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "e7b646d6-4640-4b26-a691-b434be83f3dc",
+      "reject": null,
+      "flow": "ab1c3aeb-219f-4d8e-bf14-84881c3feb7d"
+    },
+    {
+      "id": "8801596f-5cd2-4f44-87b4-b6bfba2a1418",
+      "name": "Verifica catalogazione concorrente",
+      "key": "after_create",
+      "type": "item-read",
+      "position_x": 400,
+      "position_y": 500,
+      "options": {
+        "collection": "pf_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "file"
+          ],
+          "filter": {
+            "file": {
+              "_in": "{{keys}}"
+            }
+          },
+          "limit": -1
+        }
+      },
+      "resolve": "42c0d0ee-b73b-4a3b-82b4-557996a73203",
+      "reject": null,
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "8fcece55-fa1e-4a80-8251-a8a04208e9ec",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function createSlug(data     )      {\n  const payload = { ...(data.$trigger       ).payload        };\n  const existing = [...data.occupied         ,...(data.occupied_other                      ?? [])];\n  const taken = new Set(existing.map(row => String(row.slug || row.id)));\n  const supplied = typeof payload.slug === 'string' && payload.slug.trim() !== '';\n  const raw = String(supplied ? payload.slug : payload.title || payload.name || 'contenuto');\n  // Gli slug espliciti validi (compresi gli underscore storici) restano identici.\n  const base = (supplied && /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(raw)) ? raw :\n    raw.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'') || 'contenuto';\n  let slug = base;\n  for (let n=2; taken.has(slug); n++) slug = `${base}-${n}`;\n  if (supplied && taken.has(base)) throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\n  payload.slug = slug;\n  return payload;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "9f1861ec-e936-4920-830f-1a304b895363"
+    },
+    {
+      "id": "906700cb-aaf0-419a-98e2-27d3a73cfc25",
+      "name": "chiavi",
+      "key": "chiavi",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports=d=>{const k=d.$trigger.keys??d.$trigger.key??d.$trigger.payload??[];return (Array.isArray(k)?k:[k]).filter(x=>typeof x==='string');};"
+      },
+      "resolve": "2e72f2e3-d77c-4dea-97c6-f4d5421f45ed",
+      "reject": null,
+      "flow": "8057e691-e45a-4540-982a-2efd19abbfd0"
+    },
+    {
+      "id": "91565696-a62c-4354-8aed-53c131abd722",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "0467ab47-59d4-48a6-84f9-c409f56b4d0d",
+      "reject": null,
+      "flow": "171d5d0e-da20-4b92-8613-ba8fd5428685"
+    },
+    {
+      "id": "91c4688f-e6ed-44c9-8967-68e858c11979",
+      "name": "Prepara i nuovi record fotografici",
+      "key": "photo_records",
+      "type": "exec",
+      "position_x": 80,
+      "position_y": 260,
+      "options": {
+        "code": "module.exports = function photoRecords(data     )      {\n  const files = data.files         , existing = data.existing         ;\n  const linked = new Set(existing.map(row => row.file));\n  const rows = files.filter(file => !linked.has(file.id)).map(file => ({\n    id: file.id , file: file.id , title: file.title || file.filename_download || 'Fotografia',\n    alt: '', caption: '', credits: '',\n  }));\n  return { rows, has_rows: rows.length > 0 };\n};"
+      },
+      "resolve": "b5e4f282-fb59-4625-8fbc-631a693e01a4",
+      "reject": null,
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "935420a7-a30f-4afe-8518-35a45e9908d8",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_comuni",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "a3ddfa37-ec0b-426c-8870-24525b7aef8b",
+      "reject": null,
+      "flow": "6777da89-e5d5-40ee-8b26-4d473f377561"
+    },
+    {
+      "id": "96224abf-95b2-4ea0-8948-1960fcd5fb1d",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_comuni",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "31f441d2-034d-487a-8c59-ac8aa4d0921e",
+      "reject": null,
+      "flow": "ad381664-d082-4580-8975-daf21af41a25"
+    },
+    {
+      "id": "9a50abae-0607-4955-a2e3-3f6c9aa172ad",
+      "name": "valida tag",
+      "key": "valida_tag",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = data => {\n const t=data.$trigger, p={...t.payload};\n const norm=v=>String(v??'').trim().normalize('NFC').toLowerCase();\n const keys=t.keys??t.key??[], ids=(Array.isArray(keys)?keys:[keys]).map(String);\n if (t.event.endsWith('.update') && !('title' in p) && !('label' in p) && !('normalized_name' in p)) return p;\n if (ids.length>1) throw new Error('Modificare il nome di un tag alla volta.');\n const current=(data.catalogo||[]).find(r=>ids.includes(String(r.id)))||{};\n const title=String(p.title??current.title??'').trim().normalize('NFC');\n if(!title) throw new Error('Inserire il nome del tag.');\n const label=String(p.label??current.label??title).trim().normalize('NFC')||title;\n const key=norm(title);\n if ((data.catalogo||[]).some(r=>!ids.includes(String(r.id)) && [norm(r.title),norm(r.label)].some(n=>n && (n===key || n===norm(label)))))\n   throw new Error('Tag gia presente nel catalogo: selezionare quello esistente.');\n return {...p,title,label,normalized_name:key};\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "858e9972-6d50-40f5-ac4d-6cb32a41336e"
+    },
+    {
+      "id": "a00fbeb6-6ca5-4e3e-9dd2-a0444949905d",
+      "name": "articoli",
+      "key": "articoli",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 660,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "body"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "0b6e5148-20f4-444d-ae3b-03b52031600c",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "a1dc07fb-86ef-4a51-8b71-5e264dfabd3d",
+      "name": "Nessuna nuova fotografia da catalogare",
+      "key": "nessuna_novita",
+      "type": "transform",
+      "position_x": 600,
+      "position_y": 400,
+      "options": {
+        "json": {
+          "saltato": true
+        }
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "a3ddfa37-ec0b-426c-8870-24525b7aef8b",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function createSlug(data     )      {\r\n  const payload = { ...(data.$trigger       ).payload        };\r\n  const existing = [...data.occupied         ,...(data.occupied_other                      ?? [])];\r\n  const taken = new Set(existing.map(row => String(row.slug || row.id)));\r\n  const supplied = typeof payload.slug === 'string' && payload.slug.trim() !== '';\r\n  const raw = String(supplied ? payload.slug : payload.title || payload.name || 'contenuto');\r\n  // Gli slug espliciti validi (compresi gli underscore storici) restano identici.\r\n  const base = (supplied && /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(raw)) ? raw :\r\n    raw.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'') || 'contenuto';\r\n  let slug = base;\r\n  for (let n=2; taken.has(slug); n++) slug = `${base}-${n}`;\r\n  if (supplied && taken.has(base)) throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\r\n  payload.slug = slug;\r\n  return payload;\r\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "6777da89-e5d5-40ee-8b26-4d473f377561"
+    },
+    {
+      "id": "a95a15d0-f4ac-4a70-8d7f-7b11e9a308af",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_gallerie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "72682878-daf3-4127-8f0c-f9f4ab9b625a",
+      "reject": null,
+      "flow": "30352b93-9767-405c-85a9-674aae82e8bf"
+    },
+    {
+      "id": "b5e4f282-fb59-4625-8fbc-631a693e01a4",
+      "name": "Controlla se ci sono fotografie nuove",
+      "key": "da_creare",
+      "type": "condition",
+      "position_x": 100,
+      "position_y": 340,
+      "options": {
+        "filter": {
+          "photo_records": {
+            "has_rows": {
+              "_eq": true
+            }
+          }
+        }
+      },
+      "resolve": "0459db89-47a2-4c93-86f4-358866816740",
+      "reject": "a1dc07fb-86ef-4a51-8b71-5e264dfabd3d",
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "c0fae4ac-3809-42ce-83c8-a4d9a66466bf",
+      "name": "Preferisci il punto privato, altrimenti il comune",
+      "key": "points",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 220,
+      "options": {
+        "code": "module.exports = data => {\n const point = p => {\n  const c=p?.coordinates;\n  return p?.type==='Point' && Array.isArray(c) && c.length===2 && c.every(v=>typeof v==='number' && Number.isFinite(v)) && Math.abs(c[0])<=180 && Math.abs(c[1])<=90 ? {type:'Point',coordinates:[c[0],c[1]]} : null;\n };\n const rows=[];\n for(const a of data.articles || []) {\n  const p=point(a.posizione_privata) || point(a.comune_id?.posizione);\n  if(JSON.stringify(a.posizione_mappa ?? null)!==JSON.stringify(p)) rows.push({id:a.id,posizione_mappa:p});\n }\n return rows;\n};"
+      },
+      "resolve": "60cac0c4-b538-44f1-8857-b2be72576ff6",
+      "reject": null,
+      "flow": "21d5b7f6-8889-4fca-8eff-12882f15bbd5"
+    },
+    {
+      "id": "ca61ce51-0137-42eb-8328-4f197c9be773",
+      "name": "Controlla i riferimenti creati",
+      "key": "verifica_concorrenza",
+      "type": "exec",
+      "position_x": 400,
+      "position_y": 600,
+      "options": {
+        "code": "module.exports = function verifyPhotoRace(data     )          {\n  const planned = (data.photo_records       ).rows         ;\n  const existing = new Set((data.after_create         ).map(row => row.file));\n  if (!planned.every(row => existing.has(row.file))) throw new Error('Catalogazione incompleta: ripetere Catalogare fotografie selezionate dalla libreria File.');\n  return true;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "ce06bbfa-6a4c-4fbe-82da-93f86d09b07f",
+      "name": "Nessuna nuova fotografia da catalogare",
+      "key": "nessuna_novita",
+      "type": "transform",
+      "position_x": 600,
+      "position_y": 400,
+      "options": {
+        "json": {
+          "saltato": true
+        }
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "cf16b3ab-3cb3-4653-8b48-4443b3870e91",
+      "name": "Preferisci il punto privato, altrimenti il comune",
+      "key": "points",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 220,
+      "options": {
+        "code": "module.exports = data => {\n const point = p => {\n  const c=p?.coordinates;\n  return p?.type==='Point' && Array.isArray(c) && c.length===2 && c.every(v=>typeof v==='number' && Number.isFinite(v)) && Math.abs(c[0])<=180 && Math.abs(c[1])<=90 ? {type:'Point',coordinates:[c[0],c[1]]} : null;\n };\n const rows=[];\n for(const a of data.articles || []) {\n  const p=point(a.posizione_privata) || point(a.comune_id?.posizione);\n  if(JSON.stringify(a.posizione_mappa ?? null)!==JSON.stringify(p)) rows.push({id:a.id,posizione_mappa:p});\n }\n return rows;\n};"
+      },
+      "resolve": "722126fe-60d1-4e5c-834e-2cbdb5dcd37e",
+      "reject": null,
+      "flow": "6d3b550a-a33a-44b5-841c-d3f1099bff87"
+    },
+    {
+      "id": "d11cab2a-6c28-4171-8598-fc941b46747c",
+      "name": "Identifica i record interessati",
+      "key": "keys",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports = data => { const trigger=data.$trigger || {}; const keys=trigger.keys ?? trigger.key ?? trigger.body?.keys ?? []; return (Array.isArray(keys) ? keys : [keys]).filter(key => typeof key === 'string' || typeof key === 'number'); };"
+      },
+      "resolve": "593fbcc6-d449-4cf6-8736-93cbe7819c80",
+      "reject": null,
+      "flow": "8a10a284-ca6a-440a-8815-d154b520168f"
+    },
+    {
+      "id": "d8c6a4cd-23d1-4506-8a6a-f3c541bf9790",
+      "name": "Leggi i riferimenti già catalogati",
+      "key": "existing",
+      "type": "item-read",
+      "position_x": 60,
+      "position_y": 180,
+      "options": {
+        "collection": "pf_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "file"
+          ],
+          "filter": {
+            "file": {
+              "_in": "{{keys}}"
+            }
+          },
+          "limit": -1
+        }
+      },
+      "resolve": "1a1c84d3-dd37-451b-80cb-606634f47f0e",
+      "reject": null,
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "e05b1eef-cba0-424b-8b8e-0d3da7bb60d9",
+      "name": "Leggi le fotografie ammesse",
+      "key": "files",
+      "type": "item-read",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "collection": "directus_files",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "title",
+            "filename_download"
+          ],
+          "limit": -1,
+          "filter": {
+            "_and": [
+              {
+                "id": {
+                  "_in": "{{keys}}"
+                }
+              },
+              {
+                "folder": {
+                  "_eq": "db2c415f-a16e-4e45-8b6a-fdc91c7c75d0"
+                }
+              },
+              {
+                "type": {
+                  "_in": [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp",
+                    "image/avif",
+                    "image/tiff"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "resolve": "1b16a722-84c8-4741-8eb7-05d51aa9c702",
+      "reject": null,
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "e3e9a95f-d997-478a-8a9b-904d51757460",
+      "name": "Leggi gli slug assegnati",
+      "key": "occupied",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "collection": "pf_luoghi",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "slug"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "8fcece55-fa1e-4a80-8251-a8a04208e9ec",
+      "reject": null,
+      "flow": "9f1861ec-e936-4920-830f-1a304b895363"
+    },
+    {
+      "id": "e56f9afb-ddd8-4f51-8d3d-e4cbf5507038",
+      "name": "Valida e assegna lo slug",
+      "key": "slug",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function createSlug(data     )      {\n  const payload = { ...(data.$trigger       ).payload        };\n  const existing = [...data.occupied         ,...(data.occupied_other                      ?? [])];\n  const taken = new Set(existing.map(row => String(row.slug || row.id)));\n  const supplied = typeof payload.slug === 'string' && payload.slug.trim() !== '';\n  const raw = String(supplied ? payload.slug : payload.title || payload.name || 'contenuto');\n  // Gli slug espliciti validi (compresi gli underscore storici) restano identici.\n  const base = (supplied && /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(raw)) ? raw :\n    raw.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,160).replace(/-$/,'') || 'contenuto';\n  let slug = base;\n  for (let n=2; taken.has(slug); n++) slug = `${base}-${n}`;\n  if (supplied && taken.has(base)) throw new Error('Slug già utilizzato: scegliere un altro indirizzo.');\n  payload.slug = slug;\n  return payload;\n};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "c164b11d-b421-4b84-8091-9142e51c8c48"
+    },
+    {
+      "id": "e7b646d6-4640-4b26-a691-b434be83f3dc",
+      "name": "geografia",
+      "key": "geografia",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 260,
+      "options": {
+        "code": "module.exports=d=>{const p={...d.$trigger.payload};const old=(d.existing||[])[0]||{};const keys=d.keys||[];if(keys.length>1){if('comune_id'in p||'posizione_privata'in p)throw new Error('Modificare la geografia di una esplorazione alla volta.');return p;}const valid=x=>x?.type==='Point'&&Array.isArray(x.coordinates)&&x.coordinates.length===2&&x.coordinates.every(v=>typeof v==='number'&&Number.isFinite(v))&&Math.abs(x.coordinates[0])<=180&&Math.abs(x.coordinates[1])<=90;const loc='posizione_privata'in p?p.posizione_privata:old.posizione_privata;const comune='comune_id'in p?p.comune_id:old.comune_id;const id=typeof comune==='object'?comune?.id:comune;const center=(d.comuni||[]).find(c=>c.id===id)?.posizione;const x=valid(loc)?loc:valid(center)?center:null;p.posizione_mappa=x?{type:'Point',coordinates:[...x.coordinates]}:null;return p;};"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "ab1c3aeb-219f-4d8e-bf14-84881c3feb7d"
+    },
+    {
+      "id": "e9f2515c-c8ec-44b9-96f8-00f93be91026",
+      "name": "articoli",
+      "key": "articoli",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 180,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "body"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "16ae3541-b889-417b-8e40-e10b29e5cf7c",
+      "reject": null,
+      "flow": "8057e691-e45a-4540-982a-2efd19abbfd0"
+    },
+    {
+      "id": "eb53eb97-1075-4854-92d1-d418cb5315ea",
+      "name": "riferimenti 4",
+      "key": "riferimenti_4",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 500,
+      "options": {
+        "collection": "pf_articoli",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "thumbnail",
+            "hero_image"
+          ],
+          "limit": -1,
+          "filter": {
+            "_or": [
+              {
+                "thumbnail": {
+                  "_in": "{{chiavi}}"
+                }
+              },
+              {
+                "hero_image": {
+                  "_in": "{{chiavi}}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "resolve": "510650bc-d344-4351-9bd4-5d688c5da5d4",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "ec33911e-4f64-47d4-8b13-8c88fcac5439",
+      "name": "Identifica i file selezionati",
+      "key": "keys",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports = function fileKeys(data     )           {\n  const trigger = data.$trigger       ;\n  const body = trigger.body                   ;\n  const keys = trigger.keys ?? trigger.key ?? body?.keys ?? [];\n  return (Array.isArray(keys) ? keys : [keys]).filter((key)                => typeof key === 'string');\n};"
+      },
+      "resolve": "292aa436-d5d6-4942-8ea1-71d337fa643f",
+      "reject": null,
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "ed211fe5-ffef-41d8-8e81-fc5bc29d6623",
+      "name": "riferimenti 3",
+      "key": "riferimenti_3",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 420,
+      "options": {
+        "collection": "pf_comuni",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "hero_image"
+          ],
+          "limit": -1,
+          "filter": {
+            "_or": [
+              {
+                "hero_image": {
+                  "_in": "{{chiavi}}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "resolve": "eb53eb97-1075-4854-92d1-d418cb5315ea",
+      "reject": null,
+      "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    }
+  ],
+  "roles": [
+    {
+      "id": "d60b74da-171a-4d9b-bac4-27610c43bb9d",
+      "name": "Administrator",
+      "icon": "verified",
+      "description": "$t:admin_description",
+      "parent": null
+    },
+    {
+      "id": "f6ace8d4-6733-4a68-a832-276b32b0c551",
+      "name": "Esportazione sito",
+      "icon": "public_off",
+      "description": "Ruolo riservato alla futura integrazione CMS verso il sito, senza coordinate private. Nessun utente assegnato.",
+      "parent": null
+    }
+  ],
+  "policies": [
+    {
+      "id": "98f73f1f-96e0-48ef-8621-4aa86120281e",
+      "name": "Esportazione sito - senza coordinate private",
+      "icon": "public_off",
+      "description": "Solo lettura degli articoli con elenco esplicito di campi. Esclude posizione_privata, posizione_mappa e metadati storici. Non assegnare policy aggiuntive o accesso amministrativo allo stesso account di esportazione.",
+      "ip_access": null,
+      "enforce_tfa": false,
+      "admin_access": false,
+      "app_access": false
+    },
+    {
+      "id": "abf8a154-5b1c-4a46-ac9c-7300570f4f17",
+      "name": "$t:public_label",
+      "icon": "public",
+      "description": "$t:public_description",
+      "ip_access": null,
+      "enforce_tfa": false,
+      "admin_access": false,
+      "app_access": false
+    },
+    {
+      "id": "c1b754c1-4984-474c-8e1d-8e6c840552c7",
+      "name": "Administrator",
+      "icon": "verified",
+      "description": "$t:admin_description",
+      "ip_access": null,
+      "enforce_tfa": false,
+      "admin_access": true,
+      "app_access": true
+    }
+  ],
+  "permissions": [
+    {
+      "collection": "pf_articoli",
+      "action": "read",
+      "permissions": {},
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "status",
+        "date",
+        "description",
+        "hero_image",
+        "thumbnail",
+        "hero_title",
+        "hero_subtitle",
+        "photo_year",
+        "photo_month",
+        "lastmod",
+        "publish_date",
+        "expiry_date",
+        "body",
+        "slug",
+        "comune_id",
+        "frazione_localita",
+        "photographers",
+        "authors",
+        "fotografie_corpo",
+        "tags"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    }
+  ],
+  "access": [
+    {
+      "role": null,
+      "policy": "abf8a154-5b1c-4a46-ac9c-7300570f4f17",
+      "sort": 1
+    },
+    {
+      "role": "d60b74da-171a-4d9b-bac4-27610c43bb9d",
+      "policy": "c1b754c1-4984-474c-8e1d-8e6c840552c7",
+      "sort": null
+    },
+    {
+      "role": "f6ace8d4-6733-4a68-a832-276b32b0c551",
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e",
+      "sort": null
+    }
+  ],
+  "presets": [
+    {
+      "bookmark": null,
+      "role": null,
+      "collection": "pf_articoli",
+      "search": null,
+      "layout": "tabular",
+      "layout_query": {
+        "tabular": {
+          "fields": [
+            "hero_image",
+            "title",
+            "date",
+            "status",
+            "comune_id",
+            "authors",
+            "lastmod"
+          ],
+          "sort": [
+            "-date"
+          ],
+          "limit": 25
+        }
+      },
+      "layout_options": {
+        "tabular": {
+          "spacing": "comfortable",
+          "widths": {
+            "hero_image": 180,
+            "title": 360,
+            "date": 180,
+            "status": 180,
+            "comune_id": 260,
+            "authors": 260,
+            "lastmod": 190
+          }
+        },
+        "map": {
+          "geometryField": "posizione_mappa",
+          "displayTemplate": "{{title}} - {{comune_id.title}}",
+          "clusterData": true,
+          "cameraOptions": {
+            "center": {
+              "lng": 11.875,
+              "lat": 45.05
+            },
+            "zoom": 8,
+            "bearing": 0,
+            "pitch": 0,
+            "bounds": [
+              [
+                11.1,
+                44.75
+              ],
+              [
+                12.65,
+                45.35
+              ]
+            ],
+            "bbox": [
+              11.1,
+              44.75,
+              12.65,
+              45.35
+            ],
+            "fitBoundsOptions": {
+              "padding": 40
+            }
+          },
+          "autoLocationFilter": false
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "bookmark",
+      "color": null
+    },
+    {
+      "bookmark": null,
+      "role": null,
+      "collection": "pf_fotografie",
+      "search": null,
+      "layout": "cards",
+      "layout_query": {
+        "cards": {
+          "sort": [
+            "title"
+          ],
+          "limit": 50
+        }
+      },
+      "layout_options": {
+        "cards": {
+          "imageSource": "file",
+          "title": "{{file.filename_download}}",
+          "subtitle": "{{title}}",
+          "size": 6,
+          "imageFit": "contain",
+          "icon": "photo"
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "bookmark",
+      "color": null
+    },
+    {
+      "bookmark": "Workflow editoriale",
+      "role": null,
+      "collection": "pf_articoli",
+      "search": null,
+      "layout": "kanban",
+      "layout_query": {
+        "kanban": {
+          "limit": 1000
+        }
+      },
+      "layout_options": {
+        "kanban": {
+          "groupField": "status",
+          "titleField": "title",
+          "dateField": "date",
+          "textField": "status",
+          "imageSource": null,
+          "tagsField": null,
+          "userField": null,
+          "showUngrouped": false,
+          "groupOrder": {
+            "groupField": "status",
+            "sortMap": {
+              "draft": 0,
+              "review": 1,
+              "published": 2
+            }
+          }
+        }
+      },
+      "refresh_interval": null,
+      "filter": {
+        "_or": [
+          {
+            "status": {
+              "_in": [
+                "draft",
+                "review"
+              ]
+            }
+          },
+          {
+            "_and": [
+              {
+                "status": {
+                  "_eq": "published"
+                }
+              },
+              {
+                "date": {
+                  "_gte": "$NOW(-3 months)",
+                  "_lte": "$NOW"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "icon": "view_kanban",
+      "color": null
+    },
+    {
+      "bookmark": "Mappa",
+      "role": null,
+      "collection": "pf_articoli",
+      "search": null,
+      "layout": "map",
+      "layout_query": {
+        "map": {
+          "sort": [
+            "-date"
+          ],
+          "limit": 1000
+        }
+      },
+      "layout_options": {
+        "map": {
+          "geometryField": "posizione_mappa",
+          "displayTemplate": "{{title}} - {{comune_id.title}}",
+          "clusterData": true,
+          "cameraOptions": {
+            "center": {
+              "lng": 11.875,
+              "lat": 45.05
+            },
+            "zoom": 8,
+            "bearing": 0,
+            "pitch": 0,
+            "bounds": [
+              [
+                11.1,
+                44.75
+              ],
+              [
+                12.65,
+                45.35
+              ]
+            ],
+            "bbox": [
+              11.1,
+              44.75,
+              12.65,
+              45.35
+            ],
+            "fitBoundsOptions": {
+              "padding": 40
+            }
+          },
+          "autoLocationFilter": false
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "map",
+      "color": null
+    },
+    {
+      "bookmark": null,
+      "role": null,
+      "collection": "pf_esplorazioni",
+      "search": null,
+      "layout": "tabular",
+      "layout_query": {
+        "tabular": {
+          "fields": [
+            "title",
+            "comune_id",
+            "status",
+            "priorita",
+            "data_programmata",
+            "data_visita"
+          ],
+          "sort": [
+            "title"
+          ],
+          "limit": 25
+        }
+      },
+      "layout_options": {
+        "tabular": {
+          "spacing": "comfortable"
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "bookmark",
+      "color": null
+    },
+    {
+      "bookmark": "Mappa delle esplorazioni",
+      "role": null,
+      "collection": "pf_esplorazioni",
+      "search": null,
+      "layout": "map",
+      "layout_query": {
+        "map": {
+          "limit": -1
+        }
+      },
+      "layout_options": {
+        "map": {
+          "geometryField": "posizione_mappa",
+          "displayTemplate": "{{title}} - {{status}}",
+          "clusterData": true,
+          "cameraOptions": {
+            "center": {
+              "lng": 11.875,
+              "lat": 45.05
+            },
+            "zoom": 8,
+            "bearing": 0,
+            "pitch": 0,
+            "bounds": [
+              [
+                11.1,
+                44.75
+              ],
+              [
+                12.65,
+                45.35
+              ]
+            ],
+            "bbox": [
+              11.1,
+              44.75,
+              12.65,
+              45.35
+            ],
+            "fitBoundsOptions": {
+              "padding": 40
+            }
+          },
+          "autoLocationFilter": false
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "map",
+      "color": null
+    },
+    {
+      "bookmark": "Kanban esplorazioni",
+      "role": null,
+      "collection": "pf_esplorazioni",
+      "search": null,
+      "layout": "kanban",
+      "layout_query": {
+        "kanban": {
+          "limit": 1000
+        }
+      },
+      "layout_options": {
+        "kanban": {
+          "groupField": "status",
+          "titleField": "title",
+          "dateField": "data_programmata",
+          "textField": "priorita",
+          "imageSource": null,
+          "showUngrouped": false,
+          "groupOrder": {
+            "groupField": "status",
+            "sortMap": {
+              "da_visitare": 0,
+              "programmate": 1,
+              "visitate": 2,
+              "elaborazione_foto": 3,
+              "da_pubblicare": 4,
+              "completate": 5
+            }
+          }
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "view_kanban",
+      "color": null
+    },
+    {
+      "bookmark": "Calendario",
+      "role": null,
+      "collection": "pf_esplorazioni",
+      "search": null,
+      "layout": "calendar",
+      "layout_query": null,
+      "layout_options": {
+        "calendar": {
+          "startDateField": "data_programmata",
+          "template": "{{title}}",
+          "firstDay": 1
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "calendar_month",
+      "color": null
+    }
+  ],
+  "folders": [
+    {
+      "id": "7553f642-277d-4c87-8414-4d7b569bcd6e",
+      "name": "Importazione storica Polesine Fantasma",
+      "parent": null
+    },
+    {
+      "id": "db2c415f-a16e-4e45-8b6a-fdc91c7c75d0",
+      "name": "Fotografie Polesine Fantasma",
+      "parent": null
+    }
+  ],
+  "settings": {
+    "project_name": "Polesine Fantasma",
+    "project_descriptor": "CMS",
+    "project_color": "#FFFF00",
+    "default_language": "it-IT",
+    "default_appearance": "auto",
+    "default_theme_light": "Directus Default",
+    "default_theme_dark": null,
+    "theme_light_overrides": null,
+    "theme_dark_overrides": {
+      "background": "#191919",
+      "backgroundNormal": "#2B2B2B",
+      "backgroundAccent": "#363636",
+      "backgroundSubdued": "#202020",
+      "shell": {
+        "backgroundAccent": "#363636"
+      },
+      "form": {
+        "field": {
+          "input": {
+            "borderColor": "#68685E",
+            "borderColorHover": "#858578",
+            "focusRingColor": "#A3A38C"
+          }
+        }
+      },
+      "navigation": {
+        "modules": {
+          "button": {
+            "backgroundActive": "#2B2B2B"
+          }
+        },
+        "list": {
+          "backgroundHover": "#363636",
+          "backgroundActive": "#363636",
+          "divider": {}
+        }
+      },
+      "popover": {
+        "menu": {
+          "background": "#292929"
+        }
+      },
+      "public": {
+        "art": {
+          "background": "#202020"
+        }
+      },
+      "banner": {
+        "background": "#292929",
+        "art": {
+          "foreground": "#363636"
+        }
+      }
+    },
+    "custom_css": "/* Testo leggibile nelle notifiche gialle del CMS. */\n.notification-item.info,\n.notification-item.warning,\n.notification-item.info .text,\n.notification-item.warning .text {\n  color: #000 !important;\n}\n\n/* Spazio tra accesso e recupero password. */\n.buttons > .forgot-password {\n  margin-inline-start: 20px;\n}",
+    "module_bar": [
+      {
+        "type": "module",
+        "id": "content",
+        "enabled": true
+      },
+      {
+        "type": "module",
+        "id": "visual",
+        "enabled": false
+      },
+      {
+        "type": "module",
+        "id": "users",
+        "enabled": true
+      },
+      {
+        "type": "module",
+        "id": "files",
+        "enabled": true
+      },
+      {
+        "type": "module",
+        "id": "insights",
+        "enabled": true
+      },
+      {
+        "type": "module",
+        "id": "flows",
+        "enabled": true
+      },
+      {
+        "type": "module",
+        "id": "deployments",
+        "enabled": false
+      },
+      {
+        "type": "link",
+        "id": "docs",
+        "name": "Documentazione",
+        "url": "https://directus.com/docs",
+        "icon": "help",
+        "enabled": true
+      },
+      {
+        "type": "module",
+        "id": "settings",
+        "enabled": true,
+        "locked": true
+      }
+    ],
+    "basemaps": null,
+    "storage_asset_transform": "all",
+    "storage_asset_presets": null,
+    "custom_aspect_ratios": null,
+    "default_save_action": "save-and-quit",
+    "public_registration": false,
+    "public_registration_verify_email": true,
+    "public_registration_email_filter": null,
+    "public_registration_role": null
+  },
+  "extensions": [
+    {
+      "folder": "searchable-m2o-dropdown",
+      "name": "directus-extension-searchable-m2o-dropdown",
+      "version": "1.0.1",
+      "enabled": true,
+      "sha256": "26977be71780bde7e122be585618dd2dcda70d47a28e5ebc7e711d0f1a3a8bbd"
+    },
+    {
+      "folder": "searchable-m2m-dropdown",
+      "name": "directus-extension-searchable-m2m-dropdown",
+      "version": "1.0.4",
+      "enabled": true,
+      "sha256": "15131ca5be14a5634cb7fe8908dd0b74ab622723439237a61f65c2f1c409fd60"
+    },
+    {
+      "folder": "commune-linked-map",
+      "name": "directus-extension-commune-linked-map",
+      "version": "1.0.0",
+      "enabled": true,
+      "sha256": "c91d8f62b72814e40c832ef5820a0deb909b4c20e41beaffc7ffeff5f22d1f87"
+    }
+  ]
+}

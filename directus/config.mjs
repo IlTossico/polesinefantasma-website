@@ -1,0 +1,165 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const directory = fileURLToPath(new URL('./config/', import.meta.url));
+const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const load = name => JSON.parse(readFileSync(`${directory}/${name}.json`, 'utf8'));
+const settingsKeys = ['project_name','project_descriptor','project_color','default_language','default_appearance',
+  'default_theme_light','default_theme_dark','theme_light_overrides','theme_dark_overrides','custom_css','module_bar',
+  'basemaps','storage_asset_transform','storage_asset_presets','custom_aspect_ratios','default_save_action',
+  'public_registration','public_registration_verify_email','public_registration_email_filter','public_registration_role'];
+const operationalTypes = new Set(['exec','item-read','item-update','item-create','condition','transform']);
+const pick = (row, keys) => Object.fromEntries(keys.filter(k => row[k] !== undefined).map(k => [k, row[k]]));
+
+// Configuration only. No /items, /users, /files, revisions, activity or credentials are fetched.
+function sanitize(value) {
+  if (Array.isArray(value)) return value.map(sanitize);
+  if (!value || typeof value !== 'object') return value;
+  const result = {};
+  for (const [key, val] of Object.entries(value)) {
+    if (['user_created','user_updated','date_created','date_updated'].includes(key)) continue;
+    if (/^(password|token|secret|authorization|access_token|refresh_token|mapbox_key|credentials)$/i.test(key) && val)
+      throw new Error(`Configurazione con segreti non esportabile: ${key}`);
+    if (key === 'coordinates') throw new Error('Geometria concreta nella configurazione: acquisizione bloccata.');
+    result[key] = sanitize(val);
+  }
+  return result;
+}
+
+function client(readOnly) {
+  const base = process.env.DIRECTUS_URL;
+  const token = process.env.DIRECTUS_TOKEN;
+  if (!base || !token) throw new Error('Impostare DIRECTUS_URL e DIRECTUS_TOKEN nell’ambiente.');
+  const url = new URL(base);
+  if (!['http:','https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash)
+    throw new Error('DIRECTUS_URL non valido.');
+  return async (method, path, body) => {
+    if (readOnly && method !== 'GET') throw new Error('Acquisizione in sola lettura.');
+    const response = await fetch(`${base.replace(/\/$/, '')}${path}`, {
+      method, redirect: 'error', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+    if (!response.ok) throw new Error(`API ${method} ${path.split('?')[0]}: HTTP ${response.status}`);
+    if (response.status === 204) return undefined;
+    return (await response.json()).data;
+  };
+}
+
+async function capture() {
+  const api = client(true);
+  const names = ['schema/snapshot','flows','operations','roles','policies','permissions','access','presets','folders','extensions','settings'];
+  const values = await Promise.all(names.map(name => api('GET', `/${name}${name.includes('/') || name === 'settings' ? '' : '?limit=-1'}`)));
+  const data = Object.fromEntries(names.map((name, i) => [name, values[i]]));
+  for (const op of data.operations) if (!operationalTypes.has(op.type)) throw new Error(`Revisione necessaria per operazione ${op.type}`);
+  if (data.access.some(a => a.user)) throw new Error('Assegnazioni personali presenti: richiedono una mappatura locale separata.');
+  const schema = sanitize(data['schema/snapshot']);
+  for (const f of schema.fields) if (f.meta) delete f.meta.id;
+  for (const r of schema.relations) if (r.meta) delete r.meta.id;
+  const config = sanitize({
+    format: 1, directus: schema.directus, vendor: schema.vendor,
+    flows: data.flows.map(f => pick(f, ['id','name','icon','color','description','status','trigger','accountability','options','operation','folder'])),
+    operations: data.operations.map(o => pick(o, ['id','name','key','type','position_x','position_y','options','resolve','reject','flow'])),
+    roles: data.roles.map(r => pick(r, ['id','name','icon','description','parent'])),
+    policies: data.policies.map(p => pick(p, ['id','name','icon','description','ip_access','enforce_tfa','admin_access','app_access'])),
+    permissions: data.permissions.filter(p => !p.system).map(p => pick(p, ['collection','action','permissions','validation','presets','fields','policy'])),
+    access: data.access.map(a => pick(a, ['role','policy','sort'])),
+    presets: data.presets.filter(p => !p.user).map(p => pick(p, ['bookmark','role','collection','search','layout','layout_query','layout_options','refresh_interval','filter','icon','color'])),
+    folders: data.folders.map(f => pick(f, ['id','name','parent'])),
+    settings: pick(data.settings, settingsKeys),
+    extensions: data.extensions.map(e => {
+      const path = new URL(`./extensions/${e.meta.folder}/`, import.meta.url);
+      const manifest = JSON.parse(readFileSync(new URL('package.json', path), 'utf8'));
+      if (manifest.name !== e.schema.name || manifest.version !== e.schema.version) throw new Error('Versione locale estensione diversa dal live.');
+      return { folder: e.meta.folder, name: manifest.name, version: manifest.version, enabled: e.meta.enabled,
+        sha256: createHash('sha256').update(readFileSync(new URL(manifest['directus:extension'].path, path))).digest('hex') };
+    }),
+  });
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(`${directory}/schema.json`, JSON.stringify(schema, null, 2) + '\n');
+  writeFileSync(`${directory}/instance.json`, JSON.stringify(config, null, 2) + '\n');
+  console.log(JSON.stringify({ collections: schema.collections.length, fields: schema.fields.length, relations: schema.relations.length,
+    flows: config.flows.length, operations: config.operations.length, extensions: config.extensions.length,
+    omittedPersonalPresets: data.presets.filter(p => p.user).length }));
+}
+
+async function restore(args) {
+  const schema = load('schema'), config = load('instance');
+  const fingerprint = hash({ schema, config });
+  console.log(`Configurazione senza contenuti. Impronta: ${fingerprint}`);
+  if (!args.includes('--execute')) return;
+  if (args[args.indexOf('--confirm') + 1] !== fingerprint || !args.includes('--confirm')) throw new Error('Confermare l’impronta con --confirm.');
+  const api = client(false);
+  const current = await api('GET', '/schema/snapshot');
+  if (current.directus !== schema.directus || current.vendor !== schema.vendor) throw new Error('Versione Directus o database incompatibili.');
+  if (current.collections.length) throw new Error('Ripristino consentito soltanto su istanza senza collezioni applicative. Nessun aggiornamento o reset del live.');
+  const permissionsBefore = await api('GET', '/permissions?limit=-1');
+  const flowsBefore = await api('GET', '/flows?limit=-1');
+  if (permissionsBefore.some(p => !p.system) || flowsBefore.length)
+    throw new Error('Istanza con permessi applicativi o Flow preesistenti: revisione necessaria prima del ripristino.');
+  const installed = await api('GET', '/extensions?limit=-1');
+  for (const e of config.extensions) {
+    const local = new URL(`./extensions/${e.folder}/dist/index.js`, import.meta.url);
+    if (createHash('sha256').update(readFileSync(local)).digest('hex') !== e.sha256)
+      throw new Error(`Compilato locale modificato: riacquisire la configurazione dopo la revisione di ${e.name}.`);
+    const remote = installed.find(x => x.schema?.name === e.name);
+    if (!remote || remote.schema.version !== e.version || remote.meta.enabled !== e.enabled) throw new Error(`Installare prima l’estensione ${e.name} ${e.version}.`);
+  }
+  const diff = await api('POST', '/schema/diff', schema);
+  if (diff?.diff) await api('POST', '/schema/apply', diff);
+  const roleMap = new Map(), policyMap = new Map();
+  const policies = await api('GET', '/policies?limit=-1');
+  for (const p of config.policies) {
+    const existing = policies.find(x => x.name === p.name && x.admin_access === p.admin_access);
+    if (existing) { policyMap.set(p.id, existing.id); await api('PATCH', `/policies/${existing.id}`, { ...p, id: existing.id }); }
+    else { await api('POST', '/policies', p); policyMap.set(p.id, p.id); }
+  }
+  const roles = await api('GET', '/roles?limit=-1');
+  const pending = [...config.roles];
+  while (pending.length) {
+    const index = pending.findIndex(r => !r.parent || roleMap.has(r.parent));
+    if (index < 0) throw new Error('Gerarchia ruoli non valida.');
+    const [r] = pending.splice(index, 1), existing = roles.find(x => x.name === r.name);
+    const body = { ...r, parent: r.parent ? roleMap.get(r.parent) : null };
+    if (existing) { roleMap.set(r.id, existing.id); await api('PATCH', `/roles/${existing.id}`, { ...body, id: existing.id }); }
+    else { await api('POST', '/roles', body); roleMap.set(r.id, r.id); }
+  }
+  const links = await api('GET', '/access?limit=-1');
+  for (const a of config.access) {
+    const body = { ...a, role: a.role ? roleMap.get(a.role) : null, policy: policyMap.get(a.policy) };
+    if (!links.some(x => !x.user && x.role === body.role && x.policy === body.policy)) await api('POST', '/access', body);
+  }
+  const existingPermissions = await api('GET', '/permissions?limit=-1');
+  for (const p of config.permissions) {
+    const body = { ...p, policy: policyMap.get(p.policy) };
+    const old = existingPermissions.find(x => !x.system && x.policy === body.policy && x.collection === p.collection && x.action === p.action);
+    await api(old ? 'PATCH' : 'POST', old ? `/permissions/${old.id}` : '/permissions', body);
+  }
+  const folders = await api('GET', '/folders?limit=-1');
+  const remaining = config.folders.filter(f => !folders.some(x => x.id === f.id));
+  const available = new Set(folders.map(f => f.id));
+  while (remaining.length) {
+    const i = remaining.findIndex(f => !f.parent || available.has(f.parent));
+    if (i < 0) throw new Error('Gerarchia cartelle non valida.');
+    const [f] = remaining.splice(i, 1); await api('POST', '/folders', f); available.add(f.id);
+  }
+  for (const f of config.flows) await api('POST', '/flows', { ...f, status: 'inactive', operation: null });
+  for (const o of config.operations) await api('POST', '/operations', { ...o, resolve: null, reject: null });
+  for (const o of config.operations) await api('PATCH', `/operations/${o.id}`, { resolve: o.resolve, reject: o.reject });
+  for (const f of config.flows) await api('PATCH', `/flows/${f.id}`, { status: f.status, operation: f.operation });
+  for (const p of config.presets) await api('POST', '/presets', { ...p, role: p.role ? roleMap.get(p.role) : null, user: null });
+  const settings = { ...config.settings };
+  if (settings.public_registration_role) settings.public_registration_role = roleMap.get(settings.public_registration_role);
+  await api('PATCH', '/settings', settings);
+  console.log('Configurazione applicata. Nessun contenuto, account, file o valore geografico importato.');
+}
+
+try {
+  const [command = 'plan', ...args] = process.argv.slice(2);
+  if (command === 'capture') await capture();
+  else if (command === 'plan' || command === 'restore') await restore(command === 'plan' ? [] : args);
+  else throw new Error('Comandi: capture, plan, restore [--execute --confirm IMPRONTA].');
+} catch (error) {
+  console.error(error instanceof Error ? error.message : 'Operazione interrotta.');
+  process.exitCode = 1;
+}

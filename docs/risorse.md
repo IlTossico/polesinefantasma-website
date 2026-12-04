@@ -1,19 +1,71 @@
 # Risorse e manutenzione tecnica
 
-Gli strumenti del CMS sono in [`directus/`](../directus/). Directus resta indipendente dal sito Hugo. Il piano comprende 196 record e 63 file; gli ID originali sono conservati in `source_id`, con PK/FK UUID native e UUIDv5 deterministici per gli importati. Il modello comunale è descritto anche nel [README di Directus](../directus/README.md).
+Gli strumenti del CMS sono in [`directus/`](../directus/). Directus resta indipendente dal sito Hugo. Il piano storico d'importazione comprende 196 record e 63 file; gli ID originali sono conservati in `source_id`, con PK/FK UUID native e UUIDv5 deterministici per gli importati. Il modello comunale è descritto anche nel [README di Directus](../directus/README.md).
 
-Il volume uploads deve essere scrivibile dall'utente Directus. `directus/exports/schema-geography-final.json`, ignorato da Git, conserva lo schema corrente; `geography-before-*.json` conserva schema, dati PF e configurazioni precedenti alla semplificazione, senza i binari dello storage. Queste esportazioni non sostituiscono un backup completo di database e file.
+Il volume uploads deve essere scrivibile dall'utente Directus. Lo schema corrente di riferimento è `directus/config/schema.json`. Gli snapshot in `directus/exports/`, ignorati da Git, sono storici e possono contenere dati: non copiarli nel repository. Queste esportazioni non sostituiscono un backup completo di database e file.
 
 ## Manutenzione Directus
 
 - Home e Impostazioni sono singleton: l'importatore distingue il record assente (`id: null`) e blocca le sovrascritture. Il default articolo usa l'apostrofo tipografico per evitare l'escape esposto da Directus 12.7.
-- `npm.cmd run editorial` prepara il piano; `npm.cmd run editorial -- --execute --confirm IMPRONTA` applica la configurazione gestita con le credenziali nell'ambiente. Non reimporta né elimina record. **Gli script non sono ancora allineati alle ultime regolazioni via API:** possono ricreare Compatta e ripristinare note e opzioni fotografiche precedenti.
-- Articoli mantiene Tutti gli articoli (Confortevole) e Workflow editoriale; Mappa appartiene al catalogo comunale. I preset personali possono prevalere sul default. `lastmod` è una data editoriale, non un timestamp automatico.
+- La configurazione di riferimento è acquisita dal live in `directus/config/schema.json` e `directus/config/instance.json`. Per acquisizione e riproduzione usare `directus/config.mjs`, come descritto sotto; i vecchi generatori TypeScript restano storici e la loro esecuzione remota è disabilitata.
+- Articoli mantiene Tutti gli articoli (Confortevole) e Workflow editoriale; Mappa articoli è riservata al CMS. I preset personali possono prevalere sul default. `lastmod` usa il comportamento nativo `date-updated`, readonly: le date storiche rimangono invariate fino alla successiva modifica.
 - Il Kanban usa `draft`, `review` e `published`. Il filtro modificabile include tutte le bozze/revisioni e i pubblicati con `date` fra `$NOW(-3 months)` e `$NOW`. Il trascinamento richiede il permesso di aggiornare `status`; il limite configurato è 1000 schede.
 - Unico repertorio: `pf_comuni`, con i 50 comuni di Rovigo e Cavarzere. Articoli usa `comune_id` obbligatorio e `frazione_localita` testuale facoltativo; la relazione inversa Articoli associati è nella scheda comunale. Luoghi e fotografie conservano i riferimenti comunali. `pf_frazioni`, `pf_fotografie_frazioni` e `pf_geografia` sono eliminate.
-- La mappa nativa legge `pf_comuni.posizione`, punto pubblico del centro comunale in ordine `[longitudine, latitudine]`. Non esistono coordinate per luogo/articolo né Flow di sincronizzazione geografica. Per Bottrighe scegliere Adria e compilare Frazione/località; il punto resta Adria. Le coordinate comunali sono readonly nell'interfaccia. I 12 Flow rimasti gestiscono fotografie e slug.
+- La mappa degli articoli legge `pf_articoli.posizione_mappa`: i tre Flow nativi «Mappa articoli» preferiscono `posizione_privata`, altrimenti usano `comune_id.posizione`. Si aggiornano alla creazione/modifica dell'articolo, alla modifica del comune o con il comando manuale. La mappa comunale continua a usare `pf_comuni.posizione`, readonly nell'interfaccia. Per Bottrighe scegliere Adria e compilare Frazione/località; il punto privato esatto è facoltativo e non cambia la località comunale.
 - Catalogo e selettore fotografico usano la galleria nativa. Per le anteprime servono MIME e dimensioni corretti: i metadati delle 12 fotografie importate sono stati corretti senza cambiare i binari. `il-polesine.jpg` contiene un PNG. L'anteprima del File non ritaglia l'immagine; la nota sul fallback resta solo sotto Miniatura.
 - Limiti nativi: anteprime M2O senza dimensioni configurabili, finestre laterali, nessun pulsante toolbar per alternare Confortevole/Compatta. I campi tecnici nascosti restano selezionabili nel menu colonne degli amministratori. Le interfacce personalizzate richiedono installazione sul NAS e collaudo UI.
+
+### Configurazione riproducibile di Directus
+
+La fonte di riferimento è l'istanza in esecuzione. `config/schema.json` conserva lo snapshot nativo dello schema; `config/instance.json` conserva Flow e operazioni, ruoli, policy e permessi, assegnazioni dei ruoli alle policy, preset globali/per ruolo, cartelle File e impostazioni grafiche selezionate. Include Area di lavoro, Esplorazioni, coordinate private, automazioni, Tag e le tre estensioni. Non contiene utenti, assegnazioni personali, sette preset personali rilevati, credenziali, chiavi Mapbox, contenuti, binari, revisioni o valori geografici privati. I centri e bounds iniziali delle mappe sono quelli pubblici del territorio, non i marker salvati. Lo snapshot di schema non è un backup dei dati.
+
+Dalla cartella `directus/`, con `DIRECTUS_URL` e `DIRECTUS_TOKEN` nell'ambiente, non nel repository:
+
+```powershell
+npm.cmd run capture
+npm.cmd run plan
+```
+
+`capture` usa solo GET su endpoint di configurazione, non legge collezioni di contenuti e sovrascrive i due snapshot locali dopo i controlli; `plan` è interamente offline e stampa l'impronta da revisionare. Non usare più i precedenti piani TypeScript come configurazione corrente. `configure` ed `editorial` sono alias della nuova procedura; il vecchio `import --execute` è bloccato, perché i contenuti storici non rappresentano lo stato live.
+
+Per inizializzare un'altra istanza: predisporre Directus nella stessa versione dello snapshot, PostgreSQL/PostGIS attivo nel database applicativo e le tre estensioni locali nelle versioni registrate in `instance.json`, quindi riavviare Directus. Configurare l'ambiente verso la nuova istanza, priva di collezioni applicative, e usare:
+
+```powershell
+npm.cmd run restore
+npm.cmd run restore -- --execute --confirm IMPRONTA
+```
+
+L'esecuzione richiede conferma esplicita, rifiuta database già configurati e versioni incompatibili e usa il diff/apply nativo dello schema. Rimappa i ruoli e le policy di sistema esistenti, crea le configurazioni applicative e attiva i Flow solo dopo averne collegato le operazioni. Non crea account e non importa contenuti o fotografie: Esplorazioni parte vuota. Nessuna cancellazione o reset è implementata. In caso di errore il ripristino può essere parziale e va revisionato; non è una migrazione idempotente del live. I compilati delle estensioni hanno hash registrati; ricompilazioni o nuove versioni richiedono revisione e nuova acquisizione.
+
+Account, assegnazioni personali, volumi, credenziali infrastrutturali, contenuti e file si gestiscono separatamente. Logo e immagini della schermata pubblica, legati a file del CMS, non sono inclusi nelle impostazioni ripristinate e vanno riassegnati dopo il caricamento degli asset. La replica esatta dei dati o delle preferenze dei singoli utenti richiede un backup protetto esterno al repository. Il ripristino è stato controllato con API simulate, non eseguito su un secondo database reale.
+
+### Area di lavoro privata
+
+`pf_area_lavoro` raggruppa `pf_esplorazioni` e i segnaposto Dashboard e Wiki. Esplorazioni ha tabella, mappa, Kanban a sei stati e calendario sulla data programmata; assegnatari M2M verso gli utenti e articoli associati tramite `pf_articoli.esplorazione_id`. I due Flow gestiscono il punto della mappa (privato con fallback comunale) e la creazione/associazione dell'esplorazione Completata nella transazione dei soli nuovi articoli, senza elaborare le demo esistenti. Solo il nome dell'esplorazione è obbligatorio. Collezioni e relazioni dell'Area di lavoro non hanno permessi pubblici né permessi per il ruolo di esportazione sito. La colorazione dei punti per stato non è prevista dalla mappa nativa; il calendario omette le schede senza data programmata.
+
+### PostGIS e coordinate riservate
+
+Il CMS usa l'immagine PostGIS `17-3.7` (PostgreSQL 17), con PostGIS 3.7.0 attivo nel database `directus`. L'estensione va abilitata nel database effettivamente usato dal CMS, non soltanto in `postgres`; il suo schema deve essere nel `search_path` dell'utente applicativo. `pf_articoli.posizione_privata` è un vero `geometry(Point, 4326)`, facoltativo, con nome «Posizione geografica privata» e interfaccia nativa a mappa sotto Comune e Frazione/località. Le coordinate sono WGS84 in ordine `[longitudine, latitudine]`.
+
+PostGIS rende disponibili:
+
+- Coordinate geografiche native tramite geometrie `Point` con sistema di riferimento esplicito.
+- Calcolo delle distanze tra luoghi con [`ST_Distance`](https://postgis.net/docs/ST_Distance.html).
+- Ricerca dei luoghi entro un raggio con [`ST_DWithin`](https://postgis.net/docs/ST_DWithin.html), che può sfruttare indici spaziali.
+- Gestione di aree, confini territoriali e percorsi tramite poligoni e linee.
+- Interrogazioni geografiche avanzate, come appartenenza a un'area e intersezioni, tramite i [predicati spaziali](https://postgis.net/docs/using_postgis_query.html).
+
+Oltre al Point e alla mappa editoriale già configurati, distanze, raggi, aree e percorsi sono capacità disponibili nel database, non funzioni aggiunte all'interfaccia. Su `geometry` EPSG:4326 le distanze sono espresse in gradi: per misure in metri usare `geography` oppure una proiezione metrica appropriata.
+
+Le coordinate precise restano nel CMS: l'accesso pubblico agli articoli è negato. Il ruolo «Esportazione sito», con policy «Esportazione sito - senza coordinate private», è predisposto senza utenti assegnati: consente solo la lettura di un elenco esplicito di campi e ne esclude `posizione_privata`, `posizione_mappa` e i metadati storici (`legacy`, `source_path`, `source_id`). La cache `posizione_mappa` è riservata quanto il Point originale, perché può copiarne le coordinate esatte. La futura integrazione dovrà usare un account dedicato con questo ruolo, senza altre policy che amplino l'accesso, e non credenziali amministrative. Le esportazioni amministrative e i backup possono comunque contenere le coordinate; nascondere un campo nell'editor non ne protegge l'accesso API. Queste regole sono incluse nella configurazione acquisita dal live; i generatori TypeScript storici non devono essere riattivati.
+
+Per la futura sezione Esplorazioni riutilizzare `posizione_privata` tramite relazione all'articolo, senza duplicare le coordinate; la sezione non è implementata. Nessuna modifica a Luoghi documentati, Comune o Frazione/località. Mapbox e altri servizi geografici nuovi non configurati; la ricerca geografica nativa resta indisponibile senza la chiave Mapbox. Le mappe usano la configurazione di base già esistente.
+
+### Mappa privata collegata al Comune
+
+L'interfaccia `commune-linked-map` 1.0.0 è installata e abilitata sul NAS, assegnata a `pf_articoli.posizione_privata` e `pf_esplorazioni.posizione_privata`, conservando note e opzioni. Il pacchetto in `directus/extensions/commune-linked-map/` contiene soli `package.json` e `dist/` da copiare sul NAS; i sorgenti sono in `directus/extensions/src/commune-linked-map/`.
+
+Il componente riusa integralmente `interface-map`: all'apertura preferisce il marker salvato (zoom 16), altrimenti il centro comunale (zoom 12); cambiare Comune nel modulo ricentra subito la vista, anche prima del salvataggio, senza modificare il Point. Legge soltanto `id` e `posizione` dei comuni con l'API autenticata del CMS; non introduce ricerca separata, servizi o dipendenze aggiuntive. Errori di lettura non impediscono di usare la mappa nativa. L'integrazione della vista usa `defaultView.transformCameraUpdate` del MapLibre 6.9 incluso in Directus 12.7: verificarne la compatibilità quando si aggiorna Directus. Per compilare: `npm.cmd run build -- commune-linked-map` dalla radice delle estensioni. Permessi del Point, policy di esportazione e Flow geografici rimangono invariati.
 
 ### Interfacce Searchable Dropdown
 

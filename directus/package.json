@@ -8,12 +8,14 @@
   "scripts": {
     "check": "tsc --noEmit",
     "test": "node --test src/checks.test.ts",
-    "plan": "node src/cli.ts plan",
+    "plan": "node config.mjs plan",
     "reset-plan": "node src/cli.ts reset-plan",
-    "configure": "node src/cli.ts configure",
-    "editorial": "node src/cli.ts editorial",
+    "configure": "node config.mjs restore",
+    "editorial": "node config.mjs restore",
+    "capture": "node config.mjs capture",
+    "restore": "node config.mjs restore",
     "import": "node src/cli.ts import",
-    "snapshot": "node src/cli.ts snapshot"
+    "snapshot": "node config.mjs capture"
   },
   "dependencies": {
     "@directus/sdk": "^20.3.0",

@@ -11,6 +11,8 @@ import { prepareReset } from './reset-plan.ts';
 async function main(): Promise<void> {
   const [command='plan',...args] = process.argv.slice(2);
   const value = (flag: string): string | undefined => { const i=args.indexOf(flag); return i < 0 ? undefined : args[i+1]; };
+  if (args.includes('--execute') && ['configure','editorial','import'].includes(command))
+    throw new Error('Procedura storica disabilitata: usare npm run restore per la configurazione live. Nessuna importazione o migrazione implicita.');
   if (!['plan','configure','editorial','import','snapshot','reset-plan'].includes(command)) throw new Error('Comando non riconosciuto.');
   if (command === 'reset-plan') {
     if (args.includes('--execute')) throw new Error('reset-plan non ammette esecuzione remota.');

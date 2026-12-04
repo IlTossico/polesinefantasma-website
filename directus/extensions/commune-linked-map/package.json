@@ -1,0 +1,13 @@
+{
+  "name": "directus-extension-commune-linked-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "files": ["dist"],
+  "directus:extension": {
+    "type": "interface",
+    "path": "dist/index.js",
+    "source": "../src/commune-linked-map/index.ts",
+    "host": "^12.7.0"
+  }
+}
