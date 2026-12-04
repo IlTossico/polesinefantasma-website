@@ -13,7 +13,7 @@ Il volume uploads deve essere scrivibile dall'utente Directus. `directus/exports
 - Unico repertorio: `pf_comuni`, con i 50 comuni di Rovigo e Cavarzere. Articoli usa `comune_id` obbligatorio e `frazione_localita` testuale facoltativo; la relazione inversa Articoli associati è nella scheda comunale. Luoghi e fotografie conservano i riferimenti comunali. `pf_frazioni`, `pf_fotografie_frazioni` e `pf_geografia` sono eliminate.
 - La mappa nativa legge `pf_comuni.posizione`, punto pubblico del centro comunale in ordine `[longitudine, latitudine]`. Non esistono coordinate per luogo/articolo né Flow di sincronizzazione geografica. Per Bottrighe scegliere Adria e compilare Frazione/località; il punto resta Adria. Le coordinate comunali sono readonly nell'interfaccia. I 12 Flow rimasti gestiscono fotografie e slug.
 - Catalogo e selettore fotografico usano la galleria nativa. Per le anteprime servono MIME e dimensioni corretti: i metadati delle 12 fotografie importate sono stati corretti senza cambiare i binari. `il-polesine.jpg` contiene un PNG. L'anteprima del File non ritaglia l'immagine; la nota sul fallback resta solo sotto Miniatura.
-- Limiti nativi: anteprime M2O senza dimensioni configurabili, finestre laterali, nessun pulsante toolbar per alternare Confortevole/Compatta. I campi tecnici nascosti restano selezionabili nel menu colonne degli amministratori. Nessuna estensione personalizzata installata.
+- Limiti nativi: anteprime M2O senza dimensioni configurabili, finestre laterali, nessun pulsante toolbar per alternare Confortevole/Compatta. I campi tecnici nascosti restano selezionabili nel menu colonne degli amministratori. Searchable M2O Dropdown è compilata localmente; installazione sul NAS e collaudo UI restano manuali.
 
 Il [README](../README.md) contiene panoramica e attività aperte. Qui sono raccolte le istruzioni di manutenzione. `public/`, `resources/` e `.local-preview/` sono output o strumenti locali ignorati da Git: non modificarli come sorgenti. `.local-preview/` è eliminabile: per nuove verifiche usare cartelle temporanee con pulizia finale, anche in caso di errore.
 
@@ -404,3 +404,5 @@ Le fonti puntuali sono in `stemma_crediti`: preservare attribuzioni e incertezze
 
 I campi facoltativi `stemma_viewbox`, `stemma_width`, `stemma_height` restano supportati dal renderer, ma non servono ai file già ritagliati. Originali piccoli o monocromatici, come Bagnolo di Po, richiedono risorse migliori dagli enti: non sono stati ricolorati o ricostruiti. Il futuro CMS potrà sostituire file e metadati senza cambiare template.
 
+
+Il manifest runtime deve conservare `directus:extension.source` (`src/index.ts`): il validatore di Directus 12.7 lo richiede anche nei pacchetti compilati. Il file sorgente resta nel repository; il server carica soltanto `path: dist/index.js`. `package.mjs` mantiene questa proprietà.
