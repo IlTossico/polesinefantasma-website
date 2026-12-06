@@ -156,8 +156,7 @@ export function buildPlan(): Plan {
     about_paragraphs:(about.paragraphs as Json[]).map(text => ({text})),contacts_paragraphs:(contacts.paragraphs as Json[]).map(text => ({text}))});
   const config = object(JSON.parse(JSON.stringify(parse(read('hugo.toml')))));
   add('pf_impostazioni',{id:'globali',title:config.title!,description:object(config.params).description!,email:contacts.email!,
-    facebook:contacts.facebook!,instagram:contacts.instagram!,youtube:contacts.youtube!,
-    wikipedia_triangle:object(object(config.params).features).wikipediaTriangle ?? false});
+    facebook:contacts.facebook!,instagram:contacts.instagram!,youtube:contacts.youtube!});
   warnings.push('Markdown e metadati originali preservati: i percorsi Hugo saranno risolti nella futura integrazione frontend.');
   for (const c of slugCollections) for (const row of rows[c] ?? []) row.slug = row.id!;
   return remapPlan({rows,assets,warnings},buildModel(articleTemplate()));

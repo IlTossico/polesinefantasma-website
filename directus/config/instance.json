@@ -4,6 +4,29 @@
   "vendor": "postgres",
   "flows": [
     {
+      "id": "0292b35e-a267-499f-8413-53a88e1852f3",
+      "name": "Luoghi ? sincronizza hero e anteprima",
+      "icon": null,
+      "color": null,
+      "description": null,
+      "status": "active",
+      "trigger": "event",
+      "accountability": "all",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create",
+          "items.update"
+        ],
+        "collections": [
+          "pf_luoghi"
+        ],
+        "return": "$last"
+      },
+      "operation": "3e9f4115-a246-4172-bc8f-fd5e80932bc1",
+      "folder": null
+    },
+    {
       "id": "171d5d0e-da20-4b92-8613-ba8fd5428685",
       "name": "Proteggi slug — articoli",
       "icon": "auto_awesome",
@@ -287,6 +310,28 @@
       "folder": null
     },
     {
+      "id": "89dc1a7f-8be2-48f7-a689-3bdc40ed1cbd",
+      "name": "Fotografie ? nome dal file originale",
+      "icon": null,
+      "color": null,
+      "description": null,
+      "status": "active",
+      "trigger": "event",
+      "accountability": "all",
+      "options": {
+        "type": "filter",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "pf_fotografie"
+        ],
+        "return": "$last"
+      },
+      "operation": "519ec03b-ea5c-4c99-a639-396424edd7d0",
+      "folder": null
+    },
+    {
       "id": "8a10a284-ca6a-440a-8815-d154b520168f",
       "name": "Mappa articoli - comune",
       "icon": "map",
@@ -394,6 +439,27 @@
         "return": "$last"
       },
       "operation": "18b1e631-0d15-4bec-87b5-51932319b9c2",
+      "folder": null
+    },
+    {
+      "id": "c4972297-67b0-4f4b-a9c4-c4207e4b58bb",
+      "name": "Galleria ? contesto delle nuove associazioni fotografiche",
+      "icon": null,
+      "color": null,
+      "description": null,
+      "status": "active",
+      "trigger": "event",
+      "accountability": "all",
+      "options": {
+        "type": "action",
+        "scope": [
+          "items.create"
+        ],
+        "collections": [
+          "pf_gallerie_fotografie"
+        ]
+      },
+      "operation": "cacd7181-5787-430e-a8c6-dbddf3b57bda",
       "folder": null
     },
     {
@@ -627,7 +693,7 @@
       "position_x": 80,
       "position_y": 260,
       "options": {
-        "code": "module.exports = function photoRecords(data     )      {\n  const files = data.files         , existing = data.existing         ;\n  const linked = new Set(existing.map(row => row.file));\n  const rows = files.filter(file => !linked.has(file.id)).map(file => ({\n    id: file.id , file: file.id , title: file.title || file.filename_download || 'Fotografia',\n    alt: '', caption: '', credits: '',\n  }));\n  return { rows, has_rows: rows.length > 0 };\n};"
+        "code": "module.exports = function photoRecords(data     )      {\n  const files = data.files         , existing = data.existing         ;\n  const linked = new Set(existing.map(row => row.file));\n  const rows = files.filter(file => !linked.has(file.id)).map(file => ({\n    id: file.id , file: file.id , title: file.filename_download || file.title || 'Fotografia',\n    alt: '', caption: '', credits: '',\n  }));\n  return { rows, has_rows: rows.length > 0 };\n};"
       },
       "resolve": "3a594f2f-46b5-4b70-830c-96c7b1718448",
       "reject": null,
@@ -742,6 +808,20 @@
       "flow": "21d5b7f6-8889-4fca-8eff-12882f15bbd5"
     },
     {
+      "id": "278a2fc4-8613-4613-abd8-09aad63a7f26",
+      "name": "nome_fotografia",
+      "key": "nome_fotografia",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function(data) { const p = { ...data.$trigger.payload }; const f = data.file_originale[0]; if (!f) throw new Error('Selezionare un file originale esistente.'); p.title = f.filename_download; return p; };"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "89dc1a7f-8be2-48f7-a689-3bdc40ed1cbd"
+    },
+    {
       "id": "283e0456-961a-4947-b8dc-86f86266f3cf",
       "name": "proteggi file",
       "key": "proteggi_file",
@@ -782,7 +862,7 @@
               },
               {
                 "folder": {
-                  "_eq": "db2c415f-a16e-4e45-8b6a-fdc91c7c75d0"
+                  "_in": "{{photo_folder_ids}}"
                 }
               },
               {
@@ -917,6 +997,20 @@
       "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
     },
     {
+      "id": "3e9f4115-a246-4172-bc8f-fd5e80932bc1",
+      "name": "hero_anteprima",
+      "key": "hero_anteprima",
+      "type": "exec",
+      "position_x": 0,
+      "position_y": 0,
+      "options": {
+        "code": "module.exports = function(data) { const p = { ...data.$trigger.payload }; if (Object.prototype.hasOwnProperty.call(p, 'hero_image')) p.cover = p.hero_image; return p; };"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "0292b35e-a267-499f-8413-53a88e1852f3"
+    },
+    {
       "id": "42c0d0ee-b73b-4a3b-82b4-557996a73203",
       "name": "Controlla i riferimenti creati",
       "key": "verifica_concorrenza",
@@ -1041,6 +1135,24 @@
       "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
     },
     {
+      "id": "4b6370ef-4036-4060-b71a-1e8e5e372d67",
+      "name": "aggiorna_fotografia",
+      "key": "aggiorna_fotografia",
+      "type": "item-update",
+      "position_x": 20,
+      "position_y": 300,
+      "options": {
+        "collection": "pf_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "key": "{{contesto.id}}",
+        "payload": "{{contesto.payload}}"
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "c4972297-67b0-4f4b-a9c4-c4207e4b58bb"
+    },
+    {
       "id": "5072e871-df18-4907-ba94-63fa558831c8",
       "name": "existing",
       "key": "existing",
@@ -1117,9 +1229,36 @@
       "options": {
         "code": "module.exports = function fileKeys(data     )           {\n  const trigger = data.$trigger       ;\n  const body = trigger.body                   ;\n  const keys = trigger.keys ?? trigger.key ?? body?.keys ?? [];\n  return (Array.isArray(keys) ? keys : [keys]).filter((key)                => typeof key === 'string');\n};"
       },
-      "resolve": "e05b1eef-cba0-424b-8b8e-0d3da7bb60d9",
+      "resolve": "4a1e5e4c-1b1e-490e-b0ab-8683a918f4f6",
       "reject": null,
       "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "519ec03b-ea5c-4c99-a639-396424edd7d0",
+      "name": "file_originale",
+      "key": "file_originale",
+      "type": "item-read",
+      "position_x": 0,
+      "position_y": 0,
+      "options": {
+        "collection": "directus_files",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "filename_download"
+          ],
+          "filter": {
+            "id": {
+              "_eq": "{{$trigger.payload.file}}"
+            }
+          },
+          "limit": 1
+        }
+      },
+      "resolve": "278a2fc4-8613-4613-abd8-09aad63a7f26",
+      "reject": null,
+      "flow": "89dc1a7f-8be2-48f7-a689-3bdc40ed1cbd"
     },
     {
       "id": "593fbcc6-d449-4cf6-8736-93cbe7819c80",
@@ -1707,6 +1846,32 @@
       "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
     },
     {
+      "id": "cacd7181-5787-430e-a8c6-dbddf3b57bda",
+      "name": "associazione",
+      "key": "associazione",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 0,
+      "options": {
+        "collection": "pf_gallerie_fotografie",
+        "permissions": "$full",
+        "emitEvents": false,
+        "key": "{{$trigger.key}}",
+        "query": {
+          "fields": [
+            "item.id",
+            "item.luogo_id",
+            "item.comune_id",
+            "owner.luogo_id.id",
+            "owner.luogo_id.comune_id"
+          ]
+        }
+      },
+      "resolve": "ce9c734c-a7d1-4d20-b3d2-0184536be0bd",
+      "reject": null,
+      "flow": "c4972297-67b0-4f4b-a9c4-c4207e4b58bb"
+    },
+    {
       "id": "ce06bbfa-6a4c-4fbe-82da-93f86d09b07f",
       "name": "Nessuna nuova fotografia da catalogare",
       "key": "nessuna_novita",
@@ -1723,6 +1888,20 @@
       "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
     },
     {
+      "id": "ce9c734c-a7d1-4d20-b3d2-0184536be0bd",
+      "name": "contesto",
+      "key": "contesto",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 100,
+      "options": {
+        "code": "module.exports = function(data) { const r = Array.isArray(data.associazione) ? data.associazione[0] : data.associazione; const photo = r && r.item; const place = r && r.owner && r.owner.luogo_id; if (!photo || !place) return {apply:false}; const p = {}; if (!photo.luogo_id) p.luogo_id = place.id; if (!photo.comune_id && (!photo.luogo_id || photo.luogo_id === place.id)) p.comune_id = place.comune_id; return {apply:Object.keys(p).length > 0,id:photo.id,payload:p}; };"
+      },
+      "resolve": "d054892d-8d68-4d38-a276-7d57df724228",
+      "reject": null,
+      "flow": "c4972297-67b0-4f4b-a9c4-c4207e4b58bb"
+    },
+    {
       "id": "cf16b3ab-3cb3-4653-8b48-4443b3870e91",
       "name": "Preferisci il punto privato, altrimenti il comune",
       "key": "points",
@@ -1735,6 +1914,26 @@
       "resolve": "722126fe-60d1-4e5c-834e-2cbdb5dcd37e",
       "reject": null,
       "flow": "6d3b550a-a33a-44b5-841c-d3f1099bff87"
+    },
+    {
+      "id": "d054892d-8d68-4d38-a276-7d57df724228",
+      "name": "da_compilare",
+      "key": "da_compilare",
+      "type": "condition",
+      "position_x": 20,
+      "position_y": 200,
+      "options": {
+        "filter": {
+          "contesto": {
+            "apply": {
+              "_eq": true
+            }
+          }
+        }
+      },
+      "resolve": "4b6370ef-4036-4060-b71a-1e8e5e372d67",
+      "reject": null,
+      "flow": "c4972297-67b0-4f4b-a9c4-c4207e4b58bb"
     },
     {
       "id": "d11cab2a-6c28-4171-8598-fc941b46747c",
@@ -1805,7 +2004,7 @@
               },
               {
                 "folder": {
-                  "_eq": "db2c415f-a16e-4e45-8b6a-fdc91c7c75d0"
+                  "_in": "{{photo_folder_ids}}"
                 }
               },
               {
@@ -1949,7 +2148,7 @@
       "options": {
         "code": "module.exports = function fileKeys(data     )           {\n  const trigger = data.$trigger       ;\n  const body = trigger.body                   ;\n  const keys = trigger.keys ?? trigger.key ?? body?.keys ?? [];\n  return (Array.isArray(keys) ? keys : [keys]).filter((key)                => typeof key === 'string');\n};"
       },
-      "resolve": "292aa436-d5d6-4942-8ea1-71d337fa643f",
+      "resolve": "cd0bc63f-8f06-4e4f-8671-5b562c99a7fc",
       "reject": null,
       "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
     },
@@ -1984,6 +2183,80 @@
       "resolve": "eb53eb97-1075-4854-92d1-d418cb5315ea",
       "reject": null,
       "flow": "6da7abc8-fbe5-4866-9517-6d2ea865765f"
+    },
+    {
+      "id": "4a1e5e4c-1b1e-490e-b0ab-8683a918f4f6",
+      "name": "Leggi le cartelle native",
+      "key": "photo_folders",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 40,
+      "options": {
+        "collection": "directus_folders",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "parent"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "4814410c-c81a-40b1-a794-5c648c35dd88",
+      "reject": null,
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "4814410c-c81a-40b1-a794-5c648c35dd88",
+      "name": "Includi tutte le sottocartelle",
+      "key": "photo_folder_ids",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 60,
+      "options": {
+        "code": "module.exports = function(data) { const allowed = new Set(['2d97a0e0-4db2-484e-ab67-13b91b8440c6']); let changed = true; while (changed) { changed = false; for (const f of data.photo_folders) if (allowed.has(f.parent) && !allowed.has(f.id)) { allowed.add(f.id); changed = true; } } return Array.from(allowed); };"
+      },
+      "resolve": "e05b1eef-cba0-424b-8b8e-0d3da7bb60d9",
+      "reject": null,
+      "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "cd0bc63f-8f06-4e4f-8671-5b562c99a7fc",
+      "name": "Leggi le cartelle native",
+      "key": "photo_folders",
+      "type": "item-read",
+      "position_x": 20,
+      "position_y": 40,
+      "options": {
+        "collection": "directus_folders",
+        "permissions": "$full",
+        "emitEvents": false,
+        "query": {
+          "fields": [
+            "id",
+            "parent"
+          ],
+          "limit": -1
+        }
+      },
+      "resolve": "ced9da8d-54cd-45f2-b22a-cad9467dbbec",
+      "reject": null,
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
+    },
+    {
+      "id": "ced9da8d-54cd-45f2-b22a-cad9467dbbec",
+      "name": "Includi tutte le sottocartelle",
+      "key": "photo_folder_ids",
+      "type": "exec",
+      "position_x": 40,
+      "position_y": 60,
+      "options": {
+        "code": "module.exports = function(data) { const allowed = new Set(['2d97a0e0-4db2-484e-ab67-13b91b8440c6']); let changed = true; while (changed) { changed = false; for (const f of data.photo_folders) if (allowed.has(f.parent) && !allowed.has(f.id)) { allowed.add(f.id); changed = true; } } return Array.from(allowed); };"
+      },
+      "resolve": "292aa436-d5d6-4942-8ea1-71d337fa643f",
+      "reject": null,
+      "flow": "ddb28638-1621-40fd-8852-f562fbb80a6b"
     }
   ],
   "roles": [
@@ -2250,7 +2523,7 @@
           }
         ]
       },
-      "icon": "view_kanban",
+      "icon": "fact_check",
       "color": null
     },
     {
@@ -2447,17 +2720,174 @@
       "filter": null,
       "icon": "calendar_month",
       "color": null
+    },
+    {
+      "bookmark": null,
+      "role": null,
+      "collection": "pf_comuni",
+      "search": null,
+      "layout": "tabular",
+      "layout_query": {
+        "tabular": {
+          "sort": [
+            "title"
+          ],
+          "limit": 100,
+          "page": 1,
+          "fields": [
+            "published",
+            "stemma",
+            "title",
+            "subtitle"
+          ]
+        }
+      },
+      "layout_options": {
+        "tabular": {
+          "spacing": "compact",
+          "widths": {
+            "published": 120,
+            "stemma": 80,
+            "title": 300,
+            "subtitle": 400
+          }
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "bookmark",
+      "color": null
+    },
+    {
+      "bookmark": null,
+      "role": null,
+      "collection": "pf_luoghi",
+      "search": null,
+      "layout": "tabular",
+      "layout_query": {
+        "tabular": {
+          "fields": [
+            "comune_id",
+            "title",
+            "gallerie.fotografie",
+            "video",
+            "fonti",
+            "articoli"
+          ],
+          "sort": [
+            "comune_id.title",
+            "title"
+          ],
+          "limit": 100,
+          "page": 1
+        }
+      },
+      "layout_options": {
+        "tabular": {
+          "spacing": "compact",
+          "widths": {
+            "comune_id": 155,
+            "title": 300,
+            "gallerie.fotografie": 135,
+            "video": 110,
+            "fonti": 125,
+            "articoli": 155
+          }
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "bookmark",
+      "color": null
+    },
+    {
+      "bookmark": null,
+      "role": null,
+      "collection": "pf_hero",
+      "search": null,
+      "layout": "tabular",
+      "layout_query": {
+        "tabular": {
+          "fields": [
+            "fotografia",
+            "fotografia.file.filename_download",
+            "caption",
+            "published"
+          ]
+        }
+      },
+      "layout_options": {
+        "tabular": {
+          "widths": {
+            "fotografia": 160,
+            "fotografia.file.filename_download": 320,
+            "caption": 250,
+            "published": 140
+          }
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "bookmark",
+      "color": null
+    },
+    {
+      "bookmark": null,
+      "role": null,
+      "collection": "pf_pagine",
+      "search": null,
+      "layout": "tabular",
+      "layout_query": {
+        "tabular": {
+          "fields": [
+            "title",
+            "slug"
+          ]
+        }
+      },
+      "layout_options": {
+        "tabular": {
+          "widths": {
+            "title": 320,
+            "slug": 320
+          }
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "bookmark",
+      "color": null
     }
   ],
   "folders": [
     {
-      "id": "7553f642-277d-4c87-8414-4d7b569bcd6e",
-      "name": "Importazione storica Polesine Fantasma",
+      "id": "1344c382-751a-4f68-b0e9-b7de9fcac7d8",
+      "name": "Altro",
       "parent": null
+    },
+    {
+      "id": "2d97a0e0-4db2-484e-ab67-13b91b8440c6",
+      "name": "Foto sito",
+      "parent": null
+    },
+    {
+      "id": "aa639713-3d33-4266-abbc-7ad1a335e239",
+      "name": "Hero",
+      "parent": "2d97a0e0-4db2-484e-ab67-13b91b8440c6"
+    },
+    {
+      "id": "ace4fc4f-4761-4cd5-b0d6-5b37e2b40c8d",
+      "name": "Articoli",
+      "parent": "2d97a0e0-4db2-484e-ab67-13b91b8440c6"
     },
     {
       "id": "db2c415f-a16e-4e45-8b6a-fdc91c7c75d0",
       "name": "Fotografie Polesine Fantasma",
+      "parent": null
+    },
+    {
+      "id": "efc98fc8-cb0a-4e03-af1a-bda1c602a627",
+      "name": "Stemmi territoriali",
       "parent": null
     }
   ],

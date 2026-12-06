@@ -12,8 +12,15 @@ Il volume uploads deve essere scrivibile dall'utente Directus. Lo schema corrent
 - Il Kanban usa `draft`, `review` e `published`. Il filtro modificabile include tutte le bozze/revisioni e i pubblicati con `date` fra `$NOW(-3 months)` e `$NOW`. Il trascinamento richiede il permesso di aggiornare `status`; il limite configurato è 1000 schede.
 - Unico repertorio: `pf_comuni`, con i 50 comuni di Rovigo e Cavarzere. Articoli usa `comune_id` obbligatorio e `frazione_localita` testuale facoltativo; la relazione inversa Articoli associati è nella scheda comunale. Luoghi e fotografie conservano i riferimenti comunali. `pf_frazioni`, `pf_fotografie_frazioni` e `pf_geografia` sono eliminate.
 - La mappa degli articoli legge `pf_articoli.posizione_mappa`: i tre Flow nativi «Mappa articoli» preferiscono `posizione_privata`, altrimenti usano `comune_id.posizione`. Si aggiornano alla creazione/modifica dell'articolo, alla modifica del comune o con il comando manuale. La mappa comunale continua a usare `pf_comuni.posizione`, readonly nell'interfaccia. Per Bottrighe scegliere Adria e compilare Frazione/località; il punto privato esatto è facoltativo e non cambia la località comunale.
-- Catalogo e selettore fotografico usano la galleria nativa. Per le anteprime servono MIME e dimensioni corretti: i metadati delle 12 fotografie importate sono stati corretti senza cambiare i binari. `il-polesine.jpg` contiene un PNG. L'anteprima del File non ritaglia l'immagine; la nota sul fallback resta solo sotto Miniatura.
+- Catalogo e selettore fotografico usano la galleria nativa. Per le anteprime servono MIME e dimensioni corretti: i metadati delle 12 fotografie importate sono stati corretti senza cambiare i binari. L'anteprima del File non ritaglia l'immagine; la nota sul fallback resta solo sotto Miniatura.
 - Limiti nativi: anteprime M2O senza dimensioni configurabili, finestre laterali, nessun pulsante toolbar per alternare Confortevole/Compatta. I campi tecnici nascosti restano selezionabili nel menu colonne degli amministratori. Le interfacce personalizzate richiedono installazione sul NAS e collaudo UI.
+
+- **Comuni:** campi SVG, Tipo e Autore restano nascosti fino ad Astro, preservando attribuzioni e dati storici. Descrizione e Note sul simbolo sono eliminati: non riattivare il vecchio importatore senza adeguarlo.
+- **Luoghi e gallerie:** slug nascosti e automatici. Creare gallerie, video e fonti dalla scheda del luogo per compilare il padre; gli articoli si selezionano tra gli esistenti. Le gallerie mantengono fotografie riordinabili, metadati contestuali facoltativi e descrizione pubblica. I Flow sincronizzano hero/anteprima sulle nuove selezioni e compilano luogo/comune mancanti sulle nuove associazioni fotografiche, senza migrare i dati storici.
+- **Fotografie:** usare la libreria File; `pf_fotografie` resta nascosta e conserva metadati e relazioni. Caricamento multiplo in File, poi selezione dei record dalla galleria. Hero resta collegata al catalogo, non direttamente a File. Le anteprime richiedono MIME e dimensioni corretti.
+- **Cartelle:** Stemmi territoriali, Foto sito/Hero, Foto sito/Articoli e Altro. Fotografie Polesine Fantasma deve restare vuota: integrazione NAS dopo Astro. I Flow automatico e manuale catalogano solo Foto sito e discendenti. La deduplicazione riguarda lo stesso UUID File, non upload distinti dello stesso binario. Dopo spostamenti di intere cartelle usare il comando manuale per i file non catalogati. Gli snapshot non includono le assegnazioni file-cartella: conservarle nel backup.
+- **Percorsi Hugo:** mantenere `static/images/comuni`. `static/images/articoli` contiene URL diretti nel Markdown; `assets/images/articoli` risorse elaborate da Hugo. Hero generali e didascalie restano in `assets/images/hero`. Un consolidamento richiede aggiornamento dei riferimenti e verifica degli URL; nessuna esportazione GitHub attiva.
+- **Gestione sito:** paragrafi Home in array JSON di oggetti `{text}`, gestiti dal ripetitore nativo. Layout originale delle pagine nascosto fino ad Astro. Riservare in futuro la modifica agli amministratori; la conferma personalizzata sul normale Salva non risulta configurabile nativamente. La Storia, relativo campo, parametro e grafica sono eliminati definitivamente e non vanno riproposti in Astro.
 
 ### Configurazione riproducibile di Directus
 
@@ -103,7 +110,6 @@ Il [README](../README.md) contiene panoramica e attività aperte. Qui sono racco
 | `static/images/hero-fallback.webp` | Foto di sicurezza della hero. |
 | `layouts/partials/icon.html`, `static/icons.svg`, `static/favicon.svg` | Icone locali e favicon. |
 | `static/fonts/` | Font WOFF2 e licenze. |
-| `layouts/partials/history-corner.html` | Triangolo storico opzionale. |
 | `static/_headers` | Header HTTP di Cloudflare Pages. |
 | `.vscode/tasks.json`, `.gitignore` | Anteprima automatica ed esclusione degli output. |
 
@@ -214,7 +220,7 @@ Preservare focus, etichette accessibili e controlli di almeno 44 × 44 px. Anima
 | --- | --- | --- |
 | Special Elite | Nome del sito, titolo della hero e messaggio principale della 404. | Apache 2.0 |
 | Source Sans 3 | Contenuti, titoli delle anteprime, H2/H3 degli articoli e sottotitolo corsivo della hero. | SIL OFL |
-| Oswald | Menu, H1 degli articoli, titoli dell’archivio e della sidebar, Chi sono/Contatti, informative, numero e link Home della 404, scritta «La Storia». | SIL OFL |
+| Oswald | Menu, H1 degli articoli, titoli dell’archivio e della sidebar, Chi sono/Contatti, informative, numero e link Home della 404. | SIL OFL |
 | Inter | Footer. | SIL OFL |
 
 Usare i file locali in `static/fonts/` e conservarne le licenze. Roboto è presente nella cartella ma non utilizzato dal CSS.
@@ -229,19 +235,6 @@ Usare i file locali in `static/fonts/` e conservarne le licenze. Roboto è prese
 ### Layout condiviso
 
 Le regole responsive sono in `main.css`: mantenere distinte Home, Articoli e livelli dell’Archivio. La mappa scorre soltanto in `.map-scroll`, utilizzabile da tastiera. Il footer usa tre colonne su desktop e si riordina su mobile; `body` e `.page-surface` in flexbox lo mantengono a fondo finestra nelle pagine corte, senza posizionamento fisso.
-
-## Feature flags
-
-In `hugo.toml`:
-
-```toml
-[params.features]
-  wikipediaTriangle = false
-```
-
-`true` abilita il triangolo Wikipedia; `false` ne omette l’HTML. La 404 lo esclude sempre. Il componente usa `history-corner.html`, `assets/images/il-polesine.jpg` e lo sticky CSS dentro `.page-surface`, fermandosi sopra il footer. Il flag non modifica la mappa.
-
-Usare booleani senza virgolette. Il server Hugo rileva il salvataggio della configurazione; per vedere il cambiamento online servono build e deploy. Il ritaglio della foto, tooltip e focus del componente sono gestiti in CSS.
 
 ## Cloudflare Pages e pubblicazione
 
@@ -262,7 +255,7 @@ Per la produzione usare il dominio assoluto corretto con `--baseURL` o in `hugo.
 
 ### Pagina 404
 
-`layouts/404.html` genera `public/404.html`, con header/footer ma senza hero fotografica o triangolo storico. `/404.html` serve per l’anteprima locale; sul deploy verificare un URL inesistente annidato, che deve rispondere **HTTP 404 senza redirect** e caricare le risorse. Non introdurre fallback SPA.
+`layouts/404.html` genera `public/404.html`, con header/footer ma senza hero fotografica. `/404.html` serve per l’anteprima locale; sul deploy verificare un URL inesistente annidato, che deve rispondere **HTTP 404 senza redirect** e caricare le risorse. Non introdurre fallback SPA.
 
 ```powershell
 curl.exe -I https://DOMINIO-DEL-SITO/percorso/inesistente/
@@ -451,7 +444,6 @@ Gli SVG in `assets/images/mappa-*.svg` combinano queste fonti: conservare attrib
 | `assets/images/logo.png`, `static/favicon.svg`, `bimi/logo.svg` | Identità del progetto esclusa da MIT; componenti terze non documentate. BIMI non è caricato dal sito. |
 | Foto Fabbris in `static/images/articoli/fabbris/` e relativa hero | `demo-01.md` cita Nicolò Raimondi, Filippo Guidi e Matteo Franzosi, senza attribuzione per file o autorizzazioni allegate. Non estendere i nomi ad altre immagini. |
 | `assets/images/hero/*.webp`, `static/images/hero-fallback.webp`, `assets/images/articoli/volkswagen-golf-gti.webp` | Registro puntuale di fonte/licenza incompleto; nomi nei demo e prova CMS non attestano i diritti. Acquisire crediti e autorizzazioni. |
-| `assets/images/il-polesine.jpg` | Fonte/licenza ignote; componente «La Storia» disabilitato. Il collegamento a Wikipedia non prova la provenienza dell’immagine. |
 | `screenshot/`, `docs/inspiration.md` | Materiale di sviluppo non pubblicato da Hugo; non trasferirne implicitamente licenze o attribuzioni al sito. |
 
 `COPYRIGHT.md` esclude le immagini dalla MIT ma non prova titolarità o autorizzazioni. Le varianti WebP non acquisiscono nuove licenze. Metadati e autorizzazioni non sono stati verificati sistematicamente.

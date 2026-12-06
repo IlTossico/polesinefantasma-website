@@ -7,7 +7,7 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | Voce | Stato attuale |
 | --- | --- |
 | Versione | **v0.5.0** <br> Homepage, Articoli e Archivio del Polesine disponibili in locale. |
-| Ultimo aggiornamento di questa panoramica | **3 dicembre 2026**. |
+| Ultimo aggiornamento di questa panoramica | **6 dicembre 2026**. |
 | Sito | **In sviluppo.** <br>Articoli con sei demo e una prova CMS; Archivio `/esplora/` con dodici luoghi e sette gallerie, comprese le prove. Catalogo limitato ai 51 comuni (50 di Rovigo più Cavarzere): compaiono solo i comuni con materiale pubblicato, con i rispettivi stemmi. Da finalizzare contenuti, storage esterno e ricerca. |
 | Ultimi interventi completati | Geografia semplificata in Hugo e Directus: solo comuni, Comune obbligatorio negli articoli e Frazione/località testuale facoltativa. Mappe pubbliche sui centri comunali; eliminate frazioni come entità. Nel CMS, Point privato PostGIS per articolo e mappa con fallback comunale, esclusi dalla policy di esportazione sito. Contenuti e metadati fotografici conservati. Il sito Hugo resta indipendente dal CMS. |
 | Lingue | IT |
@@ -38,7 +38,7 @@ polesinefantasma-website/
 │   ├── _markup/           # Immagini Markdown responsive
 │   ├── informational.html  # Template condiviso di Privacy, Disclaimer e Crediti
 │   ├── 404.html            # Errore nativo Hugo, senza hero fotografica
-│   └── partials/           # Header, foto hero, footer, feed, icone, history-corner.html e use-home-hero.html
+│   └── partials/           # Header, foto hero, footer, feed, icone e use-home-hero.html
 ├── content/articoli/        # Archivio, sei demo e test_pages_cms.md
 ├── content/esplora/         # Indice e content adapter dell’Archivio
 ├── content/privacy.md      # Testo provvisorio di /privacy/
@@ -52,7 +52,6 @@ polesinefantasma-website/
 │       ├── hero/          # Sette foto WebP, inclusa background.webp
 │       ├── mappa-polesine.svg # Sagoma con Cavarzere e idrografia
 │       ├── mappa-centri.svg # Pallini ed etichette dei centri abitati
-│       ├── il-polesine.jpg # Foto originale della piega «La Storia»
 │       └── logo.png       # Logo PNG originale
 ├── static/
 │   ├── _headers           # Noindex HTTP limitato a test.polesinefantasma.it
@@ -88,12 +87,6 @@ Prima della pubblicazione definitiva controllare questi tre punti:
 - **`layouts/baseof.html`:** il metatag noindex riguarda tutte le pagine HTML. Rimuoverlo o limitarlo per la produzione, preservando la 404 e la protezione del test.
 - **`hugo.toml`:** rivalutare la sitemap ora disabilitata e impostare/passare l’URL assoluto corretto al posto di `baseURL = '/'`.
 
-## Feature flags
-
-Interruttori booleani nativi di Hugo; l’unico disponibile è il triangolo Wikipedia con scritta «La Storia». 
-
-Con `false` il componente non viene generato; i sorgenti restano disponibili. Le modifiche online richiedono build e deploy. Dettagli in [Risorse](docs/risorse.md#feature-flags).
-
 ## Idee struttura
 
 Proposte per le funzionalità definitive
@@ -115,7 +108,7 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | CMS | **Work in progress** | Directus 12.7.0 sul NAS con contenuti importati, UUID nativi e modello comunale aggiornato negli script. Da consolidare le altre regolazioni editoriali via API e completare il collaudo manuale. Integrazione con Hugo ancora da progettare; nessuna migrazione di framework avviata. |
 | CMS Addon | **Da pianificare** | Vedi file [inspiration](docs/inspiration.md) per la lista di estensioni da valutare e creare. |
 | CMS Addon | **Da pianificare** | Da affiungere in futuro, sezione Area di Lavoro, con organizzazione attivita future, luoghi da esplorare e wiki. Vedi file PDF su PC. |
-| Esplora e NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla sezione Esplora. |
+| Foto NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla sezione Esplora. CMS accede ad archivio foto sul NAS, via filesystem sola lettura o bucket S3. Indicizzare le foto sul CMS "Fotografie PF" mantenendo la gerarchia originale delle cartelle sul NAS. Rilevare in automatico nuove foto aggiunge al NAS.  |
 | ~~Email~~ | Completo | ~~Collegare Gmail a Alias Cloudflare per miglior sicurezza, abilita "Email Address Obfuscation" di Cloudflare.~~ |
 
 ### 2. SEO e indicizzazione

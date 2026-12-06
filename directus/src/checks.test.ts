@@ -54,7 +54,7 @@ test('importazione UUID ripetibile e conflitto source_id bloccato prima degli up
   const tables=new Map<string,Row[]>(); let creates=0, uploads=0;
   const singletonPaths=new Set(['/items/pf_home','/items/pf_impostazioni']);
   const logs=mock.method(console,'log',() => {});
-  const api:Api={get:async path => {assert.ok(singletonPaths.has(path));return structuredClone(tables.get(path)?.[0] ?? {id:null,wikipedia_triangle:false});},
+  const api:Api={get:async path => {assert.ok(singletonPaths.has(path));return structuredClone(tables.get(path)?.[0] ?? {id:null});},
     all:async path => {assert.ok(!singletonPaths.has(path));return structuredClone(tables.get(path) ?? []);},
     post:async (path,body) => {
       assert.ok(!singletonPaths.has(path));const rows=tables.get(path) ?? [], row=structuredClone(body as Row);

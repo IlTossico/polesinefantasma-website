@@ -105,6 +105,17 @@ cose di Niccccccolo
 - Maggiore spazio disponibile.
 - Applicazione più generale all’interfaccia del CMS.
 
+### Mappa Avanzata Dinamica
+
+**Priorità bassa**
+
+- Pin colorati dinamicamente in base allo stato.
+- Legenda interattiva.
+- Filtri per stato, comune, priorità e assegnatario.
+- Raggruppamento dei pin quando si riduce lo zoom.
+- Anteprima della scheda esplorazione cliccando sul pin.
+- Possibilità di aggiungere una nuova esplorazione direttamente dalla mappa.
+
 
 ## Estensioni da valutare in futuro
 

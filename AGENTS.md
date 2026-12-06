@@ -23,6 +23,7 @@ Evita resoconti cronologici, dettagli dei test conclusi e ripetizioni tra docume
 - Esegui soltanto i controlli sintattici e le verifiche strettamente necessarie, evita verifiche ridondanti.
 - Il collaudo visivo e funzionale ordinario viene effettuato manualmente dall'utente.
 - Cerca di limitare l'uso di token.
+- Prima di creare una nuova estensione, spiega perché serve e chiedi autorizzazione esplicita. Non crearla autonomamente per aggirare un limite nativo. Esegui solo il lavoro richiesto, senza aggiunte inutili, e mantieni comunicazioni e verifiche al minimo necessario.
 
 ## Architettura e qualità del sito
 

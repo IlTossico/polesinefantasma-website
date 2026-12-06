@@ -26,9 +26,6 @@
   <div class="page-surface">
     {{ block "header" . }}{{ partial "header.html" . }}{{ end }}
     {{ block "main" . }}{{ end }}
-    {{ if and (ne .Kind "404") .Site.Params.features.wikipediaTriangle }}
-      {{ partial "history-corner.html" . }}
-    {{ end }}
   </div>
   {{ partial "footer.html" . }}
   {{ partial "back-to-top.html" . }}

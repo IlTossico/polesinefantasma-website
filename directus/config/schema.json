@@ -17,7 +17,7 @@
         "display_template": null,
         "group": null,
         "hidden": false,
-        "icon": "folder",
+        "icon": "inventory_2",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -49,7 +49,7 @@
         "display_template": null,
         "group": null,
         "hidden": false,
-        "icon": "workspaces",
+        "icon": "work",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -256,7 +256,7 @@
         "display_template": "{{label}}",
         "group": "pf_cataloghi",
         "hidden": false,
-        "icon": "article",
+        "icon": "edit_note",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -291,7 +291,7 @@
         "display_template": null,
         "group": null,
         "hidden": false,
-        "icon": "folder",
+        "icon": "library_books",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -323,7 +323,7 @@
         "display_template": "{{title}}",
         "group": "pf_archivio",
         "hidden": false,
-        "icon": "article",
+        "icon": "location_city",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -463,7 +463,7 @@
         "display_template": "{{label}}",
         "group": "pf_cataloghi",
         "hidden": false,
-        "icon": "article",
+        "icon": "photo_camera",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -497,8 +497,8 @@
         "color": null,
         "display_template": "{{file}} {{file.filename_download}}",
         "group": "pf_cataloghi",
-        "hidden": false,
-        "icon": "article",
+        "hidden": true,
+        "icon": "photo_library",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -743,7 +743,7 @@
         "display_template": null,
         "group": null,
         "hidden": false,
-        "icon": "folder",
+        "icon": "language",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -775,7 +775,7 @@
         "display_template": "{{title}}",
         "group": "pf_gestione",
         "hidden": false,
-        "icon": "article",
+        "icon": "panorama",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -810,7 +810,7 @@
         "display_template": "{{title}}",
         "group": "pf_gestione",
         "hidden": false,
-        "icon": "article",
+        "icon": "home",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -845,7 +845,7 @@
         "display_template": "{{title}}",
         "group": "pf_gestione",
         "hidden": false,
-        "icon": "article",
+        "icon": "settings",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -880,7 +880,7 @@
         "display_template": "{{title}}",
         "group": "pf_area_lavoro",
         "hidden": false,
-        "icon": "explore",
+        "icon": "dashboard",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -915,7 +915,7 @@
         "display_template": "{{title}}",
         "group": "pf_area_lavoro",
         "hidden": false,
-        "icon": "explore",
+        "icon": "menu_book",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -950,7 +950,7 @@
         "display_template": "{{title}}",
         "group": "pf_archivio",
         "hidden": false,
-        "icon": "article",
+        "icon": "place",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -1020,7 +1020,7 @@
         "display_template": "{{title}}",
         "group": "pf_gestione",
         "hidden": false,
-        "icon": "article",
+        "icon": "description",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -1055,7 +1055,7 @@
         "display_template": "{{label}}",
         "group": "pf_cataloghi",
         "hidden": false,
-        "icon": "article",
+        "icon": "sell",
         "item_duplication_fields": null,
         "note": null,
         "preview_url": null,
@@ -5056,7 +5056,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "title",
@@ -5084,7 +5084,7 @@
       "meta": {
         "collection": "pf_comuni",
         "conditions": null,
-        "display": null,
+        "display": "boolean",
         "display_options": null,
         "field": "published",
         "group": null,
@@ -5105,62 +5105,13 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "published",
         "table": "pf_comuni",
         "data_type": "boolean",
         "default_value": false,
-        "max_length": null,
-        "numeric_precision": null,
-        "numeric_scale": null,
-        "is_nullable": true,
-        "is_unique": false,
-        "is_indexed": false,
-        "is_primary_key": false,
-        "is_generated": false,
-        "generation_expression": null,
-        "has_auto_increment": false,
-        "foreign_key_table": null,
-        "foreign_key_column": null
-      }
-    },
-    {
-      "collection": "pf_comuni",
-      "field": "description",
-      "type": "text",
-      "meta": {
-        "collection": "pf_comuni",
-        "conditions": null,
-        "display": null,
-        "display_options": null,
-        "field": "description",
-        "group": null,
-        "hidden": false,
-        "interface": "input-multiline",
-        "note": null,
-        "options": null,
-        "readonly": false,
-        "required": false,
-        "searchable": true,
-        "sort": 5,
-        "special": null,
-        "translations": [
-          {
-            "language": "it-IT",
-            "translation": "Descrizione"
-          }
-        ],
-        "validation": null,
-        "validation_message": null,
-        "width": "full"
-      },
-      "schema": {
-        "name": "description",
-        "table": "pf_comuni",
-        "data_type": "text",
-        "default_value": null,
         "max_length": null,
         "numeric_precision": null,
         "numeric_scale": null,
@@ -5193,7 +5144,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 6,
+        "sort": 3,
         "special": null,
         "translations": [
           {
@@ -5203,7 +5154,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "subtitle",
@@ -5235,7 +5186,7 @@
         "display_options": null,
         "field": "tipo",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "input",
         "note": null,
         "options": null,
@@ -5283,7 +5234,7 @@
         "display": null,
         "display_options": null,
         "field": "codice_istat",
-        "group": null,
+        "group": "dati_amministrativi",
         "hidden": false,
         "interface": "input",
         "note": null,
@@ -5291,7 +5242,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 8,
+        "sort": 2,
         "special": null,
         "translations": [
           {
@@ -5301,7 +5252,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "codice_istat",
@@ -5332,7 +5283,7 @@
         "display": null,
         "display_options": null,
         "field": "fonte_amministrativa",
-        "group": null,
+        "group": "dati_amministrativi",
         "hidden": false,
         "interface": "input",
         "note": null,
@@ -5340,7 +5291,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 9,
+        "sort": 3,
         "special": null,
         "translations": [
           {
@@ -5373,55 +5324,6 @@
     },
     {
       "collection": "pf_comuni",
-      "field": "note_simbolo",
-      "type": "string",
-      "meta": {
-        "collection": "pf_comuni",
-        "conditions": null,
-        "display": null,
-        "display_options": null,
-        "field": "note_simbolo",
-        "group": null,
-        "hidden": false,
-        "interface": "input",
-        "note": null,
-        "options": null,
-        "readonly": false,
-        "required": false,
-        "searchable": true,
-        "sort": 10,
-        "special": null,
-        "translations": [
-          {
-            "language": "it-IT",
-            "translation": "Note sul simbolo"
-          }
-        ],
-        "validation": null,
-        "validation_message": null,
-        "width": "full"
-      },
-      "schema": {
-        "name": "note_simbolo",
-        "table": "pf_comuni",
-        "data_type": "character varying",
-        "default_value": null,
-        "max_length": 255,
-        "numeric_precision": null,
-        "numeric_scale": null,
-        "is_nullable": true,
-        "is_unique": false,
-        "is_indexed": false,
-        "is_primary_key": false,
-        "is_generated": false,
-        "generation_expression": null,
-        "has_auto_increment": false,
-        "foreign_key_table": null,
-        "foreign_key_column": null
-      }
-    },
-    {
-      "collection": "pf_comuni",
       "field": "stemma_viewbox",
       "type": "string",
       "meta": {
@@ -5431,7 +5333,7 @@
         "display_options": null,
         "field": "stemma_viewbox",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "input",
         "note": null,
         "options": null,
@@ -5476,34 +5378,36 @@
       "meta": {
         "collection": "pf_comuni",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "image",
+        "display_options": {
+          "fit": "contain"
+        },
         "field": "stemma",
         "group": null,
         "hidden": false,
         "interface": "file-image",
         "note": null,
         "options": {
+          "crop": false,
           "enableCreate": true,
-          "enableSelect": true,
-          "template": "{{title}}"
+          "enableSelect": true
         },
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 12,
+        "sort": 1,
         "special": [
           "file"
         ],
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Stemma proprio"
+            "translation": "Stemma"
           }
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "stemma",
@@ -5549,7 +5453,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 13,
+        "sort": 5,
         "special": [
           "m2o"
         ],
@@ -5593,7 +5497,7 @@
         "display_options": null,
         "field": "stemma_autore",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "input-multiline",
         "note": null,
         "options": null,
@@ -5641,7 +5545,7 @@
         "display": null,
         "display_options": null,
         "field": "stemma_provenienza",
-        "group": null,
+        "group": "crediti_stemma",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -5649,7 +5553,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 16,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -5659,7 +5563,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "stemma_provenienza",
@@ -5690,7 +5594,7 @@
         "display": null,
         "display_options": null,
         "field": "stemma_url_provenienza",
-        "group": null,
+        "group": "crediti_stemma",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -5698,7 +5602,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 17,
+        "sort": 2,
         "special": null,
         "translations": [
           {
@@ -5708,7 +5612,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "stemma_url_provenienza",
@@ -5739,7 +5643,7 @@
         "display": null,
         "display_options": null,
         "field": "stemma_url_originale",
-        "group": null,
+        "group": "crediti_stemma",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -5747,7 +5651,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 18,
+        "sort": 3,
         "special": null,
         "translations": [
           {
@@ -5757,7 +5661,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "stemma_url_originale",
@@ -5788,7 +5692,7 @@
         "display": null,
         "display_options": null,
         "field": "stemma_licenza",
-        "group": null,
+        "group": "crediti_stemma",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -5796,7 +5700,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 19,
+        "sort": 4,
         "special": null,
         "translations": [
           {
@@ -5806,7 +5710,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "stemma_licenza",
@@ -5837,7 +5741,7 @@
         "display": null,
         "display_options": null,
         "field": "stemma_url_licenza",
-        "group": null,
+        "group": "crediti_stemma",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -5845,7 +5749,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 20,
+        "sort": 5,
         "special": null,
         "translations": [
           {
@@ -5855,7 +5759,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "stemma_url_licenza",
@@ -5886,7 +5790,7 @@
         "display": null,
         "display_options": null,
         "field": "stemma_modifiche",
-        "group": null,
+        "group": "crediti_stemma",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -5894,7 +5798,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 21,
+        "sort": 6,
         "special": null,
         "translations": [
           {
@@ -5904,7 +5808,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "stemma_modifiche",
@@ -5935,7 +5839,7 @@
         "display": null,
         "display_options": null,
         "field": "stemma_note",
-        "group": null,
+        "group": "crediti_stemma",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -5943,7 +5847,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 22,
+        "sort": 7,
         "special": null,
         "translations": [
           {
@@ -5985,7 +5889,7 @@
         "display_options": null,
         "field": "stemma_width",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "input",
         "note": null,
         "options": null,
@@ -6034,7 +5938,7 @@
         "display_options": null,
         "field": "stemma_height",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "input",
         "note": null,
         "options": null,
@@ -6082,7 +5986,7 @@
         "display": null,
         "display_options": null,
         "field": "slug",
-        "group": null,
+        "group": "dati_amministrativi",
         "hidden": false,
         "interface": "input",
         "note": "Se vuoto alla creazione, viene generato dal titolo al salvataggio. Si può personalizzare. Cambiare il titolo non modifica lo slug già assegnato; cambiare uno slug pubblicato richiede un redirect.",
@@ -6090,7 +5994,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 3,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -6100,7 +6004,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "slug",
@@ -6131,7 +6035,7 @@
         "display": null,
         "display_options": null,
         "field": "posizione",
-        "group": null,
+        "group": "dati_amministrativi",
         "hidden": false,
         "interface": "map",
         "note": "Posizione della sede comunale; non indica il luogo esplorato.",
@@ -6141,7 +6045,7 @@
         "readonly": true,
         "required": false,
         "searchable": true,
-        "sort": 24,
+        "sort": 4,
         "special": [
           "cast-json"
         ],
@@ -6196,7 +6100,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 25,
+        "sort": 6,
         "special": [
           "o2m"
         ],
@@ -6204,6 +6108,80 @@
           {
             "language": "it-IT",
             "translation": "Articoli associati"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
+      "collection": "pf_comuni",
+      "field": "dati_amministrativi",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_comuni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "dati_amministrativi",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "closed"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 7,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Dati amministrativi"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
+      "collection": "pf_comuni",
+      "field": "crediti_stemma",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_comuni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "crediti_stemma",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": "Queste informazioni sono destinate alla pagina Crediti del sito.",
+        "options": {
+          "start": "closed"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 8,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Crediti dello stemma"
           }
         ],
         "validation": null,
@@ -7353,7 +7331,7 @@
         "display_options": null,
         "field": "luogo_id",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "select-dropdown-m2o",
         "note": null,
         "options": {
@@ -7362,7 +7340,7 @@
           "template": "{{title}}"
         },
         "readonly": false,
-        "required": true,
+        "required": false,
         "searchable": true,
         "sort": 5,
         "special": [
@@ -7757,10 +7735,10 @@
         "group": null,
         "hidden": false,
         "interface": "input",
-        "note": null,
+        "note": "Compilato automaticamente dal nome originale del file al salvataggio.",
         "options": null,
-        "readonly": false,
-        "required": true,
+        "readonly": true,
+        "required": false,
         "searchable": true,
         "sort": 2,
         "special": null,
@@ -7803,7 +7781,7 @@
         "display": null,
         "display_options": null,
         "field": "comune_id",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "select-dropdown-m2o",
         "note": null,
@@ -7815,7 +7793,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 3,
+        "sort": 9,
         "special": [
           "m2o"
         ],
@@ -7873,7 +7851,7 @@
         "readonly": false,
         "required": true,
         "searchable": true,
-        "sort": 5,
+        "sort": 1,
         "special": [
           "file"
         ],
@@ -7917,7 +7895,7 @@
         "display_options": null,
         "field": "caricamento",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "presentation-notice",
         "note": null,
         "options": {
@@ -7953,7 +7931,7 @@
         "display": null,
         "display_options": null,
         "field": "luogo_id",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "select-dropdown-m2o",
         "note": "Se comune/frazione sono vuoti, il territorio effettivo è quello del luogo collegato.",
@@ -7965,7 +7943,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 7,
+        "sort": 10,
         "special": [
           "m2o"
         ],
@@ -8008,7 +7986,7 @@
         "display": null,
         "display_options": null,
         "field": "alt",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -8016,7 +7994,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 8,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -8026,7 +8004,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "alt",
@@ -8057,7 +8035,7 @@
         "display": null,
         "display_options": null,
         "field": "caption",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -8065,7 +8043,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 9,
+        "sort": 2,
         "special": null,
         "translations": [
           {
@@ -8075,7 +8053,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "caption",
@@ -8106,7 +8084,7 @@
         "display": null,
         "display_options": null,
         "field": "credits",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "input-multiline",
         "note": null,
@@ -8114,7 +8092,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 10,
+        "sort": 3,
         "special": null,
         "translations": [
           {
@@ -8124,7 +8102,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "credits",
@@ -8253,7 +8231,7 @@
         "display": null,
         "display_options": null,
         "field": "photo_date",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "datetime",
         "note": null,
@@ -8261,7 +8239,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 13,
+        "sort": 4,
         "special": null,
         "translations": [
           {
@@ -8271,7 +8249,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "photo_date",
@@ -8302,7 +8280,7 @@
         "display": null,
         "display_options": null,
         "field": "fotografi",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "list-m2m",
         "note": null,
@@ -8315,7 +8293,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 14,
+        "sort": 5,
         "special": [
           "m2m"
         ],
@@ -8340,7 +8318,7 @@
         "display": null,
         "display_options": null,
         "field": "tags",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "list-m2m",
         "note": null,
@@ -8353,7 +8331,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 15,
+        "sort": 6,
         "special": [
           "m2m"
         ],
@@ -8378,7 +8356,7 @@
         "display": null,
         "display_options": null,
         "field": "luoghi",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "list-m2m",
         "note": null,
@@ -8391,7 +8369,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 16,
+        "sort": 7,
         "special": [
           "m2m"
         ],
@@ -8416,7 +8394,7 @@
         "display": null,
         "display_options": null,
         "field": "comuni",
-        "group": null,
+        "group": "metadati",
         "hidden": false,
         "interface": "list-m2m",
         "note": null,
@@ -8429,7 +8407,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 17,
+        "sort": 8,
         "special": [
           "m2m"
         ],
@@ -8437,6 +8415,43 @@
           {
             "language": "it-IT",
             "translation": "Comuni associati"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
+      "collection": "pf_fotografie",
+      "field": "metadati",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_fotografie",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "metadati",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "closed"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 10,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Metadati avanzati"
           }
         ],
         "validation": null,
@@ -9610,7 +9625,7 @@
         "readonly": false,
         "required": true,
         "searchable": true,
-        "sort": 2,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -9620,7 +9635,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "title",
@@ -9659,7 +9674,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 4,
+        "sort": 2,
         "special": null,
         "translations": [
           {
@@ -9669,7 +9684,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "published",
@@ -9708,7 +9723,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 5,
+        "sort": 3,
         "special": null,
         "translations": [
           {
@@ -9750,16 +9765,16 @@
         "display_options": null,
         "field": "luogo_id",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "select-dropdown-m2o",
-        "note": null,
+        "note": "Compilato dalla relazione quando la galleria viene creata dalla scheda del luogo.",
         "options": {
           "enableCreate": true,
           "enableSelect": true,
           "template": "{{title}}"
         },
         "readonly": false,
-        "required": true,
+        "required": false,
         "searchable": true,
         "sort": 6,
         "special": [
@@ -9768,7 +9783,7 @@
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Gallerie fotografiche"
+            "translation": "Luogo documentato"
           }
         ],
         "validation": null,
@@ -9805,7 +9820,7 @@
         "display_options": null,
         "field": "credits",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "input-multiline",
         "note": null,
         "options": null,
@@ -9850,8 +9865,10 @@
       "meta": {
         "collection": "pf_gallerie",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "related-values",
+        "display_options": {
+          "showAsCount": true
+        },
         "field": "fotografie",
         "group": null,
         "hidden": false,
@@ -9861,19 +9878,25 @@
           "allowDuplicates": false,
           "enableCreate": true,
           "enableSelect": true,
+          "fields": [
+            "item.file",
+            "item.title"
+          ],
+          "layout": "table",
+          "tableSpacing": "comfortable",
           "template": "{{item.title}}"
         },
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 8,
+        "sort": 4,
         "special": [
           "m2m"
         ],
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Fotografie ordinate"
+            "translation": "Fotografie"
           }
         ],
         "validation": null,
@@ -9891,15 +9914,15 @@
         "display": null,
         "display_options": null,
         "field": "slug",
-        "group": null,
-        "hidden": false,
+        "group": "avanzate",
+        "hidden": true,
         "interface": "input",
         "note": "Se vuoto alla creazione, viene generato dal titolo al salvataggio. Si può personalizzare. Cambiare il titolo non modifica lo slug già assegnato; cambiare uno slug pubblicato richiede un redirect.",
         "options": null,
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 3,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -9928,6 +9951,43 @@
         "has_auto_increment": false,
         "foreign_key_table": null,
         "foreign_key_column": null
+      }
+    },
+    {
+      "collection": "pf_gallerie",
+      "field": "avanzate",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_gallerie",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "avanzate",
+        "group": null,
+        "hidden": true,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "closed"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 10,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Avanzate"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
       }
     },
     {
@@ -10041,7 +10101,7 @@
         "display_options": null,
         "field": "owner",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "select-dropdown-m2o",
         "note": null,
         "options": {
@@ -10098,7 +10158,7 @@
         },
         "field": "item",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "select-dropdown-m2o",
         "note": null,
         "options": {
@@ -10108,7 +10168,7 @@
           "template": "{{file}} {{file.filename_download}}"
         },
         "readonly": false,
-        "required": true,
+        "required": false,
         "searchable": true,
         "sort": 3,
         "special": [
@@ -10154,7 +10214,7 @@
         "display_options": null,
         "field": "sort",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "input",
         "note": null,
         "options": null,
@@ -10202,7 +10262,7 @@
         "display": null,
         "display_options": null,
         "field": "alt",
-        "group": null,
+        "group": "avanzate",
         "hidden": false,
         "interface": "input-multiline",
         "note": "Facoltativo. Se vuoto utilizzare i metadati generali della fotografia.",
@@ -10210,7 +10270,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 5,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -10251,7 +10311,7 @@
         "display": null,
         "display_options": null,
         "field": "caption",
-        "group": null,
+        "group": "avanzate",
         "hidden": false,
         "interface": "input-multiline",
         "note": "Facoltativo. Se vuoto utilizzare i metadati generali della fotografia.",
@@ -10259,7 +10319,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 6,
+        "sort": 2,
         "special": null,
         "translations": [
           {
@@ -10300,7 +10360,7 @@
         "display": null,
         "display_options": null,
         "field": "credits",
-        "group": null,
+        "group": "avanzate",
         "hidden": false,
         "interface": "input-multiline",
         "note": "Facoltativo. Se vuoto utilizzare i metadati generali della fotografia.",
@@ -10308,7 +10368,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 7,
+        "sort": 3,
         "special": null,
         "translations": [
           {
@@ -10349,7 +10409,7 @@
         "display": null,
         "display_options": null,
         "field": "author",
-        "group": null,
+        "group": "avanzate",
         "hidden": false,
         "interface": "input-multiline",
         "note": "Facoltativo. Se vuoto utilizzare i metadati generali della fotografia.",
@@ -10357,7 +10417,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 8,
+        "sort": 4,
         "special": null,
         "translations": [
           {
@@ -10400,7 +10460,7 @@
           "template": "{{file}}"
         },
         "field": "thumbnail",
-        "group": null,
+        "group": "avanzate",
         "hidden": false,
         "interface": "select-dropdown-m2o",
         "note": null,
@@ -10413,7 +10473,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 9,
+        "sort": 5,
         "special": [
           "m2o"
         ],
@@ -10444,6 +10504,43 @@
         "has_auto_increment": false,
         "foreign_key_table": "pf_fotografie",
         "foreign_key_column": "id"
+      }
+    },
+    {
+      "collection": "pf_gallerie_fotografie",
+      "field": "avanzate",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_gallerie_fotografie",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "avanzate",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "closed"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 10,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Metadati contestuali avanzati"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
       }
     },
     {
@@ -10676,7 +10773,7 @@
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Solo nome del luogo (facoltativo)"
+            "translation": "Luogo (facoltativo)"
           }
         ],
         "validation": null,
@@ -10709,7 +10806,7 @@
       "meta": {
         "collection": "pf_hero",
         "conditions": null,
-        "display": null,
+        "display": "boolean",
         "display_options": null,
         "field": "published",
         "group": null,
@@ -10862,12 +10959,12 @@
         "display_options": null,
         "field": "title",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "input",
         "note": null,
         "options": null,
         "readonly": false,
-        "required": true,
+        "required": false,
         "searchable": true,
         "sort": 2,
         "special": null,
@@ -10910,7 +11007,7 @@
         "display": null,
         "display_options": null,
         "field": "about_title",
-        "group": null,
+        "group": "sezione_chi_siamo",
         "hidden": false,
         "interface": "input",
         "note": null,
@@ -10918,12 +11015,12 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 3,
+        "sort": 1,
         "special": null,
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Titolo Chi sono"
+            "translation": "Titolo Chi siamo"
           }
         ],
         "validation": null,
@@ -10959,7 +11056,7 @@
         "display": null,
         "display_options": null,
         "field": "contacts_title",
-        "group": null,
+        "group": "sezione_contatti",
         "hidden": false,
         "interface": "input",
         "note": null,
@@ -10967,7 +11064,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 4,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -11008,7 +11105,7 @@
         "display": null,
         "display_options": null,
         "field": "about_paragraphs",
-        "group": null,
+        "group": "sezione_chi_siamo",
         "hidden": false,
         "interface": "list",
         "note": null,
@@ -11028,14 +11125,14 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 5,
+        "sort": 2,
         "special": [
           "cast-json"
         ],
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Paragrafi Chi sono"
+            "translation": "Paragrafi Chi siamo"
           }
         ],
         "validation": null,
@@ -11071,7 +11168,7 @@
         "display": null,
         "display_options": null,
         "field": "contacts_paragraphs",
-        "group": null,
+        "group": "sezione_contatti",
         "hidden": false,
         "interface": "list",
         "note": null,
@@ -11091,7 +11188,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 6,
+        "sort": 2,
         "special": [
           "cast-json"
         ],
@@ -11519,55 +11616,6 @@
       }
     },
     {
-      "collection": "pf_impostazioni",
-      "field": "wikipedia_triangle",
-      "type": "boolean",
-      "meta": {
-        "collection": "pf_impostazioni",
-        "conditions": null,
-        "display": null,
-        "display_options": null,
-        "field": "wikipedia_triangle",
-        "group": null,
-        "hidden": false,
-        "interface": "boolean",
-        "note": null,
-        "options": null,
-        "readonly": false,
-        "required": false,
-        "searchable": true,
-        "sort": 8,
-        "special": null,
-        "translations": [
-          {
-            "language": "it-IT",
-            "translation": "Abilita La Storia"
-          }
-        ],
-        "validation": null,
-        "validation_message": null,
-        "width": "full"
-      },
-      "schema": {
-        "name": "wikipedia_triangle",
-        "table": "pf_impostazioni",
-        "data_type": "boolean",
-        "default_value": false,
-        "max_length": null,
-        "numeric_precision": null,
-        "numeric_scale": null,
-        "is_nullable": true,
-        "is_unique": false,
-        "is_indexed": false,
-        "is_primary_key": false,
-        "is_generated": false,
-        "generation_expression": null,
-        "has_auto_increment": false,
-        "foreign_key_table": null,
-        "foreign_key_column": null
-      }
-    },
-    {
       "collection": "pf_lavoro_dashboard",
       "field": "id",
       "type": "uuid",
@@ -11851,7 +11899,7 @@
         "readonly": false,
         "required": true,
         "searchable": true,
-        "sort": 2,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -11861,7 +11909,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "title",
@@ -11889,8 +11937,10 @@
       "meta": {
         "collection": "pf_luoghi",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "related-values",
+        "display_options": {
+          "template": "{{title}}"
+        },
         "field": "comune_id",
         "group": null,
         "hidden": false,
@@ -11904,7 +11954,7 @@
         "readonly": false,
         "required": true,
         "searchable": true,
-        "sort": 4,
+        "sort": 2,
         "special": [
           "m2o"
         ],
@@ -11916,7 +11966,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "comune_id",
@@ -11955,7 +12005,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 6,
+        "sort": 3,
         "special": null,
         "translations": [
           {
@@ -11965,7 +12015,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "published",
@@ -12004,7 +12054,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 7,
+        "sort": 5,
         "special": null,
         "translations": [
           {
@@ -12097,7 +12147,7 @@
         },
         "field": "cover",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "select-dropdown-m2o",
         "note": null,
         "options": {
@@ -12160,21 +12210,22 @@
         "note": null,
         "options": {
           "enableCreate": true,
-          "enableLink": true,
           "enableSelect": true,
-          "template": "{{file}} {{file.filename_download}}"
+          "template": "{{file}}",
+          "enableLink": true,
+          "selectMode": "modal"
         },
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 10,
+        "sort": 4,
         "special": [
           "m2o"
         ],
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Preferenza hero"
+            "translation": "Hero e anteprima"
           }
         ],
         "validation": null,
@@ -12207,8 +12258,10 @@
       "meta": {
         "collection": "pf_luoghi",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "related-values",
+        "display_options": {
+          "showAsCount": true
+        },
         "field": "gallerie",
         "group": null,
         "hidden": false,
@@ -12216,13 +12269,13 @@
         "note": null,
         "options": {
           "enableCreate": true,
-          "enableSelect": true,
+          "enableSelect": false,
           "template": "{{title}}"
         },
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 11,
+        "sort": 6,
         "special": [
           "o2m"
         ],
@@ -12244,8 +12297,10 @@
       "meta": {
         "collection": "pf_luoghi",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "related-values",
+        "display_options": {
+          "showAsCount": true
+        },
         "field": "video",
         "group": null,
         "hidden": false,
@@ -12253,13 +12308,13 @@
         "note": null,
         "options": {
           "enableCreate": true,
-          "enableSelect": true,
+          "enableSelect": false,
           "template": "{{title}}"
         },
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 12,
+        "sort": 7,
         "special": [
           "o2m"
         ],
@@ -12281,8 +12336,10 @@
       "meta": {
         "collection": "pf_luoghi",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "related-values",
+        "display_options": {
+          "showAsCount": true
+        },
         "field": "fonti",
         "group": null,
         "hidden": false,
@@ -12290,13 +12347,13 @@
         "note": null,
         "options": {
           "enableCreate": true,
-          "enableSelect": true,
+          "enableSelect": false,
           "template": "{{title}}"
         },
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 13,
+        "sort": 8,
         "special": [
           "o2m"
         ],
@@ -12318,23 +12375,25 @@
       "meta": {
         "collection": "pf_luoghi",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "related-values",
+        "display_options": {
+          "showAsCount": true
+        },
         "field": "articoli",
         "group": null,
         "hidden": false,
         "interface": "list-m2m",
         "note": null,
         "options": {
-          "allowDuplicates": false,
-          "enableCreate": true,
+          "enableCreate": false,
           "enableSelect": true,
-          "template": "{{item.title}}"
+          "template": "{{item.title}}",
+          "allowDuplicates": false
         },
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 14,
+        "sort": 9,
         "special": [
           "m2m"
         ],
@@ -12359,15 +12418,15 @@
         "display": null,
         "display_options": null,
         "field": "slug",
-        "group": null,
-        "hidden": false,
+        "group": "avanzate",
+        "hidden": true,
         "interface": "input",
         "note": "Se vuoto alla creazione, viene generato dal titolo al salvataggio. Si può personalizzare. Cambiare il titolo non modifica lo slug già assegnato; cambiare uno slug pubblicato richiede un redirect.",
         "options": null,
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 3,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -12396,6 +12455,43 @@
         "has_auto_increment": false,
         "foreign_key_table": null,
         "foreign_key_column": null
+      }
+    },
+    {
+      "collection": "pf_luoghi",
+      "field": "avanzate",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_luoghi",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "avanzate",
+        "group": null,
+        "hidden": true,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "closed"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 20,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Avanzate"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
       }
     },
     {
@@ -12915,7 +13011,7 @@
         "display_options": null,
         "field": "layout",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "input",
         "note": null,
         "options": null,
@@ -13502,7 +13598,7 @@
         "display_options": null,
         "field": "luogo_id",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "select-dropdown-m2o",
         "note": null,
         "options": {
@@ -13511,7 +13607,7 @@
           "template": "{{title}}"
         },
         "readonly": false,
-        "required": true,
+        "required": false,
         "searchable": true,
         "sort": 5,
         "special": [
@@ -13594,6 +13690,82 @@
         "foreign_key_table": null,
         "foreign_key_column": null
       }
+    },
+    {
+      "collection": "pf_home",
+      "field": "sezione_chi_siamo",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_home",
+        "field": "sezione_chi_siamo",
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "interface": "group-detail",
+        "options": {
+          "start": "open"
+        },
+        "display": null,
+        "display_options": null,
+        "readonly": false,
+        "hidden": false,
+        "sort": 3,
+        "width": "full",
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Chi siamo"
+          }
+        ],
+        "note": null,
+        "conditions": null,
+        "required": false,
+        "group": null,
+        "validation": null,
+        "validation_message": null,
+        "searchable": true
+      },
+      "schema": null
+    },
+    {
+      "collection": "pf_home",
+      "field": "sezione_contatti",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_home",
+        "field": "sezione_contatti",
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "interface": "group-detail",
+        "options": {
+          "start": "open"
+        },
+        "display": null,
+        "display_options": null,
+        "readonly": false,
+        "hidden": false,
+        "sort": 4,
+        "width": "full",
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Contatti"
+          }
+        ],
+        "note": null,
+        "conditions": null,
+        "required": false,
+        "group": null,
+        "validation": null,
+        "validation_message": null,
+        "searchable": true
+      },
+      "schema": null
     }
   ],
   "systemFields": [

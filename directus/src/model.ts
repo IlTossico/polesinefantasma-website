@@ -207,7 +207,6 @@ export function buildModel(template: string): Model {
   for (const [n,t] of [['about_paragraphs','Paragrafi Chi sono'], ['contacts_paragraphs','Paragrafi Contatti']]) field('pf_home', n!, t!, 'json', {
     interface: 'list', options: { template: '{{text}}', fields: [{ field:'text', name:'Testo', type:'text', meta:{interface:'input-multiline'} }] } });
   for (const [n,t] of [['title','Nome del sito'], ['description','Descrizione globale'], ['email','Indirizzo email'], ['facebook','Profilo Facebook'], ['instagram','Profilo Instagram'], ['youtube','Profilo YouTube']]) field('pf_impostazioni', n!, t!, n === 'description' ? 'text' : 'string');
-  field('pf_impostazioni', 'wikipedia_triangle', 'Abilita La Storia', 'boolean', {}, { default_value:false });
   // Protegge i riferimenti originali e impedisce campi tecnici nelle sezioni editoriali.
   for (const f of fields) if (f.field === 'legacy' || f.field === 'source_path') f.meta.readonly = true;
   for (const f of fields) {
