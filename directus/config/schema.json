@@ -72,8 +72,8 @@
       "meta": {
         "accountability": "all",
         "archive_app_filter": true,
-        "archive_field": null,
-        "archive_value": null,
+        "archive_field": "status",
+        "archive_value": "archived",
         "autosave_revision_interval": null,
         "collapse": "open",
         "collection": "pf_articoli",
@@ -95,7 +95,7 @@
             "translation": "Articoli"
           }
         ],
-        "unarchive_value": null,
+        "unarchive_value": "draft",
         "versioning": false
       },
       "schema": {
@@ -349,8 +349,8 @@
       "meta": {
         "accountability": "all",
         "archive_app_filter": true,
-        "archive_field": null,
-        "archive_value": null,
+        "archive_field": "status",
+        "archive_value": "archived",
         "autosave_revision_interval": null,
         "collapse": "open",
         "collection": "pf_esplorazioni",
@@ -372,7 +372,7 @@
             "translation": "Esplorazioni"
           }
         ],
-        "unarchive_value": null,
+        "unarchive_value": "da_visitare",
         "versioning": false
       },
       "schema": {
@@ -879,7 +879,7 @@
         "color": null,
         "display_template": "{{title}}",
         "group": "pf_area_lavoro",
-        "hidden": false,
+        "hidden": true,
         "icon": "dashboard",
         "item_duplication_fields": null,
         "note": null,
@@ -1495,6 +1495,12 @@
               "icon": "circle",
               "text": "Pubblicato",
               "value": "published"
+            },
+            {
+              "color": "#6B7280",
+              "icon": "archive",
+              "text": "Archiviato",
+              "value": "archived"
             }
           ]
         },
@@ -3688,6 +3694,109 @@
         "generation_expression": null,
         "has_auto_increment": false,
         "foreign_key_table": "pf_esplorazioni",
+        "foreign_key_column": "id"
+      }
+    },
+    {
+      "collection": "pf_articoli",
+      "field": "user_updated",
+      "type": "uuid",
+      "meta": {
+        "collection": "pf_articoli",
+        "conditions": null,
+        "display": "related-values",
+        "display_options": {
+          "template": "{{first_name}} {{last_name}}"
+        },
+        "field": "user_updated",
+        "group": null,
+        "hidden": true,
+        "interface": "select-dropdown-m2o",
+        "note": null,
+        "options": {
+          "enableCreate": false,
+          "enableSelect": false,
+          "template": "{{first_name}} {{last_name}}"
+        },
+        "readonly": true,
+        "required": false,
+        "searchable": true,
+        "sort": 100,
+        "special": [
+          "user-updated"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Ultima modifica di"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      },
+      "schema": {
+        "name": "user_updated",
+        "table": "pf_articoli",
+        "data_type": "uuid",
+        "default_value": null,
+        "max_length": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": true,
+        "is_unique": false,
+        "is_indexed": false,
+        "is_primary_key": false,
+        "is_generated": false,
+        "generation_expression": null,
+        "has_auto_increment": false,
+        "foreign_key_table": "directus_users",
+        "foreign_key_column": "id"
+      }
+    },
+    {
+      "collection": "pf_articoli",
+      "field": "user_created",
+      "type": "uuid",
+      "meta": {
+        "collection": "pf_articoli",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "user_created",
+        "group": null,
+        "hidden": true,
+        "interface": "select-dropdown-m2o",
+        "note": null,
+        "options": null,
+        "readonly": true,
+        "required": false,
+        "searchable": true,
+        "sort": 101,
+        "special": [
+          "user-created"
+        ],
+        "translations": null,
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      },
+      "schema": {
+        "name": "user_created",
+        "table": "pf_articoli",
+        "data_type": "uuid",
+        "default_value": null,
+        "max_length": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": true,
+        "is_unique": false,
+        "is_indexed": false,
+        "is_primary_key": false,
+        "is_generated": false,
+        "generation_expression": null,
+        "has_auto_increment": false,
+        "foreign_key_table": "directus_users",
         "foreign_key_column": "id"
       }
     },
@@ -6190,6 +6299,42 @@
       }
     },
     {
+      "collection": "pf_comuni",
+      "field": "luoghi_documentati",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_comuni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "luoghi_documentati",
+        "group": null,
+        "hidden": true,
+        "interface": "list-o2m",
+        "note": null,
+        "options": {
+          "enableCreate": false,
+          "enableSelect": false
+        },
+        "readonly": true,
+        "required": false,
+        "searchable": true,
+        "sort": 25,
+        "special": [
+          "o2m"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Luoghi documentati"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
       "collection": "pf_esplorazioni",
       "field": "id",
       "type": "uuid",
@@ -6245,7 +6390,7 @@
         "display": null,
         "display_options": null,
         "field": "title",
-        "group": null,
+        "group": "informazioni_luogo",
         "hidden": false,
         "interface": "input",
         "note": null,
@@ -6263,7 +6408,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "title",
@@ -6291,10 +6436,12 @@
       "meta": {
         "collection": "pf_esplorazioni",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "related-values",
+        "display_options": {
+          "template": "{{title}}"
+        },
         "field": "comune_id",
-        "group": null,
+        "group": "informazioni_luogo",
         "hidden": false,
         "interface": "select-dropdown-m2o",
         "note": null,
@@ -6318,7 +6465,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "comune_id",
@@ -6349,7 +6496,7 @@
         "display": null,
         "display_options": null,
         "field": "posizione_privata",
-        "group": null,
+        "group": "gruppo_posizione_privata",
         "hidden": false,
         "interface": "commune-linked-map",
         "note": "Punto esatto riservato al CMS. Facoltativo: la mappa usa il centro comunale quando assente.",
@@ -6366,7 +6513,7 @@
         "readonly": false,
         "required": false,
         "searchable": false,
-        "sort": 3,
+        "sort": 1,
         "special": null,
         "translations": [
           {
@@ -6440,7 +6587,7 @@
           ]
         },
         "field": "status",
-        "group": null,
+        "group": "programmazione",
         "hidden": false,
         "interface": "select-dropdown",
         "note": null,
@@ -6475,23 +6622,29 @@
               "color": "#2ECDA7",
               "text": "Completate",
               "value": "completate"
+            },
+            {
+              "color": "#6B7280",
+              "icon": "archive",
+              "text": "Archiviato",
+              "value": "archived"
             }
           ]
         },
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 4,
+        "sort": 1,
         "special": null,
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Stato"
+            "translation": "Stato dell’esplorazione"
           }
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "status",
@@ -6519,24 +6672,45 @@
       "meta": {
         "collection": "pf_esplorazioni",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "labels",
+        "display_options": {
+          "choices": [
+            {
+              "color": "#94A3B8",
+              "text": "Bassa",
+              "value": "bassa"
+            },
+            {
+              "color": "#F59E0B",
+              "text": "Media",
+              "value": "media"
+            },
+            {
+              "color": "#E35169",
+              "text": "Alta",
+              "value": "alta"
+            }
+          ]
+        },
         "field": "priorita",
-        "group": null,
+        "group": "programmazione",
         "hidden": false,
         "interface": "select-dropdown",
         "note": null,
         "options": {
           "choices": [
             {
+              "color": "#94A3B8",
               "text": "Bassa",
               "value": "bassa"
             },
             {
+              "color": "#F59E0B",
               "text": "Media",
               "value": "media"
             },
             {
+              "color": "#E35169",
               "text": "Alta",
               "value": "alta"
             }
@@ -6545,17 +6719,17 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 5,
+        "sort": 2,
         "special": null,
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Priorita"
+            "translation": "Priorità"
           }
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "priorita",
@@ -6586,7 +6760,7 @@
         "display": "datetime",
         "display_options": null,
         "field": "data_programmata",
-        "group": null,
+        "group": "programmazione",
         "hidden": false,
         "interface": "datetime",
         "note": null,
@@ -6594,7 +6768,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 6,
+        "sort": 3,
         "special": null,
         "translations": [
           {
@@ -6604,7 +6778,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "data_programmata",
@@ -6635,7 +6809,7 @@
         "display": "datetime",
         "display_options": null,
         "field": "data_visita",
-        "group": null,
+        "group": "programmazione",
         "hidden": false,
         "interface": "datetime",
         "note": null,
@@ -6643,7 +6817,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 7,
+        "sort": 4,
         "special": null,
         "translations": [
           {
@@ -6653,7 +6827,7 @@
         ],
         "validation": null,
         "validation_message": null,
-        "width": "full"
+        "width": "half"
       },
       "schema": {
         "name": "data_visita",
@@ -6684,7 +6858,7 @@
         "display": null,
         "display_options": null,
         "field": "note",
-        "group": null,
+        "group": "note_riferimenti",
         "hidden": false,
         "interface": "input-rich-text-md",
         "note": null,
@@ -6692,12 +6866,12 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 9,
+        "sort": 1,
         "special": null,
         "translations": [
           {
             "language": "it-IT",
-            "translation": "Note"
+            "translation": "Note sul luogo"
           }
         ],
         "validation": null,
@@ -6733,7 +6907,7 @@
         "display": null,
         "display_options": null,
         "field": "link_esterni",
-        "group": null,
+        "group": "note_riferimenti",
         "hidden": false,
         "interface": "list",
         "note": null,
@@ -6764,7 +6938,7 @@
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 10,
+        "sort": 2,
         "special": [
           "cast-json"
         ],
@@ -6861,7 +7035,7 @@
         "display_options": null,
         "field": "articoli",
         "group": null,
-        "hidden": false,
+        "hidden": true,
         "interface": "list-o2m",
         "note": null,
         "options": {
@@ -6894,23 +7068,25 @@
       "meta": {
         "collection": "pf_esplorazioni",
         "conditions": null,
-        "display": null,
-        "display_options": null,
+        "display": "related-values",
+        "display_options": {
+          "template": "{{autore_id.title}}"
+        },
         "field": "assegnatari",
-        "group": null,
+        "group": "programmazione",
         "hidden": false,
-        "interface": "list-m2m",
+        "interface": "searchable-m2m-dropdown",
         "note": null,
         "options": {
           "allowDuplicates": false,
-          "enableCreate": false,
+          "enableCreate": true,
           "enableSelect": true,
-          "template": "{{utente_id.first_name}} {{utente_id.last_name}}"
+          "template": "{{autore_id.title}}"
         },
         "readonly": false,
         "required": false,
         "searchable": true,
-        "sort": 8,
+        "sort": 5,
         "special": [
           "m2m"
         ],
@@ -6923,6 +7099,589 @@
         "validation": null,
         "validation_message": null,
         "width": "full"
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "data_completamento",
+      "type": "timestamp",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": "datetime",
+        "display_options": null,
+        "field": "data_completamento",
+        "group": "dati_completamento",
+        "hidden": false,
+        "interface": "datetime",
+        "note": "Registrata al passaggio a Completate; nessuna data attribuita ai completamenti storici.",
+        "options": null,
+        "readonly": true,
+        "required": false,
+        "searchable": true,
+        "sort": 1,
+        "special": null,
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Data completamento"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      },
+      "schema": {
+        "name": "data_completamento",
+        "table": "pf_esplorazioni",
+        "data_type": "timestamp with time zone",
+        "default_value": null,
+        "max_length": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": true,
+        "is_unique": false,
+        "is_indexed": false,
+        "is_primary_key": false,
+        "is_generated": false,
+        "generation_expression": null,
+        "has_auto_increment": false,
+        "foreign_key_table": null,
+        "foreign_key_column": null
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "informazioni_luogo",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "informazioni_luogo",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "open"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 1,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Informazioni sul luogo"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "gruppo_posizione_privata",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "gruppo_posizione_privata",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "closed"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 2,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Posizione geografica privata"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "programmazione",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "programmazione",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "open"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 3,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Programmazione"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "note_riferimenti",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "note_riferimenti",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "closed"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 4,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Note e riferimenti"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "dati_completamento",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "dati_completamento",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "closed"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 5,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Dati di completamento"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "stato_luogo",
+      "type": "string",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": "labels",
+        "display_options": {
+          "choices": [
+            {
+              "color": "#94A3B8",
+              "text": "Abbandonato",
+              "value": "abbandonato"
+            },
+            {
+              "color": "#FFFF00",
+              "text": "Sconosciuto",
+              "value": "sconosciuto"
+            },
+            {
+              "color": "#2ECDA7",
+              "text": "Attivo",
+              "value": "attivo"
+            },
+            {
+              "color": "#F59E0B",
+              "text": "In ristrutturazione",
+              "value": "in_ristrutturazione"
+            },
+            {
+              "color": "#E35169",
+              "text": "Non visitabile",
+              "value": "non_visitabile"
+            }
+          ]
+        },
+        "field": "stato_luogo",
+        "group": "informazioni_luogo",
+        "hidden": false,
+        "interface": "select-dropdown",
+        "note": null,
+        "options": {
+          "choices": [
+            {
+              "color": "#94A3B8",
+              "text": "Abbandonato",
+              "value": "abbandonato"
+            },
+            {
+              "color": "#FFFF00",
+              "text": "Sconosciuto",
+              "value": "sconosciuto"
+            },
+            {
+              "color": "#2ECDA7",
+              "text": "Attivo",
+              "value": "attivo"
+            },
+            {
+              "color": "#F59E0B",
+              "text": "In ristrutturazione",
+              "value": "in_ristrutturazione"
+            },
+            {
+              "color": "#E35169",
+              "text": "Non visitabile",
+              "value": "non_visitabile"
+            }
+          ]
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 3,
+        "special": null,
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Stato del luogo"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "half"
+      },
+      "schema": {
+        "name": "stato_luogo",
+        "table": "pf_esplorazioni",
+        "data_type": "character varying",
+        "default_value": null,
+        "max_length": 255,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": true,
+        "is_unique": false,
+        "is_indexed": false,
+        "is_primary_key": false,
+        "is_generated": false,
+        "generation_expression": null,
+        "has_auto_increment": false,
+        "foreign_key_table": null,
+        "foreign_key_column": null
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "fotografato",
+      "type": "string",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": "labels",
+        "display_options": {
+          "choices": [
+            {
+              "color": "#2ECDA7",
+              "text": "Sì",
+              "value": "si"
+            },
+            {
+              "color": "#F59E0B",
+              "text": "Parziale",
+              "value": "parziale"
+            },
+            {
+              "color": "#E35169",
+              "text": "No",
+              "value": "no"
+            }
+          ],
+          "showAsDot": true
+        },
+        "field": "fotografato",
+        "group": "informazioni_luogo",
+        "hidden": false,
+        "interface": "select-dropdown",
+        "note": null,
+        "options": {
+          "choices": [
+            {
+              "color": "#2ECDA7",
+              "text": "Sì",
+              "value": "si"
+            },
+            {
+              "color": "#F59E0B",
+              "text": "Parziale",
+              "value": "parziale"
+            },
+            {
+              "color": "#E35169",
+              "text": "No",
+              "value": "no"
+            }
+          ]
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 4,
+        "special": null,
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Fotografato"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "half"
+      },
+      "schema": {
+        "name": "fotografato",
+        "table": "pf_esplorazioni",
+        "data_type": "character varying",
+        "default_value": null,
+        "max_length": 255,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": true,
+        "is_unique": false,
+        "is_indexed": false,
+        "is_primary_key": false,
+        "is_generated": false,
+        "generation_expression": null,
+        "has_auto_increment": false,
+        "foreign_key_table": null,
+        "foreign_key_column": null
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "da_rivisitare",
+      "type": "boolean",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": "boolean",
+        "display_options": null,
+        "field": "da_rivisitare",
+        "group": "programmazione",
+        "hidden": false,
+        "interface": "select-dropdown",
+        "note": null,
+        "options": {
+          "choices": [
+            {
+              "text": "Sì",
+              "value": true
+            },
+            {
+              "text": "No",
+              "value": false
+            }
+          ]
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 6,
+        "special": null,
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Da rivisitare"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "half"
+      },
+      "schema": {
+        "name": "da_rivisitare",
+        "table": "pf_esplorazioni",
+        "data_type": "boolean",
+        "default_value": null,
+        "max_length": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": true,
+        "is_unique": false,
+        "is_indexed": false,
+        "is_primary_key": false,
+        "is_generated": false,
+        "generation_expression": null,
+        "has_auto_increment": false,
+        "foreign_key_table": null,
+        "foreign_key_column": null
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "motivo_prossima_visita",
+      "type": "text",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "motivo_prossima_visita",
+        "group": "programmazione",
+        "hidden": false,
+        "interface": "input-multiline",
+        "note": null,
+        "options": null,
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 7,
+        "special": null,
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Motivo della prossima visita"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      },
+      "schema": {
+        "name": "motivo_prossima_visita",
+        "table": "pf_esplorazioni",
+        "data_type": "text",
+        "default_value": null,
+        "max_length": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": true,
+        "is_unique": false,
+        "is_indexed": false,
+        "is_primary_key": false,
+        "is_generated": false,
+        "generation_expression": null,
+        "has_auto_increment": false,
+        "foreign_key_table": null,
+        "foreign_key_column": null
+      }
+    },
+    {
+      "collection": "pf_esplorazioni",
+      "field": "note_organizzative",
+      "type": "text",
+      "meta": {
+        "collection": "pf_esplorazioni",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "note_organizzative",
+        "group": "programmazione",
+        "hidden": false,
+        "interface": "input-multiline",
+        "note": null,
+        "options": null,
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 8,
+        "special": null,
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Note organizzative"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      },
+      "schema": {
+        "name": "note_organizzative",
+        "table": "pf_esplorazioni",
+        "data_type": "text",
+        "default_value": null,
+        "max_length": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": true,
+        "is_unique": false,
+        "is_indexed": false,
+        "is_primary_key": false,
+        "is_generated": false,
+        "generation_expression": null,
+        "has_auto_increment": false,
+        "foreign_key_table": null,
+        "foreign_key_column": null
       }
     },
     {
@@ -7070,6 +7829,55 @@
         "generation_expression": null,
         "has_auto_increment": false,
         "foreign_key_table": "directus_users",
+        "foreign_key_column": "id"
+      }
+    },
+    {
+      "collection": "pf_esplorazioni_assegnatari",
+      "field": "autore_id",
+      "type": "uuid",
+      "meta": {
+        "collection": "pf_esplorazioni_assegnatari",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "autore_id",
+        "group": null,
+        "hidden": true,
+        "interface": "select-dropdown-m2o",
+        "note": null,
+        "options": {
+          "enableSelect": true,
+          "template": "{{label}}"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 4,
+        "special": [
+          "m2o"
+        ],
+        "translations": null,
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      },
+      "schema": {
+        "name": "autore_id",
+        "table": "pf_esplorazioni_assegnatari",
+        "data_type": "uuid",
+        "default_value": null,
+        "max_length": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": true,
+        "is_unique": false,
+        "is_indexed": false,
+        "is_primary_key": false,
+        "is_generated": false,
+        "generation_expression": null,
+        "has_auto_increment": false,
+        "foreign_key_table": "pf_autori",
         "foreign_key_column": "id"
       }
     },
@@ -11222,6 +12030,80 @@
       }
     },
     {
+      "collection": "pf_home",
+      "field": "sezione_chi_siamo",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_home",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "sezione_chi_siamo",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "open"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 3,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Chi siamo"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
+      "collection": "pf_home",
+      "field": "sezione_contatti",
+      "type": "alias",
+      "meta": {
+        "collection": "pf_home",
+        "conditions": null,
+        "display": null,
+        "display_options": null,
+        "field": "sezione_contatti",
+        "group": null,
+        "hidden": false,
+        "interface": "group-detail",
+        "note": null,
+        "options": {
+          "start": "open"
+        },
+        "readonly": false,
+        "required": false,
+        "searchable": true,
+        "sort": 4,
+        "special": [
+          "alias",
+          "no-data",
+          "group"
+        ],
+        "translations": [
+          {
+            "language": "it-IT",
+            "translation": "Contatti"
+          }
+        ],
+        "validation": null,
+        "validation_message": null,
+        "width": "full"
+      }
+    },
+    {
       "collection": "pf_impostazioni",
       "field": "id",
       "type": "uuid",
@@ -12210,10 +13092,10 @@
         "note": null,
         "options": {
           "enableCreate": true,
-          "enableSelect": true,
-          "template": "{{file}}",
           "enableLink": true,
-          "selectMode": "modal"
+          "enableSelect": true,
+          "selectMode": "modal",
+          "template": "{{file}}"
         },
         "readonly": false,
         "required": false,
@@ -12385,10 +13267,10 @@
         "interface": "list-m2m",
         "note": null,
         "options": {
+          "allowDuplicates": false,
           "enableCreate": false,
           "enableSelect": true,
-          "template": "{{item.title}}",
-          "allowDuplicates": false
+          "template": "{{item.title}}"
         },
         "readonly": false,
         "required": false,
@@ -13690,82 +14572,6 @@
         "foreign_key_table": null,
         "foreign_key_column": null
       }
-    },
-    {
-      "collection": "pf_home",
-      "field": "sezione_chi_siamo",
-      "type": "alias",
-      "meta": {
-        "collection": "pf_home",
-        "field": "sezione_chi_siamo",
-        "special": [
-          "alias",
-          "no-data",
-          "group"
-        ],
-        "interface": "group-detail",
-        "options": {
-          "start": "open"
-        },
-        "display": null,
-        "display_options": null,
-        "readonly": false,
-        "hidden": false,
-        "sort": 3,
-        "width": "full",
-        "translations": [
-          {
-            "language": "it-IT",
-            "translation": "Chi siamo"
-          }
-        ],
-        "note": null,
-        "conditions": null,
-        "required": false,
-        "group": null,
-        "validation": null,
-        "validation_message": null,
-        "searchable": true
-      },
-      "schema": null
-    },
-    {
-      "collection": "pf_home",
-      "field": "sezione_contatti",
-      "type": "alias",
-      "meta": {
-        "collection": "pf_home",
-        "field": "sezione_contatti",
-        "special": [
-          "alias",
-          "no-data",
-          "group"
-        ],
-        "interface": "group-detail",
-        "options": {
-          "start": "open"
-        },
-        "display": null,
-        "display_options": null,
-        "readonly": false,
-        "hidden": false,
-        "sort": 4,
-        "width": "full",
-        "translations": [
-          {
-            "language": "it-IT",
-            "translation": "Contatti"
-          }
-        ],
-        "note": null,
-        "conditions": null,
-        "required": false,
-        "group": null,
-        "validation": null,
-        "validation_message": null,
-        "searchable": true
-      },
-      "schema": null
     }
   ],
   "systemFields": [
@@ -13953,6 +14759,56 @@
         "constraint_name": "pf_articoli_esplorazione_id_foreign",
         "on_update": "NO ACTION",
         "on_delete": "RESTRICT"
+      }
+    },
+    {
+      "collection": "pf_articoli",
+      "field": "user_updated",
+      "related_collection": "directus_users",
+      "meta": {
+        "junction_field": null,
+        "many_collection": "pf_articoli",
+        "many_field": "user_updated",
+        "one_allowed_collections": null,
+        "one_collection": "directus_users",
+        "one_collection_field": null,
+        "one_deselect_action": "nullify",
+        "one_field": null,
+        "sort_field": null
+      },
+      "schema": {
+        "table": "pf_articoli",
+        "column": "user_updated",
+        "foreign_key_table": "directus_users",
+        "foreign_key_column": "id",
+        "constraint_name": "pf_articoli_user_updated_foreign",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
+      }
+    },
+    {
+      "collection": "pf_articoli",
+      "field": "user_created",
+      "related_collection": "directus_users",
+      "meta": {
+        "junction_field": null,
+        "many_collection": "pf_articoli",
+        "many_field": "user_created",
+        "one_allowed_collections": null,
+        "one_collection": "directus_users",
+        "one_collection_field": null,
+        "one_deselect_action": "nullify",
+        "one_field": null,
+        "sort_field": null
+      },
+      "schema": {
+        "table": "pf_articoli",
+        "column": "user_created",
+        "foreign_key_table": "directus_users",
+        "foreign_key_column": "id",
+        "constraint_name": "pf_articoli_user_created_foreign",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL"
       }
     },
     {
@@ -14235,7 +15091,7 @@
       "field": "esplorazione_id",
       "related_collection": "pf_esplorazioni",
       "meta": {
-        "junction_field": "utente_id",
+        "junction_field": "autore_id",
         "many_collection": "pf_esplorazioni_assegnatari",
         "many_field": "esplorazione_id",
         "one_allowed_collections": null,
@@ -14276,6 +15132,31 @@
         "foreign_key_table": "directus_users",
         "foreign_key_column": "id",
         "constraint_name": "pf_esplorazioni_assegnatari_utente_id_foreign",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT"
+      }
+    },
+    {
+      "collection": "pf_esplorazioni_assegnatari",
+      "field": "autore_id",
+      "related_collection": "pf_autori",
+      "meta": {
+        "junction_field": "esplorazione_id",
+        "many_collection": "pf_esplorazioni_assegnatari",
+        "many_field": "autore_id",
+        "one_allowed_collections": null,
+        "one_collection": "pf_autori",
+        "one_collection_field": null,
+        "one_deselect_action": "nullify",
+        "one_field": null,
+        "sort_field": null
+      },
+      "schema": {
+        "table": "pf_esplorazioni_assegnatari",
+        "column": "autore_id",
+        "foreign_key_table": "pf_autori",
+        "foreign_key_column": "id",
+        "constraint_name": "pf_esplorazioni_assegnatari_autore_id_foreign",
         "on_update": "NO ACTION",
         "on_delete": "RESTRICT"
       }
@@ -14717,7 +15598,7 @@
         "one_collection": "pf_comuni",
         "one_collection_field": null,
         "one_deselect_action": "nullify",
-        "one_field": null,
+        "one_field": "luoghi_documentati",
         "sort_field": null
       },
       "schema": {

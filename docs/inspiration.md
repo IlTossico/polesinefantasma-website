@@ -65,10 +65,10 @@ cose di Niccccccolo
 
 ## Rifacciamo tutto da capo
 
-- testare directus su unraid
+- ~~testare directus su unraid~~
 - ~~se valido, richiedere licenza~~
 - creare nuovo branch per migrare ad astra
-- nuovo branch per migrare a directus?
+- ~~nuovo branch per migrare a directus?~~
 - chiedi a chatgpt come salvare directus e database su duplicati e gdrive
 
 
