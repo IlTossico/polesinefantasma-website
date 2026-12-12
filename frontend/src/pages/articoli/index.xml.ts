@@ -1,0 +1,2 @@
+import rss from'@astrojs/rss';import type{APIContext}from'astro';import{articles,catalog,articleUrl}from'../../lib/data';
+export function GET(context:APIContext){return rss({title:catalog.settings.title+' — Articoli',description:catalog.settings.description,site:context.site!,items:articles.map(a=>({title:a.data.title,description:a.data.description,pubDate:a.data.publishAt?new Date(a.data.publishAt):a.data.date,link:articleUrl(a)})),customData:'<language>it-IT</language>'});}

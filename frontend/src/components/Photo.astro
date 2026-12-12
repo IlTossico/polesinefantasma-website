@@ -1,0 +1,12 @@
+---
+import { getImage } from 'astro:assets';
+import { imageAsset,photoImage } from '../lib/data';
+interface Props{id?:string|null;asset?:string|null;alt?:string;class?:string;kind?:'hero'|'card'|'gallery'|'crest';priority?:boolean;}
+const{id,asset,alt='',class:className='',kind='card',priority=false}=Astro.props;
+const src=asset?imageAsset(asset):photoImage(id);
+const widths=(kind==='hero'?[768,1440,2560]:kind==='crest'?[100,200]:[480,960]).filter(w=>src&&w<=src.width);
+if(src&&!widths.includes(src.width)&&src.width<(kind==='hero'?2560:960))widths.push(src.width);
+const variants=src?await Promise.all(widths.map(async width=>({width,url:width===src.width||src.format==='svg'?src.src:(await getImage({src,width,format:'webp',quality:84})).src}))):[];
+const url=variants.at(-1)?.url??src?.src;
+---
+{src&&<img src={url} alt={alt} class={className} width={src.width} height={src.height} srcset={src.format==='svg'?undefined:variants.map(v=>`${v.url} ${v.width}w`).join(', ')} sizes={kind==='hero'?'100vw':kind==='crest'?'100px':'(max-width: 767px) calc(100vw - 40px), 480px'} loading={priority?'eager':'lazy'} decoding="async" fetchpriority={priority?'high':undefined}/>}

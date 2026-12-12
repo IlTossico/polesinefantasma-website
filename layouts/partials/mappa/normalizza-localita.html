@@ -1,5 +1,0 @@
-{{- $name := strings.ToLower (strings.TrimSpace .) -}}
-{{- range $pattern, $replacement := dict "[àáâäãå]" "a" "[èéêë]" "e" "[ìíîï]" "i" "[òóôöõ]" "o" "[ùúûü]" "u" "[ç]" "c" "[ñ]" "n" "[ýÿ]" "y" -}}
-  {{- $name = replaceRE $pattern $replacement $name -}}
-{{- end -}}
-{{- return (replaceRE "[^a-z0-9]" "" $name) -}}

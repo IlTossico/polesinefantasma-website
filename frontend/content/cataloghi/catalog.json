@@ -1,0 +1,2262 @@
+{
+  "format": 1,
+  "municipalities": [
+    {
+      "id": "00c3905e-38eb-5835-99bc-175776852647",
+      "title": "Porto Viro",
+      "slug": "porto-viro",
+      "published": true,
+      "subtitle": "Porto Viro in provincia di Rovigo",
+      "center": [
+        12.21754,
+        45.02678
+      ],
+      "crest": "comuni/porto-viro.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Porto Viro",
+        "url_provenienza": "https://www.comune.portoviro.ro.it",
+        "url_originale": "https://comune.portoviro.ro.it/wp-content/uploads/2024/10/Porto-Viro-Stemma.webp",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "1bd81bd9-48e0-5882-ac42-236c292bc130",
+      "title": "Adria",
+      "slug": "adria",
+      "published": true,
+      "subtitle": "Adria in provincia di Rovigo",
+      "center": [
+        12.05599,
+        45.05445
+      ],
+      "crest": "comuni/adria.svg",
+      "hero": null,
+      "credits": {
+        "autore": "MostEpic",
+        "provenienza": "Wikimedia Commons",
+        "url_provenienza": "https://commons.wikimedia.org/wiki/File:Adria-Stemma.svg",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Adria-Stemma.svg",
+        "licenza": "CC BY-SA 4.0",
+        "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifiche": "Margini esterni rimossi; SVG ottimizzato senza ridisegno.",
+        "note": ""
+      }
+    },
+    {
+      "id": "1ef56324-08cc-5216-ab4a-45bf2105fac0",
+      "title": "Lusia",
+      "slug": "lusia",
+      "published": true,
+      "subtitle": "Lusia in provincia di Rovigo",
+      "center": [
+        11.6627796,
+        45.1005351
+      ],
+      "crest": "comuni/lusia.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Lusia",
+        "url_provenienza": "https://www.comune.lusia.ro.it",
+        "url_originale": "https://www.comune.lusia.ro.it/wp-content/uploads/2023/11/Lusia-stemma-2.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "22042985-be49-5904-bf41-4a6e2ce45d90",
+      "title": "Ficarolo",
+      "slug": "ficarolo",
+      "published": true,
+      "subtitle": "Ficarolo in provincia di Rovigo",
+      "center": [
+        11.4357293,
+        44.9537986
+      ],
+      "crest": "comuni/ficarolo.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Ficarolo",
+        "url_provenienza": "https://www.comune.ficarolo.ro.it",
+        "url_originale": "https://www.comune.ficarolo.ro.it/wp-content/uploads/2024/10/Stemma-Ficarolo.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "24a17a97-ac7e-5658-b502-cc05ba7d13c5",
+      "title": "Gavello",
+      "slug": "gavello",
+      "published": true,
+      "subtitle": "Gavello in provincia di Rovigo",
+      "center": [
+        11.9144133,
+        45.0219153
+      ],
+      "crest": "comuni/gavello.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Gavello",
+        "url_provenienza": "https://www.comune.gavello.ro.it",
+        "url_originale": "https://www.comune.gavello.ro.it/myportal/C_D942/api/content/download?id=5ed8d726686c6000d80e2a00",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "25a02f0d-e660-5670-b0b8-b56018127b8a",
+      "title": "Stienta",
+      "slug": "stienta",
+      "published": true,
+      "subtitle": "Stienta in provincia di Rovigo",
+      "center": [
+        11.5444126,
+        44.9378374
+      ],
+      "crest": "comuni/stienta.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Wikipedia, rappresentazione dello stemma comunale",
+        "url_provenienza": "https://it.wikipedia.org/wiki/File:Stienta-Stemma.png",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/it/3/3b/Stienta-Stemma.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Copia di archivio: corrispondenza con la versione comunale attuale e condizioni di riuso da confermare."
+      }
+    },
+    {
+      "id": "292f373b-170c-5525-b508-ba9d746ac36f",
+      "title": "Guarda Veneta",
+      "slug": "guarda-veneta",
+      "published": true,
+      "subtitle": "Guarda Veneta in provincia di Rovigo",
+      "center": [
+        11.8028519,
+        44.9803991
+      ],
+      "crest": "comuni/guarda-veneta.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Guarda Veneta",
+        "url_provenienza": "https://www.comune.guardaveneta.ro.it",
+        "url_originale": "https://www.comune.guardaveneta.ro.it/.galleries/immagini/loghi-banner/Stemma-Guarda-con-Sfondo-Trasp.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "2b9fd971-a552-54ce-af7f-0aae1264631a",
+      "title": "Bosaro",
+      "slug": "bosaro",
+      "published": true,
+      "subtitle": "Bosaro in provincia di Rovigo",
+      "center": [
+        11.7665362,
+        45.0007997
+      ],
+      "crest": "comuni/bosaro.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Bosaro",
+        "url_provenienza": "https://www.comune.bosaro.ro.it",
+        "url_originale": "https://www.comune.bosaro.ro.it/wp-content/uploads/2024/09/Stemma-Comune-di-Bosaro.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "2c3effa5-162f-50c2-9c4f-781ae7d97cc8",
+      "title": "Castelguglielmo",
+      "slug": "castelguglielmo",
+      "published": true,
+      "subtitle": "Castelguglielmo in provincia di Rovigo",
+      "center": [
+        11.5373341,
+        45.0251808
+      ],
+      "crest": "comuni/castelguglielmo.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Castelguglielmo",
+        "url_provenienza": "https://www.comune.castelguglielmo.ro.it",
+        "url_originale": "https://www.comune.castelguglielmo.ro.it/portals/1788/Skins/skinXhtml/Images/stemma.webp",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "2e197192-b821-5887-95c9-7b7499aea946",
+      "title": "Villamarzana",
+      "slug": "villamarzana",
+      "published": true,
+      "subtitle": "Villamarzana in provincia di Rovigo",
+      "center": [
+        11.6933077,
+        45.0144041
+      ],
+      "crest": "comuni/villamarzana.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Villamarzana",
+        "url_provenienza": "https://www.comune.villamarzana.ro.it",
+        "url_originale": "https://www.comune.villamarzana.ro.it/myportal/C_L967/api/content/download?id=673c9dc43208f5008cd95cb7",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "34982e9d-bfd1-5ae9-8245-3af93c7477cd",
+      "title": "Ariano nel Polesine",
+      "slug": "ariano-nel-polesine",
+      "published": true,
+      "subtitle": "Ariano nel Polesine in provincia di Rovigo",
+      "center": [
+        12.12448,
+        44.94604
+      ],
+      "crest": "comuni/ariano-nel-polesine.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Ariano nel Polesine",
+        "url_provenienza": "https://www.comune.arianonelpolesine.ro.it",
+        "url_originale": "https://www.comune.arianonelpolesine.ro.it/myportal/C_A400/api/content/download?id=621c846b98d56b008b707376",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "37def7b4-f62b-5734-ae1d-da760d526e5c",
+      "title": "Lendinara",
+      "slug": "lendinara",
+      "published": true,
+      "subtitle": "Lendinara in provincia di Rovigo",
+      "center": [
+        11.60318,
+        45.08301
+      ],
+      "crest": "comuni/lendinara.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Lendinara",
+        "url_provenienza": "https://www.comune.lendinara.ro.it",
+        "url_originale": "https://www.comune.lendinara.ro.it/myportal/C_E522/api/content/download?id=60e2dc77fcfea200d78db593",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "3a703eeb-ebc8-51f0-9056-d28bd3d1b102",
+      "title": "Occhiobello",
+      "slug": "occhiobello",
+      "published": true,
+      "subtitle": "Occhiobello in provincia di Rovigo",
+      "center": [
+        11.58139,
+        44.9224
+      ],
+      "crest": "comuni/occhiobello.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Occhiobello",
+        "url_provenienza": "https://www.comune.occhiobello.ro.it",
+        "url_originale": "https://www.comune.occhiobello.ro.it/demo/images/ob2018/stemma_comune_occhiobello_75x80.jpg",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "4477e0ee-6633-5632-b691-689c0b5f6b10",
+      "title": "Arquà Polesine",
+      "slug": "arqua-polesine",
+      "published": true,
+      "subtitle": "Arquà Polesine in provincia di Rovigo",
+      "center": [
+        11.73981,
+        45.01008
+      ],
+      "crest": "comuni/arqua-polesine.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Arquà Polesine",
+        "url_provenienza": "https://www.comune.arqua.ro.it",
+        "url_originale": "https://www.comune.arqua.ro.it/myportal/C_A435/api/content/download?id=664720045f9c83008dca4686",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "4e6f9769-570a-581f-8461-2a25e662d993",
+      "title": "Canda",
+      "slug": "canda",
+      "published": true,
+      "subtitle": "Canda in provincia di Rovigo",
+      "center": [
+        11.5056475,
+        45.0343555
+      ],
+      "crest": "comuni/canda.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Wikipedia, rappresentazione dello stemma comunale",
+        "url_provenienza": "https://it.wikipedia.org/wiki/File:Canda-Stemma.png",
+        "url_originale": "https://ftpmirror.your.org/pub/wikimedia/images/wikipedia/pms/a/a5/Canda-Stemma.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Copia di archivio: corrispondenza con la versione comunale attuale e condizioni di riuso da confermare."
+      }
+    },
+    {
+      "id": "5078bc51-2922-5616-80dd-7b7b99055845",
+      "title": "Salara",
+      "slug": "salara",
+      "published": true,
+      "subtitle": "Salara in provincia di Rovigo",
+      "center": [
+        11.4271493,
+        44.982537
+      ],
+      "crest": "comuni/salara.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Salara",
+        "url_provenienza": "https://www.comune.salara.ro.it",
+        "url_originale": "https://www.comune.salara.ro.it/wp-content/uploads/2023/11/Salara-nosfondo-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "531e89e9-3be6-594d-ab9c-9d9101462271",
+      "title": "Canaro",
+      "slug": "canaro",
+      "published": true,
+      "subtitle": "Canaro in provincia di Rovigo",
+      "center": [
+        11.676934,
+        44.9352579
+      ],
+      "crest": "comuni/canaro.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Canaro",
+        "url_provenienza": "https://www.comune.canaro.ro.it",
+        "url_originale": "https://www.comune.canaro.ro.it/portals/1761/Skins/skinXhtml/Images/stemma.webp",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "53fc6c63-048d-5aaa-8044-e52befdc7115",
+      "title": "Bergantino",
+      "slug": "bergantino",
+      "published": true,
+      "subtitle": "Bergantino in provincia di Rovigo",
+      "center": [
+        11.2529005,
+        45.0601694
+      ],
+      "crest": "comuni/bergantino.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Bergantino",
+        "url_provenienza": "https://www.comune.bergantino.ro.it",
+        "url_originale": "https://www.comune.bergantino.ro.it/wp-content/uploads/2024/05/Stemma-Comune-di-Bergantino.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "5b9b0b9f-4932-5ef1-9711-caae08fab552",
+      "title": "Pincara",
+      "slug": "pincara",
+      "published": true,
+      "subtitle": "Pincara in provincia di Rovigo",
+      "center": [
+        11.608809,
+        44.991381
+      ],
+      "crest": "comuni/pincara.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Pincara",
+        "url_provenienza": "https://www.comune.pincara.ro.it",
+        "url_originale": "https://www.comune.pincara.ro.it/wp-content/uploads/2024/05/pincara-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "6062713a-762c-50ef-8071-d42c4c4c1735",
+      "title": "San Martino di Venezze",
+      "slug": "san-martino-di-venezze",
+      "published": true,
+      "subtitle": "San Martino di Venezze in provincia di Rovigo",
+      "center": [
+        11.8685228,
+        45.1312032
+      ],
+      "crest": "comuni/san-martino-di-venezze.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di San Martino di Venezze",
+        "url_provenienza": "https://www.comune.sanmartinodivenezze.ro.it",
+        "url_originale": "https://www.comune.sanmartinodivenezze.ro.it/s3/150x150/s3/6303/sito/stemma.jpg",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "61357b68-3245-561f-8f0d-0e4a66eb1f8b",
+      "title": "Polesella",
+      "slug": "polesella",
+      "published": true,
+      "subtitle": "Polesella in provincia di Rovigo",
+      "center": [
+        11.74887,
+        44.96457
+      ],
+      "crest": "comuni/polesella.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Polesella",
+        "url_provenienza": "https://www.comune.polesella.ro.it",
+        "url_originale": "https://mycity.s3.sbg.io.cloud.ovh.net/3747629/512-Polesella-Stemma.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "626f0d1a-ed82-5b56-a344-ff33e51f1983",
+      "title": "Giacciano con Baruchella",
+      "slug": "giacciano-con-baruchella",
+      "published": true,
+      "subtitle": "Giacciano con Baruchella in provincia di Rovigo",
+      "center": [
+        11.4509909,
+        45.0665244
+      ],
+      "crest": "comuni/giacciano-con-baruchella.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Giacciano con Baruchella",
+        "url_provenienza": "https://www.comune.giacciano.ro.it",
+        "url_originale": "https://www.comune.giacciano.ro.it/wp-content/uploads/2023/09/Giacciano-con-baruchella.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "64388c4f-c02a-5905-b6bc-984c7ca775fd",
+      "title": "Ceneselli",
+      "slug": "ceneselli",
+      "published": true,
+      "subtitle": "Ceneselli in provincia di Rovigo",
+      "center": [
+        11.3691561,
+        45.0136954
+      ],
+      "crest": "comuni/ceneselli.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Ceneselli",
+        "url_provenienza": "https://www.comune.ceneselli.ro.it",
+        "url_originale": "https://www.comune.ceneselli.ro.it/wp-content/uploads/2023/09/Ceneselli-Logo.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "667c6a33-6b00-5e95-85ce-3d7de01b2e80",
+      "title": "Castelnovo Bariano",
+      "slug": "castelnovo-bariano",
+      "published": true,
+      "subtitle": "Castelnovo Bariano in provincia di Rovigo",
+      "center": [
+        11.2874453,
+        45.0278273
+      ],
+      "crest": "comuni/castelnovo-bariano.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Castelnovo Bariano",
+        "url_provenienza": "https://www.comune.castelnovobariano.ro.it",
+        "url_originale": "https://www.comune.castelnovobariano.ro.it/wp-content/uploads/2023/06/stemma_castelnovo-bariano-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "66f92399-0b80-571e-983d-348b8fdca36e",
+      "title": "Trecenta",
+      "slug": "trecenta",
+      "published": true,
+      "subtitle": "Trecenta in provincia di Rovigo",
+      "center": [
+        11.4605212,
+        45.0309442
+      ],
+      "crest": "comuni/trecenta.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Trecenta",
+        "url_provenienza": "https://www.comune.trecenta.ro.it",
+        "url_originale": "https://www.comune.trecenta.ro.it/wp-content/uploads/2023/05/Trecenta.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "700b1526-fd3b-5d91-8899-148593e75422",
+      "title": "Calto",
+      "slug": "calto",
+      "published": true,
+      "subtitle": "Calto in provincia di Rovigo",
+      "center": [
+        11.3564707,
+        44.9914983
+      ],
+      "crest": "comuni/calto.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Calto",
+        "url_provenienza": "https://www.comune.calto.ro.it",
+        "url_originale": "https://www.comune.calto.ro.it/wp-content/uploads/2023/08/Stemma-del-Comune-di-Calto.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "7431f686-f437-55bf-adbe-0a2d67646dba",
+      "title": "Pettorazza Grimani",
+      "slug": "pettorazza-grimani",
+      "published": true,
+      "subtitle": "Pettorazza Grimani in provincia di Rovigo",
+      "center": [
+        11.99051,
+        45.1350519
+      ],
+      "crest": "comuni/pettorazza-grimani.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Pettorazza Grimani",
+        "url_provenienza": "https://www.comune.pettorazza.ro.it",
+        "url_originale": "https://www.comune.pettorazza.ro.it/wp-content/uploads/2023/04/logo_pettorazza_100.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "797a26fd-c9c6-59f6-8c09-df92b1870bb5",
+      "title": "Pontecchio Polesine",
+      "slug": "pontecchio-polesine",
+      "published": true,
+      "subtitle": "Pontecchio Polesine in provincia di Rovigo",
+      "center": [
+        11.8119258,
+        45.0191111
+      ],
+      "crest": "comuni/pontecchio-polesine.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Pontecchio Polesine",
+        "url_provenienza": "https://www.comune.pontecchio.ro.it",
+        "url_originale": "https://www.comune.pontecchio.ro.it/s3/150x150/s3/5400/sito/stemma.jpg",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "80bc60a0-1455-5980-a279-ddb3e53796d8",
+      "title": "Porto Tolle",
+      "slug": "porto-tolle",
+      "published": true,
+      "subtitle": "Porto Tolle in provincia di Rovigo",
+      "center": [
+        12.32453,
+        44.94969
+      ],
+      "crest": "comuni/porto-tolle.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Porto Tolle",
+        "url_provenienza": "https://www.comune.portotolle.ro.it",
+        "url_originale": "https://www.comune.portotolle.ro.it/wp-content/uploads/2024/07/stemma-porto-tolle-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale esclusa dalla licenza del codice."
+      }
+    },
+    {
+      "id": "86817378-adce-57d4-8747-8dd975a4045c",
+      "title": "Fratta Polesine",
+      "slug": "fratta-polesine",
+      "published": true,
+      "subtitle": "Fratta Polesine in provincia di Rovigo",
+      "center": [
+        11.64265,
+        45.02819
+      ],
+      "crest": "comuni/fratta-polesine.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Fratta Polesine",
+        "url_provenienza": "https://www.comune.frattapolesine.ro.it",
+        "url_originale": "https://www.comune.frattapolesine.ro.it/wp-content/uploads/2024/04/Stemma-comunale-di-Fratta-Polesine.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "87813b7f-dbea-5cd0-8c9b-c160b634b964",
+      "title": "San Bellino",
+      "slug": "san-bellino",
+      "published": true,
+      "subtitle": "San Bellino in provincia di Rovigo",
+      "center": [
+        11.5898119,
+        45.0295522
+      ],
+      "crest": "comuni/san-bellino.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di San Bellino",
+        "url_provenienza": "https://www.comune.sanbellino.ro.it",
+        "url_originale": "https://www.comune.sanbellino.ro.it/s3/150x150/s3/6112/sito/stemma.jpg",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "90087215-3dc4-5863-a3b2-f481705c3bfd",
+      "title": "Rosolina",
+      "slug": "rosolina",
+      "published": true,
+      "subtitle": "Rosolina in provincia di Rovigo",
+      "center": [
+        12.22977,
+        45.07674
+      ],
+      "crest": "comuni/rosolina.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Rosolina",
+        "url_provenienza": "https://www.comune.rosolina.ro.it",
+        "url_originale": "https://www.comune.rosolina.ro.it/myportal/C_H573/api/content/download?id=5e29dadc5f8ff00152439692",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "9089aa8f-de40-5b94-8931-716a53ee9c95",
+      "title": "Costa di Rovigo",
+      "slug": "costa-di-rovigo",
+      "published": true,
+      "subtitle": "Costa di Rovigo in provincia di Rovigo",
+      "center": [
+        11.6945311,
+        45.0486883
+      ],
+      "crest": "comuni/costa-di-rovigo.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Costa di Rovigo",
+        "url_provenienza": "https://www.comune.costadirovigo.ro.it",
+        "url_originale": "https://www.comune.costadirovigo.ro.it/wp-content/uploads/2023/08/Costa_di_Rovigo.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "a6e0dab5-df61-58e9-a344-fa05ac766ccd",
+      "title": "Villanova Marchesana",
+      "slug": "villanova-marchesana",
+      "published": true,
+      "subtitle": "Villanova Marchesana in provincia di Rovigo",
+      "center": [
+        11.964718,
+        44.992284
+      ],
+      "crest": "comuni/villanova-marchesana.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Villanova Marchesana",
+        "url_provenienza": "https://www.comune.villanovamarchesana.ro.it",
+        "url_originale": "https://www.comune.villanovamarchesana.ro.it/wp-content/uploads/2023/09/Villanova-Marchesana-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "aa0e18be-84c1-5813-a3cd-77f030c304ba",
+      "title": "Villadose",
+      "slug": "villadose",
+      "published": true,
+      "subtitle": "Villadose in provincia di Rovigo",
+      "center": [
+        11.893738,
+        45.0689156
+      ],
+      "crest": "comuni/villadose.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Villadose",
+        "url_provenienza": "https://www.comune.villadose.ro.it",
+        "url_originale": "https://www.comune.villadose.ro.it/myportal/C_L939/api/content/download?id=60ae6dbbfbad2f015cd7cc57",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "ac2c3453-bde6-5a5b-9b76-b4a3aa17c623",
+      "title": "Fiesso Umbertiano",
+      "slug": "fiesso-umbertiano",
+      "published": true,
+      "subtitle": "Fiesso Umbertiano in provincia di Rovigo",
+      "center": [
+        11.6046419,
+        44.9611843
+      ],
+      "crest": "comuni/fiesso-umbertiano.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Wikipedia, rappresentazione dello stemma comunale",
+        "url_provenienza": "https://it.wikipedia.org/wiki/File:Fiesso_Umbertiano-Stemma.png",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/it/7/7f/Fiesso_Umbertiano-Stemma.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Copia di archivio: corrispondenza con la versione comunale attuale e condizioni di riuso da confermare."
+      }
+    },
+    {
+      "id": "acba8b84-94b9-5310-ac47-a4f67610d95b",
+      "title": "Castelmassa",
+      "slug": "castelmassa",
+      "published": true,
+      "subtitle": "Castelmassa in provincia di Rovigo",
+      "center": [
+        11.31505,
+        45.01826
+      ],
+      "crest": "comuni/castelmassa.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Castelmassa",
+        "url_provenienza": "https://www.comune.castelmassa.ro.it",
+        "url_originale": "https://www.comune.castelmassa.ro.it/wp-content/uploads/2023/10/Stemma-del-comune-di-Castelmassa.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "b6485f99-e0ae-5277-8884-2485b8a5e67a",
+      "title": "Ceregnano",
+      "slug": "ceregnano",
+      "published": true,
+      "subtitle": "Ceregnano in provincia di Rovigo",
+      "center": [
+        11.8708536,
+        45.0494707
+      ],
+      "crest": "comuni/ceregnano.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Ceregnano",
+        "url_provenienza": "https://www.comune.ceregnano.ro.it",
+        "url_originale": "https://www.comune.ceregnano.ro.it/myportal/C_C500/api/content/download?id=5c7947c58946440820ad55e5",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "b728fcc4-fb5a-5651-8631-4fd838229d4d",
+      "title": "Gaiba",
+      "slug": "gaiba",
+      "published": true,
+      "subtitle": "Gaiba in provincia di Rovigo",
+      "center": [
+        11.480207,
+        44.946179
+      ],
+      "crest": "comuni/gaiba.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Gaiba",
+        "url_provenienza": "https://www.comune.gaiba.ro.it",
+        "url_originale": "https://www.comune.gaiba.ro.it/wp-content/uploads/2024/04/stemma-gaiba.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "bba6d41a-d3b1-5348-a995-38315e2759a3",
+      "title": "Rovigo",
+      "slug": "rovigo",
+      "published": true,
+      "subtitle": "Rovigo, capoluogo del Polesine",
+      "center": [
+        11.79022,
+        45.06982
+      ],
+      "crest": "comuni/rovigo.svg",
+      "hero": null,
+      "credits": {
+        "autore": "MostEpic",
+        "provenienza": "Wikimedia Commons",
+        "url_provenienza": "https://commons.wikimedia.org/wiki/File:Rovigo-Stemma.svg",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Rovigo-Stemma.svg",
+        "licenza": "CC BY-SA 4.0",
+        "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifiche": "Margini esterni rimossi; SVG ottimizzato senza ridisegno.",
+        "note": ""
+      }
+    },
+    {
+      "id": "c3d424e1-81cf-56d9-9bd0-11e64394be51",
+      "title": "Villanova del Ghebbo",
+      "slug": "villanova-del-ghebbo",
+      "published": true,
+      "subtitle": "Villanova del Ghebbo in provincia di Rovigo",
+      "center": [
+        11.639009,
+        45.059183
+      ],
+      "crest": "comuni/villanova-del-ghebbo.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Villanova del Ghebbo",
+        "url_provenienza": "https://www.comune.villanovadelghebbo.ro.it",
+        "url_originale": "https://www.comune.villanovadelghebbo.ro.it/myportal/C_L985/api/content/download?id=5f0596b07426b000f4dcb776",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "c7625523-e3fb-54d0-ac67-8b158e6662ca",
+      "title": "Cavarzere",
+      "slug": "cavarzere",
+      "published": true,
+      "subtitle": "Cavarzere, città metropolitana di Venezia",
+      "center": [
+        12.08453,
+        45.13518
+      ],
+      "crest": "comuni/cavarzere.svg",
+      "hero": null,
+      "credits": {
+        "autore": "F l a n k e r",
+        "provenienza": "Wikimedia Commons",
+        "url_provenienza": "https://commons.wikimedia.org/wiki/File:Cavarzere-Stemma.svg",
+        "url_originale": "https://upload.wikimedia.org/wikipedia/commons/1/12/Cavarzere-Stemma.svg",
+        "licenza": "Pubblico dominio",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; SVG ottimizzato senza ridisegno.",
+        "note": ""
+      }
+    },
+    {
+      "id": "cf95e48b-8b1b-50ce-82dd-eb9913d95f14",
+      "title": "Crespino",
+      "slug": "crespino",
+      "published": true,
+      "subtitle": "Crespino in provincia di Rovigo",
+      "center": [
+        11.8861875,
+        44.9825584
+      ],
+      "crest": "comuni/crespino.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Crespino",
+        "url_provenienza": "https://www.comune.crespino.ro.it",
+        "url_originale": "https://mycity.s3.sbg.io.cloud.ovh.net/3380148/stemma-crespino.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "d5702d52-c2ef-523e-a24c-19d4d5030123",
+      "title": "Melara",
+      "slug": "melara",
+      "published": true,
+      "subtitle": "Melara in provincia di Rovigo",
+      "center": [
+        11.1984576,
+        45.0631847
+      ],
+      "crest": "comuni/melara.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Melara",
+        "url_provenienza": "https://www.comune.melara.ro.it",
+        "url_originale": "https://mycity.s3.sbg.io.cloud.ovh.net/3748352/logo-melara.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "da88a06c-f7f4-5574-9e0a-421e60c15cb6",
+      "title": "Frassinelle Polesine",
+      "slug": "frassinelle-polesine",
+      "published": true,
+      "subtitle": "Frassinelle Polesine in provincia di Rovigo",
+      "center": [
+        11.6967129,
+        44.9959738
+      ],
+      "crest": "comuni/frassinelle-polesine.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Frassinelle Polesine",
+        "url_provenienza": "https://www.comune.frassinelle-polesine.ro.it",
+        "url_originale": "https://www.comune.frassinelle-polesine.ro.it/wp-content/uploads/2023/08/Frassinelle_Polesine-1.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "dfc2e8b8-b674-57c9-b5d9-dac0bbf1cf8a",
+      "title": "Taglio di Po",
+      "slug": "taglio-di-po",
+      "published": true,
+      "subtitle": "Taglio di Po in provincia di Rovigo",
+      "center": [
+        12.21386,
+        45.00189
+      ],
+      "crest": "comuni/taglio-di-po.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Taglio di Po",
+        "url_provenienza": "https://www.comune.tagliodipo.ro.it",
+        "url_originale": "https://www.comune.tagliodipo.ro.it/wp-content/uploads/2024/07/Stemma-Comune-di-Taglio-di-Po.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "ec1a4ffe-23ae-5bcc-89d6-d3ea8742a7b5",
+      "title": "Papozze",
+      "slug": "papozze",
+      "published": true,
+      "subtitle": "Papozze in provincia di Rovigo",
+      "center": [
+        12.0318124,
+        44.9882484
+      ],
+      "crest": "comuni/papozze.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Papozze",
+        "url_provenienza": "https://comune.papozze.ro.it",
+        "url_originale": "https://mycity.s3.sbg.io.cloud.ovh.net/3781584/maskable_icon_x512-%2835%29-Photoroom.png-Photoroom.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale esclusa dalla licenza del codice."
+      }
+    },
+    {
+      "id": "edcaeae8-3d8f-556f-9944-f31e4be0b722",
+      "title": "Loreo",
+      "slug": "loreo",
+      "published": true,
+      "subtitle": "Loreo in provincia di Rovigo",
+      "center": [
+        12.1889247,
+        45.0619946
+      ],
+      "crest": "comuni/loreo.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Loreo",
+        "url_provenienza": "https://www.comune.loreo.ro.it",
+        "url_originale": "https://comune.loreo.ro.it/wp-content/uploads/2024/08/Loreo-Stemma.webp",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "f0e48b89-2389-5d69-ac9f-f45428aa3e1c",
+      "title": "Badia Polesine",
+      "slug": "badia-polesine",
+      "published": true,
+      "subtitle": "Badia Polesine in provincia di Rovigo",
+      "center": [
+        11.49443,
+        45.09508
+      ],
+      "crest": "comuni/badia-polesine.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Badia Polesine",
+        "url_provenienza": "https://www.comune.badiapolesine.ro.it",
+        "url_originale": "https://www.comune.badiapolesine.ro.it/wp-content/uploads/2023/11/badia-polesine.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale esclusa dalla licenza del codice."
+      }
+    },
+    {
+      "id": "f567666c-5a80-5c52-9dc0-2e523a879f33",
+      "title": "Bagnolo di Po",
+      "slug": "bagnolo-di-po",
+      "published": true,
+      "subtitle": "Bagnolo di Po in provincia di Rovigo",
+      "center": [
+        11.5011924,
+        45.0160084
+      ],
+      "crest": "comuni/bagnolo-di-po.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Bagnolo di Po",
+        "url_provenienza": "https://www.comune.bagnolodipo.ro.it",
+        "url_originale": "https://www.comune.bagnolodipo.ro.it/.galleries/immagini/loghi-banner/Comune-di-Bagnolo-Po.png",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    },
+    {
+      "id": "f5a2d6dc-375d-5a9e-a363-9e082f2cb62c",
+      "title": "Corbola",
+      "slug": "corbola",
+      "published": true,
+      "subtitle": "Corbola in provincia di Rovigo",
+      "center": [
+        12.07852,
+        45.005685
+      ],
+      "crest": "comuni/corbola.webp",
+      "hero": null,
+      "credits": {
+        "autore": "",
+        "provenienza": "Sito ufficiale del Comune di Corbola",
+        "url_provenienza": "https://www.comune.corbola.ro.it",
+        "url_originale": "https://www.comune.corbola.ro.it/myportal/C_C987/api/content/download?id=5c7960aa8946440820ad8685",
+        "licenza": "Non indicata dalla fonte",
+        "url_licenza": "",
+        "modifiche": "Margini esterni rimossi; conversione WebP, lato massimo 512 px.",
+        "note": "Risorsa istituzionale: condizioni di riuso non documentate; verificare prima della pubblicazione definitiva."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "0ae0247a-74cd-5b18-8f6e-fd16044384e8",
+      "title": "La memoria delle fabbriche",
+      "slug": "demo-04",
+      "municipalityId": "f0e48b89-2389-5d69-ac9f-f45428aa3e1c",
+      "description": "Scheda dimostrativa. Grandi finestre, ferro e mattoni. Gli spazi del lavoro conservano i segni di una storia collettiva: gesti, abitudini e giornate che oggi possiamo soltanto immaginare. Ne cerchiamo le tracce nei particolari.",
+      "cover": "463b832c-deb7-52d9-821a-8d2f530a7632",
+      "hero": null
+    },
+    {
+      "id": "2a987a2c-25a5-5d33-8dde-260a91004439",
+      "title": "Paesaggi che restano",
+      "slug": "demo-06",
+      "municipalityId": "c7625523-e3fb-54d0-ac67-8b158e6662ca",
+      "description": "Scheda dimostrativa. Tra la nebbia del mattino e le ultime luci della sera, il Polesine cambia volto. Una raccolta di sguardi sul territorio e sui luoghi meno visibili, per conservare qualcosa di ciò che il tempo trasforma.",
+      "cover": "9bfc4445-a668-5771-bf89-1d06f7b68391",
+      "hero": null
+    },
+    {
+      "id": "353b0923-4831-5b4f-90d3-31537b2d24c4",
+      "title": "Come Nicolo vorrebbe la sua auto",
+      "slug": "test-pages-cms",
+      "municipalityId": "1bd81bd9-48e0-5882-ac42-236c292bc130",
+      "description": "Riuscirá Nicoleone a moddare la sua automobile?",
+      "cover": "94784d62-31f2-52e3-9889-36453f73d844",
+      "hero": null
+    },
+    {
+      "id": "37b19b79-ba3e-5a88-9688-d98b66a62d7f",
+      "title": "Oltre il cancello",
+      "slug": "demo-05",
+      "municipalityId": "80bc60a0-1455-5980-a279-ddb3e53796d8",
+      "description": "Scheda dimostrativa. Una facciata che scompare tra gli alberi, un viale quasi cancellato. A volte basta cambiare punto di vista per accorgersi di un luogo che è sempre stato lì e tornare a osservarlo con attenzione.",
+      "cover": "3f5e131b-010c-5694-aa24-da7245fe78d0",
+      "hero": null
+    },
+    {
+      "id": "8811d753-2e04-5ee0-994d-4c2a9e1370e5",
+      "title": "test3",
+      "slug": "test3",
+      "municipalityId": "bba6d41a-d3b1-5348-a995-38315e2759a3",
+      "description": "",
+      "cover": null,
+      "hero": null
+    },
+    {
+      "id": "96d70915-3927-5b93-9d71-9982bd46f84c",
+      "title": "test2",
+      "slug": "test2",
+      "municipalityId": "bba6d41a-d3b1-5348-a995-38315e2759a3",
+      "description": "",
+      "cover": null,
+      "hero": null
+    },
+    {
+      "id": "ab3e662d-227b-5945-8a11-ebc92d6eb2e4",
+      "title": "Ex Centro Commerciale Prisma",
+      "slug": "ex-centro-commerciale-prisma",
+      "municipalityId": "00c3905e-38eb-5835-99bc-175776852647",
+      "description": "",
+      "cover": null,
+      "hero": null
+    },
+    {
+      "id": "c4932bc4-d979-5cc2-bccc-ebc86c6e1018",
+      "title": "test1",
+      "slug": "test1",
+      "municipalityId": "bba6d41a-d3b1-5348-a995-38315e2759a3",
+      "description": "",
+      "cover": null,
+      "hero": null
+    },
+    {
+      "id": "d640aaae-51fa-5c1f-a7bf-a11b4ad67d2f",
+      "title": "Te piase",
+      "slug": "demo-02",
+      "municipalityId": "bba6d41a-d3b1-5348-a995-38315e2759a3",
+      "description": "Un test del test testando il testabile",
+      "cover": "9422cba8-f401-53b1-bf01-64f6f03499d0",
+      "hero": null
+    },
+    {
+      "id": "ef13d300-8fc3-562d-b211-505c9a6cc2a8",
+      "title": "ciabatta",
+      "slug": "ciabatta",
+      "municipalityId": "1bd81bd9-48e0-5882-ac42-236c292bc130",
+      "description": "",
+      "cover": null,
+      "hero": null
+    },
+    {
+      "id": "f205c3a4-560c-5aa0-850a-5e2000be056b",
+      "title": "Ex Concessionario M. Fabbris",
+      "slug": "fabbris",
+      "municipalityId": "bba6d41a-d3b1-5348-a995-38315e2759a3",
+      "description": "Dalla vendita delle automobili Fiat, Lancia e Alfa Romeo a uno dei più grandi complessi inutilizzati di Rovigo. La storia di un attività che ha segnato il panorama commerciale del capoluogo polesano.",
+      "cover": "c4049d06-372b-5fbc-b355-f8847d69eff3",
+      "hero": null
+    },
+    {
+      "id": "f807c64b-2447-52d2-9cc6-f80165c9a426",
+      "title": "Mona chi che lese",
+      "slug": "demo-03",
+      "municipalityId": "ec1a4ffe-23ae-5bcc-89d6-d3ea8742a7b5",
+      "description": "Non sta lesere",
+      "cover": "88885fc0-8712-5f83-ad60-68a9c5698b51",
+      "hero": null
+    }
+  ],
+  "galleries": [
+    {
+      "id": "103fe188-e726-5a38-a61b-1f516b11d152",
+      "title": "Fotografie",
+      "slug": "fotografie-test-pages-cms",
+      "placeId": "353b0923-4831-5b4f-90d3-31537b2d24c4",
+      "description": "Fotografie associate all’articolo.",
+      "credits": "",
+      "images": [
+        {
+          "photoId": "94784d62-31f2-52e3-9889-36453f73d844",
+          "alt": "Come Nicolo vorrebbe la sua auto",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        }
+      ]
+    },
+    {
+      "id": "29ff4a69-a2d3-50d2-96d4-3cc996a49683",
+      "title": "Fotografie",
+      "slug": "fotografie-fabbris",
+      "placeId": "f205c3a4-560c-5aa0-850a-5e2000be056b",
+      "description": "Fotografie associate all’articolo.",
+      "credits": "",
+      "images": [
+        {
+          "photoId": "c4049d06-372b-5fbc-b355-f8847d69eff3",
+          "alt": "Veduta aerea dell’ex concessionario M. Fabbris",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        },
+        {
+          "photoId": "8cdb7ff1-10f2-5a99-a76f-408412d91ec1",
+          "alt": "Vetrine dell’ex concessionario M. Fabbris",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        },
+        {
+          "photoId": "228b4669-7552-54b0-b801-115fe66175f2",
+          "alt": "Veduta aerea dell’ex concessionario M. Fabbris",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        },
+        {
+          "photoId": "9bfc4445-a668-5771-bf89-1d06f7b68391",
+          "alt": "Veduta aerea dell’ex concessionario M. Fabbris",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        }
+      ]
+    },
+    {
+      "id": "4d7e2f09-b622-5d23-9fa5-fa49013acef0",
+      "title": "Fotografie",
+      "slug": "fotografie-demo-05",
+      "placeId": "37b19b79-ba3e-5a88-9688-d98b66a62d7f",
+      "description": "Fotografie associate all’articolo.",
+      "credits": "",
+      "images": [
+        {
+          "photoId": "3f5e131b-010c-5694-aa24-da7245fe78d0",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        }
+      ]
+    },
+    {
+      "id": "52232e38-1687-5fad-aaf8-fdbf338a9a90",
+      "title": "Fotografie",
+      "slug": "fotografie-demo-02",
+      "placeId": "d640aaae-51fa-5c1f-a7bf-a11b4ad67d2f",
+      "description": "Fotografie associate all’articolo.",
+      "credits": "",
+      "images": [
+        {
+          "photoId": "9422cba8-f401-53b1-bf01-64f6f03499d0",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        }
+      ]
+    },
+    {
+      "id": "558ea355-58eb-5513-b3cd-c891b1ad6ad2",
+      "title": "Fotografie",
+      "slug": "fotografie-demo-03",
+      "placeId": "f807c64b-2447-52d2-9cc6-f80165c9a426",
+      "description": "Fotografie associate all’articolo.",
+      "credits": "",
+      "images": [
+        {
+          "photoId": "88885fc0-8712-5f83-ad60-68a9c5698b51",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        }
+      ]
+    },
+    {
+      "id": "7ba39725-e0fe-50e9-b079-70d709eed3f4",
+      "title": "Fotografie",
+      "slug": "fotografie-demo-06",
+      "placeId": "2a987a2c-25a5-5d33-8dde-260a91004439",
+      "description": "Fotografie associate all’articolo.",
+      "credits": "",
+      "images": [
+        {
+          "photoId": "9bfc4445-a668-5771-bf89-1d06f7b68391",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        }
+      ]
+    },
+    {
+      "id": "fa89ce56-6175-5bd0-a17b-423eb6c1fbac",
+      "title": "Fotografie",
+      "slug": "fotografie-demo-04",
+      "placeId": "0ae0247a-74cd-5b18-8f6e-fd16044384e8",
+      "description": "Fotografie associate all’articolo.",
+      "credits": "",
+      "images": [
+        {
+          "photoId": "463b832c-deb7-52d9-821a-8d2f530a7632",
+          "alt": "Fotografia dimostrativa dalle immagini del progetto",
+          "caption": "",
+          "credits": "",
+          "author": "",
+          "thumbnail": null
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e92da2fd-5a59-59ea-b231-f4940affa157",
+      "kind": "video",
+      "title": "Video",
+      "placeId": "f205c3a4-560c-5aa0-850a-5e2000be056b",
+      "description": "Riprese del luogo su YouTube.",
+      "url": "https://www.youtube.com/watch?v=0Il1gRpt4Kg",
+      "thumbnail": "video/video-miniatura.webp"
+    },
+    {
+      "id": "11762276-35db-5995-bc33-682bbd38032d",
+      "kind": "fonti",
+      "title": "Fonti esterne",
+      "placeId": "c4932bc4-d979-5cc2-bccc-ebc86c6e1018",
+      "description": "Instagram — Polesine Fantasma.",
+      "url": "https://www.instagram.com/polesine_fantasma/",
+      "thumbnail": null
+    },
+    {
+      "id": "303e86fe-d3b7-577b-937a-6fcc8ee8c1ba",
+      "kind": "fonti",
+      "title": "Fonti esterne",
+      "placeId": "f205c3a4-560c-5aa0-850a-5e2000be056b",
+      "description": "Il Resto del Carlino — approfondimento sull’ex questura.",
+      "url": "https://www.ilrestodelcarlino.it/rovigo/cronaca/partiti-spaccati-sulla-sede-lex-questura-resta-nei-desiderata-pr71ix8r",
+      "thumbnail": null
+    },
+    {
+      "id": "35035b5e-8223-5d65-8908-c980c974e364",
+      "kind": "fonti",
+      "title": "Fonti esterne",
+      "placeId": "ab3e662d-227b-5945-8a11-ebc92d6eb2e4",
+      "description": "Polesine24 — Ex Centro Commerciale Prisma.",
+      "url": "https://www.polesine24.it/24/2019/08/28/news/prisma-monumento-allabbandono-45466/",
+      "thumbnail": null
+    },
+    {
+      "id": "5c4ef2e9-da69-5193-8a98-085a53258d97",
+      "kind": "fonti",
+      "title": "Fonti esterne",
+      "placeId": "8811d753-2e04-5ee0-994d-4c2a9e1370e5",
+      "description": "Instagram — Polesine Fantasma.",
+      "url": "https://www.instagram.com/polesine_fantasma/",
+      "thumbnail": null
+    },
+    {
+      "id": "6988cdaa-4216-5146-9c60-86cb8af4d7af",
+      "kind": "fonti",
+      "title": "Fonti esterne",
+      "placeId": "96d70915-3927-5b93-9d71-9982bd46f84c",
+      "description": "Instagram — Polesine Fantasma.",
+      "url": "https://www.instagram.com/polesine_fantasma/",
+      "thumbnail": null
+    },
+    {
+      "id": "bce6d810-565b-5137-8406-0acb2c0a4d15",
+      "kind": "fonti",
+      "title": "ciabatta",
+      "placeId": "ef13d300-8fc3-562d-b211-505c9a6cc2a8",
+      "description": "ciabatta",
+      "url": "https://www.instagram.com/polesine_fantasma/",
+      "thumbnail": null
+    }
+  ],
+  "photos": [
+    {
+      "id": "228b4669-7552-54b0-b801-115fe66175f2",
+      "title": "f3.webp",
+      "asset": "articoli/demo-01/f3.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [
+        "bba6d41a-d3b1-5348-a995-38315e2759a3"
+      ],
+      "placeIds": [
+        "f205c3a4-560c-5aa0-850a-5e2000be056b"
+      ],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "3f5e131b-010c-5694-aa24-da7245fe78d0",
+      "title": "_mg_0067-migliorato-nr.webp",
+      "asset": "articoli/demo-05/mg-0067-migliorato-nr.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [
+        "80bc60a0-1455-5980-a279-ddb3e53796d8"
+      ],
+      "placeIds": [
+        "37b19b79-ba3e-5a88-9688-d98b66a62d7f"
+      ],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "463b832c-deb7-52d9-821a-8d2f530a7632",
+      "title": "_dsc8502.webp",
+      "asset": "articoli/demo-04/dsc8502.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [
+        "f0e48b89-2389-5d69-ac9f-f45428aa3e1c"
+      ],
+      "placeIds": [
+        "0ae0247a-74cd-5b18-8f6e-fd16044384e8"
+      ],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "88885fc0-8712-5f83-ad60-68a9c5698b51",
+      "title": "dji_0947.webp",
+      "asset": "articoli/demo-03/dji-0947.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [
+        "ec1a4ffe-23ae-5bcc-89d6-d3ea8742a7b5"
+      ],
+      "placeIds": [
+        "f807c64b-2447-52d2-9cc6-f80165c9a426"
+      ],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "8cdb7ff1-10f2-5a99-a76f-408412d91ec1",
+      "title": "f1.webp",
+      "asset": "articoli/demo-01/f1.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [
+        "bba6d41a-d3b1-5348-a995-38315e2759a3"
+      ],
+      "placeIds": [
+        "f205c3a4-560c-5aa0-850a-5e2000be056b"
+      ],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "9422cba8-f401-53b1-bf01-64f6f03499d0",
+      "title": "img_1109.webp",
+      "asset": "articoli/demo-02/img-1109.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [
+        "bba6d41a-d3b1-5348-a995-38315e2759a3"
+      ],
+      "placeIds": [
+        "d640aaae-51fa-5c1f-a7bf-a11b4ad67d2f"
+      ],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "94784d62-31f2-52e3-9889-36453f73d844",
+      "title": "volkswagen-golf-gti.webp",
+      "asset": "articoli/test_pages_cms/volkswagen-golf-gti.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [
+        "1bd81bd9-48e0-5882-ac42-236c292bc130"
+      ],
+      "placeIds": [
+        "353b0923-4831-5b4f-90d3-31537b2d24c4"
+      ],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "9bfc4445-a668-5771-bf89-1d06f7b68391",
+      "title": "dji_0973-copia.webp",
+      "asset": "articoli/demo-06/dji-0973-copia.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [
+        "bba6d41a-d3b1-5348-a995-38315e2759a3",
+        "c7625523-e3fb-54d0-ac67-8b158e6662ca"
+      ],
+      "placeIds": [
+        "f205c3a4-560c-5aa0-850a-5e2000be056b",
+        "2a987a2c-25a5-5d33-8dde-260a91004439"
+      ],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "a94b9c6c-c82b-5125-8c37-0dbf9d3d3d95",
+      "title": "01.webp",
+      "asset": "hero/01.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [],
+      "placeIds": [],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "afb091c9-0764-5ed2-94ba-d43d9e7c0ff7",
+      "title": "background.webp",
+      "asset": "hero/background.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [],
+      "placeIds": [],
+      "photographers": [],
+      "tags": []
+    },
+    {
+      "id": "c4049d06-372b-5fbc-b355-f8847d69eff3",
+      "title": "f2.webp",
+      "asset": "articoli/demo-01/f2.webp",
+      "alt": "",
+      "caption": "",
+      "credits": "",
+      "date": null,
+      "municipalityIds": [
+        "bba6d41a-d3b1-5348-a995-38315e2759a3"
+      ],
+      "placeIds": [
+        "f205c3a4-560c-5aa0-850a-5e2000be056b"
+      ],
+      "photographers": [],
+      "tags": []
+    }
+  ],
+  "authors": [
+    {
+      "id": "2094a672-4906-51d1-b236-40fb9b6495a5",
+      "name": "Guidi"
+    },
+    {
+      "id": "523af49d-fad0-5128-832c-012bba9ef15c",
+      "name": "Giuseppi"
+    },
+    {
+      "id": "59daed67-6e84-5755-9f7a-5b5ebbe5f54b",
+      "name": "Nicolò Raimondi"
+    },
+    {
+      "id": "a091c8ff-a927-5eef-8fd9-d38b1410c8f7",
+      "name": "Mi"
+    },
+    {
+      "id": "c17b0ad6-2d77-50dd-a50d-d23de9418619",
+      "name": "Filippo Guidi"
+    }
+  ],
+  "photographers": [
+    {
+      "id": "0312ed36-c15c-569f-8cf8-d5bf6c5a3c7a",
+      "name": "Nicoleone"
+    },
+    {
+      "id": "41d92a4f-d735-544f-98dc-132977c79026",
+      "name": "Nonna"
+    },
+    {
+      "id": "48d2a946-f985-513f-a325-dd6bed27fa2e",
+      "name": "Filippo Guidi"
+    },
+    {
+      "id": "87ff9748-21b5-5454-8ebb-eeb62ffba8f1",
+      "name": "Giuseppe"
+    },
+    {
+      "id": "9ede27ef-4897-5946-b214-171a82960562",
+      "name": "Nicolò Raimondi"
+    },
+    {
+      "id": "b5b3de42-39c8-514b-b628-383bf6776f0d",
+      "name": "Matteo Franzosi"
+    }
+  ],
+  "tags": [
+    {
+      "id": "433d4e3d-fc46-54b8-a1cb-0a71e841407a",
+      "name": "Memoria"
+    },
+    {
+      "id": "7d2ea859-7768-50c6-b575-517a5dc5aac6",
+      "name": "Architettura"
+    },
+    {
+      "id": "9a4ace78-6027-56ed-8385-7f209630fd89",
+      "name": "Paesaggio"
+    },
+    {
+      "id": "d3a10459-1e58-543d-9d21-b1117ac0d486",
+      "name": "Acqua"
+    },
+    {
+      "id": "f1b03f9c-b16c-5bbe-b9c5-277106f379ad",
+      "name": "Fotografia"
+    },
+    {
+      "id": "f25d2bef-97c8-5b26-9ab8-9eef4dad440d",
+      "name": "Golf"
+    }
+  ],
+  "heroes": [
+    {
+      "id": "0c8a22a9-3ff9-5d98-a6cd-66f66636b749",
+      "photoId": "a94b9c6c-c82b-5125-8c37-0dbf9d3d3d95",
+      "caption": ""
+    },
+    {
+      "id": "25466922-4f81-5184-9249-3e946d15d70b",
+      "photoId": "88885fc0-8712-5f83-ad60-68a9c5698b51",
+      "caption": ""
+    },
+    {
+      "id": "39c5c581-73b7-5811-8adb-4031dd7dc840",
+      "photoId": "9422cba8-f401-53b1-bf01-64f6f03499d0",
+      "caption": ""
+    },
+    {
+      "id": "43fc3a41-2930-5aec-b882-9e434c1e3f3f",
+      "photoId": "afb091c9-0764-5ed2-94ba-d43d9e7c0ff7",
+      "caption": ""
+    },
+    {
+      "id": "5579e1f4-7af2-5d47-a290-8e5e0bfccec3",
+      "photoId": "3f5e131b-010c-5694-aa24-da7245fe78d0",
+      "caption": ""
+    },
+    {
+      "id": "777d5094-c63a-5a0f-9dd6-3f8a9aa43899",
+      "photoId": "9bfc4445-a668-5771-bf89-1d06f7b68391",
+      "caption": "Ex Concessionario M. Fabbris"
+    },
+    {
+      "id": "e5a46873-67d9-55a4-bb09-fd998b21d865",
+      "photoId": "463b832c-deb7-52d9-821a-8d2f530a7632",
+      "caption": ""
+    }
+  ],
+  "assets": [
+    {
+      "name": "articoli/demo-01/f1.webp",
+      "sha256": "88cbd3166984af8f9ea5c07d9b7fcefb2c7fcc6705f9c99f90376974b660750b",
+      "width": 2048,
+      "height": 1365,
+      "type": "image/webp"
+    },
+    {
+      "name": "articoli/demo-01/f2.webp",
+      "sha256": "2f498e49e408f672a94ea9e447704548f5ba794f267ca9beeab9d45ba8cbfcb1",
+      "width": 2048,
+      "height": 1356,
+      "type": "image/webp"
+    },
+    {
+      "name": "articoli/demo-01/f3.webp",
+      "sha256": "85677e207d88ce966f955f587b6cb9fd2745e9f43e8a8a74a2c919d3b53eeabd",
+      "width": 2048,
+      "height": 1535,
+      "type": "image/webp"
+    },
+    {
+      "name": "articoli/demo-02/img-1109.webp",
+      "sha256": "974b9103225566a6b500a74175e732959b57347e8a6ebcfcf543d1ebbdca7eb1",
+      "width": 2560,
+      "height": 1707,
+      "type": "image/webp"
+    },
+    {
+      "name": "articoli/demo-03/dji-0947.webp",
+      "sha256": "04adf3f540754c7413cfa95723fdac4c90442c104d6923c42e531c37ca6b39c6",
+      "width": 2560,
+      "height": 1919,
+      "type": "image/webp"
+    },
+    {
+      "name": "articoli/demo-04/dsc8502.webp",
+      "sha256": "a519ba981831c1b0991ee6f33bc4f6d510032d6b47e25fe30b4d05ec1d7a6470",
+      "width": 2560,
+      "height": 1695,
+      "type": "image/webp"
+    },
+    {
+      "name": "articoli/demo-05/mg-0067-migliorato-nr.webp",
+      "sha256": "0ac89fce4c3a913059c276bccb70cc5e27e57949d506e3acd1706eabdec5a2d3",
+      "width": 2560,
+      "height": 1707,
+      "type": "image/webp"
+    },
+    {
+      "name": "articoli/demo-06/dji-0973-copia.webp",
+      "sha256": "850ab090502350225f0d6a873eb9548a335c9637f0d6cf3bec9620c1eab3aed1",
+      "width": 2560,
+      "height": 1695,
+      "type": "image/webp"
+    },
+    {
+      "name": "articoli/test_pages_cms/volkswagen-golf-gti.webp",
+      "sha256": "0561c10850d8f3a389ac16322ec42e99a0e20c89344051f55f3da0f009045876",
+      "width": 1448,
+      "height": 1086,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/adria.svg",
+      "sha256": "ac503b3b913d644259b9392ba3f0ebaaf206900b66952ff1847197980b9b9768",
+      "width": 390,
+      "height": 498,
+      "type": "image/svg+xml"
+    },
+    {
+      "name": "comuni/ariano-nel-polesine.webp",
+      "sha256": "8c21bfac8f32ee7d2826e4e4ce254746a5711eb0ab869fd81b5ea50eb13d5ea8",
+      "width": 60,
+      "height": 80,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/arqua-polesine.webp",
+      "sha256": "9255a301d17193f339f41268e145d359710557766b5010822ed34a905218ce18",
+      "width": 118,
+      "height": 142,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/badia-polesine.webp",
+      "sha256": "5ed68558f37285b155212ec565f81e1efbcd31d8774c1393c842f6eef9c8a0cf",
+      "width": 241,
+      "height": 280,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/bagnolo-di-po.webp",
+      "sha256": "796c93e3a0673d806368cbcb227c42c6df49732636a3cb65e98a6f883cb36af3",
+      "width": 126,
+      "height": 160,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/bergantino.webp",
+      "sha256": "1369d13f5cf8b431b97df4806bbe03110dab0556ac22ec4cb39cdf7fdeb70178",
+      "width": 206,
+      "height": 300,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/bosaro.webp",
+      "sha256": "af9344b8b8dd8e2f03398058ee3a4900b41a21f995e979acdd108e68edadbd7e",
+      "width": 225,
+      "height": 297,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/calto.webp",
+      "sha256": "22ccb94efc5e9d34f566bb83a2d4c26ca50a9fe3ba685310010cdadd7a41a3e4",
+      "width": 229,
+      "height": 300,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/canaro.webp",
+      "sha256": "d6711287bec907193b557729f19a39991923979c5aa8fb8f0968a8919aea58fd",
+      "width": 78,
+      "height": 77,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/canda.webp",
+      "sha256": "6e5a5f188794169cddd7a376d09c5f44efb1d9d4a27128d29a64908060305ad8",
+      "width": 100,
+      "height": 133,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/castelguglielmo.webp",
+      "sha256": "f52aac6440137bf4f6da7aaf860f5cb16a23503b1e24ec788b3690c348856e86",
+      "width": 72,
+      "height": 90,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/castelmassa.webp",
+      "sha256": "35008361723a7d63b430fae27a4f859ce5410286e9c338c04f8bbb67ab788e48",
+      "width": 236,
+      "height": 300,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/castelnovo-bariano.webp",
+      "sha256": "49fb945e5e73de836fa27b0a6d188373d2d66063276dedb028ad0bf71bebd568",
+      "width": 116,
+      "height": 148,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/cavarzere.svg",
+      "sha256": "aa80024c167a822d34bab6cae415f23070ef32ec17da208ccf16577a6e4119f3",
+      "width": 188,
+      "height": 199,
+      "type": "image/svg+xml"
+    },
+    {
+      "name": "comuni/ceneselli.webp",
+      "sha256": "a5146da7331726b24aa04d0111000b9d367e393a397eb921b7f46e4afaceec35",
+      "width": 224,
+      "height": 297,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/ceregnano.webp",
+      "sha256": "8ef94006622d1462abc2cb23362c5d29875fdff3fd44b8c78457f8698f7ca439",
+      "width": 80,
+      "height": 80,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/corbola.webp",
+      "sha256": "2fa37d41f8abcdb0dce491ea47653d7a7199b691ea23a6375fb8c8670b389629",
+      "width": 80,
+      "height": 80,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/costa-di-rovigo.webp",
+      "sha256": "76818c08af019d660fac3fc671cf273650d82cdb3ae0ccfec0ee6d3e7f7a5668",
+      "width": 199,
+      "height": 300,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/crespino.webp",
+      "sha256": "944b575958baeb614429c581f351053f4ef75eda13b547b51f3d279220951d53",
+      "width": 280,
+      "height": 438,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/ficarolo.webp",
+      "sha256": "df4025ea77c796804c365f7bf30c14a619191624797ad30f08e2ebf68e7a9c76",
+      "width": 445,
+      "height": 512,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/fiesso-umbertiano.webp",
+      "sha256": "0c3d6b232c72e46862ecfefd55cf69c8ae112cd4055b34cc42a7fbd6f7bf272e",
+      "width": 381,
+      "height": 500,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/frassinelle-polesine.webp",
+      "sha256": "60a456d66f5404ee9a94dc76a15854a7ca875aa4a08d1a4e265c1c91879dcdba",
+      "width": 215,
+      "height": 299,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/fratta-polesine.webp",
+      "sha256": "f4d66b1b0bca33a5c2c66615c1b3c89fe116cb621056af09479b60e2d5991425",
+      "width": 224,
+      "height": 297,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/gaiba.webp",
+      "sha256": "ce00d76e62f85dff2563523cb662a1b44b61ac05b419a90cbe823362edcfc8ff",
+      "width": 229,
+      "height": 300,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/gavello.webp",
+      "sha256": "94ffddad4c756ef7272e43bcd0bf2120a9f55e8cc61a912fae4895ae1663ce38",
+      "width": 80,
+      "height": 80,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/giacciano-con-baruchella.webp",
+      "sha256": "801b3926db0481c7759860791564f280f511c8922f331f6dfa0a411102d7e5f8",
+      "width": 225,
+      "height": 295,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/guarda-veneta.webp",
+      "sha256": "53cbbb54faf9bdd591c599eece4343ddb39975aa9a44236e0f6cfbb39c9aef8e",
+      "width": 411,
+      "height": 512,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/lendinara.webp",
+      "sha256": "12fddd873e053d70c62e10650197b66ec12128b7fe478941d9b296f954182b42",
+      "width": 110,
+      "height": 110,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/loreo.webp",
+      "sha256": "e26e2f2bbdc196d7a983e53334e2182bdbfb0ae18a2634164cae29eba32ee8f2",
+      "width": 512,
+      "height": 512,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/lusia.webp",
+      "sha256": "7241e59b657b1f3a4dcac38ca7d74d221f2b54ba1d77593daca55b8a48485ebc",
+      "width": 217,
+      "height": 300,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/melara.webp",
+      "sha256": "7cd22510b4b6329dd41cda99e029ea773c32812659810ab057f38fc7e1c844ba",
+      "width": 56,
+      "height": 73,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/occhiobello.webp",
+      "sha256": "8789fb538fb66d12a2c44f1cea9a62d439bf5b611a59af264e7bde4f8eb1173b",
+      "width": 58,
+      "height": 80,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/papozze.webp",
+      "sha256": "47a74754a346f53b2b87cef6b34c79523cd8bffb38219608e94a0abfb2eefae3",
+      "width": 286,
+      "height": 411,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/pettorazza-grimani.webp",
+      "sha256": "356d520073333caa591cb05165f711c14558be26fad2556da86bc3ee17f39e02",
+      "width": 109,
+      "height": 100,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/pincara.webp",
+      "sha256": "27b2c2c116a5b721fe9e9c6de551c279161eb3b22cd86b533de11a28d93baf39",
+      "width": 207,
+      "height": 210,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/polesella.webp",
+      "sha256": "ddd1721e0b2aac16ebf57447c6e60f305fc70433b68a40b95b5cc47f202c13b2",
+      "width": 375,
+      "height": 498,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/pontecchio-polesine.webp",
+      "sha256": "49bdf9e357d3ffe1e9e93984f601b1887863e43726cb9518951f14f6220a0862",
+      "width": 102,
+      "height": 117,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/porto-tolle.webp",
+      "sha256": "a1938abe377eb9b2e6051630c5700a1192c956d7ca95398c333886ced19fe89b",
+      "width": 215,
+      "height": 284,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/porto-viro.webp",
+      "sha256": "0e5b50231d3499991dc49ec92ee4c623c4d5cbd5fd32a5f3e751cb78fd6120e1",
+      "width": 310,
+      "height": 487,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/rosolina.webp",
+      "sha256": "6795d133375f05a0b1daee3c9462e3f1b301a6db3736e74ee24ec5aba3b0fd78",
+      "width": 78,
+      "height": 78,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/rovigo.svg",
+      "sha256": "79c97e29e0e944a1093fb80bde49c7298042a68e52e66dc6b44eead0cc164d05",
+      "width": 390,
+      "height": 498,
+      "type": "image/svg+xml"
+    },
+    {
+      "name": "comuni/salara.webp",
+      "sha256": "2c4ae04b7ac32f804af6b87a8554d6fc695d84354ab3b26b90531df8ca80a143",
+      "width": 224,
+      "height": 297,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/san-bellino.webp",
+      "sha256": "a7e89b19e937e4ae42938adce4997fa705df4c72d0db016c50145b1e34eafcea",
+      "width": 90,
+      "height": 120,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/san-martino-di-venezze.webp",
+      "sha256": "d465c31373109a93ac595d112a115f4d52d960e91f00e1c719d217c98117f3dc",
+      "width": 68,
+      "height": 124,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/stienta.webp",
+      "sha256": "24b7148b8c94969ff15b189ada94924601beb482cdc39d30c402c56b8dc60213",
+      "width": 239,
+      "height": 300,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/taglio-di-po.webp",
+      "sha256": "94aaee954956ce18571ab91b4bd0850686255ecc6c826508a3536bf5e1286c47",
+      "width": 210,
+      "height": 298,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/trecenta.webp",
+      "sha256": "c9a1f3afa621b7331f9b9b21c9633113036fe31fe3b936047f83ce8253707d02",
+      "width": 236,
+      "height": 300,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/villadose.webp",
+      "sha256": "f4bf6734c88089fc673bc1d3f70c7367c70e9170a163f34c9376d363112c0aba",
+      "width": 110,
+      "height": 110,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/villamarzana.webp",
+      "sha256": "4d3861b10dffc580fdccd13f82e1076a6f91deb8a880960c4cfbfac3b9ff7212",
+      "width": 59,
+      "height": 82,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/villanova-del-ghebbo.webp",
+      "sha256": "3aa349264401e2de763d77c7ad7e47db99b340cbba654402746b3cba662cd84b",
+      "width": 120,
+      "height": 120,
+      "type": "image/webp"
+    },
+    {
+      "name": "comuni/villanova-marchesana.webp",
+      "sha256": "3626f51b6cd78781b40ed0ca33373df7b63fc618803763625162e2ed63b4a074",
+      "width": 226,
+      "height": 300,
+      "type": "image/webp"
+    },
+    {
+      "name": "hero/01.webp",
+      "sha256": "e554274055b8ecd6299583f9a7372382c71613d56c3e6666a54d1eafc1124683",
+      "width": 2560,
+      "height": 1707,
+      "type": "image/webp"
+    },
+    {
+      "name": "hero/background.webp",
+      "sha256": "fb493b5b53f1867a887f8aea51a25b77555e9ff925ba21ffa2f62cca88ffeb33",
+      "width": 2560,
+      "height": 1608,
+      "type": "image/webp"
+    },
+    {
+      "name": "video/video-miniatura.webp",
+      "sha256": "1bc0012f8cab36c9729e984c7c658c8999f893fb40c594a5d507052b42b278a6",
+      "width": 480,
+      "height": 360,
+      "type": "image/webp"
+    }
+  ],
+  "home": {
+    "title": "Home",
+    "aboutTitle": "Chi sono",
+    "contactsTitle": "Contatti",
+    "aboutParagraphs": [
+      "Polesine Fantasma è un progetto fotografico collaborativo nato percorrendo le strade del Polesine. Raccoglie fotografie e testimonianze su edifici e spazi pubblici in disuso o già scomparsi che hanno lasciato un segno nella vita del territorio. Alcuni si ricordano per la loro architettura, altri per le attività che ospitavano o per il posto che occupavano nella vita quotidiana di un paese.",
+      "L’archivio cresce grazie a chi conosce questi luoghi e ne conserva la memoria. Una fotografia d’epoca, il ricordo di chi ci lavorava o una segnalazione possono aiutare a ricostruirne la storia, anche quando l’edificio è stato demolito. Chi vuole condividere fotografie, ricordi o informazioni può contribuire al progetto."
+    ],
+    "contactsParagraphs": [
+      "Ti incuriosisce Polesine Fantasma, hai una storia da raccontare o ti piacerebbe collaborare al progetto? Scrivici. Ci fa piacere conoscere chi ha voglia di condividere un ricordo, proporre un’idea o saperne di più su quello che facciamo. Puoi contattarci anche se hai una domanda su un luogo che abbiamo fotografato, se vuoi segnalarci qualcosa che ci è sfuggito o se hai delle foto che ti piacerebbe farci vedere."
+    ]
+  },
+  "settings": {
+    "title": "Polesine Fantasma",
+    "description": "Storie, immagini e luoghi del Polesine che resistono allo scorrere del tempo.",
+    "email": "info@polesinefantasma.it",
+    "facebook": "https://www.facebook.com/polesinefantasma/",
+    "instagram": "https://www.instagram.com/polesine_fantasma/",
+    "youtube": "https://www.youtube.com/@polesinefantasma"
+  }
+}

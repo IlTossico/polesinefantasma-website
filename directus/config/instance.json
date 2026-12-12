@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "directus": "12.7.0",
   "vendor": "postgres",
   "flows": [
@@ -122,6 +122,21 @@
       "folder": null
     },
     {
+      "id": "2cd0dc22-fc3a-46ad-a2c9-f0417a181561",
+      "name": "GitHub Publisher - riconciliazione 24 ore",
+      "icon": null,
+      "color": null,
+      "description": null,
+      "status": "inactive",
+      "trigger": "schedule",
+      "accountability": null,
+      "options": {
+        "cron": "0 0 0 * * *"
+      },
+      "operation": "a53c6f6a-2eba-4df9-ba77-2bbd2997d3fb",
+      "folder": null
+    },
+    {
       "id": "2e0d350e-54d7-4628-bffb-4ac8d29fba76",
       "name": "Nuovo articolo - collega o crea esplorazione completata",
       "icon": "explore",
@@ -205,6 +220,23 @@
         "requireSelection": true
       },
       "operation": "51211f8a-3dcf-46ac-86b3-71260ee1c503",
+      "folder": null
+    },
+    {
+      "id": "660e44b7-0c2a-459f-95c6-24413cedbb3d",
+      "name": "Test SMTP",
+      "icon": "mark_email_read",
+      "color": null,
+      "description": "Test invio email",
+      "status": "active",
+      "trigger": "manual",
+      "accountability": "all",
+      "options": {
+        "collections": [
+          "pf_articoli"
+        ]
+      },
+      "operation": "0ab73f01-803e-4515-9951-92ba394aba86",
       "folder": null
     },
     {
@@ -404,6 +436,56 @@
       "folder": null
     },
     {
+      "id": "957ee08b-0149-42ae-a52d-6ff37303a2b5",
+      "name": "GitHub Publisher - automatico",
+      "icon": null,
+      "color": null,
+      "description": null,
+      "status": "inactive",
+      "trigger": "event",
+      "accountability": null,
+      "options": {
+        "type": "action",
+        "scope": [
+          "items.create",
+          "items.update",
+          "items.delete",
+          "files.upload",
+          "files.update",
+          "files.delete"
+        ],
+        "collections": [
+          "pf_articoli",
+          "pf_articoli_authors",
+          "pf_articoli_photographers",
+          "pf_articoli_tags",
+          "pf_articoli_fotografie_corpo",
+          "pf_autori",
+          "pf_fotografi",
+          "pf_tag",
+          "pf_comuni",
+          "pf_luoghi",
+          "pf_luoghi_articoli",
+          "pf_gallerie",
+          "pf_gallerie_fotografie",
+          "pf_video",
+          "pf_fonti",
+          "pf_fotografie",
+          "pf_fotografie_comuni",
+          "pf_fotografie_luoghi",
+          "pf_fotografie_fotografi",
+          "pf_fotografie_tags",
+          "pf_hero",
+          "pf_pagine",
+          "pf_home",
+          "pf_impostazioni",
+          "directus_files"
+        ]
+      },
+      "operation": "82f0e437-0f3d-49e9-8303-1a89944ed4c1",
+      "folder": null
+    },
+    {
       "id": "9f1861ec-e936-4920-830f-1a304b895363",
       "name": "Assegna slug — luoghi",
       "icon": "auto_awesome",
@@ -491,6 +573,26 @@
         "return": "workflow_payload"
       },
       "operation": "7b9b34bb-a418-4d08-a362-21b79b0615db",
+      "folder": null
+    },
+    {
+      "id": "b4e5bd63-8166-405d-a221-f61a43bb5c56",
+      "name": "GitHub Publisher - manuale",
+      "icon": null,
+      "color": null,
+      "description": null,
+      "status": "inactive",
+      "trigger": "manual",
+      "accountability": null,
+      "options": {
+        "collections": [
+          "pf_articoli"
+        ],
+        "location": "collection",
+        "async": true,
+        "requireSelection": false
+      },
+      "operation": "bf32b9e1-1f6b-4018-b26e-0fd35a047e2b",
       "folder": null
     },
     {
@@ -714,6 +816,25 @@
       "flow": "21d5b7f6-8889-4fca-8eff-12882f15bbd5"
     },
     {
+      "id": "0ab73f01-803e-4515-9951-92ba394aba86",
+      "name": "Invia email",
+      "key": "invia_email",
+      "type": "mail",
+      "position_x": 19,
+      "position_y": 1,
+      "options": {
+        "type": "markdown",
+        "to": {
+          "$private": "mail/0ab73f01-803e-4515-9951-92ba394aba86/to"
+        },
+        "subject": "Test SMTP Polesine Fantasma.",
+        "body": "Configurazione SMTP funzionante."
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "660e44b7-0c2a-459f-95c6-24413cedbb3d"
+    },
+    {
       "id": "0b6e5148-20f4-444d-ae3b-03b52031600c",
       "name": "pagine",
       "key": "pagine",
@@ -786,6 +907,20 @@
       "resolve": "283e0456-961a-4947-b8dc-86f86266f3cf",
       "reject": null,
       "flow": "8057e691-e45a-4540-982a-2efd19abbfd0"
+    },
+    {
+      "id": "17ce09b3-69de-4139-9f4d-bab2dd56c220",
+      "name": "Esporta e pubblica snapshot",
+      "key": "github_publish",
+      "type": "github-publisher",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "dryRun": true
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "957ee08b-0149-42ae-a52d-6ff37303a2b5"
     },
     {
       "id": "18b1e631-0d15-4bec-87b5-51932319b9c2",
@@ -1526,6 +1661,26 @@
       "flow": "8a10a284-ca6a-440a-8815-d154b520168f"
     },
     {
+      "id": "59d1e957-37db-4f80-910c-675cc06f415d",
+      "name": "Solo modifiche pubbliche",
+      "key": "should_publish",
+      "type": "condition",
+      "position_x": 20,
+      "position_y": 140,
+      "options": {
+        "filter": {
+          "public_change": {
+            "publish": {
+              "_eq": true
+            }
+          }
+        }
+      },
+      "resolve": "17ce09b3-69de-4139-9f4d-bab2dd56c220",
+      "reject": null,
+      "flow": "957ee08b-0149-42ae-a52d-6ff37303a2b5"
+    },
+    {
       "id": "5b217aaa-3938-4a85-8619-9bc93f6abd9e",
       "name": "Valida e assegna lo slug",
       "key": "slug",
@@ -1778,6 +1933,20 @@
       "resolve": "5072e871-df18-4907-ba94-63fa558831c8",
       "reject": null,
       "flow": "ab1c3aeb-219f-4d8e-bf14-84881c3feb7d"
+    },
+    {
+      "id": "82f0e437-0f3d-49e9-8303-1a89944ed4c1",
+      "name": "Rileva modifiche pubbliche",
+      "key": "public_change",
+      "type": "exec",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "code": "module.exports=d=>{const t=d.$trigger||{},fields={\"pf_articoli\":[\"title\",\"slug\",\"status\",\"date\",\"description\",\"hero_image\",\"thumbnail\",\"hero_title\",\"hero_subtitle\",\"photo_year\",\"photo_month\",\"publish_date\",\"expiry_date\",\"body\",\"comune_id\",\"frazione_localita\"],\"pf_articoli_authors\":[\"owner\",\"item\",\"sort\"],\"pf_articoli_photographers\":[\"owner\",\"item\",\"sort\"],\"pf_articoli_tags\":[\"owner\",\"item\",\"sort\"],\"pf_articoli_fotografie_corpo\":[\"owner\",\"item\",\"sort\"],\"pf_autori\":[\"title\",\"label\"],\"pf_fotografi\":[\"title\",\"label\"],\"pf_tag\":[\"title\",\"label\"],\"pf_comuni\":[\"title\",\"slug\",\"published\",\"subtitle\",\"posizione\",\"stemma\",\"hero_image\",\"stemma_autore\",\"stemma_provenienza\",\"stemma_url_provenienza\",\"stemma_url_originale\",\"stemma_licenza\",\"stemma_url_licenza\",\"stemma_modifiche\",\"stemma_note\"],\"pf_luoghi\":[\"title\",\"slug\",\"comune_id\",\"published\",\"description\",\"cover\",\"hero_image\"],\"pf_luoghi_articoli\":[\"owner\",\"item\",\"sort\",\"published\"],\"pf_gallerie\":[\"title\",\"slug\",\"published\",\"description\",\"luogo_id\",\"credits\"],\"pf_gallerie_fotografie\":[\"owner\",\"item\",\"sort\",\"alt\",\"caption\",\"credits\",\"author\",\"thumbnail\"],\"pf_video\":[\"title\",\"published\",\"description\",\"luogo_id\",\"url\"],\"pf_fonti\":[\"title\",\"published\",\"description\",\"luogo_id\",\"url\"],\"pf_fotografie\":[\"title\",\"file\",\"alt\",\"caption\",\"credits\",\"photo_date\",\"comune_id\",\"luogo_id\"],\"pf_fotografie_comuni\":[\"owner\",\"item\",\"sort\"],\"pf_fotografie_luoghi\":[\"owner\",\"item\",\"sort\"],\"pf_fotografie_fotografi\":[\"owner\",\"item\",\"sort\"],\"pf_fotografie_tags\":[\"owner\",\"item\",\"sort\"],\"pf_hero\":[\"title\",\"fotografia\",\"caption\",\"published\"],\"pf_pagine\":[\"title\",\"slug\",\"body\"],\"pf_home\":[\"title\",\"about_title\",\"contacts_title\",\"about_paragraphs\",\"contacts_paragraphs\"],\"pf_impostazioni\":[\"title\",\"description\",\"email\",\"facebook\",\"instagram\",\"youtube\"],\"directus_files\":[\"filename_download\",\"type\",\"width\",\"height\",\"filesize\",\"filename_disk\"]};const c=t.collection??(String(t.event||'').startsWith('files.')?'directus_files':null);if(!c)return{publish:true};const p=t.payload;const event=String(t.event||'');if(event.includes('delete')||event.includes('upload')||!p||Array.isArray(p)||typeof p!=='object')return{publish:true};return{publish:Object.keys(p).some(k=>(fields[c]||[]).includes(k))};};"
+      },
+      "resolve": "59d1e957-37db-4f80-910c-675cc06f415d",
+      "reject": null,
+      "flow": "957ee08b-0149-42ae-a52d-6ff37303a2b5"
     },
     {
       "id": "87111672-d9ba-49ba-b214-c06e1976030e",
@@ -2037,6 +2206,20 @@
       "flow": "6777da89-e5d5-40ee-8b26-4d473f377561"
     },
     {
+      "id": "a53c6f6a-2eba-4df9-ba77-2bbd2997d3fb",
+      "name": "Esporta e pubblica snapshot",
+      "key": "github_publish",
+      "type": "github-publisher",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "dryRun": true
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "2cd0dc22-fc3a-46ad-a2c9-f0417a181561"
+    },
+    {
       "id": "a95a15d0-f4ac-4a70-8d7f-7b11e9a308af",
       "name": "Leggi gli slug assegnati",
       "key": "occupied",
@@ -2106,6 +2289,20 @@
       "resolve": "0459db89-47a2-4c93-86f4-358866816740",
       "reject": "a1dc07fb-86ef-4a51-8b71-5e264dfabd3d",
       "flow": "5a227a10-e37b-4949-8064-51d70a28fc4e"
+    },
+    {
+      "id": "bf32b9e1-1f6b-4018-b26e-0fd35a047e2b",
+      "name": "Esporta e pubblica snapshot",
+      "key": "github_publish",
+      "type": "github-publisher",
+      "position_x": 20,
+      "position_y": 20,
+      "options": {
+        "dryRun": true
+      },
+      "resolve": null,
+      "reject": null,
+      "flow": "b4e5bd63-8166-405d-a221-f61a43bb5c56"
     },
     {
       "id": "c0fae4ac-3809-42ce-83c8-a4d9a66466bf",
@@ -2647,7 +2844,7 @@
       "id": "98f73f1f-96e0-48ef-8621-4aa86120281e",
       "name": "Esportazione sito - senza coordinate private",
       "icon": "public_off",
-      "description": "Solo lettura degli articoli con elenco esplicito di campi. Esclude posizione_privata, posizione_mappa e metadati storici. Non assegnare policy aggiuntive o accesso amministrativo allo stesso account di esportazione.",
+      "description": "Sola lettura delle proiezioni editoriali pubblicabili. File limitati tramite relazioni native. Nessun campo privato o accesso Studio.",
       "ip_access": null,
       "enforce_tfa": false,
       "admin_access": false,
@@ -2698,12 +2895,17 @@
     {
       "collection": "pf_articoli",
       "action": "read",
-      "permissions": {},
+      "permissions": {
+        "status": {
+          "_eq": "published"
+        }
+      },
       "validation": null,
       "presets": null,
       "fields": [
         "id",
         "title",
+        "slug",
         "status",
         "date",
         "description",
@@ -2717,13 +2919,8 @@
         "publish_date",
         "expiry_date",
         "body",
-        "slug",
         "comune_id",
-        "frazione_localita",
-        "photographers",
-        "authors",
-        "fotografie_corpo",
-        "tags"
+        "frazione_localita"
       ],
       "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
     },
@@ -6437,6 +6634,1147 @@
         "id"
       ],
       "policy": "b117a05a-331e-4cbb-940d-77fc406b50a0"
+    },
+    {
+      "collection": "pf_articoli_authors",
+      "action": "read",
+      "permissions": {
+        "owner": {
+          "status": {
+            "_eq": "published"
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_articoli_photographers",
+      "action": "read",
+      "permissions": {
+        "owner": {
+          "status": {
+            "_eq": "published"
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_articoli_tags",
+      "action": "read",
+      "permissions": {
+        "owner": {
+          "status": {
+            "_eq": "published"
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_articoli_fotografie_corpo",
+      "action": "read",
+      "permissions": {
+        "owner": {
+          "status": {
+            "_eq": "published"
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_autori",
+      "action": "read",
+      "permissions": {},
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "label"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_fotografi",
+      "action": "read",
+      "permissions": {},
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "label"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_tag",
+      "action": "read",
+      "permissions": {},
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "label"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_comuni",
+      "action": "read",
+      "permissions": {},
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "slug",
+        "published",
+        "subtitle",
+        "posizione",
+        "stemma",
+        "hero_image",
+        "stemma_autore",
+        "stemma_provenienza",
+        "stemma_url_provenienza",
+        "stemma_url_originale",
+        "stemma_licenza",
+        "stemma_url_licenza",
+        "stemma_modifiche",
+        "stemma_note"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_luoghi",
+      "action": "read",
+      "permissions": {
+        "published": {
+          "_eq": true
+        },
+        "comune_id": {
+          "published": {
+            "_eq": true
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "slug",
+        "comune_id",
+        "published",
+        "description",
+        "cover",
+        "hero_image"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_luoghi_articoli",
+      "action": "read",
+      "permissions": {
+        "published": {
+          "_eq": true
+        },
+        "owner": {
+          "published": {
+            "_eq": true
+          },
+          "comune_id": {
+            "published": {
+              "_eq": true
+            }
+          }
+        },
+        "item": {
+          "status": {
+            "_eq": "published"
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort",
+        "published"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_gallerie",
+      "action": "read",
+      "permissions": {
+        "published": {
+          "_eq": true
+        },
+        "luogo_id": {
+          "published": {
+            "_eq": true
+          },
+          "comune_id": {
+            "published": {
+              "_eq": true
+            }
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "slug",
+        "published",
+        "description",
+        "luogo_id",
+        "credits"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_gallerie_fotografie",
+      "action": "read",
+      "permissions": {
+        "owner": {
+          "published": {
+            "_eq": true
+          },
+          "luogo_id": {
+            "published": {
+              "_eq": true
+            },
+            "comune_id": {
+              "published": {
+                "_eq": true
+              }
+            }
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort",
+        "alt",
+        "caption",
+        "credits",
+        "author",
+        "thumbnail"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_video",
+      "action": "read",
+      "permissions": {
+        "published": {
+          "_eq": true
+        },
+        "luogo_id": {
+          "published": {
+            "_eq": true
+          },
+          "comune_id": {
+            "published": {
+              "_eq": true
+            }
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "published",
+        "description",
+        "luogo_id",
+        "url"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_fonti",
+      "action": "read",
+      "permissions": {
+        "published": {
+          "_eq": true
+        },
+        "luogo_id": {
+          "published": {
+            "_eq": true
+          },
+          "comune_id": {
+            "published": {
+              "_eq": true
+            }
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "published",
+        "description",
+        "luogo_id",
+        "url"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_fotografie",
+      "action": "read",
+      "permissions": {
+        "_or": [
+          {
+            "$FOLLOW(pf_articoli, hero_image)": {
+              "status": {
+                "_eq": "published"
+              }
+            }
+          },
+          {
+            "$FOLLOW(pf_articoli, thumbnail)": {
+              "status": {
+                "_eq": "published"
+              }
+            }
+          },
+          {
+            "$FOLLOW(pf_articoli_fotografie_corpo, item)": {
+              "owner": {
+                "status": {
+                  "_eq": "published"
+                }
+              }
+            }
+          },
+          {
+            "$FOLLOW(pf_hero, fotografia)": {
+              "published": {
+                "_eq": true
+              }
+            }
+          },
+          {
+            "$FOLLOW(pf_comuni, hero_image)": {
+              "published": {
+                "_eq": true
+              }
+            }
+          },
+          {
+            "$FOLLOW(pf_luoghi, cover)": {
+              "published": {
+                "_eq": true
+              },
+              "comune_id": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            }
+          },
+          {
+            "$FOLLOW(pf_luoghi, hero_image)": {
+              "published": {
+                "_eq": true
+              },
+              "comune_id": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            }
+          },
+          {
+            "$FOLLOW(pf_gallerie_fotografie, item)": {
+              "owner": {
+                "published": {
+                  "_eq": true
+                },
+                "luogo_id": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "comune_id": {
+                    "published": {
+                      "_eq": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$FOLLOW(pf_gallerie_fotografie, thumbnail)": {
+              "owner": {
+                "published": {
+                  "_eq": true
+                },
+                "luogo_id": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "comune_id": {
+                    "published": {
+                      "_eq": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "file",
+        "alt",
+        "caption",
+        "credits",
+        "photo_date",
+        "comune_id",
+        "luogo_id"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_fotografie_comuni",
+      "action": "read",
+      "permissions": {
+        "owner": {
+          "_or": [
+            {
+              "$FOLLOW(pf_articoli, hero_image)": {
+                "status": {
+                  "_eq": "published"
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_articoli, thumbnail)": {
+                "status": {
+                  "_eq": "published"
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_articoli_fotografie_corpo, item)": {
+                "owner": {
+                  "status": {
+                    "_eq": "published"
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_hero, fotografia)": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_comuni, hero_image)": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_luoghi, cover)": {
+                "published": {
+                  "_eq": true
+                },
+                "comune_id": {
+                  "published": {
+                    "_eq": true
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_luoghi, hero_image)": {
+                "published": {
+                  "_eq": true
+                },
+                "comune_id": {
+                  "published": {
+                    "_eq": true
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_gallerie_fotografie, item)": {
+                "owner": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "luogo_id": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_gallerie_fotografie, thumbnail)": {
+                "owner": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "luogo_id": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_fotografie_luoghi",
+      "action": "read",
+      "permissions": {
+        "owner": {
+          "_or": [
+            {
+              "$FOLLOW(pf_articoli, hero_image)": {
+                "status": {
+                  "_eq": "published"
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_articoli, thumbnail)": {
+                "status": {
+                  "_eq": "published"
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_articoli_fotografie_corpo, item)": {
+                "owner": {
+                  "status": {
+                    "_eq": "published"
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_hero, fotografia)": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_comuni, hero_image)": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_luoghi, cover)": {
+                "published": {
+                  "_eq": true
+                },
+                "comune_id": {
+                  "published": {
+                    "_eq": true
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_luoghi, hero_image)": {
+                "published": {
+                  "_eq": true
+                },
+                "comune_id": {
+                  "published": {
+                    "_eq": true
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_gallerie_fotografie, item)": {
+                "owner": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "luogo_id": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_gallerie_fotografie, thumbnail)": {
+                "owner": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "luogo_id": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "item": {
+          "published": {
+            "_eq": true
+          },
+          "comune_id": {
+            "published": {
+              "_eq": true
+            }
+          }
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_fotografie_fotografi",
+      "action": "read",
+      "permissions": {
+        "owner": {
+          "_or": [
+            {
+              "$FOLLOW(pf_articoli, hero_image)": {
+                "status": {
+                  "_eq": "published"
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_articoli, thumbnail)": {
+                "status": {
+                  "_eq": "published"
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_articoli_fotografie_corpo, item)": {
+                "owner": {
+                  "status": {
+                    "_eq": "published"
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_hero, fotografia)": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_comuni, hero_image)": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_luoghi, cover)": {
+                "published": {
+                  "_eq": true
+                },
+                "comune_id": {
+                  "published": {
+                    "_eq": true
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_luoghi, hero_image)": {
+                "published": {
+                  "_eq": true
+                },
+                "comune_id": {
+                  "published": {
+                    "_eq": true
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_gallerie_fotografie, item)": {
+                "owner": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "luogo_id": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_gallerie_fotografie, thumbnail)": {
+                "owner": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "luogo_id": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_fotografie_tags",
+      "action": "read",
+      "permissions": {
+        "owner": {
+          "_or": [
+            {
+              "$FOLLOW(pf_articoli, hero_image)": {
+                "status": {
+                  "_eq": "published"
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_articoli, thumbnail)": {
+                "status": {
+                  "_eq": "published"
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_articoli_fotografie_corpo, item)": {
+                "owner": {
+                  "status": {
+                    "_eq": "published"
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_hero, fotografia)": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_comuni, hero_image)": {
+                "published": {
+                  "_eq": true
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_luoghi, cover)": {
+                "published": {
+                  "_eq": true
+                },
+                "comune_id": {
+                  "published": {
+                    "_eq": true
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_luoghi, hero_image)": {
+                "published": {
+                  "_eq": true
+                },
+                "comune_id": {
+                  "published": {
+                    "_eq": true
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_gallerie_fotografie, item)": {
+                "owner": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "luogo_id": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "$FOLLOW(pf_gallerie_fotografie, thumbnail)": {
+                "owner": {
+                  "published": {
+                    "_eq": true
+                  },
+                  "luogo_id": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "owner",
+        "item",
+        "sort"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_hero",
+      "action": "read",
+      "permissions": {
+        "published": {
+          "_eq": true
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "fotografia",
+        "caption",
+        "published"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_pagine",
+      "action": "read",
+      "permissions": {
+        "slug": {
+          "_in": [
+            "privacy",
+            "disclaimer",
+            "crediti"
+          ]
+        }
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "slug",
+        "body"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_home",
+      "action": "read",
+      "permissions": {},
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "about_title",
+        "contacts_title",
+        "about_paragraphs",
+        "contacts_paragraphs"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "pf_impostazioni",
+      "action": "read",
+      "permissions": {},
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "title",
+        "description",
+        "email",
+        "facebook",
+        "instagram",
+        "youtube"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
+    },
+    {
+      "collection": "directus_files",
+      "action": "read",
+      "permissions": {
+        "_or": [
+          {
+            "$FOLLOW(pf_fotografie, file)": {
+              "_or": [
+                {
+                  "$FOLLOW(pf_articoli, hero_image)": {
+                    "status": {
+                      "_eq": "published"
+                    }
+                  }
+                },
+                {
+                  "$FOLLOW(pf_articoli, thumbnail)": {
+                    "status": {
+                      "_eq": "published"
+                    }
+                  }
+                },
+                {
+                  "$FOLLOW(pf_articoli_fotografie_corpo, item)": {
+                    "owner": {
+                      "status": {
+                        "_eq": "published"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$FOLLOW(pf_hero, fotografia)": {
+                    "published": {
+                      "_eq": true
+                    }
+                  }
+                },
+                {
+                  "$FOLLOW(pf_comuni, hero_image)": {
+                    "published": {
+                      "_eq": true
+                    }
+                  }
+                },
+                {
+                  "$FOLLOW(pf_luoghi, cover)": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                },
+                {
+                  "$FOLLOW(pf_luoghi, hero_image)": {
+                    "published": {
+                      "_eq": true
+                    },
+                    "comune_id": {
+                      "published": {
+                        "_eq": true
+                      }
+                    }
+                  }
+                },
+                {
+                  "$FOLLOW(pf_gallerie_fotografie, item)": {
+                    "owner": {
+                      "published": {
+                        "_eq": true
+                      },
+                      "luogo_id": {
+                        "published": {
+                          "_eq": true
+                        },
+                        "comune_id": {
+                          "published": {
+                            "_eq": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "$FOLLOW(pf_gallerie_fotografie, thumbnail)": {
+                    "owner": {
+                      "published": {
+                        "_eq": true
+                      },
+                      "luogo_id": {
+                        "published": {
+                          "_eq": true
+                        },
+                        "comune_id": {
+                          "published": {
+                            "_eq": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "$FOLLOW(pf_comuni, stemma)": {
+              "published": {
+                "_eq": true
+              }
+            }
+          }
+        ]
+      },
+      "validation": null,
+      "presets": null,
+      "fields": [
+        "id",
+        "filename_download",
+        "type",
+        "width",
+        "height",
+        "filesize",
+        "modified_on"
+      ],
+      "policy": "98f73f1f-96e0-48ef-8621-4aa86120281e"
     }
   ],
   "access": [
@@ -7270,6 +8608,44 @@
       "filter": null,
       "icon": "bookmark",
       "color": null
+    },
+    {
+      "binding": "account_1",
+      "bookmark": null,
+      "role": null,
+      "collection": "directus_users",
+      "search": null,
+      "layout": "tabular",
+      "layout_query": {
+        "tabular": {
+          "sort": [
+            "email"
+          ],
+          "fields": [
+            "avatar",
+            "first_name",
+            "last_name",
+            "email",
+            "role"
+          ],
+          "page": 1
+        }
+      },
+      "layout_options": {
+        "tabular": {
+          "widths": {
+            "avatar": 36,
+            "first_name": 200,
+            "last_name": 200,
+            "email": 300,
+            "role": 200
+          }
+        }
+      },
+      "refresh_interval": null,
+      "filter": null,
+      "icon": "bookmark",
+      "color": null
     }
   ],
   "folders": [
@@ -7987,6 +9363,7 @@
     "ai_translation_glossary": null,
     "ai_translation_style_guide": null
   },
+  "pending_extensions": [],
   "extensions": [
     {
       "folder": "searchable-m2o-dropdown",
@@ -8008,6 +9385,16 @@
       "version": "1.0.0",
       "enabled": true,
       "sha256": "c91d8f62b72814e40c832ef5820a0deb909b4c20e41beaffc7ffeff5f22d1f87"
+    },
+    {
+      "folder": "github-publisher",
+      "name": "directus-extension-github-publisher",
+      "version": "1.0.0",
+      "enabled": true,
+      "sha256": {
+        "app": "9d87471f0bce4407ea6b4ca6bf2218ba39aafd06e96175e85bff70af4aabeafc",
+        "api": "8ae3e3c99c4b0c1cc273c7274618323b598895df26618325223e260f18bc07a8"
+      }
     }
   ]
 }

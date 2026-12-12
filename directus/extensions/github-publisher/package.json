@@ -1,0 +1,36 @@
+{
+  "name": "directus-extension-github-publisher",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "directus-extension build",
+    "test": "node --test ../src/github-publisher/*.test.mjs",
+    "export": "node ../src/github-publisher/cli.mjs export",
+    "configure": "node ../src/github-publisher/cli.mjs configure",
+    "flows": "node ../src/github-publisher/flows.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "version": "1.0.0",
+  "files": [
+    "dist"
+  ],
+  "directus:extension": {
+    "type": "operation",
+    "path": {
+      "app": "dist/app.js",
+      "api": "dist/api.js"
+    },
+    "source": {
+      "app": "../src/github-publisher/app.js",
+      "api": "../src/github-publisher/operation.js"
+    },
+    "host": "^12.7.0"
+  }
+}

@@ -1,0 +1,10 @@
+---
+import Photo from './Photo.astro';
+import{town,dateLabel,articleUrl,fallbackPhoto,type Article}from'../lib/data';
+interface Props{article:Article;}
+const{article:a}=Astro.props;const t=town(a.data.municipalityId);
+---
+<article class="post-preview" data-luogo={t.title} data-periodo={a.data.date.toISOString().slice(0,7)}>
+<a href={articleUrl(a)} tabindex="-1" aria-label={a.data.title}><Photo id={a.data.thumbnail??a.data.hero??fallbackPhoto} class="post-thumbnail"/></a>
+<div class="post-content"><p class="post-meta"><time datetime={a.data.date.toISOString().slice(0,10)}>{dateLabel(a.data.date)}</time></p><h2><a href={articleUrl(a)}>{a.data.title}</a></h2><p class="post-excerpt">{a.data.description}</p></div>
+</article>

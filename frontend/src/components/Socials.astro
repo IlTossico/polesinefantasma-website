@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import {catalog}from'../lib/data';
+const{circles=false,email=false,rss=false}=Astro.props;
+const s=catalog.settings;
+const items=[...(email&&s.email?[{name:'email',url:'mailto:'+s.email,label:'Scrivi a '+s.email}]:[]),...['facebook','instagram',...(email?['youtube']:[])].flatMap(name=>{const url=s[name as 'facebook'];return url?[{name,url,label:catalog.settings.title+' su '+name}]:[]}),...(rss?[{name:'rss',url:'/articoli/index.xml',label:'Feed RSS degli articoli'}]:[])];
+---
+{items.map(item=><a class={circles?'social-circle':'icon-button'} href={item.url} aria-label={item.label}><Icon name={item.name}/></a>)}

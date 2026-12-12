@@ -1,0 +1,939 @@
+{
+  "format": 2,
+  "routes": {
+    "2ce74c5a-b17d-5dae-9845-4607ce9a5be9": "/articoli/demo-06/",
+    "2dfb0631-6500-512a-a77c-1b623bd45db9": "/articoli/demo-05/",
+    "36ddf359-f186-5aff-b702-af60f427e4b0": "/articoli/test_pages_cms/",
+    "43a9eafb-71b6-5870-952d-4c5a4a4dcabe": "/articoli/demo-01/",
+    "81dd15a7-adf0-59cd-8c37-c47046423fc8": "/articoli/demo-03/",
+    "d896b493-5857-52f9-9353-96b81d8c3d9d": "/articoli/demo-04/",
+    "f94a7531-01a0-5c13-844f-f0fa1b36a2e8": "/articoli/demo-02/",
+    "00c3905e-38eb-5835-99bc-175776852647": "/esplora/porto-viro/",
+    "ab3e662d-227b-5945-8a11-ebc92d6eb2e4": "/esplora/porto-viro/ex-centro-commerciale-prisma/",
+    "1bd81bd9-48e0-5882-ac42-236c292bc130": "/esplora/adria/",
+    "353b0923-4831-5b4f-90d3-31537b2d24c4": "/esplora/adria/test-pages-cms/",
+    "103fe188-e726-5a38-a61b-1f516b11d152": "/esplora/adria/test-pages-cms/fotografie-test-pages-cms/",
+    "ef13d300-8fc3-562d-b211-505c9a6cc2a8": "/esplora/adria/ciabatta/",
+    "80bc60a0-1455-5980-a279-ddb3e53796d8": "/esplora/porto-tolle/",
+    "37b19b79-ba3e-5a88-9688-d98b66a62d7f": "/esplora/porto-tolle/demo-05/",
+    "4d7e2f09-b622-5d23-9fa5-fa49013acef0": "/esplora/porto-tolle/demo-05/fotografie-demo-05/",
+    "bba6d41a-d3b1-5348-a995-38315e2759a3": "/esplora/rovigo/",
+    "8811d753-2e04-5ee0-994d-4c2a9e1370e5": "/esplora/rovigo/test3/",
+    "96d70915-3927-5b93-9d71-9982bd46f84c": "/esplora/rovigo/test2/",
+    "c4932bc4-d979-5cc2-bccc-ebc86c6e1018": "/esplora/rovigo/test1/",
+    "d640aaae-51fa-5c1f-a7bf-a11b4ad67d2f": "/esplora/rovigo/demo-02/",
+    "52232e38-1687-5fad-aaf8-fdbf338a9a90": "/esplora/rovigo/demo-02/fotografie-demo-02/",
+    "f205c3a4-560c-5aa0-850a-5e2000be056b": "/esplora/rovigo/fabbris/",
+    "29ff4a69-a2d3-50d2-96d4-3cc996a49683": "/esplora/rovigo/fabbris/fotografie-fabbris/",
+    "c7625523-e3fb-54d0-ac67-8b158e6662ca": "/esplora/cavarzere/",
+    "2a987a2c-25a5-5d33-8dde-260a91004439": "/esplora/cavarzere/demo-06/",
+    "7ba39725-e0fe-50e9-b079-70d709eed3f4": "/esplora/cavarzere/demo-06/fotografie-demo-06/",
+    "ec1a4ffe-23ae-5bcc-89d6-d3ea8742a7b5": "/esplora/papozze/",
+    "f807c64b-2447-52d2-9cc6-f80165c9a426": "/esplora/papozze/demo-03/",
+    "558ea355-58eb-5513-b3cd-c891b1ad6ad2": "/esplora/papozze/demo-03/fotografie-demo-03/",
+    "f0e48b89-2389-5d69-ac9f-f45428aa3e1c": "/esplora/badia-polesine/",
+    "0ae0247a-74cd-5b18-8f6e-fd16044384e8": "/esplora/badia-polesine/demo-04/",
+    "fa89ce56-6175-5bd0-a17b-423eb6c1fbac": "/esplora/badia-polesine/demo-04/fotografie-demo-04/"
+  },
+  "images": {
+    "88cbd3166984af8f9ea5c07d9b7fcefb2c7fcc6705f9c99f90376974b660750b": {
+      "path": "articoli/demo-01/f1.webp",
+      "category": "articoli",
+      "ownerId": "43a9eafb-71b6-5870-952d-4c5a4a4dcabe",
+      "sourceId": "b67c5abc-3e85-5a88-be9e-5b1907034ab4"
+    },
+    "2f498e49e408f672a94ea9e447704548f5ba794f267ca9beeab9d45ba8cbfcb1": {
+      "path": "articoli/demo-01/f2.webp",
+      "category": "articoli",
+      "ownerId": "43a9eafb-71b6-5870-952d-4c5a4a4dcabe",
+      "sourceId": "daad2de3-fe24-5ad7-b69f-66b35c65396a"
+    },
+    "85677e207d88ce966f955f587b6cb9fd2745e9f43e8a8a74a2c919d3b53eeabd": {
+      "path": "articoli/demo-01/f3.webp",
+      "category": "articoli",
+      "ownerId": "43a9eafb-71b6-5870-952d-4c5a4a4dcabe",
+      "sourceId": "c0fd8f11-6fd4-5eb7-919b-177612ff3678"
+    },
+    "974b9103225566a6b500a74175e732959b57347e8a6ebcfcf543d1ebbdca7eb1": {
+      "path": "articoli/demo-02/img-1109.webp",
+      "category": "articoli",
+      "ownerId": "f94a7531-01a0-5c13-844f-f0fa1b36a2e8",
+      "sourceId": "d6638603-c20c-523a-921c-89b37ca6cc09"
+    },
+    "04adf3f540754c7413cfa95723fdac4c90442c104d6923c42e531c37ca6b39c6": {
+      "path": "articoli/demo-03/dji-0947.webp",
+      "category": "articoli",
+      "ownerId": "81dd15a7-adf0-59cd-8c37-c47046423fc8",
+      "sourceId": "c66df646-62a7-5d5c-b511-4c2ffaf38017"
+    },
+    "a519ba981831c1b0991ee6f33bc4f6d510032d6b47e25fe30b4d05ec1d7a6470": {
+      "path": "articoli/demo-04/dsc8502.webp",
+      "category": "articoli",
+      "ownerId": "d896b493-5857-52f9-9353-96b81d8c3d9d",
+      "sourceId": "866dfa87-a17b-5543-b8fd-37ccc8d6d22c"
+    },
+    "0ac89fce4c3a913059c276bccb70cc5e27e57949d506e3acd1706eabdec5a2d3": {
+      "path": "articoli/demo-05/mg-0067-migliorato-nr.webp",
+      "category": "articoli",
+      "ownerId": "2dfb0631-6500-512a-a77c-1b623bd45db9",
+      "sourceId": "d0004c55-e6b6-5c60-b8c1-37f6e6c58913"
+    },
+    "850ab090502350225f0d6a873eb9548a335c9637f0d6cf3bec9620c1eab3aed1": {
+      "path": "articoli/demo-06/dji-0973-copia.webp",
+      "category": "articoli",
+      "ownerId": "2ce74c5a-b17d-5dae-9845-4607ce9a5be9",
+      "sourceId": "bb6e6013-6c21-5ec5-8024-13a06c60e052"
+    },
+    "0561c10850d8f3a389ac16322ec42e99a0e20c89344051f55f3da0f009045876": {
+      "path": "articoli/test_pages_cms/volkswagen-golf-gti.webp",
+      "category": "articoli",
+      "ownerId": "36ddf359-f186-5aff-b702-af60f427e4b0",
+      "sourceId": "5c4e2be7-6d00-5f28-ab9b-a47b4596b34d"
+    },
+    "ac503b3b913d644259b9392ba3f0ebaaf206900b66952ff1847197980b9b9768": {
+      "path": "comuni/adria.svg",
+      "category": "comuni",
+      "ownerId": "1bd81bd9-48e0-5882-ac42-236c292bc130",
+      "sourceId": "d1b525f6-57ba-5c88-acc9-a7cfdcb78363"
+    },
+    "8c21bfac8f32ee7d2826e4e4ce254746a5711eb0ab869fd81b5ea50eb13d5ea8": {
+      "path": "comuni/ariano-nel-polesine.webp",
+      "category": "comuni",
+      "ownerId": "34982e9d-bfd1-5ae9-8245-3af93c7477cd",
+      "sourceId": "bbbeb082-89ff-59fa-80ac-c475f8b4077c"
+    },
+    "9255a301d17193f339f41268e145d359710557766b5010822ed34a905218ce18": {
+      "path": "comuni/arqua-polesine.webp",
+      "category": "comuni",
+      "ownerId": "4477e0ee-6633-5632-b691-689c0b5f6b10",
+      "sourceId": "50f92527-b4dd-56fa-a42e-cfa786e8ea4f"
+    },
+    "5ed68558f37285b155212ec565f81e1efbcd31d8774c1393c842f6eef9c8a0cf": {
+      "path": "comuni/badia-polesine.webp",
+      "category": "comuni",
+      "ownerId": "f0e48b89-2389-5d69-ac9f-f45428aa3e1c",
+      "sourceId": "cb70e7a1-7494-54f9-be1a-88668bed4a87"
+    },
+    "796c93e3a0673d806368cbcb227c42c6df49732636a3cb65e98a6f883cb36af3": {
+      "path": "comuni/bagnolo-di-po.webp",
+      "category": "comuni",
+      "ownerId": "f567666c-5a80-5c52-9dc0-2e523a879f33",
+      "sourceId": "68b91d4d-b918-5aba-83bb-c8eba1672535"
+    },
+    "1369d13f5cf8b431b97df4806bbe03110dab0556ac22ec4cb39cdf7fdeb70178": {
+      "path": "comuni/bergantino.webp",
+      "category": "comuni",
+      "ownerId": "53fc6c63-048d-5aaa-8044-e52befdc7115",
+      "sourceId": "00653ef3-f660-5fb9-a954-0476cae15e80"
+    },
+    "af9344b8b8dd8e2f03398058ee3a4900b41a21f995e979acdd108e68edadbd7e": {
+      "path": "comuni/bosaro.webp",
+      "category": "comuni",
+      "ownerId": "2b9fd971-a552-54ce-af7f-0aae1264631a",
+      "sourceId": "c5f05f0e-753f-55cb-8876-f73c6513d02c"
+    },
+    "22ccb94efc5e9d34f566bb83a2d4c26ca50a9fe3ba685310010cdadd7a41a3e4": {
+      "path": "comuni/calto.webp",
+      "category": "comuni",
+      "ownerId": "700b1526-fd3b-5d91-8899-148593e75422",
+      "sourceId": "07afa861-8537-5d82-926c-076e38d153ab"
+    },
+    "d6711287bec907193b557729f19a39991923979c5aa8fb8f0968a8919aea58fd": {
+      "path": "comuni/canaro.webp",
+      "category": "comuni",
+      "ownerId": "531e89e9-3be6-594d-ab9c-9d9101462271",
+      "sourceId": "822a8131-ce92-544b-a710-e03b918ef417"
+    },
+    "6e5a5f188794169cddd7a376d09c5f44efb1d9d4a27128d29a64908060305ad8": {
+      "path": "comuni/canda.webp",
+      "category": "comuni",
+      "ownerId": "4e6f9769-570a-581f-8461-2a25e662d993",
+      "sourceId": "deb64fc7-0173-583f-ba3a-a89f901ae8b9"
+    },
+    "f52aac6440137bf4f6da7aaf860f5cb16a23503b1e24ec788b3690c348856e86": {
+      "path": "comuni/castelguglielmo.webp",
+      "category": "comuni",
+      "ownerId": "2c3effa5-162f-50c2-9c4f-781ae7d97cc8",
+      "sourceId": "575b8002-0708-50c8-8d84-1e2cbc9a826a"
+    },
+    "35008361723a7d63b430fae27a4f859ce5410286e9c338c04f8bbb67ab788e48": {
+      "path": "comuni/castelmassa.webp",
+      "category": "comuni",
+      "ownerId": "acba8b84-94b9-5310-ac47-a4f67610d95b",
+      "sourceId": "67e91509-7a5d-571a-b4e8-afc899f8f2bf"
+    },
+    "49fb945e5e73de836fa27b0a6d188373d2d66063276dedb028ad0bf71bebd568": {
+      "path": "comuni/castelnovo-bariano.webp",
+      "category": "comuni",
+      "ownerId": "667c6a33-6b00-5e95-85ce-3d7de01b2e80",
+      "sourceId": "4b76abf7-4616-5fbc-88d9-5d1874aa7f32"
+    },
+    "aa80024c167a822d34bab6cae415f23070ef32ec17da208ccf16577a6e4119f3": {
+      "path": "comuni/cavarzere.svg",
+      "category": "comuni",
+      "ownerId": "c7625523-e3fb-54d0-ac67-8b158e6662ca",
+      "sourceId": "8debcc7a-6fc6-5b3d-91ea-202f6d76b2c4"
+    },
+    "a5146da7331726b24aa04d0111000b9d367e393a397eb921b7f46e4afaceec35": {
+      "path": "comuni/ceneselli.webp",
+      "category": "comuni",
+      "ownerId": "64388c4f-c02a-5905-b6bc-984c7ca775fd",
+      "sourceId": "79cc7799-0ee4-5f03-9eda-30f4425a7a11"
+    },
+    "8ef94006622d1462abc2cb23362c5d29875fdff3fd44b8c78457f8698f7ca439": {
+      "path": "comuni/ceregnano.webp",
+      "category": "comuni",
+      "ownerId": "b6485f99-e0ae-5277-8884-2485b8a5e67a",
+      "sourceId": "63d25a51-c6ef-56ae-8b46-37b8c2bea78f"
+    },
+    "2fa37d41f8abcdb0dce491ea47653d7a7199b691ea23a6375fb8c8670b389629": {
+      "path": "comuni/corbola.webp",
+      "category": "comuni",
+      "ownerId": "f5a2d6dc-375d-5a9e-a363-9e082f2cb62c",
+      "sourceId": "96542562-a7fa-5b40-bcf0-96035ea58a6b"
+    },
+    "76818c08af019d660fac3fc671cf273650d82cdb3ae0ccfec0ee6d3e7f7a5668": {
+      "path": "comuni/costa-di-rovigo.webp",
+      "category": "comuni",
+      "ownerId": "9089aa8f-de40-5b94-8931-716a53ee9c95",
+      "sourceId": "2f9a5225-bdc8-5c1d-a4d8-cf76a842147c"
+    },
+    "944b575958baeb614429c581f351053f4ef75eda13b547b51f3d279220951d53": {
+      "path": "comuni/crespino.webp",
+      "category": "comuni",
+      "ownerId": "cf95e48b-8b1b-50ce-82dd-eb9913d95f14",
+      "sourceId": "975abd8d-7697-53c1-98f7-f965ad0dc512"
+    },
+    "df4025ea77c796804c365f7bf30c14a619191624797ad30f08e2ebf68e7a9c76": {
+      "path": "comuni/ficarolo.webp",
+      "category": "comuni",
+      "ownerId": "22042985-be49-5904-bf41-4a6e2ce45d90",
+      "sourceId": "1ad532a2-0706-51ef-8f7f-c0d87ccdc472"
+    },
+    "0c3d6b232c72e46862ecfefd55cf69c8ae112cd4055b34cc42a7fbd6f7bf272e": {
+      "path": "comuni/fiesso-umbertiano.webp",
+      "category": "comuni",
+      "ownerId": "ac2c3453-bde6-5a5b-9b76-b4a3aa17c623",
+      "sourceId": "b20f5c2c-236f-5a46-bf1c-ad454c060146"
+    },
+    "60a456d66f5404ee9a94dc76a15854a7ca875aa4a08d1a4e265c1c91879dcdba": {
+      "path": "comuni/frassinelle-polesine.webp",
+      "category": "comuni",
+      "ownerId": "da88a06c-f7f4-5574-9e0a-421e60c15cb6",
+      "sourceId": "aef4af96-0d72-5896-9dfc-6be0da0171f9"
+    },
+    "f4d66b1b0bca33a5c2c66615c1b3c89fe116cb621056af09479b60e2d5991425": {
+      "path": "comuni/fratta-polesine.webp",
+      "category": "comuni",
+      "ownerId": "86817378-adce-57d4-8747-8dd975a4045c",
+      "sourceId": "cf0c0dce-0b68-562e-8c5f-f93c3b676d20"
+    },
+    "ce00d76e62f85dff2563523cb662a1b44b61ac05b419a90cbe823362edcfc8ff": {
+      "path": "comuni/gaiba.webp",
+      "category": "comuni",
+      "ownerId": "b728fcc4-fb5a-5651-8631-4fd838229d4d",
+      "sourceId": "ce4e743c-e633-53d1-b5ec-1e594003d2ea"
+    },
+    "94ffddad4c756ef7272e43bcd0bf2120a9f55e8cc61a912fae4895ae1663ce38": {
+      "path": "comuni/gavello.webp",
+      "category": "comuni",
+      "ownerId": "24a17a97-ac7e-5658-b502-cc05ba7d13c5",
+      "sourceId": "6abb6cbd-872d-56d1-89ac-58680e3d1d3e"
+    },
+    "801b3926db0481c7759860791564f280f511c8922f331f6dfa0a411102d7e5f8": {
+      "path": "comuni/giacciano-con-baruchella.webp",
+      "category": "comuni",
+      "ownerId": "626f0d1a-ed82-5b56-a344-ff33e51f1983",
+      "sourceId": "0168396b-0e0b-58f1-be7f-282192557216"
+    },
+    "53cbbb54faf9bdd591c599eece4343ddb39975aa9a44236e0f6cfbb39c9aef8e": {
+      "path": "comuni/guarda-veneta.webp",
+      "category": "comuni",
+      "ownerId": "292f373b-170c-5525-b508-ba9d746ac36f",
+      "sourceId": "5c57a5cc-b750-5fda-90b7-2382f7848d01"
+    },
+    "12fddd873e053d70c62e10650197b66ec12128b7fe478941d9b296f954182b42": {
+      "path": "comuni/lendinara.webp",
+      "category": "comuni",
+      "ownerId": "37def7b4-f62b-5734-ae1d-da760d526e5c",
+      "sourceId": "a37479b0-b694-5d7e-a9b8-37c0238c6d7a"
+    },
+    "e26e2f2bbdc196d7a983e53334e2182bdbfb0ae18a2634164cae29eba32ee8f2": {
+      "path": "comuni/loreo.webp",
+      "category": "comuni",
+      "ownerId": "edcaeae8-3d8f-556f-9944-f31e4be0b722",
+      "sourceId": "9572f193-f026-5f4a-9075-405d49d67026"
+    },
+    "7241e59b657b1f3a4dcac38ca7d74d221f2b54ba1d77593daca55b8a48485ebc": {
+      "path": "comuni/lusia.webp",
+      "category": "comuni",
+      "ownerId": "1ef56324-08cc-5216-ab4a-45bf2105fac0",
+      "sourceId": "e883c7ff-05fb-552c-949c-cf3ee73ebf56"
+    },
+    "7cd22510b4b6329dd41cda99e029ea773c32812659810ab057f38fc7e1c844ba": {
+      "path": "comuni/melara.webp",
+      "category": "comuni",
+      "ownerId": "d5702d52-c2ef-523e-a24c-19d4d5030123",
+      "sourceId": "8f3cc1a0-42cf-551c-af15-8ffe41a09de8"
+    },
+    "8789fb538fb66d12a2c44f1cea9a62d439bf5b611a59af264e7bde4f8eb1173b": {
+      "path": "comuni/occhiobello.webp",
+      "category": "comuni",
+      "ownerId": "3a703eeb-ebc8-51f0-9056-d28bd3d1b102",
+      "sourceId": "fcf9c0b5-0c8e-5e08-9433-65784961ba3b"
+    },
+    "47a74754a346f53b2b87cef6b34c79523cd8bffb38219608e94a0abfb2eefae3": {
+      "path": "comuni/papozze.webp",
+      "category": "comuni",
+      "ownerId": "ec1a4ffe-23ae-5bcc-89d6-d3ea8742a7b5",
+      "sourceId": "2ee473ad-0e0a-54b5-922b-ec66c5c82789"
+    },
+    "356d520073333caa591cb05165f711c14558be26fad2556da86bc3ee17f39e02": {
+      "path": "comuni/pettorazza-grimani.webp",
+      "category": "comuni",
+      "ownerId": "7431f686-f437-55bf-adbe-0a2d67646dba",
+      "sourceId": "450e4620-8910-5701-94f4-66fee3b6efa8"
+    },
+    "27b2c2c116a5b721fe9e9c6de551c279161eb3b22cd86b533de11a28d93baf39": {
+      "path": "comuni/pincara.webp",
+      "category": "comuni",
+      "ownerId": "5b9b0b9f-4932-5ef1-9711-caae08fab552",
+      "sourceId": "56ab2cb9-7013-5ef0-b344-68a21a923ca9"
+    },
+    "ddd1721e0b2aac16ebf57447c6e60f305fc70433b68a40b95b5cc47f202c13b2": {
+      "path": "comuni/polesella.webp",
+      "category": "comuni",
+      "ownerId": "61357b68-3245-561f-8f0d-0e4a66eb1f8b",
+      "sourceId": "5648e628-c60b-5802-9e9d-8feac3f25b27"
+    },
+    "49bdf9e357d3ffe1e9e93984f601b1887863e43726cb9518951f14f6220a0862": {
+      "path": "comuni/pontecchio-polesine.webp",
+      "category": "comuni",
+      "ownerId": "797a26fd-c9c6-59f6-8c09-df92b1870bb5",
+      "sourceId": "08c0659c-fdd6-5140-883c-4e485d5323b0"
+    },
+    "a1938abe377eb9b2e6051630c5700a1192c956d7ca95398c333886ced19fe89b": {
+      "path": "comuni/porto-tolle.webp",
+      "category": "comuni",
+      "ownerId": "80bc60a0-1455-5980-a279-ddb3e53796d8",
+      "sourceId": "2114b74c-11e9-56ad-94e9-0742f561afd7"
+    },
+    "0e5b50231d3499991dc49ec92ee4c623c4d5cbd5fd32a5f3e751cb78fd6120e1": {
+      "path": "comuni/porto-viro.webp",
+      "category": "comuni",
+      "ownerId": "00c3905e-38eb-5835-99bc-175776852647",
+      "sourceId": "691bcf75-76de-52e4-b7f4-dbb08869ed4d"
+    },
+    "6795d133375f05a0b1daee3c9462e3f1b301a6db3736e74ee24ec5aba3b0fd78": {
+      "path": "comuni/rosolina.webp",
+      "category": "comuni",
+      "ownerId": "90087215-3dc4-5863-a3b2-f481705c3bfd",
+      "sourceId": "5b083bc6-63f5-5f1b-9b31-51a5bee49a3b"
+    },
+    "79c97e29e0e944a1093fb80bde49c7298042a68e52e66dc6b44eead0cc164d05": {
+      "path": "comuni/rovigo.svg",
+      "category": "comuni",
+      "ownerId": "bba6d41a-d3b1-5348-a995-38315e2759a3",
+      "sourceId": "5685a006-1d77-5c88-9be1-f006997782e5"
+    },
+    "2c4ae04b7ac32f804af6b87a8554d6fc695d84354ab3b26b90531df8ca80a143": {
+      "path": "comuni/salara.webp",
+      "category": "comuni",
+      "ownerId": "5078bc51-2922-5616-80dd-7b7b99055845",
+      "sourceId": "4c796aa1-71c0-5abc-a579-56a29c59a53e"
+    },
+    "a7e89b19e937e4ae42938adce4997fa705df4c72d0db016c50145b1e34eafcea": {
+      "path": "comuni/san-bellino.webp",
+      "category": "comuni",
+      "ownerId": "87813b7f-dbea-5cd0-8c9b-c160b634b964",
+      "sourceId": "1334ae70-3d04-5372-9fbf-fcc9f7051a87"
+    },
+    "d465c31373109a93ac595d112a115f4d52d960e91f00e1c719d217c98117f3dc": {
+      "path": "comuni/san-martino-di-venezze.webp",
+      "category": "comuni",
+      "ownerId": "6062713a-762c-50ef-8071-d42c4c4c1735",
+      "sourceId": "0269fe07-895b-5b34-b82b-dab2f8d17152"
+    },
+    "24b7148b8c94969ff15b189ada94924601beb482cdc39d30c402c56b8dc60213": {
+      "path": "comuni/stienta.webp",
+      "category": "comuni",
+      "ownerId": "25a02f0d-e660-5670-b0b8-b56018127b8a",
+      "sourceId": "ebfc989f-eabb-517f-acc1-cb27eddc2c54"
+    },
+    "94aaee954956ce18571ab91b4bd0850686255ecc6c826508a3536bf5e1286c47": {
+      "path": "comuni/taglio-di-po.webp",
+      "category": "comuni",
+      "ownerId": "dfc2e8b8-b674-57c9-b5d9-dac0bbf1cf8a",
+      "sourceId": "08f3cc87-573d-56f4-b146-9103cef0324c"
+    },
+    "c9a1f3afa621b7331f9b9b21c9633113036fe31fe3b936047f83ce8253707d02": {
+      "path": "comuni/trecenta.webp",
+      "category": "comuni",
+      "ownerId": "66f92399-0b80-571e-983d-348b8fdca36e",
+      "sourceId": "f215c550-bbc6-55e4-9a69-5ba7d3a4a79d"
+    },
+    "f4bf6734c88089fc673bc1d3f70c7367c70e9170a163f34c9376d363112c0aba": {
+      "path": "comuni/villadose.webp",
+      "category": "comuni",
+      "ownerId": "aa0e18be-84c1-5813-a3cd-77f030c304ba",
+      "sourceId": "7dc09063-82ea-515c-9f07-13d60375d972"
+    },
+    "4d3861b10dffc580fdccd13f82e1076a6f91deb8a880960c4cfbfac3b9ff7212": {
+      "path": "comuni/villamarzana.webp",
+      "category": "comuni",
+      "ownerId": "2e197192-b821-5887-95c9-7b7499aea946",
+      "sourceId": "9bc1fc3d-0499-57df-93c3-68457ac0b662"
+    },
+    "3aa349264401e2de763d77c7ad7e47db99b340cbba654402746b3cba662cd84b": {
+      "path": "comuni/villanova-del-ghebbo.webp",
+      "category": "comuni",
+      "ownerId": "c3d424e1-81cf-56d9-9bd0-11e64394be51",
+      "sourceId": "37df2680-dbc8-551f-82fd-02c36b4f4a69"
+    },
+    "3626f51b6cd78781b40ed0ca33373df7b63fc618803763625162e2ed63b4a074": {
+      "path": "comuni/villanova-marchesana.webp",
+      "category": "comuni",
+      "ownerId": "a6e0dab5-df61-58e9-a344-fa05ac766ccd",
+      "sourceId": "3e86ec5f-1409-53fa-b863-49a1cc6cd9a8"
+    },
+    "e554274055b8ecd6299583f9a7372382c71613d56c3e6666a54d1eafc1124683": {
+      "path": "hero/01.webp",
+      "category": "hero",
+      "ownerId": "0c8a22a9-3ff9-5d98-a6cd-66f66636b749",
+      "sourceId": "92f5dd78-b8a0-5ebc-9ece-e688a98e8077"
+    },
+    "fb493b5b53f1867a887f8aea51a25b77555e9ff925ba21ffa2f62cca88ffeb33": {
+      "path": "hero/background.webp",
+      "category": "hero",
+      "ownerId": "43fc3a41-2930-5aec-b882-9e434c1e3f3f",
+      "sourceId": "4cf44b46-62b6-5810-86e5-eb439f7e05bc"
+    },
+    "1bc0012f8cab36c9729e984c7c658c8999f893fb40c594a5d507052b42b278a6": {
+      "path": "video/video-miniatura.webp",
+      "category": "video",
+      "ownerId": "e92da2fd-5a59-59ea-b231-f4940affa157",
+      "sourceId": "e92da2fd-5a59-59ea-b231-f4940affa157"
+    }
+  },
+  "media": {
+    "833e9820fa874ad51b8b3d0d018b34c8132a7cb51b161f4883365cf43f50670c": {
+      "name": "articoli/demo-01/f3.webp",
+      "sha256": "85677e207d88ce966f955f587b6cb9fd2745e9f43e8a8a74a2c919d3b53eeabd",
+      "width": 2048,
+      "height": 1535,
+      "type": "image/webp"
+    },
+    "9fe56ca15c3615c2c4e15a657ceb2a45176efb14f28047537197fe3de1bf5abb": {
+      "name": "articoli/demo-05/mg-0067-migliorato-nr.webp",
+      "sha256": "0ac89fce4c3a913059c276bccb70cc5e27e57949d506e3acd1706eabdec5a2d3",
+      "width": 2560,
+      "height": 1707,
+      "type": "image/webp"
+    },
+    "c93c82292f07f36c4e4e3153593c99c29f43572c6462f43c313845dc4496cb06": {
+      "name": "articoli/demo-04/dsc8502.webp",
+      "sha256": "a519ba981831c1b0991ee6f33bc4f6d510032d6b47e25fe30b4d05ec1d7a6470",
+      "width": 2560,
+      "height": 1695,
+      "type": "image/webp"
+    },
+    "c6576eef0d4b4bca0795481d97e04ead057c92209391b41912138ee0334ee2bd": {
+      "name": "articoli/demo-03/dji-0947.webp",
+      "sha256": "04adf3f540754c7413cfa95723fdac4c90442c104d6923c42e531c37ca6b39c6",
+      "width": 2560,
+      "height": 1919,
+      "type": "image/webp"
+    },
+    "130df5b32b15fd0d631b24314b4c49e4b0f2a05c5b81c287efaaf095c9c6e689": {
+      "name": "articoli/demo-01/f1.webp",
+      "sha256": "88cbd3166984af8f9ea5c07d9b7fcefb2c7fcc6705f9c99f90376974b660750b",
+      "width": 2048,
+      "height": 1365,
+      "type": "image/webp"
+    },
+    "8d1fef691aa756b46c143afbbf1a2c5d054f11a09d2838f6014ad6b8ba37d4fe": {
+      "name": "articoli/demo-02/img-1109.webp",
+      "sha256": "974b9103225566a6b500a74175e732959b57347e8a6ebcfcf543d1ebbdca7eb1",
+      "width": 2560,
+      "height": 1707,
+      "type": "image/webp"
+    },
+    "a796acdf3fa5b997efa97d41ef8a6edc2c7f968cd39146601cbb647169b91e0d": {
+      "name": "articoli/test_pages_cms/volkswagen-golf-gti.webp",
+      "sha256": "0561c10850d8f3a389ac16322ec42e99a0e20c89344051f55f3da0f009045876",
+      "width": 1448,
+      "height": 1086,
+      "type": "image/webp"
+    },
+    "45d295c82290f674ab657d9220bb4742418c9e7033a30f4bbc341c5a595a223d": {
+      "name": "articoli/demo-06/dji-0973-copia.webp",
+      "sha256": "850ab090502350225f0d6a873eb9548a335c9637f0d6cf3bec9620c1eab3aed1",
+      "width": 2560,
+      "height": 1695,
+      "type": "image/webp"
+    },
+    "437816d28b4d14899c4240bef1ee3c1c16db0a584aaf8a6e9985fca9ce980600": {
+      "name": "hero/01.webp",
+      "sha256": "e554274055b8ecd6299583f9a7372382c71613d56c3e6666a54d1eafc1124683",
+      "width": 2560,
+      "height": 1707,
+      "type": "image/webp"
+    },
+    "f0100ff37b9fba84642343f810841ae703cf3d993d128f7c4649e2df3cfbb59e": {
+      "name": "hero/background.webp",
+      "sha256": "fb493b5b53f1867a887f8aea51a25b77555e9ff925ba21ffa2f62cca88ffeb33",
+      "width": 2560,
+      "height": 1608,
+      "type": "image/webp"
+    },
+    "1601ab307cd3826818b6a3ec4f6f720cf675ed387ef8113853f7d9f790adb747": {
+      "name": "articoli/demo-01/f2.webp",
+      "sha256": "2f498e49e408f672a94ea9e447704548f5ba794f267ca9beeab9d45ba8cbfcb1",
+      "width": 2048,
+      "height": 1356,
+      "type": "image/webp"
+    },
+    "09433df25ffb6831d16b9595462bfb29e98f7c40f79e2f4f4ba222c4f6222b8a": {
+      "name": "comuni/porto-viro.webp",
+      "sha256": "0e5b50231d3499991dc49ec92ee4c623c4d5cbd5fd32a5f3e751cb78fd6120e1",
+      "width": 310,
+      "height": 487,
+      "type": "image/webp"
+    },
+    "b0db8d70477d98ec0c1ccc01a2678ef491d347646e9e796cb670e0b46176eaae": {
+      "name": "comuni/adria.svg",
+      "sha256": "ac503b3b913d644259b9392ba3f0ebaaf206900b66952ff1847197980b9b9768",
+      "width": 390,
+      "height": 498,
+      "type": "image/svg+xml"
+    },
+    "6f2c2f4e26704bb3f7ccdc051764c444b55c42d9e1a5aaeafcf3a5fde1dda91c": {
+      "name": "comuni/lusia.webp",
+      "sha256": "7241e59b657b1f3a4dcac38ca7d74d221f2b54ba1d77593daca55b8a48485ebc",
+      "width": 217,
+      "height": 300,
+      "type": "image/webp"
+    },
+    "a4a93cd58910c6961876d1cb1debbfddbca45f155e1439ddf2cd4204ffea315d": {
+      "name": "comuni/ficarolo.webp",
+      "sha256": "df4025ea77c796804c365f7bf30c14a619191624797ad30f08e2ebf68e7a9c76",
+      "width": 445,
+      "height": 512,
+      "type": "image/webp"
+    },
+    "7ed81efce834607390b4ad1323f3ba604d78c560c5d078f9226f0943843e9e0f": {
+      "name": "comuni/gavello.webp",
+      "sha256": "94ffddad4c756ef7272e43bcd0bf2120a9f55e8cc61a912fae4895ae1663ce38",
+      "width": 80,
+      "height": 80,
+      "type": "image/webp"
+    },
+    "8d89b2feacfc881556216f999cc3385907666800d9178a23008c5d2484370a41": {
+      "name": "comuni/stienta.webp",
+      "sha256": "24b7148b8c94969ff15b189ada94924601beb482cdc39d30c402c56b8dc60213",
+      "width": 239,
+      "height": 300,
+      "type": "image/webp"
+    },
+    "c01fc2eef59280ae26c4f213201d2294a6c21a4dbabbc75898faf74583c388e0": {
+      "name": "comuni/guarda-veneta.webp",
+      "sha256": "53cbbb54faf9bdd591c599eece4343ddb39975aa9a44236e0f6cfbb39c9aef8e",
+      "width": 411,
+      "height": 512,
+      "type": "image/webp"
+    },
+    "6eed584024ba9d59fde9b04031c0a4c9d9d9645921da063954cf885306bde372": {
+      "name": "comuni/bosaro.webp",
+      "sha256": "af9344b8b8dd8e2f03398058ee3a4900b41a21f995e979acdd108e68edadbd7e",
+      "width": 225,
+      "height": 297,
+      "type": "image/webp"
+    },
+    "0caea863293b83349bc6d39b2bc6871bf2894c9595155c047f02345a532b2a23": {
+      "name": "comuni/castelguglielmo.webp",
+      "sha256": "f52aac6440137bf4f6da7aaf860f5cb16a23503b1e24ec788b3690c348856e86",
+      "width": 72,
+      "height": 90,
+      "type": "image/webp"
+    },
+    "4386f73dcef20b003f89f38e99dad8ebc08c249eaa8b06ef3a77a1525b1c9307": {
+      "name": "comuni/villamarzana.webp",
+      "sha256": "4d3861b10dffc580fdccd13f82e1076a6f91deb8a880960c4cfbfac3b9ff7212",
+      "width": 59,
+      "height": 82,
+      "type": "image/webp"
+    },
+    "d183ba6eded77b11abfdfbc8d217bc4ace8287f198baafe986645bf1d809a645": {
+      "name": "comuni/ariano-nel-polesine.webp",
+      "sha256": "8c21bfac8f32ee7d2826e4e4ce254746a5711eb0ab869fd81b5ea50eb13d5ea8",
+      "width": 60,
+      "height": 80,
+      "type": "image/webp"
+    },
+    "e551460b52b8fb84b8276b9af47ab9fd9dbfc6d3392c4bfc97d8dde37e4da421": {
+      "name": "comuni/lendinara.webp",
+      "sha256": "12fddd873e053d70c62e10650197b66ec12128b7fe478941d9b296f954182b42",
+      "width": 110,
+      "height": 110,
+      "type": "image/webp"
+    },
+    "aabc51f4499866ba76d7a41638000071adf03d79f166dd0483f5135148d5d193": {
+      "name": "comuni/occhiobello.webp",
+      "sha256": "8789fb538fb66d12a2c44f1cea9a62d439bf5b611a59af264e7bde4f8eb1173b",
+      "width": 58,
+      "height": 80,
+      "type": "image/webp"
+    },
+    "52ce922f055d349afd37a2dd68db53b9b78c5ecc11061c24c2562a43da5e983d": {
+      "name": "comuni/arqua-polesine.webp",
+      "sha256": "9255a301d17193f339f41268e145d359710557766b5010822ed34a905218ce18",
+      "width": 118,
+      "height": 142,
+      "type": "image/webp"
+    },
+    "b030c85b2da9e49d7cdac0380dec5a6e971130e70a5be8915e5ad40c92e4236a": {
+      "name": "comuni/canda.webp",
+      "sha256": "6e5a5f188794169cddd7a376d09c5f44efb1d9d4a27128d29a64908060305ad8",
+      "width": 100,
+      "height": 133,
+      "type": "image/webp"
+    },
+    "d957313ed6d0f8912b62409e1212384c357adc4f7f228320aa08328949daeb48": {
+      "name": "comuni/salara.webp",
+      "sha256": "2c4ae04b7ac32f804af6b87a8554d6fc695d84354ab3b26b90531df8ca80a143",
+      "width": 224,
+      "height": 297,
+      "type": "image/webp"
+    },
+    "46fb256bfd32cb372f024fe2b209629a2ba03f1b42bd440e42b68f2b0cba0507": {
+      "name": "comuni/canaro.webp",
+      "sha256": "d6711287bec907193b557729f19a39991923979c5aa8fb8f0968a8919aea58fd",
+      "width": 78,
+      "height": 77,
+      "type": "image/webp"
+    },
+    "74bf112b894a2b88de36f6065008cb336ea5ca9d52746168837eed86ff6250f3": {
+      "name": "comuni/bergantino.webp",
+      "sha256": "1369d13f5cf8b431b97df4806bbe03110dab0556ac22ec4cb39cdf7fdeb70178",
+      "width": 206,
+      "height": 300,
+      "type": "image/webp"
+    },
+    "f5b3dd8f77ea94fbdba9aab5baa1b6ee5cd125c3497e38e1a1ffd36f928ab494": {
+      "name": "comuni/pincara.webp",
+      "sha256": "27b2c2c116a5b721fe9e9c6de551c279161eb3b22cd86b533de11a28d93baf39",
+      "width": 207,
+      "height": 210,
+      "type": "image/webp"
+    },
+    "dc34bdcd7e3f24a2990c4a94e4e75cf126367befd82339505953cc144b236f65": {
+      "name": "comuni/san-martino-di-venezze.webp",
+      "sha256": "d465c31373109a93ac595d112a115f4d52d960e91f00e1c719d217c98117f3dc",
+      "width": 68,
+      "height": 124,
+      "type": "image/webp"
+    },
+    "4027c6ee7446b2986c5c0eb2a2af01b7de39c854f9a46964c8641afc1385e916": {
+      "name": "comuni/polesella.webp",
+      "sha256": "ddd1721e0b2aac16ebf57447c6e60f305fc70433b68a40b95b5cc47f202c13b2",
+      "width": 375,
+      "height": 498,
+      "type": "image/webp"
+    },
+    "05855214d3893c3e5e4bb1c251aea6f51e2b3777f57a6b629790fe5ef9649642": {
+      "name": "comuni/giacciano-con-baruchella.webp",
+      "sha256": "801b3926db0481c7759860791564f280f511c8922f331f6dfa0a411102d7e5f8",
+      "width": 225,
+      "height": 295,
+      "type": "image/webp"
+    },
+    "4739cc71572927fbe9af29a100c474c173fa9e95f8ad6808cb292244e46e78f5": {
+      "name": "comuni/ceneselli.webp",
+      "sha256": "a5146da7331726b24aa04d0111000b9d367e393a397eb921b7f46e4afaceec35",
+      "width": 224,
+      "height": 297,
+      "type": "image/webp"
+    },
+    "ceac2151aab850881ffd04dfbe5db988abe821482603dedc8f33d7fd02847ca4": {
+      "name": "comuni/castelnovo-bariano.webp",
+      "sha256": "49fb945e5e73de836fa27b0a6d188373d2d66063276dedb028ad0bf71bebd568",
+      "width": 116,
+      "height": 148,
+      "type": "image/webp"
+    },
+    "2ef244aaa499afbaffaed39600ef7653f4755f4bbbdde063e05c6700f7e04e9d": {
+      "name": "comuni/trecenta.webp",
+      "sha256": "c9a1f3afa621b7331f9b9b21c9633113036fe31fe3b936047f83ce8253707d02",
+      "width": 236,
+      "height": 300,
+      "type": "image/webp"
+    },
+    "0489fa8bbf44e17ecfda0c800b47053a9bb521d3bd43de7e1a5f759978ea1fbb": {
+      "name": "comuni/calto.webp",
+      "sha256": "22ccb94efc5e9d34f566bb83a2d4c26ca50a9fe3ba685310010cdadd7a41a3e4",
+      "width": 229,
+      "height": 300,
+      "type": "image/webp"
+    },
+    "79e579efa4231629ae2d2a89c4330ece094e6d39aac1f765e85cfa527fd5bd8d": {
+      "name": "comuni/pettorazza-grimani.webp",
+      "sha256": "356d520073333caa591cb05165f711c14558be26fad2556da86bc3ee17f39e02",
+      "width": 109,
+      "height": 100,
+      "type": "image/webp"
+    },
+    "ef805efa6689b6d723e3700fcf3dfaf6cb4968f5d6e1b7eaafff9125d60b671a": {
+      "name": "comuni/pontecchio-polesine.webp",
+      "sha256": "49bdf9e357d3ffe1e9e93984f601b1887863e43726cb9518951f14f6220a0862",
+      "width": 102,
+      "height": 117,
+      "type": "image/webp"
+    },
+    "5c0b504999c4d8fd4ae60168762092bf758670d585e11324c7e14e1d1ff7acc0": {
+      "name": "comuni/porto-tolle.webp",
+      "sha256": "a1938abe377eb9b2e6051630c5700a1192c956d7ca95398c333886ced19fe89b",
+      "width": 215,
+      "height": 284,
+      "type": "image/webp"
+    },
+    "fc25236eb485b404d70142dd8bd5228cc9de4fc092f3d39b89004eae8848988f": {
+      "name": "comuni/fratta-polesine.webp",
+      "sha256": "f4d66b1b0bca33a5c2c66615c1b3c89fe116cb621056af09479b60e2d5991425",
+      "width": 224,
+      "height": 297,
+      "type": "image/webp"
+    },
+    "5f7503e24c502cb4b5e6c5cf270ca5c89626ac2013389724fab5d4a29ce7eb94": {
+      "name": "comuni/san-bellino.webp",
+      "sha256": "a7e89b19e937e4ae42938adce4997fa705df4c72d0db016c50145b1e34eafcea",
+      "width": 90,
+      "height": 120,
+      "type": "image/webp"
+    },
+    "8dcfcacbf5d0b56a3dadf9732c0029a5b64cabfefd3bcda5d696a9961f7c42fd": {
+      "name": "comuni/rosolina.webp",
+      "sha256": "6795d133375f05a0b1daee3c9462e3f1b301a6db3736e74ee24ec5aba3b0fd78",
+      "width": 78,
+      "height": 78,
+      "type": "image/webp"
+    },
+    "b5dea1cd23f29cd395f89e3bc757e26f3ee1f7b18397c83af99b36d5ccd07e7b": {
+      "name": "comuni/costa-di-rovigo.webp",
+      "sha256": "76818c08af019d660fac3fc671cf273650d82cdb3ae0ccfec0ee6d3e7f7a5668",
+      "width": 199,
+      "height": 300,
+      "type": "image/webp"
+    },
+    "bda052277d83a758f4d7d7e72693b8e512d83aaaa7c4f94bddd2656574e6b29b": {
+      "name": "comuni/villanova-marchesana.webp",
+      "sha256": "3626f51b6cd78781b40ed0ca33373df7b63fc618803763625162e2ed63b4a074",
+      "width": 226,
+      "height": 300,
+      "type": "image/webp"
+    },
+    "2af3746767579fcb42875348f129c61636f3a7ab36ae2a205a7cd3b9f62afd3e": {
+      "name": "comuni/villadose.webp",
+      "sha256": "f4bf6734c88089fc673bc1d3f70c7367c70e9170a163f34c9376d363112c0aba",
+      "width": 110,
+      "height": 110,
+      "type": "image/webp"
+    },
+    "2feb65017e61b2fc55569352f259b62dfdb525b9ae5c0eaaa4f5835ea1cf0b4b": {
+      "name": "comuni/fiesso-umbertiano.webp",
+      "sha256": "0c3d6b232c72e46862ecfefd55cf69c8ae112cd4055b34cc42a7fbd6f7bf272e",
+      "width": 381,
+      "height": 500,
+      "type": "image/webp"
+    },
+    "08e485bbab5c6fd208ce3e2d613059f13b2f533012867f19c3ea1ec8d733c614": {
+      "name": "comuni/castelmassa.webp",
+      "sha256": "35008361723a7d63b430fae27a4f859ce5410286e9c338c04f8bbb67ab788e48",
+      "width": 236,
+      "height": 300,
+      "type": "image/webp"
+    },
+    "6b79c569325c78d2bf02e4b85202d03e1f354466dbe3dfcc9763f9887e9c65e1": {
+      "name": "comuni/ceregnano.webp",
+      "sha256": "8ef94006622d1462abc2cb23362c5d29875fdff3fd44b8c78457f8698f7ca439",
+      "width": 80,
+      "height": 80,
+      "type": "image/webp"
+    },
+    "9f25a471d76827d2e92f018091b1a95837432032c08677cff8c4c239fc719d8e": {
+      "name": "comuni/gaiba.webp",
+      "sha256": "ce00d76e62f85dff2563523cb662a1b44b61ac05b419a90cbe823362edcfc8ff",
+      "width": 229,
+      "height": 300,
+      "type": "image/webp"
+    },
+    "8cf1c6835906802157bfbb262e6c829884b226ebd73283de1750aab0b32b0a02": {
+      "name": "comuni/rovigo.svg",
+      "sha256": "79c97e29e0e944a1093fb80bde49c7298042a68e52e66dc6b44eead0cc164d05",
+      "width": 390,
+      "height": 498,
+      "type": "image/svg+xml"
+    },
+    "68ff605ed29e41bafbf190b43531f1667955a38be16de12f2b958fd1b239497f": {
+      "name": "comuni/villanova-del-ghebbo.webp",
+      "sha256": "3aa349264401e2de763d77c7ad7e47db99b340cbba654402746b3cba662cd84b",
+      "width": 120,
+      "height": 120,
+      "type": "image/webp"
+    },
+    "1007cb44edf9dba4f5f7068900ee13da23bc11756521af9134830302e1abd8df": {
+      "name": "comuni/cavarzere.svg",
+      "sha256": "aa80024c167a822d34bab6cae415f23070ef32ec17da208ccf16577a6e4119f3",
+      "width": 188,
+      "height": 199,
+      "type": "image/svg+xml"
+    },
+    "bd535a29792683a7d359fdc38c97fa3951c676c9758229fd6d966a30f41f821d": {
+      "name": "comuni/crespino.webp",
+      "sha256": "944b575958baeb614429c581f351053f4ef75eda13b547b51f3d279220951d53",
+      "width": 280,
+      "height": 438,
+      "type": "image/webp"
+    },
+    "1a3a15246a8ea4763ac3d00729d64b9f4a329d13b9ba51a42f3f2c55dc451d8b": {
+      "name": "comuni/melara.webp",
+      "sha256": "7cd22510b4b6329dd41cda99e029ea773c32812659810ab057f38fc7e1c844ba",
+      "width": 56,
+      "height": 73,
+      "type": "image/webp"
+    },
+    "b47e48299d0f6fce66a8499ff67e0d59562f66eaad77f0d51b4490ebe3ef4700": {
+      "name": "comuni/frassinelle-polesine.webp",
+      "sha256": "60a456d66f5404ee9a94dc76a15854a7ca875aa4a08d1a4e265c1c91879dcdba",
+      "width": 215,
+      "height": 299,
+      "type": "image/webp"
+    },
+    "814898f65fee2cd018e5c7fc0954cb729f4fbe6c42a32b51f69a7b86f3469480": {
+      "name": "comuni/taglio-di-po.webp",
+      "sha256": "94aaee954956ce18571ab91b4bd0850686255ecc6c826508a3536bf5e1286c47",
+      "width": 210,
+      "height": 298,
+      "type": "image/webp"
+    },
+    "f5b96c11b0b0df63803a5c4fa6a37a4c5200463124d67ee00cdbeae133c56f77": {
+      "name": "comuni/papozze.webp",
+      "sha256": "47a74754a346f53b2b87cef6b34c79523cd8bffb38219608e94a0abfb2eefae3",
+      "width": 286,
+      "height": 411,
+      "type": "image/webp"
+    },
+    "a61f52bb8d6106b67148d22270369fbfb77413dc0c0a748bbcfd629aa5501427": {
+      "name": "comuni/loreo.webp",
+      "sha256": "e26e2f2bbdc196d7a983e53334e2182bdbfb0ae18a2634164cae29eba32ee8f2",
+      "width": 512,
+      "height": 512,
+      "type": "image/webp"
+    },
+    "64c079307bb6f526dcc069d384b8d724f7f0f54328ffb823e18d35d91fb38dfa": {
+      "name": "comuni/badia-polesine.webp",
+      "sha256": "5ed68558f37285b155212ec565f81e1efbcd31d8774c1393c842f6eef9c8a0cf",
+      "width": 241,
+      "height": 280,
+      "type": "image/webp"
+    },
+    "845f9caa54043aa4fae014b5280128ed949c747c10521836dcf8e22c9e642722": {
+      "name": "comuni/bagnolo-di-po.webp",
+      "sha256": "796c93e3a0673d806368cbcb227c42c6df49732636a3cb65e98a6f883cb36af3",
+      "width": 126,
+      "height": 160,
+      "type": "image/webp"
+    },
+    "0b678af85556db8242826eb5a9ff097ea39a26c25c5393a70f3ddea05d0e82c1": {
+      "name": "comuni/corbola.webp",
+      "sha256": "2fa37d41f8abcdb0dce491ea47653d7a7199b691ea23a6375fb8c8670b389629",
+      "width": 80,
+      "height": 80,
+      "type": "image/webp"
+    },
+    "youtube-0Il1gRpt4Kg": {
+      "name": "video/video-miniatura.webp",
+      "sha256": "1bc0012f8cab36c9729e984c7c658c8999f893fb40c594a5d507052b42b278a6",
+      "width": 480,
+      "height": 360,
+      "type": "image/webp"
+    }
+  },
+  "files": {
+    "content/articoli/demo-01.md": "56866fc7395da36285617ce8da57d7fedd822282a4be37ca17bd5e93f6ee705f",
+    "content/articoli/demo-02.md": "1e338aaec1ca1916e762e874acf49a69ac7485545e49efdf0c6f74cdd6a03512",
+    "content/articoli/demo-03.md": "760c34a9a42ed8dc276171b37a1c2f5dae328fa04475a091267c9f56c6e6afba",
+    "content/articoli/demo-04.md": "62112a50f9e3183443d3d5815c404fc305ba09595a53082a39544ab8fcd2b3e0",
+    "content/articoli/demo-05.md": "5c337f5220896192f74c4d15eb7a4411cc304bd410b79e76ddd5252d5deff21d",
+    "content/articoli/demo-06.md": "4bd68902e42eedc3b097ef1a61e610dbe47d8547c9273a6f97fe88954e517d65",
+    "content/articoli/test_pages_cms.md": "6a729f50713279c6b15eee8dea5c82ce4c9a33486dc0d6a5afab524d0fd4fe5f",
+    "content/cataloghi/associazioni.json": "f8ca05761fb391bb8487849c539e4a70b1a61a0001ab59913c594d83c1e956b0",
+    "content/cataloghi/catalog.json": "a439f643ffb21a62046ba611088c2d6a762da65d9b54aacb427cd7840c18edac",
+    "content/pagine/crediti.md": "fc897e5a21d7916215510b4144215ef2366c5b94f570420170702390131088c1",
+    "content/pagine/disclaimer.md": "d3a0e4855d8d1e7ecbbb0865ef2775e7463acada801b3dd305e4b3d991d8f4fc",
+    "content/pagine/privacy.md": "cf5b0f2b911e9938c72f6d0746ecfb9cf7b587e5e1e7a0e3c8b265d3343bd0a3",
+    "content/redirect-history.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "media/articoli/demo-01/f1.webp": "88cbd3166984af8f9ea5c07d9b7fcefb2c7fcc6705f9c99f90376974b660750b",
+    "media/articoli/demo-01/f2.webp": "2f498e49e408f672a94ea9e447704548f5ba794f267ca9beeab9d45ba8cbfcb1",
+    "media/articoli/demo-01/f3.webp": "85677e207d88ce966f955f587b6cb9fd2745e9f43e8a8a74a2c919d3b53eeabd",
+    "media/articoli/demo-02/img-1109.webp": "974b9103225566a6b500a74175e732959b57347e8a6ebcfcf543d1ebbdca7eb1",
+    "media/articoli/demo-03/dji-0947.webp": "04adf3f540754c7413cfa95723fdac4c90442c104d6923c42e531c37ca6b39c6",
+    "media/articoli/demo-04/dsc8502.webp": "a519ba981831c1b0991ee6f33bc4f6d510032d6b47e25fe30b4d05ec1d7a6470",
+    "media/articoli/demo-05/mg-0067-migliorato-nr.webp": "0ac89fce4c3a913059c276bccb70cc5e27e57949d506e3acd1706eabdec5a2d3",
+    "media/articoli/demo-06/dji-0973-copia.webp": "850ab090502350225f0d6a873eb9548a335c9637f0d6cf3bec9620c1eab3aed1",
+    "media/articoli/test_pages_cms/volkswagen-golf-gti.webp": "0561c10850d8f3a389ac16322ec42e99a0e20c89344051f55f3da0f009045876",
+    "media/comuni/adria.svg": "ac503b3b913d644259b9392ba3f0ebaaf206900b66952ff1847197980b9b9768",
+    "media/comuni/ariano-nel-polesine.webp": "8c21bfac8f32ee7d2826e4e4ce254746a5711eb0ab869fd81b5ea50eb13d5ea8",
+    "media/comuni/arqua-polesine.webp": "9255a301d17193f339f41268e145d359710557766b5010822ed34a905218ce18",
+    "media/comuni/badia-polesine.webp": "5ed68558f37285b155212ec565f81e1efbcd31d8774c1393c842f6eef9c8a0cf",
+    "media/comuni/bagnolo-di-po.webp": "796c93e3a0673d806368cbcb227c42c6df49732636a3cb65e98a6f883cb36af3",
+    "media/comuni/bergantino.webp": "1369d13f5cf8b431b97df4806bbe03110dab0556ac22ec4cb39cdf7fdeb70178",
+    "media/comuni/bosaro.webp": "af9344b8b8dd8e2f03398058ee3a4900b41a21f995e979acdd108e68edadbd7e",
+    "media/comuni/calto.webp": "22ccb94efc5e9d34f566bb83a2d4c26ca50a9fe3ba685310010cdadd7a41a3e4",
+    "media/comuni/canaro.webp": "d6711287bec907193b557729f19a39991923979c5aa8fb8f0968a8919aea58fd",
+    "media/comuni/canda.webp": "6e5a5f188794169cddd7a376d09c5f44efb1d9d4a27128d29a64908060305ad8",
+    "media/comuni/castelguglielmo.webp": "f52aac6440137bf4f6da7aaf860f5cb16a23503b1e24ec788b3690c348856e86",
+    "media/comuni/castelmassa.webp": "35008361723a7d63b430fae27a4f859ce5410286e9c338c04f8bbb67ab788e48",
+    "media/comuni/castelnovo-bariano.webp": "49fb945e5e73de836fa27b0a6d188373d2d66063276dedb028ad0bf71bebd568",
+    "media/comuni/cavarzere.svg": "aa80024c167a822d34bab6cae415f23070ef32ec17da208ccf16577a6e4119f3",
+    "media/comuni/ceneselli.webp": "a5146da7331726b24aa04d0111000b9d367e393a397eb921b7f46e4afaceec35",
+    "media/comuni/ceregnano.webp": "8ef94006622d1462abc2cb23362c5d29875fdff3fd44b8c78457f8698f7ca439",
+    "media/comuni/corbola.webp": "2fa37d41f8abcdb0dce491ea47653d7a7199b691ea23a6375fb8c8670b389629",
+    "media/comuni/costa-di-rovigo.webp": "76818c08af019d660fac3fc671cf273650d82cdb3ae0ccfec0ee6d3e7f7a5668",
+    "media/comuni/crespino.webp": "944b575958baeb614429c581f351053f4ef75eda13b547b51f3d279220951d53",
+    "media/comuni/ficarolo.webp": "df4025ea77c796804c365f7bf30c14a619191624797ad30f08e2ebf68e7a9c76",
+    "media/comuni/fiesso-umbertiano.webp": "0c3d6b232c72e46862ecfefd55cf69c8ae112cd4055b34cc42a7fbd6f7bf272e",
+    "media/comuni/frassinelle-polesine.webp": "60a456d66f5404ee9a94dc76a15854a7ca875aa4a08d1a4e265c1c91879dcdba",
+    "media/comuni/fratta-polesine.webp": "f4d66b1b0bca33a5c2c66615c1b3c89fe116cb621056af09479b60e2d5991425",
+    "media/comuni/gaiba.webp": "ce00d76e62f85dff2563523cb662a1b44b61ac05b419a90cbe823362edcfc8ff",
+    "media/comuni/gavello.webp": "94ffddad4c756ef7272e43bcd0bf2120a9f55e8cc61a912fae4895ae1663ce38",
+    "media/comuni/giacciano-con-baruchella.webp": "801b3926db0481c7759860791564f280f511c8922f331f6dfa0a411102d7e5f8",
+    "media/comuni/guarda-veneta.webp": "53cbbb54faf9bdd591c599eece4343ddb39975aa9a44236e0f6cfbb39c9aef8e",
+    "media/comuni/lendinara.webp": "12fddd873e053d70c62e10650197b66ec12128b7fe478941d9b296f954182b42",
+    "media/comuni/loreo.webp": "e26e2f2bbdc196d7a983e53334e2182bdbfb0ae18a2634164cae29eba32ee8f2",
+    "media/comuni/lusia.webp": "7241e59b657b1f3a4dcac38ca7d74d221f2b54ba1d77593daca55b8a48485ebc",
+    "media/comuni/melara.webp": "7cd22510b4b6329dd41cda99e029ea773c32812659810ab057f38fc7e1c844ba",
+    "media/comuni/occhiobello.webp": "8789fb538fb66d12a2c44f1cea9a62d439bf5b611a59af264e7bde4f8eb1173b",
+    "media/comuni/papozze.webp": "47a74754a346f53b2b87cef6b34c79523cd8bffb38219608e94a0abfb2eefae3",
+    "media/comuni/pettorazza-grimani.webp": "356d520073333caa591cb05165f711c14558be26fad2556da86bc3ee17f39e02",
+    "media/comuni/pincara.webp": "27b2c2c116a5b721fe9e9c6de551c279161eb3b22cd86b533de11a28d93baf39",
+    "media/comuni/polesella.webp": "ddd1721e0b2aac16ebf57447c6e60f305fc70433b68a40b95b5cc47f202c13b2",
+    "media/comuni/pontecchio-polesine.webp": "49bdf9e357d3ffe1e9e93984f601b1887863e43726cb9518951f14f6220a0862",
+    "media/comuni/porto-tolle.webp": "a1938abe377eb9b2e6051630c5700a1192c956d7ca95398c333886ced19fe89b",
+    "media/comuni/porto-viro.webp": "0e5b50231d3499991dc49ec92ee4c623c4d5cbd5fd32a5f3e751cb78fd6120e1",
+    "media/comuni/rosolina.webp": "6795d133375f05a0b1daee3c9462e3f1b301a6db3736e74ee24ec5aba3b0fd78",
+    "media/comuni/rovigo.svg": "79c97e29e0e944a1093fb80bde49c7298042a68e52e66dc6b44eead0cc164d05",
+    "media/comuni/salara.webp": "2c4ae04b7ac32f804af6b87a8554d6fc695d84354ab3b26b90531df8ca80a143",
+    "media/comuni/san-bellino.webp": "a7e89b19e937e4ae42938adce4997fa705df4c72d0db016c50145b1e34eafcea",
+    "media/comuni/san-martino-di-venezze.webp": "d465c31373109a93ac595d112a115f4d52d960e91f00e1c719d217c98117f3dc",
+    "media/comuni/stienta.webp": "24b7148b8c94969ff15b189ada94924601beb482cdc39d30c402c56b8dc60213",
+    "media/comuni/taglio-di-po.webp": "94aaee954956ce18571ab91b4bd0850686255ecc6c826508a3536bf5e1286c47",
+    "media/comuni/trecenta.webp": "c9a1f3afa621b7331f9b9b21c9633113036fe31fe3b936047f83ce8253707d02",
+    "media/comuni/villadose.webp": "f4bf6734c88089fc673bc1d3f70c7367c70e9170a163f34c9376d363112c0aba",
+    "media/comuni/villamarzana.webp": "4d3861b10dffc580fdccd13f82e1076a6f91deb8a880960c4cfbfac3b9ff7212",
+    "media/comuni/villanova-del-ghebbo.webp": "3aa349264401e2de763d77c7ad7e47db99b340cbba654402746b3cba662cd84b",
+    "media/comuni/villanova-marchesana.webp": "3626f51b6cd78781b40ed0ca33373df7b63fc618803763625162e2ed63b4a074",
+    "media/hero/01.webp": "e554274055b8ecd6299583f9a7372382c71613d56c3e6666a54d1eafc1124683",
+    "media/hero/background.webp": "fb493b5b53f1867a887f8aea51a25b77555e9ff925ba21ffa2f62cca88ffeb33",
+    "media/video/video-miniatura.webp": "1bc0012f8cab36c9729e984c7c658c8999f893fb40c594a5d507052b42b278a6"
+  }
+}

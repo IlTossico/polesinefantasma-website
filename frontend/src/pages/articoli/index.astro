@@ -1,0 +1,4 @@
+---
+import Base from'../../layouts/Base.astro';import Filters from'../../components/Filters.astro';import ArticleCard from'../../components/ArticleCard.astro';import{articles}from'../../lib/data';
+---
+<Base title="Articoli" bodyClass="page--articles"><main id="contenuto" tabindex="-1" class="articles"><Filters/><div class="articles-content"><section id="archivio" aria-labelledby="archive-title"><h1 id="archive-title">Archivio degli articoli</h1><p id="archive-results" role="status" aria-live="polite">{articles.length} articoli</p><div class="archive-posts">{articles.map(article=><ArticleCard article={article}/>)}</div><p id="archive-empty" hidden={articles.length>0}>Nessun articolo trovato. <a href="/articoli/#archivio" data-reset>Tutti gli articoli</a></p></section></div></main><script>import '../../scripts/archive.js';</script></Base>

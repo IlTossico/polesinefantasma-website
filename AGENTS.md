@@ -16,7 +16,7 @@ Evita resoconti cronologici, dettagli dei test conclusi e ripetizioni tra docume
 - Se individui problemi non collegati alla richiesta, segnalali separatamente senza correggerli autonomamente.
 - Per le verifiche usa cartelle temporanee con pulizia automatica anche in caso di errore (`TemporaryDirectory` o `try/finally`). Non lasciare build, copie del progetto, screenshot o profili browser inutilizzati in `.local-preview/` o sul disco. Conserva separatamente soltanto le dipendenze riutilizzabili.
 - Non effettuare commit o deploy senza autorizzazione.
-- Non utilizzare la skill Sites, ChatGPT Sites o altri strumenti di generazione automatica di siti web. Sviluppa e modifica direttamente il codice e i template Hugo nella cartella locale del progetto, utilizzando gli strumenti standard di Codex.
+- Non utilizzare la skill Sites, ChatGPT Sites o altri strumenti di generazione automatica di siti web. Sviluppa e modifica direttamente il codice Astro nella cartella locale del progetto, utilizzando gli strumenti standard di Codex.
 - Non eseguire test automatizzati per modifiche estetiche, testuali o semplici configurazioni.
 - Non creare nuovi script di verifica senza esplicita autorizzazione.
 - Non avviare browser automatizzati o installare dipendenze per i test senza autorizzazione.
@@ -27,7 +27,7 @@ Evita resoconti cronologici, dettagli dei test conclusi e ripetizioni tra docume
 
 ## Architettura e qualità del sito
 
-- Utilizza Hugo come generatore statico, sfruttando template e contenuti Markdown dove necessario.
+- Utilizza Astro come generatore statico e Directus come unica fonte editoriale, con contenuti pubblici esportati localmente.
 - Mantieni il progetto semplice, senza database, framework frontend o dipendenze non necessarie.
 - Utilizza HTML, CSS e JavaScript vanilla. Evita JavaScript quando la stessa funzionalità può essere realizzata con HTML o CSS.
 - Privilegia prestazioni elevate, tempi di caricamento ridotti e stabilità visiva.
@@ -37,7 +37,7 @@ Evita resoconti cronologici, dettagli dei test conclusi e ripetizioni tra docume
 - Utilizza preferibilmente SVG locali per le icone, senza librerie esterne non necessarie.
 - Mantieni il sito responsive e accessibile, con HTML semantico e navigazione utilizzabile anche da tastiera.
 - Non aggiungere animazioni decorative senza esplicita richiesta.
-- Mantieni la compatibilità con Cloudflare Pages e verifica le modifiche tramite gli strumenti di Hugo.
+- Mantieni la compatibilità con Cloudflare Pages e verifica le modifiche tramite gli strumenti di Astro.
 
 ## Resoconto obbligatorio dopo ogni intervento
 

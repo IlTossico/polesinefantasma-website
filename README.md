@@ -8,84 +8,63 @@ Progetto dedicato alle storie, alle immagini e ai luoghi del Polesine che resist
 | --- | --- |
 | Versione | **v0.5.0** <br> Homepage, Articoli e Archivio del Polesine disponibili in locale. |
 | Ultimo aggiornamento di questa panoramica | **12 dicembre 2026**. |
-| Sito | **In sviluppo.** <br>Articoli con sei demo e una prova CMS; Archivio `/esplora/` con dodici luoghi e sette gallerie, comprese le prove. Catalogo limitato ai 51 comuni (50 di Rovigo più Cavarzere): compaiono solo i comuni con materiale pubblicato, con i rispettivi stemmi. Da finalizzare contenuti, storage esterno e ricerca. |
-| Ultimi interventi completati | Geografia semplificata in Hugo e Directus: solo comuni, Comune obbligatorio negli articoli e Frazione/località testuale facoltativa. Mappe pubbliche sui centri comunali; eliminate frazioni come entità. Nel CMS, Point privato PostGIS per articolo e mappa con fallback comunale, esclusi dalla policy di esportazione sito. Contenuti e metadati fotografici conservati. Il sito Hugo resta indipendente dal CMS. |
+| Sito | **In sviluppo.** <br>Homepage, Articoli e Archivio `/esplora/` ricostruiti. Catalogo di 51 comuni, con soli contenuti pubblici esportati. Ricerca e originali fotografici NAS rinviati. |
+| Ultimi interventi completati | Ricostruzione statica in Astro e rimozione di Hugo dal branch attuale, con asset e URL preservati. Configurazione Directus acquisita dal live, ruoli e workflow protetti tramite API. GitHub Publisher 1.0.0 installata e abilitata nel container esistente; Flow automatico, manuale e giornaliero predisposti ma inattivi e in simulazione. |
 | Lingue | IT |
-| Pubblicazione definitiva | **Incompleta.** <br>Versione Hugo su test.polesinefantasma.it e dominio definitivo con coming-soon. |
+| Pubblicazione definitiva | **Incompleta.** <br>Versione Astro su test.polesinefantasma.it e dominio definitivo con coming-soon. |
 
 ## Tecnologie e struttura
 
 | Ambito | Implementazione attuale |
 | --- | --- |
-| Pagina | HTML statico generato da Hugo, con articoli Markdown e front matter TOML. |
+| Pagina | HTML statico generato da Astro 7.5.1, Content Collections e contenuti Markdown esportati da Directus. |
 | Presentazione | CSS responsive e palette chiara. Hero completa in Home, compatta in Archivio, Articoli, Privacy, Disclaimer e Crediti. Archivio senza sidebar. Sidebar e filtri dedicati ad Articoli. Accenti marrone PF e giallo elettrico; ocra originale nella mappa. |
 | Interazioni | JavaScript vanilla per foto casuali, titolo animato, menu mobile, filtri con conteggi e stato nell’URL, copia email in Home e ritorno in alto. Adattamento dei titoli hero mobile e delle barre H1 negli articoli. Pin della mappa con anteprime cliccabili: popup su desktop e pannello inferiore su mobile. Senza JavaScript il singolo pin apre l'articolo e il gruppo l'archivio. Lightbox delle gallerie con tastiera, swipe, adattamento alla rotazione e ripristino dello scorrimento. |
-| Risorse | Foto WebP responsive con fallback locale; mappa di Rovigo e Cavarzere con due SVG geografici, 18 centri abitati e pin raggruppati per località, generati da Hugo dai soli articoli pubblicati; icone SVG e logo PNG. Feed RSS degli articoli aggiornato automaticamente a ogni build. Font locali: Oswald, Inter, Source Sans 3 e Special Elite. Nessuna libreria frontend esterna. |
-| Architettura | Hugo 0.169.0 Extended come generatore statico, senza backend o framework frontend per il sito pubblico. Build in `public/`, predisposta per Cloudflare Pages. Directus sul NAS con PostgreSQL 17, aggiornato all'immagine PostGIS 17-3.7, gestisce il CMS separato; SDK, TypeScript e dipendenze npm sono confinati in `directus/`. Nessuna integrazione CMS → Hugo attiva. |
+| Risorse | Immagini locali WebP e varianti responsive generate in build; icone SVG, logo e font locali. Mappa geografica con centri comunali e pin dai soli contenuti pubblici. Feed RSS degli articoli. Nessun accesso al CMS durante la consultazione del sito. |
+| Architettura | Astro statico in `frontend/`, output `frontend/dist/`, compatibile con Cloudflare Pages. Directus 12.7.0 privato sul NAS con PostgreSQL 17/PostGIS 3.7. GitHub Publisher opera nel container Directus esistente, senza servizi aggiuntivi. Hugo rimane recuperabile dalla cronologia Git. |
 
 ```text
 polesinefantasma-website/
-├── README.md               # Panoramica, stato, attività e idee
-├── AGENTS.md               # Regole per gli interventi
-├── hugo.toml               # Configurazione del sito Hugo
-├── .gitignore              # Esclusione di output e cache generati
-├── .vscode/tasks.json      # Avvio automatico del server Hugo
-├── layouts/
-│   ├── baseof.html         # Struttura HTML condivisa
-│   ├── home.html           # Homepage
-│   ├── esplora/            # Archivio del Polesine generato dai dati
-│   ├── articoli/           # Archivio, articoli e feed RSS della sezione
-│   ├── _markup/           # Immagini Markdown responsive
-│   ├── informational.html  # Template condiviso di Privacy, Disclaimer e Crediti
-│   ├── 404.html            # Errore nativo Hugo, senza hero fotografica
-│   └── partials/           # Header, foto hero, footer, feed, icone e use-home-hero.html
-├── content/articoli/        # Archivio, sei demo e test_pages_cms.md
-├── content/esplora/         # Indice e content adapter dell’Archivio
-├── content/privacy.md      # Testo provvisorio di /privacy/
-├── content/disclaimer.md   # Testo provvisorio di /disclaimer/
-├── archetypes/articoli.md   # Modello in bozza con titolo, sottotitolo, fonti e campi dei crediti
-├── assets/
-│   ├── css/main.css        # Stili responsive
-│   ├── js/archive.js       # Filtri, conteggi e URL di Articoli
-│   ├── js/main.js          # Interazioni condivise; map-popup.js per i pin e gallery.js per la lightbox
-│   └── images/
-│       ├── hero/          # Sette foto WebP, inclusa background.webp
-│       ├── mappa-polesine.svg # Sagoma con Cavarzere e idrografia
-│       ├── mappa-centri.svg # Pallini ed etichette dei centri abitati
-│       └── logo.png       # Logo PNG originale
-├── static/
-│   ├── _headers           # Noindex HTTP limitato a test.polesinefantasma.it
-│   ├── _redirects         # Redirect 301 delle sezioni e dei vecchi articoli
-│   ├── favicon.svg        # Favicon originale, pubblicata in /favicon.svg
-│   ├── icons.svg          # Sprite SVG locale
-│   ├── images/hero-fallback.webp # Foto di sicurezza se la cartella hero è vuota
-│   ├── images/articoli/    # Fotografie degli articoli, inclusa la scheda Fabbris
-│   └── fonts/             # Font WOFF2 locali con licenze
-├── data/mappa/            # centri-layer-mappa.json, archivio-localita-geografiche.jsonc, indice pin, stile e fonti geografiche
-├── scripts/genera-mappa-polesine.py # Due SVG; genera-dati-pin.py converte le località, verifica-pin-mappa.py esegue i controlli
-├── directus/              # Modello, importatore e configurazione editoriale TypeScript del CMS separato
-├── public/                # Sito generato, ignorato da Git
-├── resources/             # Cache delle risorse Hugo, ignorata da Git
+├── README.md                     # Panoramica, stato, attività e idee
+├── AGENTS.md                     # Regole per gli interventi
+├── .gitignore                    # Output, dipendenze e segreti esclusi
+├── .vscode/tasks.json            # Task manuale del server Astro
+├── frontend/
+│   ├── astro.config.mjs          # Build statica, SEO, redirect e header
+│   ├── package.json              # Comandi e dipendenze del frontend
+│   ├── .node-version            # Versione Node del frontend
+│   ├── src/                     # Pagine, componenti, stili e script
+│   ├── content/                 # Markdown, cataloghi e manifest esportati
+│   ├── media/                   # Fotografie e stemmi pubblici esportati
+│   ├── public/                  # Logo, icone, font e mappe
+│   └── dist/                    # Output generato, ignorato da Git
+├── cartography/                  # Sorgenti e attribuzioni geografiche
+├── tools/cartography/            # Manutenzione delle sagome e delle etichette
+├── directus/
+│   ├── config.mjs               # Acquisizione e ripristino tramite API native
+│   ├── config/                  # Snapshot schema e configurazione del CMS
+│   ├── extensions/              # Quattro estensioni, sorgenti e compilati
+│   └── src/                     # Strumenti storici del CMS, non fonte del live
 └── docs/
-    ├── risorse.md          # Risorse e istruzioni tecniche di manutenzione
-    └── inspiration.md      # Riferimenti per il futuro sito
+    ├── risorse.md               # Manutenzione tecnica
+    ├── pipeline-directus.md     # GitHub Publisher e variabili d'ambiente
+    ├── disaster-recovery.md     # Requisiti e procedure di ripristino
+    └── inspiration.md           # Riferimenti e idee
 ```
 
-## Versione locale attuale — Hugo
+## Versione locale attuale — Astro
 
-**Hugo 0.169.0 Extended**
+**Astro 7.5.1**, Node **26.15.0**, dipendenze fissate nel lockfile. Template Astro con HTML, CSS e JavaScript vanilla; nessun framework UI aggiuntivo.
 
-La versione locale usa template originali, HTML, CSS e JavaScript vanilla. 
-
-Con cartella attendibile, task automatiche abilitate e Hugo nel PATH, VS Code avvia `hugo server -D` all’apertura tramite `.vscode/tasks.json`. Lo stesso comando può essere eseguito manualmente; anteprima su http://localhost:1313/. La build si esegue con `hugo build`, con output in `public/`; nessun comando locale esegue un deploy.
+**Da implementare auto avvio server Astro ad avvio di VS Code.**
 
 ### Noindex provvisorio — da rivedere prima della pubblicazione definitiva
 
 Prima della pubblicazione definitiva controllare questi tre punti:
 
-- **`static/_headers`:** applica `X-Robots-Tag: noindex, nofollow` solo a `https://test.polesinefantasma.it/*`. Mantenere o aggiornare la regola secondo il futuro utilizzo dell’ambiente di test.
-- **`layouts/baseof.html`:** il metatag noindex riguarda tutte le pagine HTML. Rimuoverlo o limitarlo per la produzione, preservando la 404 e la protezione del test.
-- **`hugo.toml`:** rivalutare la sitemap ora disabilitata e impostare/passare l’URL assoluto corretto al posto di `baseURL = '/'`.
+- **`SITE_MODE`:** il default è `preview`, con noindex HTML e HTTP. Solo `production` abilita indicizzazione e sitemap; la 404 resta noindex.
+- **`SITE_URL`:** verificare l'URL HTTPS canonico; la produzione è consentita soltanto per `polesinefantasma.it`.
+- **Cloudflare Pages:** configurare manualmente root `frontend`, output `dist`, Node e variabili d'ambiente. Validare redirect, header, sitemap e dominio prima del passaggio pubblico.
 
 ## Idee struttura
 
@@ -105,8 +84,8 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| CMS | **Parziale** | Directus 12.7.0 sul NAS. Completare il collaudo manuale una volta online. Ancora da integrare con il futuro cambio di Astra, CMS praticamente pronto, con tanto di ruoli, da sistemare: estensioni, funzioni extra, estetica, archivio fotografico, backup offsite e limitare administrator a rete LAN e Tailscale con check. Da Aggiungere 2FA a tutti ruoli, aggiungere pipeline github e email di errore varie. Da fare un check finale a codex.  |
-| Framework Engine | **Da pianificare** | Passaggio ad Astro per migliore integrazione con CMS, creare nuovo branch test su quello del CMS ed effettuare integrazione. |
+| CMS | **Parziale** | Directus 12.7.0 sul NAS. Completare il collaudo manuale una volta online. Da sistemare: estensioni, funzioni extra, estetica, archivio fotografico, backup offsite e limitare administrator a rete LAN e Tailscale con check. Da Aggiungere 2FA a tutti ruoli, email di errore varie. Da fare un check finale a codex.  |
+| Framework Engine | **Da verificare** | Check visivo e funzionale da effettuare. |
 | Foto NAS | **Da pianificare** | Quando la struttura funzionerà, configureremo la gestione condivisa delle fotografie su Unraid e l'accesso pubblico alle versioni grandi. Poi collegheremo la lightbox sia agli articoli sia alla sezione Esplora. CMS accede ad archivio foto sul NAS, via filesystem sola lettura o bucket S3. Indicizzare le foto sul CMS "Fotografie PF" mantenendo la gerarchia originale delle cartelle sul NAS. Rilevare in automatico nuove foto aggiunge al NAS.  |
 | ~~Email~~ | Completo | ~~Collegare Gmail a Alias Cloudflare per miglior sicurezza, abilita "Email Address Obfuscation" di Cloudflare.~~ |
 
@@ -114,18 +93,18 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| Metadati SEO | **Parziale** | Title presente e description globale condivisa; predisporre descrizioni per pagina, canonical e URL definitivi, **togliendo o limitando il noindex globale prima della pubblicazione.** |
-| Sitemap e robots.txt | **Da verificare** | Sitemap ora disabilitata; rivalutarla per la produzione. Controllare anche il robots.txt gestito da Cloudflare, senza bloccare la lettura del noindex sul test. |
-| Dati strutturati JSON-LD | **Da implementare** | Nessun JSON-LD nel template attuale; definire dati pertinenti e coerenti con i contenuti. |
-| Anteprime social | **Da implementare** | Aggiungere Open Graph e Twitter Card con titolo, descrizione e immagine corretti. |
-| ~~Favicon e identità browser~~ | Completo | ~~SVG originale in `static/favicon.svg`, incluso nel head condiviso.~~ |
+| Metadati SEO | **Parziale** | Titoli, descrizioni e canonical presenti; verificare contenuti reali, URL e modalità produzione prima del lancio. **togliendo o limitando il noindex globale prima della pubblicazione.** |
+| Sitemap e robots.txt | **Parziale** | Da controllare ed eventualmente rifare, non si capisce. |
+| Dati strutturati JSON-LD | **Parziale** | Da controllare ed eventualmente rifare. |
+| Anteprime social | **Parziale** | Open Graph e Twitter Card con metadati e immagine locale. Da verificare. |
+| ~~Favicon e identità browser~~ | Completo | ~~SVG originale in `frontend/public/favicon.svg`, incluso nel layout condiviso.~~ |
 | Google Search Console | **Da verificare** | Dominio verificato, sitemap inviata e indicizzazione controllata. |
 
 ### 3. Cloudflare e infrastruttura
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| Hosting e distribuzione | **Da verificare** | Cloudflare Pages collegato a GitHub, deploy funzionante e modalità di pubblicazione configurata. |
+| Hosting e distribuzione | **Da verificare** | Compatibilità Cloudflare Pages predisposta. |
 | Dominio, DNS e HTTPS | **Da verificare** | `polesinefantasma.it` funzionante in HTTPS, certificato valido e redirect permanente da www. |
 | Sicurezza Cloudflare | **Da verificare** | WAF, protezione bot e header HTTP controllati, senza blocchi indesiderati o incompatibilità. |
 | Cloudflare Web Analytics | **Da verificare** | Analytics attivato, integrato e raccolta delle visite verificata. |
@@ -134,9 +113,9 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 
 | Attività | Stato | Criterio di completamento |
 | --- | --- | --- |
-| Privacy e cookie | **Completo** | ~~`/privacy/` e collegamento nel footer presenti; verificare il testo prima della pubblicazione.~~ |
+| Privacy e cookie | **Completo** | `/privacy/` e collegamento nel footer disponibili; verificare contenuti e servizi effettivi prima della pubblicazione. |
 | Consenso e servizi esterni | **Da verificare** | Allineare la Privacy ai servizi effettivamente attivi e rivalutare il consenso per nuove integrazioni. |
-| Pagina Disclaimer | **Completo** | ~~`/disclaimer/` e collegamento nel footer presenti; verificare il testo prima della pubblicazione.~~ |
+| Pagina Disclaimer | **Completo** | `/disclaimer/` e collegamento nel footer disponibili; revisionare il testo prima del lancio. |
 
 ### 5. Qualità tecnica e prestazioni
 
@@ -144,11 +123,11 @@ Attività tecniche e operative per realizzare il sito. Le proposte di contenuto 
 | --- | --- | --- |
 | Responsive e compatibilità | **Verifiche locali parziali** | Completare i controlli locali Edge con test nei principali browser e su dispositivi fisici. |
 | Accessibilità | **Da verificare** | HTML semantico, navigazione da tastiera, contrasto, etichette accessibili e gestione delle eventuali animazioni. |
-| Immagini, font e risorse | **Parziale** | Simboli territoriali ottimizzati, attribuzioni pubbliche e inventario tecnico disponibili. Da verificare con check finale. Sfondi hero non compressi. |
+| Immagini, font e risorse | **Parziale** | Asset locali e font con licenze; immagini responsive in build. WebP già adeguati preservati senza ricompressione nell'export, con rimozione automatica dei metadati descrittivi. |
 | Preload dei font | **Da verificare** | Special Elite e Source Sans 3 precaricati nel head condiviso; valutare prestazioni e stabilità visiva su caricamento reale. |
 | JavaScript, link e percorsi | **Da verificare** | Nessun errore rilevante in console, collegamento rotto o comportamento imprevisto. |
 | Lighthouse e Core Web Vitals | **Da pianificare** | Test mobile e desktop eseguiti; LCP, CLS e INP valutati e criticità documentate. |
-| Pagina 404 | **Implementato** | Template nativo `layouts/404.html`, senza hero fotografica; da verificare a deploy effettivo. |
+| Pagina 404 | **Implementato** | `frontend/src/pages/404.astro`, senza hero fotografica e con noindex; verificare la risposta HTTP dopo il deployment. |
 | Audit tecnico e sicurezza | **Da pianificare** | Revisione di codice, configurazioni, dipendenze e dati sensibili, con problemi prioritari risolti o documentati. |
 | Logo BIMI | **Incompleto** | Verificare il problema DMARC segnalato e i requisiti del servizio prima di intervenire. |
 
@@ -182,7 +161,9 @@ Le fotografie, le immagini, i testi originali, i loghi e gli elementi dell'ident
 ## Documentazione e manutenzione
 
 - [README principale](README.md): panoramica corrente, stato, attività e idee.
-- [Risorse e manutenzione tecnica](docs/risorse.md): responsabilità dei file, modifica delle risorse e workflow di manutenzione; [generazione della mappa e aggiornamento dei centri](docs/risorse.md#rigenerare-la-mappa-del-polesine), [pin automatici e archivio delle località](docs/risorse.md#mappa-dinamica-pin-degli-articoli).
+- [Risorse e manutenzione tecnica](docs/risorse.md): responsabilità dei file, modifica delle risorse e workflow di manutenzione; [cartografia e pin pubblici](docs/risorse.md#cartografia-e-attribuzioni).
 - [Manutenzione Directus](docs/risorse.md#manutenzione-directus): modello comunale, mappa nativa dei comuni e limiti editoriali.
+- [Pipeline Directus e GitHub Publisher](docs/pipeline-directus.md): configurazione, limiti e attivazione ancora sospesa.
+- [Disaster recovery](docs/disaster-recovery.md): requisiti e procedure; backup non implementato, fotografie escluse dal futuro backup Google Drive.
 - [Inspiration](docs/inspiration.md): raccolta di riferimenti per grafica e contenuti.
 - [AGENTS.md](AGENTS.md): regole per gli interventi sul repository.

@@ -1,1 +1,0 @@
-{{ return (or .IsHome (eq .Section "articoli") (and (eq .Section "esplora") (not .Params.level)) (in (slice "informational") .Layout)) }}

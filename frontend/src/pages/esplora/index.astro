@@ -1,0 +1,4 @@
+---
+import Base from'../../layouts/Base.astro';import Photo from'../../components/Photo.astro';import{visibleTowns,visiblePlaces,routes}from'../../lib/data';
+---
+<Base title="Archivio del Polesine"><main id="contenuto" tabindex="-1" class="pol-archive pol-archive--archivio"><div class="pol-archive-inner"><h1>Archivio del Polesine</h1><div class="pol-archive-grid pol-archive-towns">{visibleTowns.map(t=><a class="pol-archive-card pol-archive-town" href={routes[t.id]}>{t.crest?<Photo asset={t.crest} class="pol-archive-crest" kind="crest"/>:<img src="/brand/simbolo-territorio.svg" width="100" height="100" class="pol-archive-crest" alt="" loading="lazy"/>}<h2>{t.title}</h2><p>{visiblePlaces.filter(p=>p.municipalityId===t.id).length} {visiblePlaces.filter(p=>p.municipalityId===t.id).length===1?'luogo documentato':'luoghi documentati'}</p></a>)}</div></div></main></Base>

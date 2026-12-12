@@ -1,7 +1,0 @@
-{{ $image := partial "archivio/resource.html" .src }}
-{{ if $image }}
-  {{ $thumb := $image.Fit "800x520 webp q82" }}
-  <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
-{{ else if .src }}
-  <img src="{{ .src }}" width="800" height="520" alt="{{ .alt }}" loading="lazy" decoding="async">
-{{ else }}<span class="pol-archive-placeholder" aria-hidden="true"></span>{{ end }}

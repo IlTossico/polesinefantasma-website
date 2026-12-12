@@ -21,8 +21,34 @@ const settingsKeys = ['project_name','project_descriptor','project_color','defau
 const brandingKeys = ['project_logo','public_foreground','public_background','public_favicon'];
 const presetKeys = ['bookmark','role','collection','search','layout','layout_query','layout_options',
   'refresh_interval','filter','icon','color'];
-const operationalTypes = new Set(['exec','item-read','item-update','item-create','condition','transform']);
+const operationalTypes = new Set(['exec','item-read','item-update','item-create','condition','transform','mail','github-publisher']);
+function extensionHashes(folder, manifest) {
+  const paths=manifest['directus:extension'].path;
+  const digest=p=>createHash('sha256').update(readFileSync(new URL(`./extensions/${folder}/${p}`,import.meta.url))).digest('hex');
+  return typeof paths==='string'?digest(paths):Object.fromEntries(Object.entries(paths).map(([key,p])=>[key,digest(p)]));
+}
 const pick = (row, keys) => Object.fromEntries(keys.filter(k => row[k] !== undefined).map(k => [k, row[k]]));
+
+// Recipient addresses belong in the private recovery archive, never in Git.
+function portableOperation(operation) {
+  const copy = structuredClone(operation);
+  if (copy.type === 'mail') for (const key of ['to','cc','bcc','from','replyTo']) {
+    if (copy.options?.[key] && /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(JSON.stringify(copy.options[key])))
+      copy.options[key] = { $private: `mail/${copy.id}/${key}` };
+  }
+  return copy;
+}
+function resolvePrivate(value, bindings) {
+  if (Array.isArray(value)) return value.map(v => resolvePrivate(v, bindings));
+  if (value && typeof value === 'object') {
+    if (Object.keys(value).length === 1 && typeof value.$private === 'string') {
+      if (bindings[value.$private] === undefined) throw new Error(`Mappare ${value.$private} in DIRECTUS_CONFIG_PRIVATE prima del ripristino.`);
+      return bindings[value.$private];
+    }
+    return Object.fromEntries(Object.entries(value).map(([k,v]) => [k,resolvePrivate(v,bindings)]));
+  }
+  return value;
+}
 
 // Configuration only; /users/me supplies only the opaque ID for anonymous preset bindings.
 function sanitize(value) {
@@ -76,9 +102,9 @@ async function capture() {
   for (const f of schema.fields) if (f.meta) delete f.meta.id;
   for (const r of schema.relations) if (r.meta) delete r.meta.id;
   const config = sanitize({
-    format: 2, directus: schema.directus, vendor: schema.vendor,
+    format: 3, directus: schema.directus, vendor: schema.vendor,
     flows: data.flows.map(f => pick(f, ['id','name','icon','color','description','status','trigger','accountability','options','operation','folder'])),
-    operations: data.operations.map(o => pick(o, ['id','name','key','type','position_x','position_y','options','resolve','reject','flow'])),
+    operations: data.operations.map(portableOperation).map(o => pick(o, ['id','name','key','type','position_x','position_y','options','resolve','reject','flow'])),
     roles: data.roles.map(r => pick(r, ['id','name','icon','description','parent'])),
     policies: data.policies.map(p => pick(p, ['id','name','icon','description','ip_access','enforce_tfa','admin_access','app_access'])),
     permissions: data.permissions.filter(p => !p.system).map(p => pick(p, ['collection','action','permissions','validation','presets','fields','policy'])),
@@ -90,12 +116,16 @@ async function capture() {
     dashboards: data.dashboards.map(d => pick(d, ['id','name','icon','note','color'])),
     panels: data.panels.map(p => pick(p, ['id','dashboard','name','icon','color','show_header','note','type','position_x','position_y','width','height','options'])),
     settings: pick(data.settings, settingsKeys),
+    pending_extensions: data.extensions.some(e=>e.meta.folder==='github-publisher')?[]:[(()=>{
+      const manifest=JSON.parse(readFileSync(new URL('./extensions/github-publisher/package.json',import.meta.url),'utf8'));
+      return {folder:'github-publisher',name:manifest.name,version:manifest.version,enabled:true,sha256:extensionHashes('github-publisher',manifest)};
+    })()],
     extensions: data.extensions.map(e => {
       const path = new URL(`./extensions/${e.meta.folder}/`, import.meta.url);
       const manifest = JSON.parse(readFileSync(new URL('package.json', path), 'utf8'));
       if (manifest.name !== e.schema.name || manifest.version !== e.schema.version) throw new Error('Versione locale estensione diversa dal live.');
       return { folder: e.meta.folder, name: manifest.name, version: manifest.version, enabled: e.meta.enabled,
-        sha256: createHash('sha256').update(readFileSync(new URL(manifest['directus:extension'].path, path))).digest('hex') };
+        sha256: extensionHashes(e.meta.folder,manifest) };
     }),
   });
   const serialized = JSON.stringify({ schema, config });
@@ -115,6 +145,9 @@ async function restore(args) {
   console.log(`Configurazione senza contenuti. Impronta: ${fingerprint}`);
   if (!args.includes('--execute')) return;
   if (args[args.indexOf('--confirm') + 1] !== fingerprint || !args.includes('--confirm')) throw new Error('Confermare l’impronta con --confirm.');
+  // Resolve every private binding before issuing any mutation, including schema/apply.
+  const privateBindings = JSON.parse(process.env.DIRECTUS_CONFIG_PRIVATE ?? '{}');
+  const operations = config.operations.map(o => ({ ...o, options: resolvePrivate(o.options, privateBindings) }));
   const api = client(false);
   const current = await api('GET', '/schema/snapshot');
   if (current.directus !== schema.directus || current.vendor !== schema.vendor) throw new Error('Versione Directus o database incompatibili.');
@@ -132,9 +165,9 @@ async function restore(args) {
     if (!files.length) throw new Error(`Ripristinare prima via API il file grafico referenziato da ${key}, con lo stesso UUID.`);
   }
   const installed = await api('GET', '/extensions?limit=-1');
-  for (const e of config.extensions) {
-    const local = new URL(`./extensions/${e.folder}/dist/index.js`, import.meta.url);
-    if (createHash('sha256').update(readFileSync(local)).digest('hex') !== e.sha256)
+  for (const e of [...config.extensions,...(config.pending_extensions??[])]) {
+    const manifest=JSON.parse(readFileSync(new URL(`./extensions/${e.folder}/package.json`,import.meta.url),'utf8'));
+    if (JSON.stringify(extensionHashes(e.folder,manifest)) !== JSON.stringify(e.sha256))
       throw new Error(`Compilato locale modificato: riacquisire la configurazione dopo la revisione di ${e.name}.`);
     const remote = installed.find(x => x.schema?.name === e.name);
     if (!remote || remote.schema.version !== e.version || remote.meta.enabled !== e.enabled) throw new Error(`Installare prima l’estensione ${e.name} ${e.version}.`);
@@ -188,7 +221,7 @@ async function restore(args) {
     const [f] = remaining.splice(i, 1); await api('POST', '/folders', f); available.add(f.id);
   }
   for (const f of config.flows) await api('POST', '/flows', { ...remap(f), status: 'inactive', operation: null });
-  for (const o of config.operations) await api('POST', '/operations', { ...remap(o), resolve: null, reject: null });
+  for (const o of operations) await api('POST', '/operations', { ...remap(o), resolve: null, reject: null });
   for (const o of config.operations) await api('PATCH', `/operations/${o.id}`, { resolve: o.resolve, reject: o.reject });
   for (const f of config.flows) await api('PATCH', `/flows/${f.id}`, { status: f.status, operation: f.operation });
   for (const d of config.dashboards ?? []) await api('POST', '/dashboards', d);

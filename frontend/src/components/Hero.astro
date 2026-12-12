@@ -1,0 +1,27 @@
+---
+import {getImage}from'astro:assets';
+import Photo from './Photo.astro';import Icon from './Icon.astro';import Socials from './Socials.astro';
+import{catalog,fallbackPhoto,photoImage}from'../lib/data';
+interface Props{title?:string;subtitle?:string;photoId?:string|null;home?:boolean;gallery?:boolean;plain?:boolean;randomize?:boolean;neutral?:boolean;}
+const{title=catalog.settings.title,subtitle=catalog.settings.description,photoId,home=false,gallery=false,plain=false,randomize=false,neutral=false}=Astro.props;
+const selected=photoId??fallbackPhoto;
+const candidates=catalog.heroes.length?catalog.heroes:[{id:'fallback',photoId:fallbackPhoto,caption:''}];
+const random=randomize?await Promise.all(candidates.map(async h=>{const src=photoImage(h.photoId);if(!src)throw new Error('Hero assente.');const widths=[768,1440,2560].filter(w=>w<=src.width);if(!widths.includes(src.width))widths.push(src.width);const results=await Promise.all(widths.map(width=>width===src.width?Promise.resolve({src:src.src}):getImage({src,width,format:'webp',quality:84})));return {key:h.id,src:results[results.length-1].src,srcset:results.map((r,i)=>`${r.src} ${widths[i]}w`).join(', '),width:src.width,height:src.height,caption:h.caption};})):[];
+---
+<header class:list={[plain?'site-header':'hero',!plain&&!home&&'hero--compact',home&&'hero--home',gallery&&'hero--gallery']} id="home">
+  {!plain&&!neutral&&(randomize?<>
+    <template id="hero-image-template"><img class="hero-image" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high"/></template>
+    <noscript><Photo id={selected} class="hero-image" kind="hero" priority/></noscript>
+    <script is:inline define:vars={{photos:random}}>
+      (()=>{let previous;try{previous=sessionStorage.getItem('polesine-hero-last');}catch{}const candidates=photos.length>1?photos.filter(p=>p.key!==previous):photos;const selected=candidates[Math.floor(Math.random()*candidates.length)];if(!selected)return;const template=document.getElementById('hero-image-template');const image=template.content.firstElementChild.cloneNode(true);Object.assign(image,{width:selected.width,height:selected.height,srcset:selected.srcset,src:selected.src});template.replaceWith(image);if(selected.caption){const p=document.createElement('p');p.className='hero-caption';p.textContent=selected.caption;image.after(p);}try{sessionStorage.setItem('polesine-hero-last',selected.key);}catch{}})();
+    </script>
+  </>:<Photo id={selected} class="hero-image" kind="hero" priority/>)}
+  <div class="header-bar">
+    <a class="brand" href="/" aria-label={catalog.settings.title+' — homepage'}><span class="brand-logo" style="--brand-logo: url('/brand/logo.png')"><img src="/brand/logo.png" width="360" height="360" alt=""/></span><span>{catalog.settings.title}</span></a>
+    <details class="navigation" id="navigation"><summary class="menu-toggle">Menu <Icon name="menu"/></summary><nav aria-label="Navigazione principale"><ul class="menu">
+      {[['/','Home'],['/esplora/','Esplora'],['/articoli/','Articoli'],['/#chi-sono','Chi sono'],['/#contatti','Contatti']].map(([url,label])=><li><a href={url} aria-current={Astro.url.pathname===url?'page':undefined}>{label}</a></li>)}
+    </ul><div class="menu-socials"><Socials/></div></nav></details>
+    <div class="header-actions"><Socials/></div>
+  </div>
+  {!plain&&<div class="hero-title">{home?<h1 class="hero-heading"><span class="sr-only">{title}</span><span class="title-ink" aria-hidden="true">{title}</span></h1>:<p class="hero-heading" data-fit-title><span class="sr-only">{title}</span><span class="title-ink" aria-hidden="true">{title}</span></p>}{subtitle&&<p class="hero-subtitle">{subtitle}</p>}</div>}
+</header>

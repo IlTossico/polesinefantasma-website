@@ -6,15 +6,10 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "check": "tsc --noEmit",
-    "test": "node --test src/checks.test.ts",
+    "check": "node --check config.mjs",
     "plan": "node config.mjs plan",
-    "reset-plan": "node src/cli.ts reset-plan",
-    "configure": "node config.mjs restore",
-    "editorial": "node config.mjs restore",
     "capture": "node config.mjs capture",
     "restore": "node config.mjs restore",
-    "import": "node src/cli.ts import",
     "snapshot": "node config.mjs capture"
   },
   "dependencies": {

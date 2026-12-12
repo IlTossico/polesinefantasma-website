@@ -1,9 +1,0 @@
-{{ $catalog := (resources.Get "data/archivio.json") | transform.Unmarshal }}
-{{ range (site.GetPage "/articoli").RegularPagesRecursive }}
-  {{ if not (where $catalog.comuni "title" (.Params.comune | default "")) }}{{ errorf "Comune obbligatorio o non valido nell’articolo %s: %q. Usare Frazione/località per il dettaglio testuale." .File.Path (.Params.comune | default "") }}{{ end }}
-{{ end }}
-{{ $pages := where (site.GetPage "/articoli").RegularPagesRecursive "Draft" false }}
-{{ $pages = where $pages "Date" "le" now }}
-{{ $pages = where $pages "PublishDate" "le" now }}
-{{ $pages = where $pages "ExpiryDate" "gt" now | union (where $pages "ExpiryDate.IsZero" true) }}
-{{ return $pages.ByDate.Reverse }}

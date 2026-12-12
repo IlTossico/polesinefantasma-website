@@ -1,0 +1,11 @@
+---
+import{articles,town}from'../lib/data';
+const towns=[...new Set(articles.map(a=>town(a.data.municipalityId).title))].sort((a,b)=>a.localeCompare(b,'it'));
+const years=[...new Set(articles.map(a=>a.data.date.getUTCFullYear()))].sort((a,b)=>b-a);
+const href=(key:string,value:string)=>`/articoli/?${new URLSearchParams({[key]:value})}#archivio`;
+---
+<nav class="archive-sidebar" aria-label="Filtri dell’archivio"><button type="button" class="archive-filter-toggle" aria-expanded="false" aria-controls="archive-filter-panel"><span>Filtra gli articoli<span id="archive-active-filters" hidden></span></span></button><div id="archive-filter-panel">
+<section><h2>Luogo</h2>{towns.map(name=><a data-filter="luogo" data-value={name} href={href('luogo',name)}>{name} (<span>{articles.filter(a=>town(a.data.municipalityId).title===name).length}</span>)</a>)}</section>
+<section><h2>Anno</h2>{years.map(year=><details><summary>{year} (<span>{articles.filter(a=>a.data.date.getUTCFullYear()===year).length}</span>)</summary><a data-filter="periodo" data-value={String(year)} href={href('periodo',String(year))}>Tutto l’anno (<span>{articles.filter(a=>a.data.date.getUTCFullYear()===year).length}</span>)</a>{[...new Set(articles.filter(a=>a.data.date.getUTCFullYear()===year).map(a=>a.data.date.toISOString().slice(0,7)))].sort().reverse().map(month=><a data-filter="periodo" data-value={month} href={href('periodo',month)}>{new Date(month+'-01T12:00:00Z').toLocaleDateString('it-IT',{month:'long'})} (<span>{articles.filter(a=>a.data.date.toISOString().startsWith(month)).length}</span>)</a>)}</details>)}</section>
+<a href="/articoli/#archivio" data-reset>Tutti gli articoli</a><button type="button" class="archive-show-results">Mostra {articles.length} articoli</button>
+</div></nav>

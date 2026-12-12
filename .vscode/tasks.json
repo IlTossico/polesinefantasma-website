@@ -2,20 +2,21 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Hugo: server di sviluppo",
-      "type": "process",
-      "command": "hugo",
-      "args": ["server", "-D"],
+      "label": "Astro: server di sviluppo",
+      "type": "shell",
+      "command": "npm.cmd",
+      "args": [
+        "run",
+        "dev"
+      ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/frontend",
+        "env": {
+          "ASTRO_TELEMETRY_DISABLED": "1"
+        }
       },
       "isBackground": true,
       "problemMatcher": [],
-      "promptOnClose": false,
-      "runOptions": {
-        "runOn": "folderOpen",
-        "instanceLimit": 1
-      },
       "presentation": {
         "reveal": "silent",
         "panel": "dedicated",
